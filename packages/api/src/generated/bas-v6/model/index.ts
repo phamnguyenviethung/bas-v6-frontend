@@ -6,8 +6,18 @@
  * OpenAPI spec version: 0.0.0
  */
 
+export * from './confession.ts';
+export * from './confessionMediaItem.ts';
+export * from './confessionMediaItemType.ts';
+export * from './confessionPage.ts';
+export * from './confessionPageItemsItem.ts';
+export * from './confessionPageItemsItemMediaItem.ts';
+export * from './confessionPageItemsItemMediaItemType.ts';
+export * from './confessionPageItemsItemStatus.ts';
+export * from './confessionStatus.ts';
 export * from './getApiConfessionsMineParams.ts';
 export * from './getApiConfessionsParams.ts';
+export * from './getApiStaffFilterOperator.ts';
 export * from './getApiStaffParams.ts';
 export * from './getApiStaffSearchField.ts';
 export * from './getApiStaffSearchOperator.ts';
@@ -24,3 +34,4 @@ export * from './postApiConfessionsBodyMediaItemType.ts';
 export * from './postApiConfessionsUploadBody.ts';
 export * from './postApiStaffBody.ts';
 export * from './postApiStaffBodyRole.ts';
+export * from './uploadSignature.ts';

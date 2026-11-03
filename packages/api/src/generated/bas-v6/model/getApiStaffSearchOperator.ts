@@ -6,11 +6,10 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type GetApiStaffSearchOperator =
-  (typeof GetApiStaffSearchOperator)[keyof typeof GetApiStaffSearchOperator];
+export type GetApiStaffSearchOperator = (typeof GetApiStaffSearchOperator)[keyof typeof GetApiStaffSearchOperator];
 
 export const GetApiStaffSearchOperator = {
   contains: 'contains',
   starts_with: 'starts_with',
-  ends_with: 'ends_with',
+  ends_with: 'ends_with'
 } as const;

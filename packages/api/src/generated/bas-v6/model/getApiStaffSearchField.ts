@@ -6,10 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type GetApiStaffSearchField =
-  (typeof GetApiStaffSearchField)[keyof typeof GetApiStaffSearchField];
+export type GetApiStaffSearchField = (typeof GetApiStaffSearchField)[keyof typeof GetApiStaffSearchField];
 
 export const GetApiStaffSearchField = {
   email: 'email',
-  name: 'name',
+  name: 'name'
 } as const;

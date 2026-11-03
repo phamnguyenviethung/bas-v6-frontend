@@ -34,28 +34,28 @@ function normalizeSchema(value: unknown): unknown {
     return { ...withPattern, type: 'string', format: 'date-time' };
   }
 
-  return Object.fromEntries(
-    Object.entries(withPattern).map(([key, child]) => [key, normalizeSchema(child)]),
-  );
+  return Object.fromEntries(Object.entries(withPattern).map(([key, child]) => [key, normalizeSchema(child)]));
 }
 
 function keepJsonRequestBody(spec: Schema): void {
   const paths = spec['paths'];
   if (!paths || typeof paths !== 'object') return;
 
-  for (const pathItem of Object.values(paths as Record<string, unknown>)) {
+  for (const [path, pathItem] of Object.entries(paths as Record<string, unknown>)) {
     if (!pathItem || typeof pathItem !== 'object') continue;
     for (const operation of Object.values(pathItem as Record<string, unknown>)) {
       const body = (operation as Schema)?.['requestBody'] as Schema | undefined;
       const content = body?.['content'] as Record<string, unknown> | undefined;
-      if (content?.['application/json']) {
+      if (path === '/api/confessions/upload' && content?.['multipart/form-data']) {
+        body!['content'] = { 'multipart/form-data': content['multipart/form-data'] };
+      } else if (content?.['application/json']) {
         body!['content'] = { 'application/json': content['application/json'] };
       }
     }
   }
 }
 
-function backendService(): Options {
+function backendService(publicConfessions = false): Options {
   return {
     input: {
       target: process.env.API_SCHEMA_URL ?? 'http://localhost:3344/openapi/json',
@@ -64,13 +64,22 @@ function backendService(): Options {
         transformer: (spec) => {
           const normalized = normalizeSchema(spec) as typeof spec;
           keepJsonRequestBody(normalized as unknown as Schema);
+          if (publicConfessions) {
+            const paths = normalized.paths;
+            if (!paths) throw new Error('The backend OpenAPI document has no paths');
+            normalized.paths = {
+              '/api/confessions/': { post: paths['/api/confessions/']?.post },
+              '/api/confessions/upload/signature': { post: paths['/api/confessions/upload/signature']?.post },
+              '/api/confessions/mine': { get: paths['/api/confessions/mine']?.get }
+            };
+          }
           return normalized;
-        },
-      },
+        }
+      }
     },
     output: {
       mode: 'tags-split',
-      workspace: './src/generated/bas-v6',
+      workspace: publicConfessions ? './src/generated/confessions' : './src/generated/bas-v6',
       target: './endpoints',
       schemas: './model',
       indexFiles: true,
@@ -78,12 +87,15 @@ function backendService(): Options {
       httpClient: 'axios',
       clean: true,
       override: {
-        mutator: { path: '../../mutator/bas-v6.ts', name: 'customInstance' },
-        query: { useInfinite: false, signal: true },
-      },
+        mutator: {
+          path: publicConfessions ? '../../mutator/confessions.ts' : '../../mutator/bas-v6.ts',
+          name: 'customInstance'
+        },
+        query: { useInfinite: false, signal: true }
+      }
     },
-    hooks: { afterAllFilesWrite: 'prettier --write' },
+    hooks: { afterAllFilesWrite: 'prettier --write' }
   };
 }
 
-export default defineConfig({ 'bas-v6': backendService() });
+export default defineConfig({ 'bas-v6': backendService(), confessions: backendService(true) });

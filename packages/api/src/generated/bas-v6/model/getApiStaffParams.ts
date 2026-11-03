@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiStaffFilterOperator } from './getApiStaffFilterOperator.ts';
 import type { GetApiStaffSearchField } from './getApiStaffSearchField.ts';
 import type { GetApiStaffSearchOperator } from './getApiStaffSearchOperator.ts';
 import type { GetApiStaffSortDirection } from './getApiStaffSortDirection.ts';
@@ -24,5 +25,5 @@ export type GetApiStaffParams = {
   sortDirection?: GetApiStaffSortDirection;
   filterField?: string;
   filterValue?: string;
-  filterOperator?: string;
+  filterOperator?: GetApiStaffFilterOperator;
 };

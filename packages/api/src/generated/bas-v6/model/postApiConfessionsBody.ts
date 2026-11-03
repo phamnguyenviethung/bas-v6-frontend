@@ -8,10 +8,7 @@
 import type { PostApiConfessionsBodyMediaItem } from './postApiConfessionsBodyMediaItem.ts';
 
 export type PostApiConfessionsBody = {
-  /**
-   * @minLength 100
-   * @maxLength 5000
-   */
+  /** @minLength 100 */
   content: string;
   /** @minLength 1 */
   visitorId?: string;

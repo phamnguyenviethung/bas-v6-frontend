@@ -11,5 +11,5 @@ export type PatchApiStaffByIdRoleBodyRole =
 
 export const PatchApiStaffByIdRoleBodyRole = {
   staff: 'staff',
-  admin: 'admin',
+  admin: 'admin'
 } as const;

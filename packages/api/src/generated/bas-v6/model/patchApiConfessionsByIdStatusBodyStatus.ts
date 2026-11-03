@@ -13,5 +13,5 @@ export const PatchApiConfessionsByIdStatusBodyStatus = {
   pending: 'pending',
   published: 'published',
   hidden: 'hidden',
-  rejected: 'rejected',
+  rejected: 'rejected'
 } as const;

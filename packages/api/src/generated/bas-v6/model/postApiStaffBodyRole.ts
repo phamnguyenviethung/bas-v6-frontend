@@ -6,10 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type PostApiStaffBodyRole =
-  (typeof PostApiStaffBodyRole)[keyof typeof PostApiStaffBodyRole];
+export type PostApiStaffBodyRole = (typeof PostApiStaffBodyRole)[keyof typeof PostApiStaffBodyRole];
 
 export const PostApiStaffBodyRole = {
   staff: 'staff',
-  admin: 'admin',
+  admin: 'admin'
 } as const;

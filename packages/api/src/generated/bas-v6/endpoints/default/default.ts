@@ -15,15 +15,12 @@ import type {
   QueryKey,
   UndefinedInitialDataOptions,
   UseQueryOptions,
-  UseQueryResult,
+  UseQueryResult
 } from '@tanstack/react-query';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
 
-const withQueryKey = <T extends object, K>(
-  query: T,
-  queryKey: K,
-): T & { queryKey: K } => {
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
   for (const key of Object.keys(query)) {
     // The explicit queryKey always wins, matching the previous
@@ -32,7 +29,7 @@ const withQueryKey = <T extends object, K>(
     Object.defineProperty(result, key, {
       enumerable: true,
       configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
+      get: () => (query as Record<string, unknown>)[key]
     });
   }
   return result;
@@ -46,21 +43,14 @@ export const getGetApiQueryKey = () => {
   return [`/api/`] as const;
 };
 
-export const getGetApiQueryOptions = <
-  TData = Awaited<ReturnType<typeof getApi>>,
-  TError = unknown,
->(options?: {
-  query?: Partial<
-    UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>
-  >;
+export const getGetApiQueryOptions = <TData = Awaited<ReturnType<typeof getApi>>, TError = unknown>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>>;
 }) => {
   const { query: queryOptions } = options ?? {};
 
   const queryKey = queryOptions?.queryKey ?? getGetApiQueryKey();
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApi>>> = ({
-    signal,
-  }) => getApi(signal);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApi>>> = ({ signal }) => getApi(signal);
 
   return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof getApi>>,
@@ -72,81 +62,40 @@ export const getGetApiQueryOptions = <
 export type GetApiQueryResult = NonNullable<Awaited<ReturnType<typeof getApi>>>;
 export type GetApiQueryError = unknown;
 
-export function useGetApi<
-  TData = Awaited<ReturnType<typeof getApi>>,
-  TError = unknown,
->(
+export function useGetApi<TData = Awaited<ReturnType<typeof getApi>>, TError = unknown>(
   options: {
-    query: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>
-    > &
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>> &
       Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getApi>>,
-          TError,
-          Awaited<ReturnType<typeof getApi>>
-        >,
+        DefinedInitialDataOptions<Awaited<ReturnType<typeof getApi>>, TError, Awaited<ReturnType<typeof getApi>>>,
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApi<
-  TData = Awaited<ReturnType<typeof getApi>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApi<TData = Awaited<ReturnType<typeof getApi>>, TError = unknown>(
   options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>
-    > &
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>> &
       Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getApi>>,
-          TError,
-          Awaited<ReturnType<typeof getApi>>
-        >,
+        UndefinedInitialDataOptions<Awaited<ReturnType<typeof getApi>>, TError, Awaited<ReturnType<typeof getApi>>>,
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApi<
-  TData = Awaited<ReturnType<typeof getApi>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApi<TData = Awaited<ReturnType<typeof getApi>>, TError = unknown>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
-export function useGetApi<
-  TData = Awaited<ReturnType<typeof getApi>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
+export function useGetApi<TData = Awaited<ReturnType<typeof getApi>>, TError = unknown>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApi>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiQueryOptions(options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

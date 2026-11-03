@@ -6,10 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type GetApiStaffSortDirection =
-  (typeof GetApiStaffSortDirection)[keyof typeof GetApiStaffSortDirection];
+export type GetApiStaffSortDirection = (typeof GetApiStaffSortDirection)[keyof typeof GetApiStaffSortDirection];
 
 export const GetApiStaffSortDirection = {
   asc: 'asc',
-  desc: 'desc',
+  desc: 'desc'
 } as const;

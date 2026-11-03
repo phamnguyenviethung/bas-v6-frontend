@@ -11,5 +11,5 @@ export type PostApiConfessionsBodyMediaItemType =
 
 export const PostApiConfessionsBodyMediaItemType = {
   image: 'image',
-  video: 'video',
+  video: 'video'
 } as const;

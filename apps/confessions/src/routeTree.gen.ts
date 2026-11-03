@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MineRouteImport } from './routes/mine'
+import { Route as ApiConfessionsIndexRouteImport } from './routes/api.confessions.index'
+import { Route as ApiConfessionsMineRouteImport } from './routes/api.confessions.mine'
+import { Route as ApiConfessionsUploadSignatureRouteImport } from './routes/api.confessions.upload.signature'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MineRoute = MineRouteImport.update({
+  id: '/mine',
+  path: '/mine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConfessionsIndexRoute = ApiConfessionsIndexRouteImport.update({
+  id: '/api/confessions/',
+  path: '/api/confessions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConfessionsMineRoute = ApiConfessionsMineRouteImport.update({
+  id: '/api/confessions/mine',
+  path: '/api/confessions/mine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConfessionsUploadSignatureRoute =
+  ApiConfessionsUploadSignatureRouteImport.update({
+    id: '/api/confessions/upload/signature',
+    path: '/api/confessions/upload/signature',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/mine': typeof MineRoute
+  '/api/confessions/mine': typeof ApiConfessionsMineRoute
+  '/api/confessions/': typeof ApiConfessionsIndexRoute
+  '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/mine': typeof MineRoute
+  '/api/confessions/mine': typeof ApiConfessionsMineRoute
+  '/api/confessions': typeof ApiConfessionsIndexRoute
+  '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/mine': typeof MineRoute
+  '/api/confessions/mine': typeof ApiConfessionsMineRoute
+  '/api/confessions/': typeof ApiConfessionsIndexRoute
+  '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/mine'
+    | '/api/confessions/mine'
+    | '/api/confessions/'
+    | '/api/confessions/upload/signature'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/mine'
+    | '/api/confessions/mine'
+    | '/api/confessions'
+    | '/api/confessions/upload/signature'
+  id:
+    | '__root__'
+    | '/'
+    | '/mine'
+    | '/api/confessions/mine'
+    | '/api/confessions/'
+    | '/api/confessions/upload/signature'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MineRoute: typeof MineRoute
+  ApiConfessionsMineRoute: typeof ApiConfessionsMineRoute
+  ApiConfessionsIndexRoute: typeof ApiConfessionsIndexRoute
+  ApiConfessionsUploadSignatureRoute: typeof ApiConfessionsUploadSignatureRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mine': {
+      id: '/mine'
+      path: '/mine'
+      fullPath: '/mine'
+      preLoaderRoute: typeof MineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/confessions/': {
+      id: '/api/confessions/'
+      path: '/api/confessions'
+      fullPath: '/api/confessions/'
+      preLoaderRoute: typeof ApiConfessionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/confessions/mine': {
+      id: '/api/confessions/mine'
+      path: '/api/confessions/mine'
+      fullPath: '/api/confessions/mine'
+      preLoaderRoute: typeof ApiConfessionsMineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/confessions/upload/signature': {
+      id: '/api/confessions/upload/signature'
+      path: '/api/confessions/upload/signature'
+      fullPath: '/api/confessions/upload/signature'
+      preLoaderRoute: typeof ApiConfessionsUploadSignatureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MineRoute: MineRoute,
+  ApiConfessionsMineRoute: ApiConfessionsMineRoute,
+  ApiConfessionsIndexRoute: ApiConfessionsIndexRoute,
+  ApiConfessionsUploadSignatureRoute: ApiConfessionsUploadSignatureRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

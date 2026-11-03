@@ -1,20 +1,23 @@
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import tailwindcss from '@tailwindcss/vite';
 import viteReact from '@vitejs/plugin-react';
 
-export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    tanstackStart({ spa: { enabled: true } }),
-    viteReact(),
-  ],
-  envDir: path.resolve(import.meta.dirname, '../../'),
-  resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
+export default defineConfig(({ mode }) => {
+  const envDir = path.resolve(import.meta.dirname, '../../');
+  const env = loadEnv(mode, envDir, '');
+  for (const key of ['BACKEND_API_URL', 'TRUST_PROXY']) {
+    if (process.env[key] === undefined && env[key]) process.env[key] = env[key];
+  }
+  return {
+    plugins: [tailwindcss(), tanstackStart(), viteReact()],
+    envDir,
+    resolve: {
+      alias: {
+        '@': path.resolve(import.meta.dirname, './src')
+      }
     },
-  },
-  server: { port: 5234 },
+    server: { port: 5234 }
+  };
 });

@@ -13,5 +13,5 @@ export type PostApiConfessionsUploadBody = {
    * @items.minItems 1
    * @items.maxItems 10
    */
-  files: Blob[];
+  files: (Blob | File)[];
 };

@@ -18,23 +18,23 @@ import type {
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
-  UseQueryResult,
+  UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
+  Confession,
+  ConfessionPage,
   GetApiConfessionsMineParams,
   GetApiConfessionsParams,
   PatchApiConfessionsByIdStatusBody,
   PostApiConfessionsBody,
   PostApiConfessionsUploadBody,
+  UploadSignature
 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
 
-const withQueryKey = <T extends object, K>(
-  query: T,
-  queryKey: K,
-): T & { queryKey: K } => {
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
   for (const key of Object.keys(query)) {
     // The explicit queryKey always wins, matching the previous
@@ -43,7 +43,7 @@ const withQueryKey = <T extends object, K>(
     Object.defineProperty(result, key, {
       enumerable: true,
       configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
+      get: () => (query as Record<string, unknown>)[key]
     });
   }
   return result;
@@ -53,45 +53,22 @@ const withQueryKey = <T extends object, K>(
  * @summary Get a signed Cloudinary upload signature
  */
 export const postApiConfessionsUploadSignature = (signal?: AbortSignal) => {
-  return customInstance<unknown>({
-    url: `/api/confessions/upload/signature`,
-    method: 'POST',
-    signal,
-  });
+  return customInstance<UploadSignature>({ url: `/api/confessions/upload/signature`, method: 'POST', signal });
 };
 
-export const getPostApiConfessionsUploadSignatureMutationKey = () =>
-  ['postApiConfessionsUploadSignature'] as const;
+export const getPostApiConfessionsUploadSignatureMutationKey = () => ['postApiConfessionsUploadSignature'] as const;
 
-export const getPostApiConfessionsUploadSignatureMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>,
-    TError,
-    void,
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>,
-  TError,
-  void,
-  TContext
-> => {
+export const getPostApiConfessionsUploadSignatureMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>, TError, void, TContext>;
+}): UseMutationOptions<Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>, TError, void, TContext> => {
   const mutationKey = getPostApiConfessionsUploadSignatureMutationKey();
   const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      'mutationKey' in options.mutation &&
-      options.mutation.mutationKey
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
       ? options
       : { ...options, mutation: { ...options.mutation, mutationKey } }
     : { mutation: { mutationKey } };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>,
-    void
-  > = () => {
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>, void> = () => {
     return postApiConfessionsUploadSignature();
   };
 
@@ -107,10 +84,7 @@ export type PostApiConfessionsUploadSignatureMutationError = unknown;
 /**
  * @summary Get a signed Cloudinary upload signature
  */
-export const usePostApiConfessionsUploadSignature = <
-  TError = unknown,
-  TContext = unknown,
->(
+export const usePostApiConfessionsUploadSignature = <TError = unknown, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>,
@@ -119,41 +93,32 @@ export const usePostApiConfessionsUploadSignature = <
       TContext
     >;
   },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>,
-  TError,
-  void,
-  TContext
-> => {
-  return useMutation(
-    getPostApiConfessionsUploadSignatureMutationOptions(options),
-    queryClient,
-  );
+  queryClient?: QueryClient
+): UseMutationResult<Awaited<ReturnType<typeof postApiConfessionsUploadSignature>>, TError, void, TContext> => {
+  return useMutation(getPostApiConfessionsUploadSignatureMutationOptions(options), queryClient);
 };
 /**
  * @summary Upload confession media to Cloudinary (development only)
  */
 export const postApiConfessionsUpload = (
   postApiConfessionsUploadBody: PostApiConfessionsUploadBody,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ) => {
+  const formData = new FormData();
+  postApiConfessionsUploadBody.files.forEach((value) => formData.append(`files`, value));
+
   return customInstance<unknown>({
     url: `/api/confessions/upload`,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    data: postApiConfessionsUploadBody,
-    signal,
+    headers: { 'Content-Type': 'multipart/form-data' },
+    data: formData,
+    signal
   });
 };
 
-export const getPostApiConfessionsUploadMutationKey = () =>
-  ['postApiConfessionsUpload'] as const;
+export const getPostApiConfessionsUploadMutationKey = () => ['postApiConfessionsUpload'] as const;
 
-export const getPostApiConfessionsUploadMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
+export const getPostApiConfessionsUploadMutationOptions = <TError = unknown, TContext = unknown>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof postApiConfessionsUpload>>,
     TError,
@@ -168,9 +133,7 @@ export const getPostApiConfessionsUploadMutationOptions = <
 > => {
   const mutationKey = getPostApiConfessionsUploadMutationKey();
   const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      'mutationKey' in options.mutation &&
-      options.mutation.mutationKey
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
       ? options
       : { ...options, mutation: { ...options.mutation, mutationKey } }
     : { mutation: { mutationKey } };
@@ -187,22 +150,15 @@ export const getPostApiConfessionsUploadMutationOptions = <
   return { mutationFn, ...mutationOptions };
 };
 
-export type PostApiConfessionsUploadMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postApiConfessionsUpload>>
->;
+export type PostApiConfessionsUploadMutationResult = NonNullable<Awaited<ReturnType<typeof postApiConfessionsUpload>>>;
 export type PostApiConfessionsUploadMutationBody = PostApiConfessionsUploadBody;
 export type PostApiConfessionsUploadMutationError = unknown;
-export type PostApiConfessionsUploadMutationVariables = {
-  data: PostApiConfessionsUploadBody;
-};
+export type PostApiConfessionsUploadMutationVariables = { data: PostApiConfessionsUploadBody };
 
 /**
  * @summary Upload confession media to Cloudinary (development only)
  */
-export const usePostApiConfessionsUpload = <
-  TError = unknown,
-  TContext = unknown,
->(
+export const usePostApiConfessionsUpload = <TError = unknown, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiConfessionsUpload>>,
@@ -211,41 +167,31 @@ export const usePostApiConfessionsUpload = <
       TContext
     >;
   },
-  queryClient?: QueryClient,
+  queryClient?: QueryClient
 ): UseMutationResult<
   Awaited<ReturnType<typeof postApiConfessionsUpload>>,
   TError,
   PostApiConfessionsUploadMutationVariables,
   TContext
 > => {
-  return useMutation(
-    getPostApiConfessionsUploadMutationOptions(options),
-    queryClient,
-  );
+  return useMutation(getPostApiConfessionsUploadMutationOptions(options), queryClient);
 };
 /**
  * @summary Create a confession
  */
-export const postApiConfessions = (
-  postApiConfessionsBody: PostApiConfessionsBody,
-  signal?: AbortSignal,
-) => {
-  return customInstance<unknown>({
+export const postApiConfessions = (postApiConfessionsBody: PostApiConfessionsBody, signal?: AbortSignal) => {
+  return customInstance<Confession>({
     url: `/api/confessions/`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     data: postApiConfessionsBody,
-    signal,
+    signal
   });
 };
 
-export const getPostApiConfessionsMutationKey = () =>
-  ['postApiConfessions'] as const;
+export const getPostApiConfessionsMutationKey = () => ['postApiConfessions'] as const;
 
-export const getPostApiConfessionsMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
+export const getPostApiConfessionsMutationOptions = <TError = unknown, TContext = unknown>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof postApiConfessions>>,
     TError,
@@ -260,9 +206,7 @@ export const getPostApiConfessionsMutationOptions = <
 > => {
   const mutationKey = getPostApiConfessionsMutationKey();
   const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      'mutationKey' in options.mutation &&
-      options.mutation.mutationKey
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
       ? options
       : { ...options, mutation: { ...options.mutation, mutationKey } }
     : { mutation: { mutationKey } };
@@ -279,14 +223,10 @@ export const getPostApiConfessionsMutationOptions = <
   return { mutationFn, ...mutationOptions };
 };
 
-export type PostApiConfessionsMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postApiConfessions>>
->;
+export type PostApiConfessionsMutationResult = NonNullable<Awaited<ReturnType<typeof postApiConfessions>>>;
 export type PostApiConfessionsMutationBody = PostApiConfessionsBody;
 export type PostApiConfessionsMutationError = unknown;
-export type PostApiConfessionsMutationVariables = {
-  data: PostApiConfessionsBody;
-};
+export type PostApiConfessionsMutationVariables = { data: PostApiConfessionsBody };
 
 /**
  * @summary Create a confession
@@ -300,62 +240,39 @@ export const usePostApiConfessions = <TError = unknown, TContext = unknown>(
       TContext
     >;
   },
-  queryClient?: QueryClient,
+  queryClient?: QueryClient
 ): UseMutationResult<
   Awaited<ReturnType<typeof postApiConfessions>>,
   TError,
   PostApiConfessionsMutationVariables,
   TContext
 > => {
-  return useMutation(
-    getPostApiConfessionsMutationOptions(options),
-    queryClient,
-  );
+  return useMutation(getPostApiConfessionsMutationOptions(options), queryClient);
 };
 /**
  * @summary List confessions (cursor paginated)
  */
-export const getApiConfessions = (
-  params?: GetApiConfessionsParams,
-  signal?: AbortSignal,
-) => {
-  return customInstance<unknown>({
-    url: `/api/confessions/`,
-    method: 'GET',
-    params,
-    signal,
-  });
+export const getApiConfessions = (params?: GetApiConfessionsParams, signal?: AbortSignal) => {
+  return customInstance<unknown>({ url: `/api/confessions/`, method: 'GET', params, signal });
 };
 
-export const getGetApiConfessionsQueryKey = (
-  params?: GetApiConfessionsParams,
-) => {
+export const getGetApiConfessionsQueryKey = (params?: GetApiConfessionsParams) => {
   return [`/api/confessions/`, ...(params ? [params] : [])] as const;
 };
 
 export const getGetApiConfessionsQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiConfessions>>,
-  TError = unknown,
+  TError = unknown
 >(
   params?: GetApiConfessionsParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessions>>,
-        TError,
-        TData
-      >
-    >;
-  },
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessions>>, TError, TData>> }
 ) => {
   const { query: queryOptions } = options ?? {};
 
-  const queryKey =
-    queryOptions?.queryKey ?? getGetApiConfessionsQueryKey(params);
+  const queryKey = queryOptions?.queryKey ?? getGetApiConfessionsQueryKey(params);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getApiConfessions>>
-  > = ({ signal }) => getApiConfessions(params, signal);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiConfessions>>> = ({ signal }) =>
+    getApiConfessions(params, signal);
 
   return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof getApiConfessions>>,
@@ -364,24 +281,13 @@ export const getGetApiConfessionsQueryOptions = <
   > & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type GetApiConfessionsQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getApiConfessions>>
->;
+export type GetApiConfessionsQueryResult = NonNullable<Awaited<ReturnType<typeof getApiConfessions>>>;
 export type GetApiConfessionsQueryError = unknown;
 
-export function useGetApiConfessions<
-  TData = Awaited<ReturnType<typeof getApiConfessions>>,
-  TError = unknown,
->(
+export function useGetApiConfessions<TData = Awaited<ReturnType<typeof getApiConfessions>>, TError = unknown>(
   params: undefined | GetApiConfessionsParams,
   options: {
-    query: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessions>>,
-        TError,
-        TData
-      >
-    > &
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessions>>, TError, TData>> &
       Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessions>>,
@@ -391,23 +297,12 @@ export function useGetApiConfessions<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessions<
-  TData = Awaited<ReturnType<typeof getApiConfessions>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessions<TData = Awaited<ReturnType<typeof getApiConfessions>>, TError = unknown>(
   params?: GetApiConfessionsParams,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessions>>,
-        TError,
-        TData
-      >
-    > &
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessions>>, TError, TData>> &
       Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessions>>,
@@ -417,56 +312,27 @@ export function useGetApiConfessions<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessions<
-  TData = Awaited<ReturnType<typeof getApiConfessions>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessions<TData = Awaited<ReturnType<typeof getApiConfessions>>, TError = unknown>(
   params?: GetApiConfessionsParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessions>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessions>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary List confessions (cursor paginated)
  */
 
-export function useGetApiConfessions<
-  TData = Awaited<ReturnType<typeof getApiConfessions>>,
-  TError = unknown,
->(
+export function useGetApiConfessions<TData = Awaited<ReturnType<typeof getApiConfessions>>, TError = unknown>(
   params?: GetApiConfessionsParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessions>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessions>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiConfessionsQueryOptions(params, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -474,47 +340,27 @@ export function useGetApiConfessions<
 /**
  * @summary List the current visitor's own confessions
  */
-export const getApiConfessionsMine = (
-  params?: GetApiConfessionsMineParams,
-  signal?: AbortSignal,
-) => {
-  return customInstance<unknown>({
-    url: `/api/confessions/mine`,
-    method: 'GET',
-    params,
-    signal,
-  });
+export const getApiConfessionsMine = (params?: GetApiConfessionsMineParams, signal?: AbortSignal) => {
+  return customInstance<ConfessionPage>({ url: `/api/confessions/mine`, method: 'GET', params, signal });
 };
 
-export const getGetApiConfessionsMineQueryKey = (
-  params?: GetApiConfessionsMineParams,
-) => {
+export const getGetApiConfessionsMineQueryKey = (params?: GetApiConfessionsMineParams) => {
   return [`/api/confessions/mine`, ...(params ? [params] : [])] as const;
 };
 
 export const getGetApiConfessionsMineQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiConfessionsMine>>,
-  TError = unknown,
+  TError = unknown
 >(
   params?: GetApiConfessionsMineParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsMine>>,
-        TError,
-        TData
-      >
-    >;
-  },
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsMine>>, TError, TData>> }
 ) => {
   const { query: queryOptions } = options ?? {};
 
-  const queryKey =
-    queryOptions?.queryKey ?? getGetApiConfessionsMineQueryKey(params);
+  const queryKey = queryOptions?.queryKey ?? getGetApiConfessionsMineQueryKey(params);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getApiConfessionsMine>>
-  > = ({ signal }) => getApiConfessionsMine(params, signal);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiConfessionsMine>>> = ({ signal }) =>
+    getApiConfessionsMine(params, signal);
 
   return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof getApiConfessionsMine>>,
@@ -523,24 +369,13 @@ export const getGetApiConfessionsMineQueryOptions = <
   > & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type GetApiConfessionsMineQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getApiConfessionsMine>>
->;
+export type GetApiConfessionsMineQueryResult = NonNullable<Awaited<ReturnType<typeof getApiConfessionsMine>>>;
 export type GetApiConfessionsMineQueryError = unknown;
 
-export function useGetApiConfessionsMine<
-  TData = Awaited<ReturnType<typeof getApiConfessionsMine>>,
-  TError = unknown,
->(
+export function useGetApiConfessionsMine<TData = Awaited<ReturnType<typeof getApiConfessionsMine>>, TError = unknown>(
   params: undefined | GetApiConfessionsMineParams,
   options: {
-    query: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsMine>>,
-        TError,
-        TData
-      >
-    > &
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsMine>>, TError, TData>> &
       Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsMine>>,
@@ -550,23 +385,12 @@ export function useGetApiConfessionsMine<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessionsMine<
-  TData = Awaited<ReturnType<typeof getApiConfessionsMine>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessionsMine<TData = Awaited<ReturnType<typeof getApiConfessionsMine>>, TError = unknown>(
   params?: GetApiConfessionsMineParams,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsMine>>,
-        TError,
-        TData
-      >
-    > &
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsMine>>, TError, TData>> &
       Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsMine>>,
@@ -576,56 +400,27 @@ export function useGetApiConfessionsMine<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessionsMine<
-  TData = Awaited<ReturnType<typeof getApiConfessionsMine>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessionsMine<TData = Awaited<ReturnType<typeof getApiConfessionsMine>>, TError = unknown>(
   params?: GetApiConfessionsMineParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsMine>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsMine>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary List the current visitor's own confessions
  */
 
-export function useGetApiConfessionsMine<
-  TData = Awaited<ReturnType<typeof getApiConfessionsMine>>,
-  TError = unknown,
->(
+export function useGetApiConfessionsMine<TData = Awaited<ReturnType<typeof getApiConfessionsMine>>, TError = unknown>(
   params?: GetApiConfessionsMineParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsMine>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsMine>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiConfessionsMineQueryOptions(params, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -634,11 +429,7 @@ export function useGetApiConfessionsMine<
  * @summary Get a confession by id
  */
 export const getApiConfessionsById = (id: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({
-    url: `/api/confessions/${id}`,
-    method: 'GET',
-    signal,
-  });
+  return customInstance<unknown>({ url: `/api/confessions/${id}`, method: 'GET', signal });
 };
 
 export const getGetApiConfessionsByIdQueryKey = (id: string) => {
@@ -647,58 +438,32 @@ export const getGetApiConfessionsByIdQueryKey = (id: string) => {
 
 export const getGetApiConfessionsByIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiConfessionsById>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsById>>,
-        TError,
-        TData
-      >
-    >;
-  },
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsById>>, TError, TData>> }
 ) => {
   const { query: queryOptions } = options ?? {};
 
-  const queryKey =
-    queryOptions?.queryKey ?? getGetApiConfessionsByIdQueryKey(id);
+  const queryKey = queryOptions?.queryKey ?? getGetApiConfessionsByIdQueryKey(id);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getApiConfessionsById>>
-  > = ({ signal }) => getApiConfessionsById(id, signal);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiConfessionsById>>> = ({ signal }) =>
+    getApiConfessionsById(id, signal);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<
+  return { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof getApiConfessionsById>>,
     TError,
     TData
   > & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type GetApiConfessionsByIdQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getApiConfessionsById>>
->;
+export type GetApiConfessionsByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getApiConfessionsById>>>;
 export type GetApiConfessionsByIdQueryError = unknown;
 
-export function useGetApiConfessionsById<
-  TData = Awaited<ReturnType<typeof getApiConfessionsById>>,
-  TError = unknown,
->(
+export function useGetApiConfessionsById<TData = Awaited<ReturnType<typeof getApiConfessionsById>>, TError = unknown>(
   id: string,
   options: {
-    query: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsById>>,
-        TError,
-        TData
-      >
-    > &
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsById>>, TError, TData>> &
       Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsById>>,
@@ -708,23 +473,12 @@ export function useGetApiConfessionsById<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessionsById<
-  TData = Awaited<ReturnType<typeof getApiConfessionsById>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessionsById<TData = Awaited<ReturnType<typeof getApiConfessionsById>>, TError = unknown>(
   id: string,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsById>>,
-        TError,
-        TData
-      >
-    > &
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsById>>, TError, TData>> &
       Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsById>>,
@@ -734,56 +488,27 @@ export function useGetApiConfessionsById<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetApiConfessionsById<
-  TData = Awaited<ReturnType<typeof getApiConfessionsById>>,
-  TError = unknown,
->(
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiConfessionsById<TData = Awaited<ReturnType<typeof getApiConfessionsById>>, TError = unknown>(
   id: string,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsById>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsById>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary Get a confession by id
  */
 
-export function useGetApiConfessionsById<
-  TData = Awaited<ReturnType<typeof getApiConfessionsById>>,
-  TError = unknown,
->(
+export function useGetApiConfessionsById<TData = Awaited<ReturnType<typeof getApiConfessionsById>>, TError = unknown>(
   id: string,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsById>>,
-        TError,
-        TData
-      >
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsById>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiConfessionsByIdQueryOptions(id, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -794,24 +519,20 @@ export function useGetApiConfessionsById<
 export const patchApiConfessionsByIdStatus = (
   id: string,
   patchApiConfessionsByIdStatusBody: PatchApiConfessionsByIdStatusBody,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ) => {
   return customInstance<unknown>({
     url: `/api/confessions/${id}/status`,
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     data: patchApiConfessionsByIdStatusBody,
-    signal,
+    signal
   });
 };
 
-export const getPatchApiConfessionsByIdStatusMutationKey = () =>
-  ['patchApiConfessionsByIdStatus'] as const;
+export const getPatchApiConfessionsByIdStatusMutationKey = () => ['patchApiConfessionsByIdStatus'] as const;
 
-export const getPatchApiConfessionsByIdStatusMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
+export const getPatchApiConfessionsByIdStatusMutationOptions = <TError = unknown, TContext = unknown>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof patchApiConfessionsByIdStatus>>,
     TError,
@@ -826,9 +547,7 @@ export const getPatchApiConfessionsByIdStatusMutationOptions = <
 > => {
   const mutationKey = getPatchApiConfessionsByIdStatusMutationKey();
   const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      'mutationKey' in options.mutation &&
-      options.mutation.mutationKey
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
       ? options
       : { ...options, mutation: { ...options.mutation, mutationKey } }
     : { mutation: { mutationKey } };
@@ -848,21 +567,14 @@ export const getPatchApiConfessionsByIdStatusMutationOptions = <
 export type PatchApiConfessionsByIdStatusMutationResult = NonNullable<
   Awaited<ReturnType<typeof patchApiConfessionsByIdStatus>>
 >;
-export type PatchApiConfessionsByIdStatusMutationBody =
-  PatchApiConfessionsByIdStatusBody;
+export type PatchApiConfessionsByIdStatusMutationBody = PatchApiConfessionsByIdStatusBody;
 export type PatchApiConfessionsByIdStatusMutationError = unknown;
-export type PatchApiConfessionsByIdStatusMutationVariables = {
-  id: string;
-  data: PatchApiConfessionsByIdStatusBody;
-};
+export type PatchApiConfessionsByIdStatusMutationVariables = { id: string; data: PatchApiConfessionsByIdStatusBody };
 
 /**
  * @summary Change a confession status
  */
-export const usePatchApiConfessionsByIdStatus = <
-  TError = unknown,
-  TContext = unknown,
->(
+export const usePatchApiConfessionsByIdStatus = <TError = unknown, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof patchApiConfessionsByIdStatus>>,
@@ -871,30 +583,20 @@ export const usePatchApiConfessionsByIdStatus = <
       TContext
     >;
   },
-  queryClient?: QueryClient,
+  queryClient?: QueryClient
 ): UseMutationResult<
   Awaited<ReturnType<typeof patchApiConfessionsByIdStatus>>,
   TError,
   PatchApiConfessionsByIdStatusMutationVariables,
   TContext
 > => {
-  return useMutation(
-    getPatchApiConfessionsByIdStatusMutationOptions(options),
-    queryClient,
-  );
+  return useMutation(getPatchApiConfessionsByIdStatusMutationOptions(options), queryClient);
 };
 /**
  * @summary List a confession status-change history
  */
-export const getApiConfessionsByIdHistory = (
-  id: string,
-  signal?: AbortSignal,
-) => {
-  return customInstance<unknown>({
-    url: `/api/confessions/${id}/history`,
-    method: 'GET',
-    signal,
-  });
+export const getApiConfessionsByIdHistory = (id: string, signal?: AbortSignal) => {
+  return customInstance<unknown>({ url: `/api/confessions/${id}/history`, method: 'GET', signal });
 };
 
 export const getGetApiConfessionsByIdHistoryQueryKey = (id: string) => {
@@ -903,34 +605,21 @@ export const getGetApiConfessionsByIdHistoryQueryKey = (id: string) => {
 
 export const getGetApiConfessionsByIdHistoryQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-        TError,
-        TData
-      >
-    >;
-  },
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>, TError, TData>>;
+  }
 ) => {
   const { query: queryOptions } = options ?? {};
 
-  const queryKey =
-    queryOptions?.queryKey ?? getGetApiConfessionsByIdHistoryQueryKey(id);
+  const queryKey = queryOptions?.queryKey ?? getGetApiConfessionsByIdHistoryQueryKey(id);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>
-  > = ({ signal }) => getApiConfessionsByIdHistory(id, signal);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>> = ({ signal }) =>
+    getApiConfessionsByIdHistory(id, signal);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<
+  return { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
     TError,
     TData
@@ -944,17 +633,11 @@ export type GetApiConfessionsByIdHistoryQueryError = unknown;
 
 export function useGetApiConfessionsByIdHistory<
   TData = Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
   options: {
-    query: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-        TError,
-        TData
-      >
-    > &
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>, TError, TData>> &
       Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
@@ -964,23 +647,15 @@ export function useGetApiConfessionsByIdHistory<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiConfessionsByIdHistory<
   TData = Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-        TError,
-        TData
-      >
-    > &
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>, TError, TData>> &
       Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
@@ -990,56 +665,37 @@ export function useGetApiConfessionsByIdHistory<
         'initialData'
       >;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiConfessionsByIdHistory<
   TData = Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-        TError,
-        TData
-      >
-    >;
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>, TError, TData>>;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary List a confession status-change history
  */
 
 export function useGetApiConfessionsByIdHistory<
   TData = Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-  TError = unknown,
+  TError = unknown
 >(
   id: string,
   options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>,
-        TError,
-        TData
-      >
-    >;
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiConfessionsByIdHistory>>, TError, TData>>;
   },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiConfessionsByIdHistoryQueryOptions(id, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
