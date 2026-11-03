@@ -8,7 +8,7 @@ export function getRouter() {
   const router = createTanStackRouter({
     routeTree,
     defaultPreload: 'intent',
-    context: { queryClient },
+    context: { queryClient }
   });
   return routerWithQueryClient(router, queryClient);
 }

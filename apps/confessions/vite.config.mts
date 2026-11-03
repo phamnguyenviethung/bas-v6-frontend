@@ -5,12 +5,16 @@ import tailwindcss from '@tailwindcss/vite';
 import viteReact from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [tailwindcss(), tanstackStart({ spa: { enabled: true } }), viteReact()],
+  plugins: [
+    tailwindcss(),
+    tanstackStart({ spa: { enabled: true } }),
+    viteReact(),
+  ],
   envDir: path.resolve(import.meta.dirname, '../../'),
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
-  server: { port: 5173 },
+  server: { port: 5234 },
 });
