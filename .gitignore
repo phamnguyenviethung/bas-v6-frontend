@@ -1,0 +1,14 @@
+node_modules
+dist
+tmp
+coverage
+.nx/cache
+.nx/workspace-data
+.DS_Store
+.env
+.env.*
+!.env.example
+.tanstack
+.vinxi
+.nitro
+

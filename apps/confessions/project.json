@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "confessions",
+  "projectType": "application",
+  "sourceRoot": "apps/confessions/src",
+  "tags": ["scope:app", "type:app"],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --dir apps/confessions dev" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --dir apps/confessions build" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --dir apps/confessions typecheck" }
+    }
+  }
+}

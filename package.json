@@ -1,0 +1,24 @@
+{
+  "name": "@bas/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "build": "nx run-many -t build",
+    "dev": "pnpm --filter @bas/confessions dev",
+    "dev:dashboard": "pnpm --filter @bas/dashboard dev",
+    "dev:all": "nx run-many -t dev -p dashboard confessions --parallel=2",
+    "typecheck": "nx run-many -t typecheck",
+    "gen:api": "pnpm --filter @bas/api generate",
+    "gen:api:watch": "pnpm --filter @bas/api generate:watch"
+  },
+  "devDependencies": {
+    "@nx/js": "23.1.2",
+    "@swc/helpers": "~0.5.18",
+    "nx": "23.1.2",
+    "prettier": "~3.6.2",
+    "tslib": "^2.3.0",
+    "typescript": "^6.0.3"
+  }
+}
