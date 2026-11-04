@@ -120,3 +120,25 @@ immutable codes with editable names/descriptions; admin/staff grant the existing
 have no permissions until supported by the backend. Sessions are encrypted cookies with a fixed eight-hour lifetime;
 no session registry or session management UI remains. The backend applies live profile and role changes to existing
 cookies and JWTs on the next request. See the backend README for migrations, bootstrap and integration tests.
+
+## Dashboard onboarding and email import
+
+Every active dashboard user completes onboarding once, including accounts created before this feature.
+The three steps collect required full name/nickname, an optional avatar/description, and optional birth date/sex.
+Each demographic field has its own “Không tiết lộ” checkbox; hidden values are cleared when saved.
+DiceBear previews render locally from the library. JPG/PNG/WebP uploads (up to 5 MB) are sent to the authenticated
+backend; configure `CLOUDINARY_AVATAR_UPLOAD_FOLDER` there. Completed profiles immediately update the sidebar.
+
+Admins can use **Nhân sự → Import email** to paste up to 100 email addresses separated by newlines, commas or
+semicolons. Existing accounts are skipped. New accounts receive the staff role, sign in with their verified
+Google email and complete their own profile. Imports do not send invitations or create passwords.
+
+## Dashboard on Netlify
+
+Configure the dashboard site with base directory at the repository root, package directory `apps/dashboard`,
+build command `pnpm exec nx run dashboard:build`, and publish directory `apps/dashboard/dist/client`.
+Package-directory selection is a Netlify site setting, separate from the base directory. It selects the dashboard's
+`netlify.toml` rather than the root configuration used by Confessions.
+
+The build emits `index.html` and `_redirects` for `/`, `/staff`, `/moderation` and refreshed/deep-linked SPA routes.
+A post-build verification rejects an output missing the HTML entry, SPA fallback or its referenced assets.

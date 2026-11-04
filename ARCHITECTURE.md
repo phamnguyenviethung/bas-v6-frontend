@@ -46,7 +46,8 @@ apps/
     features/
       auth/                       # Cookie session, login and access boundary
       moderation/                 # Review, filters, cursor pages and audit history
-      staff/                      # Staff profiles, role catalogue and assignments
+      onboarding/                 # Required first-use profile wizard and avatar selection
+      staff/                      # Staff profiles, email import, role catalogue and assignments
         components/
         hooks/
         services/
@@ -129,7 +130,7 @@ The dashboard is an internal SPA with a fixed left sidebar and a mobile drawer. 
 
 Better Auth handles login and logout at `/api/auth` using HTTP-only session cookies (`credentials: include`). Do not store tokens in browser storage. After hydration, cookie verification is followed by `/api/staff/me` to read the live profile and `roles[]`; the dashboard never reads authorization from legacy Better Auth user roles. The backend independently enforces current database roles and `isActive` for cookies and JWTs. Recheck identity on both 401 and 403, and hide cached workspace content on a failed session check. Scope data keys by the signed-in user, cancel and clear queries on logout, and recheck the session on 401 responses.
 
-Services normalize errors before views render them. Confirmation dialogs guard role replacement and deletion. The UI and backend prevent self-deletion, self-deactivation and self-role changes. Staff profile fields are `generation`, `dob`, `sex`, `isActive` and `workingStatus`; optional demographic fields can be filled later. Work status is independent of account access. Views use explicit prop contracts, hooks coordinate queries, and services validate and map typed API payloads. Shared layouts receive session data and callbacks; they never import auth feature internals.
+Services normalize errors before views render them. Confirmation dialogs guard role replacement and deletion. The UI and backend prevent self-deletion, self-deactivation and self-role changes. Staff profiles include nickname, description, generation, birth date, sex, explicit non-disclosure choices and a once-only onboarding completion flag/time. All existing and newly provisioned staff complete the wizard once. `/api/staff/me` remains available before completion; workspace APIs independently require live onboarding completion. The wizard requires full name and nickname, offers three locally rendered DiceBear styles or a validated Cloudinary image upload, and saves optional demographics as null when not disclosed. Self-onboarding cannot change email, roles, generation or access flags. Admin email import accepts at most 100 addresses per batch, normalizes/deduplicates them, skips existing identities and provisions Google-only accounts with the staff role. Work status is independent of account access. Views use explicit prop contracts, hooks coordinate queries, and services validate and map typed API payloads. Shared layouts receive session data and callbacks; they never import auth feature internals.
 
 Configure the backend's `DASHBOARD_URL` to match the frontend origin for CORS and Better Auth origin checks. Public staff signup is disabled. Google login accepts only a verified email matching an active pre-provisioned staff record; an omitted initial password creates a Google-only account. Register the backend Google callback URL and configure the client ID/secret there. Better Auth and the backend Drizzle adapter are pinned to 1.7.16. Authentication uses an encrypted eight-hour HttpOnly cookie without server-side session persistence or automatic renewal. Session listing/revocation is removed; logout clears local cookies, while copied tokens remain valid until expiry unless the profile is locked or deleted. Provision the initial admin locally with the backend's `bun run staff:create-admin` command; it prompts for credentials without a public bootstrap route. Keep dashboard credentials and test fixtures out of the public Confessions app.
 
@@ -151,3 +152,7 @@ pnpm gen:api                # Requires a running backend/OpenAPI endpoint
 Test service behavior with fake I/O, query behavior with a fresh QueryClient, and BFF behavior with Request/Response fixtures. Add hook/component integration tests when lifecycle or interactions need proof.
 
 After runtime changes, check SSR HTML, hydration, themes, upload/retry and mine pagination. Inspect production client assets and Network to confirm the private backend URL stays server-side. Distinguish mocked tests from checks against real services.
+
+## Dashboard static hosting
+
+Dashboard SPA builds prerender `dist/client/index.html`. The copied `public/_redirects` rewrites client routes to that entry, and the build verifies that the entry, rewrite and referenced assets exist. For the dashboard Netlify site, use repository root as base, `apps/dashboard` as the package directory, `pnpm exec nx run dashboard:build` as the build command and `apps/dashboard/dist/client` as publish directory. The root `netlify.toml` belongs to Confessions; the dashboard site must discover `apps/dashboard/netlify.toml`. Keep dashboard SPA hosting separate from the Confessions SSR adapter.

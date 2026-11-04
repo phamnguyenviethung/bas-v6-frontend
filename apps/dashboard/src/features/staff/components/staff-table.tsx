@@ -48,6 +48,7 @@ export function StaffTable({
                       <span>
                         <strong>{user.name}</strong>
                         <small>{user.email}</small>
+                        {!user.profile.onboardingCompleted && <small>Chưa hoàn thiện hồ sơ</small>}
                         {user.profile.nickname && <small>Nickname: {user.profile.nickname}</small>}
                       </span>
                     </button>

@@ -31,6 +31,13 @@ import type {
   PatchApiStaffByIdBody,
   PostApiStaff200,
   PostApiStaffBody,
+  PostApiStaffImport200,
+  PostApiStaffImportBody,
+  PostApiStaffMeAvatar200,
+  PostApiStaffMeAvatar409,
+  PostApiStaffMeAvatarBody,
+  PostApiStaffMeOnboarding200,
+  PostApiStaffMeOnboardingBody,
   PutApiStaffByIdRoles200,
   PutApiStaffByIdRolesBody
 } from '../../model';
@@ -52,6 +59,158 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+/**
+ * @summary Complete staff onboarding once
+ */
+export const postApiStaffMeOnboarding = (
+  postApiStaffMeOnboardingBody: PostApiStaffMeOnboardingBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PostApiStaffMeOnboarding200>({
+    url: `/api/staff/me/onboarding`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: postApiStaffMeOnboardingBody,
+    signal
+  });
+};
+
+export const getPostApiStaffMeOnboardingMutationKey = () => ['postApiStaffMeOnboarding'] as const;
+
+export const getPostApiStaffMeOnboardingMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiStaffMeOnboarding>>,
+    TError,
+    PostApiStaffMeOnboardingMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiStaffMeOnboarding>>,
+  TError,
+  PostApiStaffMeOnboardingMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiStaffMeOnboardingMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiStaffMeOnboarding>>,
+    PostApiStaffMeOnboardingMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return postApiStaffMeOnboarding(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiStaffMeOnboardingMutationResult = NonNullable<Awaited<ReturnType<typeof postApiStaffMeOnboarding>>>;
+export type PostApiStaffMeOnboardingMutationBody = PostApiStaffMeOnboardingBody;
+export type PostApiStaffMeOnboardingMutationError = unknown;
+export type PostApiStaffMeOnboardingMutationVariables = { data: PostApiStaffMeOnboardingBody };
+
+/**
+ * @summary Complete staff onboarding once
+ */
+export const usePostApiStaffMeOnboarding = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiStaffMeOnboarding>>,
+      TError,
+      PostApiStaffMeOnboardingMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiStaffMeOnboarding>>,
+  TError,
+  PostApiStaffMeOnboardingMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiStaffMeOnboardingMutationOptions(options), queryClient);
+};
+/**
+ * @summary Upload an onboarding avatar
+ */
+export const postApiStaffMeAvatar = (postApiStaffMeAvatarBody: PostApiStaffMeAvatarBody, signal?: AbortSignal) => {
+  const formData = new FormData();
+  formData.append(`file`, postApiStaffMeAvatarBody.file);
+
+  return customInstance<PostApiStaffMeAvatar200>({
+    url: `/api/staff/me/avatar`,
+    method: 'POST',
+    headers: { 'Content-Type': 'multipart/form-data' },
+    data: formData,
+    signal
+  });
+};
+
+export const getPostApiStaffMeAvatarMutationKey = () => ['postApiStaffMeAvatar'] as const;
+
+export const getPostApiStaffMeAvatarMutationOptions = <TError = PostApiStaffMeAvatar409, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
+    TError,
+    PostApiStaffMeAvatarMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
+  TError,
+  PostApiStaffMeAvatarMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiStaffMeAvatarMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
+    PostApiStaffMeAvatarMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return postApiStaffMeAvatar(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiStaffMeAvatarMutationResult = NonNullable<Awaited<ReturnType<typeof postApiStaffMeAvatar>>>;
+export type PostApiStaffMeAvatarMutationBody = PostApiStaffMeAvatarBody;
+export type PostApiStaffMeAvatarMutationError = PostApiStaffMeAvatar409;
+export type PostApiStaffMeAvatarMutationVariables = { data: PostApiStaffMeAvatarBody };
+
+/**
+ * @summary Upload an onboarding avatar
+ */
+export const usePostApiStaffMeAvatar = <TError = PostApiStaffMeAvatar409, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
+      TError,
+      PostApiStaffMeAvatarMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
+  TError,
+  PostApiStaffMeAvatarMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiStaffMeAvatarMutationOptions(options), queryClient);
+};
 /**
  * @summary Get current active staff profile and live roles
  */
@@ -504,6 +663,79 @@ export const useDeleteApiStaffById = <TError = unknown, TContext = unknown>(
   TContext
 > => {
   return useMutation(getDeleteApiStaffByIdMutationOptions(options), queryClient);
+};
+/**
+ * @summary Import staff from email addresses for Google login
+ */
+export const postApiStaffImport = (postApiStaffImportBody: PostApiStaffImportBody, signal?: AbortSignal) => {
+  return customInstance<PostApiStaffImport200>({
+    url: `/api/staff/import`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: postApiStaffImportBody,
+    signal
+  });
+};
+
+export const getPostApiStaffImportMutationKey = () => ['postApiStaffImport'] as const;
+
+export const getPostApiStaffImportMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiStaffImport>>,
+    TError,
+    PostApiStaffImportMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiStaffImport>>,
+  TError,
+  PostApiStaffImportMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiStaffImportMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiStaffImport>>,
+    PostApiStaffImportMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return postApiStaffImport(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiStaffImportMutationResult = NonNullable<Awaited<ReturnType<typeof postApiStaffImport>>>;
+export type PostApiStaffImportMutationBody = PostApiStaffImportBody;
+export type PostApiStaffImportMutationError = unknown;
+export type PostApiStaffImportMutationVariables = { data: PostApiStaffImportBody };
+
+/**
+ * @summary Import staff from email addresses for Google login
+ */
+export const usePostApiStaffImport = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiStaffImport>>,
+      TError,
+      PostApiStaffImportMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiStaffImport>>,
+  TError,
+  PostApiStaffImportMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiStaffImportMutationOptions(options), queryClient);
 };
 /**
  * @summary Replace staff role assignments

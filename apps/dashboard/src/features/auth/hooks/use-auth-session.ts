@@ -1,3 +1,4 @@
+import type { DashboardUser } from '@/shared/types';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
@@ -38,6 +39,7 @@ export function useAuthSession(adminOnly = false) {
     };
   }, [client]);
   return {
+    onboardingComplete: (user: DashboardUser) => replaceWorkspaceSession(client, user),
     user: session.isError ? undefined : session.data,
     loading: !hydrated || session.isPending,
     errorMessage: session.error ? dashboardErrorMessage(session.error) : undefined,

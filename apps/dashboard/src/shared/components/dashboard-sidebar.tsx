@@ -1,3 +1,4 @@
+import { ProfileAvatar } from './profile-avatar';
 import { Link } from '@tanstack/react-router';
 import {
   IconArrowUpRight,
@@ -120,7 +121,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
           <span>Mở trang chia sẻ</span>
         </a>
         <div className='sidebar-user'>
-          <span className='user-avatar'>{session.user.name.charAt(0).toUpperCase()}</span>
+          <ProfileAvatar src={session.user.image} name={session.user.name} />
           <div>
             <strong>{session.user.name}</strong>
             <span>{isAdmin ? 'Quản trị viên' : 'Nhân viên'}</span>

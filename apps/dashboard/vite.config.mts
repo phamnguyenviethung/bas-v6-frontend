@@ -7,14 +7,14 @@ import viteReact from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    tanstackStart({ spa: { enabled: true } }),
-    viteReact(),
+    tanstackStart({ spa: { enabled: true, prerender: { outputPath: '/index.html' } } }),
+    viteReact()
   ],
   envDir: path.resolve(import.meta.dirname, '../../'),
   resolve: {
     alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
-    },
+      '@': path.resolve(import.meta.dirname, './src')
+    }
   },
-  server: { port: 5235 },
+  server: { port: 5235 }
 });

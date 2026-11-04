@@ -10,6 +10,12 @@ import type { PostApiStaff200UserProfileWorkingStatus } from './postApiStaff200U
 export type PostApiStaff200UserProfile = {
   userId: string;
   nickname: string | null;
+  description: string | null;
+  onboardingCompleted: boolean;
+  /** @nullable */
+  onboardingCompletedAt: string | null;
+  dobUndisclosed: boolean;
+  sexUndisclosed: boolean;
   generation: string | number | null;
   dob: string | null;
   sex: 'male' | 'female' | 'other' | null;

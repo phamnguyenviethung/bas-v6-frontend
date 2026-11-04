@@ -11,12 +11,20 @@ export function parseDashboardUser(value: unknown): DashboardUser {
     typeof user.name !== 'string' ||
     typeof user.email !== 'string' ||
     user.profile?.isActive !== true ||
+    typeof user.profile.onboardingCompleted !== 'boolean' ||
     !Array.isArray(user.roles) ||
     !user.roles.every((role) => role && typeof role.id === 'string' && typeof role.code === 'string') ||
     !user.roles.some((role) => role.code === 'admin' || role.code === 'staff')
   )
     throw new DashboardApiError(403);
-  return { id: user.id, name: user.name, email: user.email, roles: user.roles, profile: user.profile };
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    image: user.image,
+    roles: user.roles,
+    profile: user.profile
+  };
 }
 export async function getDashboardSession() {
   const result = await client.getSession();

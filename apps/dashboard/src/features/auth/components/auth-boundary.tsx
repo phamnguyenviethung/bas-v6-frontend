@@ -4,6 +4,7 @@ import { Button } from '@bas/ui/components/ui/button';
 import { IconLoader2, IconShieldLock } from '@tabler/icons-react';
 import type { DashboardSession } from '@/shared/types';
 import { useAuthSession } from '../hooks/use-auth-session';
+import { OnboardingPage } from '@/features/onboarding';
 import { LoginForm } from './login-form';
 export function AuthBoundary({
   children,
@@ -19,6 +20,16 @@ export function AuthBoundary({
         <IconLoader2 className='spin' aria-hidden='true' />
         <span>Đang mở không gian quản trị…</span>
       </main>
+    );
+  if (auth.user && !auth.user.profile.onboardingCompleted)
+    return (
+      <OnboardingPage
+        user={auth.user}
+        signOut={auth.signOut}
+        signingOut={auth.signingOut}
+        signOutError={auth.signOutErrorMessage}
+        onCompleted={auth.onboardingComplete}
+      />
     );
   if (auth.forbidden)
     return (

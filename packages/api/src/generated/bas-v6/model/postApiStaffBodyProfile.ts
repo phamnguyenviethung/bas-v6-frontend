@@ -9,6 +9,7 @@ import type { PostApiStaffBodyProfileWorkingStatus } from './postApiStaffBodyPro
 
 export type PostApiStaffBodyProfile = {
   nickname?: string | null;
+  description?: string | null;
   generation?: string | number | null;
   dob?: string | null;
   sex?: 'male' | 'female' | 'other' | null;

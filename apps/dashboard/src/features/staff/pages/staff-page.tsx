@@ -1,4 +1,11 @@
-import { IconChevronLeft, IconChevronRight, IconPlus, IconRefresh, IconSearch } from '@tabler/icons-react';
+import {
+  IconMailPlus,
+  IconChevronLeft,
+  IconChevronRight,
+  IconPlus,
+  IconRefresh,
+  IconSearch
+} from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@bas/ui/components/ui/tabs';
@@ -7,6 +14,8 @@ import type { DashboardSession } from '@/shared/types';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
 import { FilterSelect } from '@/shared/components/filter-select';
 import { QueryError } from '@/shared/components/query-feedback';
+import { useStaffImport } from '../hooks/use-staff-import';
+import { StaffImportDialog } from '../components/staff-import-dialog';
 import { useStaff } from '../hooks/use-staff';
 import { StaffTable } from '../components/staff-table';
 import { StaffDialog } from '../components/staff-dialog';
@@ -14,6 +23,7 @@ import { StaffConfirmation } from '../components/staff-confirmation';
 import { RolesPanel } from '../components/roles-panel';
 function Workspace({ session }: { session: DashboardSession }) {
   const model = useStaff(session.user.id);
+  const importer = useStaffImport(session.user.id);
   const filters = model.filters;
   return (
     <DashboardLayout session={session} section='staff'>
@@ -31,13 +41,19 @@ function Workspace({ session }: { session: DashboardSession }) {
         <TabsContent value='people'>
           <div className='staff-tab-heading'>
             <p>Hồ sơ và quyền truy cập của đội ngũ.</p>
-            <Button
-              onClick={() => model.open()}
-              disabled={model.saving || model.rolesLoading || Boolean(model.rolesError)}
-            >
-              <IconPlus data-icon='inline-start' aria-hidden='true' />
-              Thêm nhân sự
-            </Button>
+            <div className='staff-create-actions'>
+              <Button variant='outline' onClick={importer.show} disabled={model.saving}>
+                <IconMailPlus aria-hidden='true' data-icon='inline-start' />
+                Import email
+              </Button>
+              <Button
+                onClick={() => model.open()}
+                disabled={model.saving || model.rolesLoading || Boolean(model.rolesError)}
+              >
+                <IconPlus data-icon='inline-start' aria-hidden='true' />
+                Thêm nhân sự
+              </Button>
+            </div>
           </div>
           {model.notice && (
             <p className='page-notice' role='status'>
@@ -147,6 +163,7 @@ function Workspace({ session }: { session: DashboardSession }) {
           <RolesPanel userId={session.user.id} />
         </TabsContent>
       </Tabs>
+      <StaffImportDialog model={importer} />
       <StaffDialog
         open={model.dialogOpen}
         close={model.close}

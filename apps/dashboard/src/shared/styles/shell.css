@@ -615,3 +615,16 @@
     align-items: flex-start;
   }
 }
+
+.profile-avatar[data-slot='avatar'] {
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+}
+.profile-avatar-large[data-slot='avatar'] {
+  width: 112px;
+  height: 112px;
+}
+.profile-avatar-large [data-slot='avatar-fallback'] {
+  font-size: 32px;
+}

@@ -9,6 +9,7 @@ import type { PatchApiStaffByIdBodyProfileWorkingStatus } from './patchApiStaffB
 
 export type PatchApiStaffByIdBodyProfile = {
   nickname?: string | null;
+  description?: string | null;
   generation?: string | number | null;
   dob?: string | null;
   sex?: 'male' | 'female' | 'other' | null;

@@ -34,3 +34,18 @@ export const emptyStaff: StaffFormValues = {
   workingStatus: 'active',
   roleIds: []
 };
+
+export type StaffImportModel = {
+  open: boolean;
+  show: () => void;
+  close: () => void;
+  input: string;
+  setInput: (value: string) => void;
+  count: number;
+  duplicates: number;
+  error?: string;
+  pending: boolean;
+  saveError?: string;
+  result?: { imported: string[]; skipped: string[] };
+  submit: () => void;
+};
