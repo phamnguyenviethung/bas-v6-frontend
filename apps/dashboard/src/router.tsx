@@ -1,5 +1,5 @@
-import { createQueryClient } from '@bas/api';
-import { routerWithQueryClient } from '@tanstack/react-router-with-query';
+import { createQueryClient } from '@bas/api/dashboard';
+import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
 import { createRouter as createTanStackRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 
@@ -10,7 +10,8 @@ export function getRouter() {
     defaultPreload: 'intent',
     context: { queryClient }
   });
-  return routerWithQueryClient(router, queryClient);
+  setupRouterSsrQueryIntegration({ router, queryClient });
+  return router;
 }
 
 declare module '@tanstack/react-router' {

@@ -1,0 +1,13 @@
+{
+  "name": "@bas/utils",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "devDependencies": { "typescript": "^7.0.2" }
+}

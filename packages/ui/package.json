@@ -14,7 +14,8 @@
     "./global.css": "./src/styles.css",
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./hooks/*": "./src/hooks/*.ts"
+    "./hooks/*": "./src/hooks/*.ts",
+    "./media-viewer.css": "./src/media-viewer.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -55,7 +56,8 @@
     "recharts": "^3.10.1",
     "shadcn": "^4.21.0",
     "sonner": "^2.0.8",
-    "vaul": "^1.1.2"
+    "vaul": "^1.1.2",
+    "@bas/utils": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.1.6",

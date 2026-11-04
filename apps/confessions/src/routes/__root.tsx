@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
-import { ThemeProvider } from 'next-themes';
+import { AppProviders } from '@/shared/providers/app-providers';
 import appCss from '../styles.css?url';
 
 export interface RouterAppContext {
@@ -27,15 +27,9 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         <HeadContent />
       </head>
       <body>
-        <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem
-          storageKey='bas-confessions-theme'
-          disableTransitionOnChange
-        >
+        <AppProviders>
           <Outlet />
-        </ThemeProvider>
+        </AppProviders>
         <Scripts />
       </body>
     </html>

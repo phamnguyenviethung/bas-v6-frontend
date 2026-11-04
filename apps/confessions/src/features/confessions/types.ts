@@ -1,0 +1,45 @@
+export type { Confession, ConfessionPage, ConfessionMediaItem } from '@bas/api/confessions';
+
+export type MediaType = 'image' | 'video';
+export type UploadedAsset = { publicId: string; type: MediaType };
+export type Attachment = {
+  id: string;
+  file: File;
+  type: MediaType;
+  preview: string;
+  status: 'checking' | 'ready' | 'uploading' | 'uploaded' | 'error' | 'invalid';
+  progress: number;
+  error?: string;
+  asset?: UploadedAsset;
+};
+
+export type VisitorIdentity = {
+  visitorId?: string;
+  status: 'pending' | 'ready' | 'error';
+  retry: () => void;
+};
+
+/** UI contract: the picker can render without depending on a React hook implementation. */
+export type AttachmentsViewModel = {
+  items: Attachment[];
+  galleryItems: GalleryMedia[];
+  selectionError: string;
+  isChecking: boolean;
+  canAdd: boolean;
+  limit: number;
+  add: (files: File[]) => Promise<void>;
+  remove: (id: string) => void;
+};
+
+export type GalleryMedia = {
+  id: string;
+  src: string;
+  title: string;
+  type: MediaType;
+  sizeLabel: string;
+  status?: Attachment['status'];
+  progress?: number;
+  error?: string;
+};
+
+export type { MediaViewerModel as MediaLightboxModel } from '@bas/ui/hooks/use-media-viewer';

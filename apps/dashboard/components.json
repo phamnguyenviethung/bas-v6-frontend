@@ -13,7 +13,7 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/components",
+    "components": "@/shared/components",
     "utils": "@bas/ui/lib/utils",
     "ui": "@bas/ui/components",
     "lib": "@bas/ui/lib",

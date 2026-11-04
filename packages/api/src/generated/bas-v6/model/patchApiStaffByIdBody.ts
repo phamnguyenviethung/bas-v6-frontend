@@ -5,8 +5,15 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
-import type { PatchApiStaffByIdBodyData } from './patchApiStaffByIdBodyData.ts';
+import type { PatchApiStaffByIdBodyProfile } from './patchApiStaffByIdBodyProfile.ts';
 
 export type PatchApiStaffByIdBody = {
-  data: PatchApiStaffByIdBodyData;
+  /**
+   * @minLength 1
+   * @maxLength 200
+   */
+  name?: string;
+  /** @maxLength 320 */
+  email?: string;
+  profile?: PatchApiStaffByIdBodyProfile;
 };

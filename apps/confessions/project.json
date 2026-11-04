@@ -7,15 +7,27 @@
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/confessions dev" }
+      "options": {
+        "command": "pnpm --dir apps/confessions dev"
+      }
     },
     "build": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/confessions build" }
+      "options": {
+        "command": "pnpm --dir apps/confessions build"
+      }
     },
     "typecheck": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/confessions typecheck" }
+      "options": {
+        "command": "pnpm --dir apps/confessions typecheck"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --dir apps/confessions test"
+      }
     }
   }
 }

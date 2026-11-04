@@ -1,0 +1,20 @@
+import { expect, test } from 'bun:test';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
+import { replaceWorkspaceSession, sessionKey } from '../session';
+test('login and logout notify the mounted boundary and remove previous workspace data', async () => {
+  const client = new QueryClient();
+  client.setQueryData(sessionKey, null);
+  const observer = new QueryObserver(client, { queryKey: sessionKey, enabled: false });
+  const unsubscribe = observer.subscribe(() => {});
+  const user = { id: 'u1', name: 'Admin', email: 'admin@example.test', role: 'admin' as const };
+  client.setQueryData(['moderation', 'previous-user'], ['private-data']);
+  await replaceWorkspaceSession(client, user);
+  expect(observer.getCurrentResult().data).toEqual(user);
+  expect(client.getQueryData(['moderation', 'previous-user'])).toBeUndefined();
+  client.setQueryData(['staff', user.id], ['private-data']);
+  await replaceWorkspaceSession(client, null);
+  expect(observer.getCurrentResult().data).toBeNull();
+  expect(client.getQueryData(['staff', user.id])).toBeUndefined();
+  unsubscribe();
+  client.clear();
+});

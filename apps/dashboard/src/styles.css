@@ -1,3 +1,133 @@
-@import "tailwindcss";
-@source "../../../packages/ui/src";
-@import "@bas/ui/styles.css";
+@import 'tailwindcss';
+@source '../../../packages/ui/src';
+@import '@bas/ui/styles.css';
+@import '@bas/ui/media-viewer.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/latin-700.css';
+@import './shared/styles/shell.css';
+@import './features/auth/styles.css';
+@import './features/moderation/styles.css';
+@import './features/staff/styles.css';
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+}
+:root {
+  color-scheme: light;
+  --background: #f6f6f6;
+  --foreground: #202020;
+  --card: #ffffff;
+  --card-foreground: #202020;
+  --popover: #ffffff;
+  --popover-foreground: #202020;
+  --primary: #087d68;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #404040;
+  --muted: #eeeeee;
+  --muted-foreground: #606060;
+  --accent: #ededed;
+  --accent-foreground: #242424;
+  --border: #e2e2e2;
+  --input: #bcbcbc;
+  --ring: #25927a;
+  --destructive: #b33d3d;
+  --destructive-foreground: #fff;
+  --success-foreground: #286143;
+  --pending-foreground: #795613;
+  --radius: 1rem;
+  --panel-radius: 20px;
+  --control-radius: 12px;
+  --panel-shadow: 0 3px 16px #00000008;
+}
+.dark {
+  color-scheme: dark;
+  --background: #111111;
+  --foreground: #ededed;
+  --card: #1c1c1c;
+  --card-foreground: #ededed;
+  --popover: #1c1c1c;
+  --popover-foreground: #ededed;
+  --primary: #8cd2b4;
+  --primary-foreground: #142d23;
+  --secondary: #282828;
+  --secondary-foreground: #d6d6d6;
+  --muted: #262626;
+  --muted-foreground: #adadad;
+  --accent: #2d2d2d;
+  --accent-foreground: #eeeeee;
+  --border: #363636;
+  --input: #626262;
+  --ring: #8cd2b4;
+  --destructive: #ff9b92;
+  --destructive-foreground: #341815;
+  --success-foreground: #a1d8b6;
+  --pending-foreground: #edcf86;
+  --panel-shadow: 0 3px 16px #0002;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--background);
+  color: var(--foreground);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 50%, var(--background)) transparent;
+}
+button:not(:disabled),
+a,
+[role='button'] {
+  cursor: pointer;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+button[data-slot='button'] {
+  min-height: 36px;
+  border-radius: var(--control-radius);
+  gap: 7px;
+  font-size: 12px;
+}
+button[data-slot='button'][data-size='icon'] {
+  width: 36px;
+  height: 36px;
+}
+.spin {
+  animation: dashboard-spin 1s linear infinite;
+}
+@keyframes dashboard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 900px) {
+  button[data-slot='button'] {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

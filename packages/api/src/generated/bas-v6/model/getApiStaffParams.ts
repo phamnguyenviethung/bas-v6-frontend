@@ -5,15 +5,15 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
-import type { GetApiStaffFilterOperator } from './getApiStaffFilterOperator.ts';
 import type { GetApiStaffSearchField } from './getApiStaffSearchField.ts';
-import type { GetApiStaffSearchOperator } from './getApiStaffSearchOperator.ts';
+import type { GetApiStaffSortBy } from './getApiStaffSortBy.ts';
 import type { GetApiStaffSortDirection } from './getApiStaffSortDirection.ts';
+import type { GetApiStaffWorkingStatus } from './getApiStaffWorkingStatus.ts';
 
 export type GetApiStaffParams = {
+  /** @maxLength 300 */
   searchValue?: string;
   searchField?: GetApiStaffSearchField;
-  searchOperator?: GetApiStaffSearchOperator;
   /**
    * @minimum 1
    * @maximum 100
@@ -21,9 +21,11 @@ export type GetApiStaffParams = {
   limit?: string | number;
   /** @minimum 0 */
   offset?: string | number;
-  sortBy?: string;
+  sortBy?: GetApiStaffSortBy;
   sortDirection?: GetApiStaffSortDirection;
-  filterField?: string;
-  filterValue?: string;
-  filterOperator?: GetApiStaffFilterOperator;
+  roleId?: string;
+  /** @minimum 1 */
+  generation?: string | number;
+  isActive?: boolean;
+  workingStatus?: GetApiStaffWorkingStatus;
 };

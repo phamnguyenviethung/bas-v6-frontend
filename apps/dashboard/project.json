@@ -3,19 +3,34 @@
   "name": "dashboard",
   "projectType": "application",
   "sourceRoot": "apps/dashboard/src",
-  "tags": ["scope:app", "type:app"],
+  "tags": [
+    "scope:app",
+    "type:app"
+  ],
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/dashboard dev" }
+      "options": {
+        "command": "pnpm --dir apps/dashboard dev"
+      }
     },
     "build": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/dashboard build" }
+      "options": {
+        "command": "pnpm --dir apps/dashboard build"
+      }
     },
     "typecheck": {
       "executor": "nx:run-commands",
-      "options": { "command": "pnpm --dir apps/dashboard typecheck" }
+      "options": {
+        "command": "pnpm --dir apps/dashboard typecheck"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --dir apps/dashboard test"
+      }
     }
   }
 }

@@ -5,13 +5,25 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
-import type { PostApiStaffBodyRole } from './postApiStaffBodyRole.ts';
+import type { PostApiStaffBodyProfile } from './postApiStaffBodyProfile.ts';
 
 export type PostApiStaffBody = {
-  email: string;
-  /** @minLength 1 */
+  /**
+   * @minLength 1
+   * @maxLength 200
+   */
   name: string;
-  /** @minLength 1 */
+  /** @maxLength 320 */
+  email: string;
+  /**
+   * @minLength 8
+   * @maxLength 128
+   */
   password?: string;
-  role?: PostApiStaffBodyRole;
+  profile?: PostApiStaffBodyProfile;
+  /**
+   * @maxItems 100
+   * @items.minLength 1
+   */
+  roleIds?: string[];
 };

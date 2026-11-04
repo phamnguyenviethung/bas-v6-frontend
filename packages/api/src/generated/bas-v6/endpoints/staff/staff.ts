@@ -22,10 +22,17 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  DeleteApiStaffById200,
+  GetApiStaff200,
+  GetApiStaffById200,
+  GetApiStaffMe200,
   GetApiStaffParams,
+  PatchApiStaffById200,
   PatchApiStaffByIdBody,
-  PatchApiStaffByIdRoleBody,
-  PostApiStaffBody
+  PostApiStaff200,
+  PostApiStaffBody,
+  PutApiStaffByIdRoles200,
+  PutApiStaffByIdRolesBody
 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
@@ -46,10 +53,92 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 /**
- * @summary List staff
+ * @summary Get current active staff profile and live roles
+ */
+export const getApiStaffMe = (signal?: AbortSignal) => {
+  return customInstance<GetApiStaffMe200>({ url: `/api/staff/me`, method: 'GET', signal });
+};
+
+export const getGetApiStaffMeQueryKey = () => {
+  return [`/api/staff/me`] as const;
+};
+
+export const getGetApiStaffMeQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiStaffMe>>,
+  TError = unknown
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffMe>>, TError, TData>>;
+}) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiStaffMeQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiStaffMe>>> = ({ signal }) => getApiStaffMe(signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiStaffMe>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiStaffMeQueryResult = NonNullable<Awaited<ReturnType<typeof getApiStaffMe>>>;
+export type GetApiStaffMeQueryError = unknown;
+
+export function useGetApiStaffMe<TData = Awaited<ReturnType<typeof getApiStaffMe>>, TError = unknown>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffMe>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiStaffMe>>,
+          TError,
+          Awaited<ReturnType<typeof getApiStaffMe>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiStaffMe<TData = Awaited<ReturnType<typeof getApiStaffMe>>, TError = unknown>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffMe>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiStaffMe>>,
+          TError,
+          Awaited<ReturnType<typeof getApiStaffMe>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiStaffMe<TData = Awaited<ReturnType<typeof getApiStaffMe>>, TError = unknown>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffMe>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Get current active staff profile and live roles
+ */
+
+export function useGetApiStaffMe<TData = Awaited<ReturnType<typeof getApiStaffMe>>, TError = unknown>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffMe>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiStaffMeQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary List staff profiles and roles
  */
 export const getApiStaff = (params?: GetApiStaffParams, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/`, method: 'GET', params, signal });
+  return customInstance<GetApiStaff200>({ url: `/api/staff/`, method: 'GET', params, signal });
 };
 
 export const getGetApiStaffQueryKey = (params?: GetApiStaffParams) => {
@@ -112,7 +201,7 @@ export function useGetApiStaff<TData = Awaited<ReturnType<typeof getApiStaff>>, 
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
- * @summary List staff
+ * @summary List staff profiles and roles
  */
 
 export function useGetApiStaff<TData = Awaited<ReturnType<typeof getApiStaff>>, TError = unknown>(
@@ -130,10 +219,10 @@ export function useGetApiStaff<TData = Awaited<ReturnType<typeof getApiStaff>>, 
 }
 
 /**
- * @summary Create a staff member
+ * @summary Create staff
  */
 export const postApiStaff = (postApiStaffBody: PostApiStaffBody, signal?: AbortSignal) => {
-  return customInstance<unknown>({
+  return customInstance<PostApiStaff200>({
     url: `/api/staff/`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -176,7 +265,7 @@ export type PostApiStaffMutationError = unknown;
 export type PostApiStaffMutationVariables = { data: PostApiStaffBody };
 
 /**
- * @summary Create a staff member
+ * @summary Create staff
  */
 export const usePostApiStaff = <TError = unknown, TContext = unknown>(
   options?: {
@@ -192,10 +281,10 @@ export const usePostApiStaff = <TError = unknown, TContext = unknown>(
   return useMutation(getPostApiStaffMutationOptions(options), queryClient);
 };
 /**
- * @summary Get a staff member by id
+ * @summary Get staff
  */
 export const getApiStaffById = (id: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/${id}`, method: 'GET', signal });
+  return customInstance<GetApiStaffById200>({ url: `/api/staff/${id}`, method: 'GET', signal });
 };
 
 export const getGetApiStaffByIdQueryKey = (id: string) => {
@@ -259,7 +348,7 @@ export function useGetApiStaffById<TData = Awaited<ReturnType<typeof getApiStaff
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
- * @summary Get a staff member by id
+ * @summary Get staff
  */
 
 export function useGetApiStaffById<TData = Awaited<ReturnType<typeof getApiStaffById>>, TError = unknown>(
@@ -277,10 +366,10 @@ export function useGetApiStaffById<TData = Awaited<ReturnType<typeof getApiStaff
 }
 
 /**
- * @summary Update a staff member
+ * @summary Update staff account and profile
  */
 export const patchApiStaffById = (id: string, patchApiStaffByIdBody: PatchApiStaffByIdBody, signal?: AbortSignal) => {
-  return customInstance<unknown>({
+  return customInstance<PatchApiStaffById200>({
     url: `/api/staff/${id}`,
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
@@ -329,7 +418,7 @@ export type PatchApiStaffByIdMutationError = unknown;
 export type PatchApiStaffByIdMutationVariables = { id: string; data: PatchApiStaffByIdBody };
 
 /**
- * @summary Update a staff member
+ * @summary Update staff account and profile
  */
 export const usePatchApiStaffById = <TError = unknown, TContext = unknown>(
   options?: {
@@ -350,10 +439,10 @@ export const usePatchApiStaffById = <TError = unknown, TContext = unknown>(
   return useMutation(getPatchApiStaffByIdMutationOptions(options), queryClient);
 };
 /**
- * @summary Delete a staff member
+ * @summary Delete staff
  */
 export const deleteApiStaffById = (id: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/${id}`, method: 'DELETE', signal });
+  return customInstance<DeleteApiStaffById200>({ url: `/api/staff/${id}`, method: 'DELETE', signal });
 };
 
 export const getDeleteApiStaffByIdMutationKey = () => ['deleteApiStaffById'] as const;
@@ -396,7 +485,7 @@ export type DeleteApiStaffByIdMutationError = unknown;
 export type DeleteApiStaffByIdMutationVariables = { id: string };
 
 /**
- * @summary Delete a staff member
+ * @summary Delete staff
  */
 export const useDeleteApiStaffById = <TError = unknown, TContext = unknown>(
   options?: {
@@ -417,38 +506,38 @@ export const useDeleteApiStaffById = <TError = unknown, TContext = unknown>(
   return useMutation(getDeleteApiStaffByIdMutationOptions(options), queryClient);
 };
 /**
- * @summary Set a staff member's role
+ * @summary Replace staff role assignments
  */
-export const patchApiStaffByIdRole = (
+export const putApiStaffByIdRoles = (
   id: string,
-  patchApiStaffByIdRoleBody: PatchApiStaffByIdRoleBody,
+  putApiStaffByIdRolesBody: PutApiStaffByIdRolesBody,
   signal?: AbortSignal
 ) => {
-  return customInstance<unknown>({
-    url: `/api/staff/${id}/role`,
-    method: 'PATCH',
+  return customInstance<PutApiStaffByIdRoles200>({
+    url: `/api/staff/${id}/roles`,
+    method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    data: patchApiStaffByIdRoleBody,
+    data: putApiStaffByIdRolesBody,
     signal
   });
 };
 
-export const getPatchApiStaffByIdRoleMutationKey = () => ['patchApiStaffByIdRole'] as const;
+export const getPutApiStaffByIdRolesMutationKey = () => ['putApiStaffByIdRoles'] as const;
 
-export const getPatchApiStaffByIdRoleMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPutApiStaffByIdRolesMutationOptions = <TError = unknown, TContext = unknown>(options?: {
   mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof patchApiStaffByIdRole>>,
+    Awaited<ReturnType<typeof putApiStaffByIdRoles>>,
     TError,
-    PatchApiStaffByIdRoleMutationVariables,
+    PutApiStaffByIdRolesMutationVariables,
     TContext
   >;
 }): UseMutationOptions<
-  Awaited<ReturnType<typeof patchApiStaffByIdRole>>,
+  Awaited<ReturnType<typeof putApiStaffByIdRoles>>,
   TError,
-  PatchApiStaffByIdRoleMutationVariables,
+  PutApiStaffByIdRolesMutationVariables,
   TContext
 > => {
-  const mutationKey = getPatchApiStaffByIdRoleMutationKey();
+  const mutationKey = getPutApiStaffByIdRolesMutationKey();
   const { mutation: mutationOptions } = options
     ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
       ? options
@@ -456,278 +545,40 @@ export const getPatchApiStaffByIdRoleMutationOptions = <TError = unknown, TConte
     : { mutation: { mutationKey } };
 
   const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof patchApiStaffByIdRole>>,
-    PatchApiStaffByIdRoleMutationVariables
+    Awaited<ReturnType<typeof putApiStaffByIdRoles>>,
+    PutApiStaffByIdRolesMutationVariables
   > = (props) => {
     const { id, data } = props ?? {};
 
-    return patchApiStaffByIdRole(id, data);
+    return putApiStaffByIdRoles(id, data);
   };
 
   return { mutationFn, ...mutationOptions };
 };
 
-export type PatchApiStaffByIdRoleMutationResult = NonNullable<Awaited<ReturnType<typeof patchApiStaffByIdRole>>>;
-export type PatchApiStaffByIdRoleMutationBody = PatchApiStaffByIdRoleBody;
-export type PatchApiStaffByIdRoleMutationError = unknown;
-export type PatchApiStaffByIdRoleMutationVariables = { id: string; data: PatchApiStaffByIdRoleBody };
+export type PutApiStaffByIdRolesMutationResult = NonNullable<Awaited<ReturnType<typeof putApiStaffByIdRoles>>>;
+export type PutApiStaffByIdRolesMutationBody = PutApiStaffByIdRolesBody;
+export type PutApiStaffByIdRolesMutationError = unknown;
+export type PutApiStaffByIdRolesMutationVariables = { id: string; data: PutApiStaffByIdRolesBody };
 
 /**
- * @summary Set a staff member's role
+ * @summary Replace staff role assignments
  */
-export const usePatchApiStaffByIdRole = <TError = unknown, TContext = unknown>(
+export const usePutApiStaffByIdRoles = <TError = unknown, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof patchApiStaffByIdRole>>,
+      Awaited<ReturnType<typeof putApiStaffByIdRoles>>,
       TError,
-      PatchApiStaffByIdRoleMutationVariables,
+      PutApiStaffByIdRolesMutationVariables,
       TContext
     >;
   },
   queryClient?: QueryClient
 ): UseMutationResult<
-  Awaited<ReturnType<typeof patchApiStaffByIdRole>>,
+  Awaited<ReturnType<typeof putApiStaffByIdRoles>>,
   TError,
-  PatchApiStaffByIdRoleMutationVariables,
+  PutApiStaffByIdRolesMutationVariables,
   TContext
 > => {
-  return useMutation(getPatchApiStaffByIdRoleMutationOptions(options), queryClient);
-};
-/**
- * @summary List a staff member's sessions
- */
-export const getApiStaffByIdSessions = (id: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/${id}/sessions`, method: 'GET', signal });
-};
-
-export const getGetApiStaffByIdSessionsQueryKey = (id: string) => {
-  return [`/api/staff/${id}/sessions`] as const;
-};
-
-export const getGetApiStaffByIdSessionsQueryOptions = <
-  TData = Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-  TError = unknown
->(
-  id: string,
-  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffByIdSessions>>, TError, TData>> }
-) => {
-  const { query: queryOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getGetApiStaffByIdSessionsQueryKey(id);
-
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiStaffByIdSessions>>> = ({ signal }) =>
-    getApiStaffByIdSessions(id, signal);
-
-  return { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
-
-export type GetApiStaffByIdSessionsQueryResult = NonNullable<Awaited<ReturnType<typeof getApiStaffByIdSessions>>>;
-export type GetApiStaffByIdSessionsQueryError = unknown;
-
-export function useGetApiStaffByIdSessions<
-  TData = Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-  TError = unknown
->(
-  id: string,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffByIdSessions>>, TError, TData>> &
-      Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-          TError,
-          Awaited<ReturnType<typeof getApiStaffByIdSessions>>
-        >,
-        'initialData'
-      >;
-  },
-  queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-export function useGetApiStaffByIdSessions<
-  TData = Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-  TError = unknown
->(
-  id: string,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffByIdSessions>>, TError, TData>> &
-      Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-          TError,
-          Awaited<ReturnType<typeof getApiStaffByIdSessions>>
-        >,
-        'initialData'
-      >;
-  },
-  queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-export function useGetApiStaffByIdSessions<
-  TData = Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-  TError = unknown
->(
-  id: string,
-  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffByIdSessions>>, TError, TData>> },
-  queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/**
- * @summary List a staff member's sessions
- */
-
-export function useGetApiStaffByIdSessions<
-  TData = Awaited<ReturnType<typeof getApiStaffByIdSessions>>,
-  TError = unknown
->(
-  id: string,
-  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiStaffByIdSessions>>, TError, TData>> },
-  queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetApiStaffByIdSessionsQueryOptions(id, options);
-
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-/**
- * @summary Revoke all of a staff member's sessions
- */
-export const deleteApiStaffByIdSessions = (id: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/${id}/sessions`, method: 'DELETE', signal });
-};
-
-export const getDeleteApiStaffByIdSessionsMutationKey = () => ['deleteApiStaffByIdSessions'] as const;
-
-export const getDeleteApiStaffByIdSessionsMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>,
-    TError,
-    DeleteApiStaffByIdSessionsMutationVariables,
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>,
-  TError,
-  DeleteApiStaffByIdSessionsMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeleteApiStaffByIdSessionsMutationKey();
-  const { mutation: mutationOptions } = options
-    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
-
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>,
-    DeleteApiStaffByIdSessionsMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
-
-    return deleteApiStaffByIdSessions(id);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type DeleteApiStaffByIdSessionsMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>
->;
-
-export type DeleteApiStaffByIdSessionsMutationError = unknown;
-export type DeleteApiStaffByIdSessionsMutationVariables = { id: string };
-
-/**
- * @summary Revoke all of a staff member's sessions
- */
-export const useDeleteApiStaffByIdSessions = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>,
-      TError,
-      DeleteApiStaffByIdSessionsMutationVariables,
-      TContext
-    >;
-  },
-  queryClient?: QueryClient
-): UseMutationResult<
-  Awaited<ReturnType<typeof deleteApiStaffByIdSessions>>,
-  TError,
-  DeleteApiStaffByIdSessionsMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeleteApiStaffByIdSessionsMutationOptions(options), queryClient);
-};
-/**
- * @summary Revoke a single staff session
- */
-export const deleteApiStaffSessionsByToken = (token: string, signal?: AbortSignal) => {
-  return customInstance<unknown>({ url: `/api/staff/sessions/${token}`, method: 'DELETE', signal });
-};
-
-export const getDeleteApiStaffSessionsByTokenMutationKey = () => ['deleteApiStaffSessionsByToken'] as const;
-
-export const getDeleteApiStaffSessionsByTokenMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>,
-    TError,
-    DeleteApiStaffSessionsByTokenMutationVariables,
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>,
-  TError,
-  DeleteApiStaffSessionsByTokenMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeleteApiStaffSessionsByTokenMutationKey();
-  const { mutation: mutationOptions } = options
-    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
-
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>,
-    DeleteApiStaffSessionsByTokenMutationVariables
-  > = (props) => {
-    const { token } = props ?? {};
-
-    return deleteApiStaffSessionsByToken(token);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type DeleteApiStaffSessionsByTokenMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>
->;
-
-export type DeleteApiStaffSessionsByTokenMutationError = unknown;
-export type DeleteApiStaffSessionsByTokenMutationVariables = { token: string };
-
-/**
- * @summary Revoke a single staff session
- */
-export const useDeleteApiStaffSessionsByToken = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>,
-      TError,
-      DeleteApiStaffSessionsByTokenMutationVariables,
-      TContext
-    >;
-  },
-  queryClient?: QueryClient
-): UseMutationResult<
-  Awaited<ReturnType<typeof deleteApiStaffSessionsByToken>>,
-  TError,
-  DeleteApiStaffSessionsByTokenMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeleteApiStaffSessionsByTokenMutationOptions(options), queryClient);
+  return useMutation(getPutApiStaffByIdRolesMutationOptions(options), queryClient);
 };

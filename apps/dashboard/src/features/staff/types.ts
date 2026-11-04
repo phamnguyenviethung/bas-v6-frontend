@@ -1,0 +1,34 @@
+export type { StaffUser, StaffRole as RoleRecord } from '@bas/api/dashboard';
+export type StaffFormValues = {
+  name: string;
+  email: string;
+  password: string;
+  generation: string;
+  dob: string;
+  sex: '' | 'male' | 'female' | 'other';
+  isActive: boolean;
+  workingStatus: 'active' | 'inactive';
+  roleIds: string[];
+};
+export type StaffFilters = {
+  search: string;
+  field: 'name' | 'email';
+  roleId: string;
+  generation: string;
+  isActive: string;
+  workingStatus: string;
+  page: number;
+};
+export type StaffConfirmation = { kind: 'delete' | 'roles'; userId: string; name: string; roleIds?: string[] };
+export type RoleFormValues = { id?: string; code: string; name: string; description: string };
+export const emptyStaff: StaffFormValues = {
+  name: '',
+  email: '',
+  password: '',
+  generation: '',
+  dob: '',
+  sex: '',
+  isActive: true,
+  workingStatus: 'active',
+  roleIds: []
+};

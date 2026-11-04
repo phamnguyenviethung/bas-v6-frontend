@@ -7,6 +7,8 @@
  */
 
 export * from './confession.ts';
+export * from './confessionHistory.ts';
+export * from './confessionHistoryToStatus.ts';
 export * from './confessionMediaItem.ts';
 export * from './confessionMediaItemType.ts';
 export * from './confessionPage.ts';
@@ -16,7 +18,23 @@ export * from './confessionPageItemsItemMediaItemType.ts';
 export * from './confessionPageItemsItemStatus.ts';
 export * from './confessionStatus.ts';
 export * from './getApiConfessionsMineParams.ts';
+export * from './moderationConfession.ts';
+export * from './moderationConfessionMediaItem.ts';
+export * from './moderationConfessionMediaItemType.ts';
+export * from './moderationConfessionStatus.ts';
+export * from './moderationPage.ts';
+export * from './moderationPageItemsItem.ts';
+export * from './moderationPageItemsItemMediaItem.ts';
+export * from './moderationPageItemsItemMediaItemType.ts';
+export * from './moderationPageItemsItemStatus.ts';
 export * from './postApiConfessionsBody.ts';
 export * from './postApiConfessionsBodyMediaItem.ts';
 export * from './postApiConfessionsBodyMediaItemType.ts';
+export * from './staffProfile.ts';
+export * from './staffProfileWorkingStatus.ts';
+export * from './staffRole.ts';
+export * from './staffUser.ts';
+export * from './staffUserProfile.ts';
+export * from './staffUserProfileWorkingStatus.ts';
+export * from './staffUserRolesItem.ts';
 export * from './uploadSignature.ts';

@@ -11,7 +11,9 @@
     "dev:all": "nx run-many -t dev -p dashboard confessions --parallel=2",
     "typecheck": "nx run-many -t typecheck",
     "gen:api": "pnpm --filter @bas/api generate",
-    "gen:api:watch": "pnpm --filter @bas/api generate:watch"
+    "gen:api:watch": "pnpm --filter @bas/api generate:watch",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "test": "nx run-many -t test"
   },
   "devDependencies": {
     "@nx/js": "23.1.2",

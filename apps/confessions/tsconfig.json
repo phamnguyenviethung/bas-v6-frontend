@@ -20,9 +20,15 @@
       "@bas/api": ["../../packages/api/src/index.ts"],
       "@bas/api/*": ["../../packages/api/src/*"],
       "@bas/ui": ["../../packages/ui/src/index.ts"],
-      "@bas/ui/*": ["../../packages/ui/src/*"]
+      "@bas/ui/*": ["../../packages/ui/src/*"],
+      "@bas/utils": ["../../packages/utils/src/index.ts"]
     }
   },
   "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "exclude": ["src/**/__tests__/**"]
 }

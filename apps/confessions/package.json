@@ -8,7 +8,7 @@
     "build": "vite build",
     "start": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "bun test tests"
+    "test": "bun test src/features"
   },
   "dependencies": {
     "@bas/api": "workspace:*",
@@ -23,7 +23,8 @@
     "next-themes": "^0.4.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwindcss": "^4.3.1"
+    "tailwindcss": "^4.3.1",
+    "@bas/utils": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.1",

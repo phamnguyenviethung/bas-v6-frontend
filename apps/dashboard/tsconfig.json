@@ -3,7 +3,11 @@
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -16,13 +20,35 @@
     "declarationMap": false,
     "noEmitOnError": false,
     "paths": {
-      "@/*": ["./src/*"],
-      "@bas/api": ["../../packages/api/src/index.ts"],
-      "@bas/api/*": ["../../packages/api/src/*"],
-      "@bas/ui": ["../../packages/ui/src/index.ts"],
-      "@bas/ui/*": ["../../packages/ui/src/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@bas/api": [
+        "../../packages/api/src/index.ts"
+      ],
+      "@bas/api/*": [
+        "../../packages/api/src/*"
+      ],
+      "@bas/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@bas/ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@bas/utils": [
+        "../../packages/utils/src/index.ts"
+      ]
     }
   },
-  "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "exclude": [
+    "src/**/__tests__/**"
+  ]
 }
