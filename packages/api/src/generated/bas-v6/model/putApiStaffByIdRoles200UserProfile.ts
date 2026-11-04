@@ -9,6 +9,7 @@ import type { PutApiStaffByIdRoles200UserProfileWorkingStatus } from './putApiSt
 
 export type PutApiStaffByIdRoles200UserProfile = {
   userId: string;
+  nickname: string | null;
   generation: string | number | null;
   dob: string | null;
   sex: 'male' | 'female' | 'other' | null;

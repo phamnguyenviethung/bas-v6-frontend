@@ -7,11 +7,15 @@
  */
 import type { ModerationConfessionMediaItem } from './moderationConfessionMediaItem.ts';
 import type { ModerationConfessionStatus } from './moderationConfessionStatus.ts';
+import type { ModerationConfessionStatusAppliedBy } from './moderationConfessionStatusAppliedBy.ts';
 
 export interface ModerationConfession {
   id: string;
   content: string;
   status: ModerationConfessionStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ModerationConfessionStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;

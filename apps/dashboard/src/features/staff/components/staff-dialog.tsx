@@ -118,6 +118,26 @@ export function StaffDialog(props: Props) {
                 </FieldGroup>
                 <h3 className='staff-form-heading'>Hồ sơ nhân sự</h3>
                 <FieldGroup>
+                  <Field data-invalid={Boolean(props.errors.nickname)}>
+                    <FieldLabel htmlFor='staff-nickname'>
+                      Nickname <span className='table-muted'>(tùy chọn)</span>
+                    </FieldLabel>
+                    <Input
+                      id='staff-nickname'
+                      value={props.values.nickname}
+                      maxLength={80}
+                      onChange={(event) => props.update({ nickname: event.target.value })}
+                      disabled={props.saving}
+                      aria-invalid={Boolean(props.errors.nickname)}
+                      aria-describedby={props.errors.nickname ? 'staff-nickname-error' : 'staff-nickname-help'}
+                    />
+                    {props.errors.nickname && (
+                      <FieldError id='staff-nickname-error'>{props.errors.nickname}</FieldError>
+                    )}
+                    <FieldDescription id='staff-nickname-help'>
+                      Tên hiển thị khi xử lý confession. Người gửi có thể thấy nickname này.
+                    </FieldDescription>
+                  </Field>
                   <Field data-invalid={Boolean(props.errors.generation)}>
                     <FieldLabel htmlFor='staff-generation'>Generation</FieldLabel>
                     <Input

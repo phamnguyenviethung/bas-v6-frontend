@@ -1,13 +1,30 @@
 import { Link } from '@tanstack/react-router';
-import { IconHelpCircle, IconMenu2, IconPencil, IconSparkles, IconStack2, IconX } from '@tabler/icons-react';
+import { IconHelpCircle, IconHome, IconMenu2, IconPencil, IconSparkles, IconStack2, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
 import { Brand } from './brand';
 import { ThemeSwitcher } from './theme-switcher';
 import { useMobileNavigation } from '../hooks/use-mobile-navigation';
 
-export function SiteHeader({ active = 'share' }: { active?: 'share' | 'mine' }) {
+export function SiteHeader() {
   const navigation = useMobileNavigation();
+  const links = [
+    { to: '/', hash: 'share', label: 'Gửi bài', icon: IconPencil, activeOptions: navigation.shareActiveOptions },
+    {
+      to: '/mine',
+      hash: undefined,
+      label: 'Của tôi',
+      icon: IconStack2,
+      activeOptions: { exact: true, includeSearch: false }
+    },
+    {
+      to: '/',
+      hash: 'faq',
+      label: 'Hỏi đáp',
+      icon: IconHelpCircle,
+      activeOptions: { exact: true, includeHash: true, includeSearch: false }
+    }
+  ] as const;
   return (
     <header className='floating-header'>
       <Popover open={navigation.menuOpen} onOpenChange={navigation.changeMenuOpen} modal={false}>
@@ -19,25 +36,11 @@ export function SiteHeader({ active = 'share' }: { active?: 'share' | 'mine' }) 
             </div>
             <Brand />
             <div className='nav-links'>
-              <Link
-                to='/'
-                hash='share'
-                resetScroll={false}
-                className={active === 'share' ? 'nav-share' : undefined}
-                aria-current={active === 'share' ? 'page' : undefined}
-              >
-                Gửi confession
-              </Link>
-              <Link
-                to='/mine'
-                className={active === 'mine' ? 'nav-share' : undefined}
-                aria-current={active === 'mine' ? 'page' : undefined}
-              >
-                Của tôi
-              </Link>
-              <Link to='/' hash='faq' resetScroll={false}>
-                FAQ
-              </Link>
+              {links.map(({ label, icon: Icon, ...options }) => (
+                <Link key={label} {...options} resetScroll={options.hash ? false : undefined}>
+                  {label}
+                </Link>
+              ))}
             </div>
             <div className='nav-actions'>
               <ThemeSwitcher />
@@ -47,7 +50,7 @@ export function SiteHeader({ active = 'share' }: { active?: 'share' | 'mine' }) 
                   variant='outline'
                   size='icon'
                   className='mobile-menu-trigger'
-                  aria-label='Mở menu điều hướng'
+                  aria-label={navigation.menuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
                 >
                   {navigation.menuOpen ? (
                     <IconX aria-hidden='true' stroke={1.7} />
@@ -70,24 +73,23 @@ export function SiteHeader({ active = 'share' }: { active?: 'share' | 'mine' }) 
           onInteractOutside={navigation.markOutsideInteraction}
         >
           <nav aria-label='Điều hướng trên điện thoại'>
-            <Link
-              to='/'
-              hash='share'
-              resetScroll={false}
-              onClick={navigation.closeMenu}
-              aria-current={active === 'share' ? 'page' : undefined}
-            >
-              <IconPencil aria-hidden='true' stroke={1.7} />
-              Gửi confession
-            </Link>
-            <Link to='/mine' onClick={navigation.closeMenu} aria-current={active === 'mine' ? 'page' : undefined}>
-              <IconStack2 aria-hidden='true' stroke={1.7} />
-              Của tôi
-            </Link>
-            <Link to='/' hash='faq' resetScroll={false} onClick={navigation.closeMenu}>
-              <IconHelpCircle aria-hidden='true' stroke={1.7} />
-              FAQ
-            </Link>
+            {!navigation.isHome && (
+              <Link to='/' activeOptions={{ exact: true }} onClick={navigation.closeMenu}>
+                <IconHome aria-hidden='true' stroke={1.7} />
+                Trang chủ
+              </Link>
+            )}
+            {links.map(({ label, icon: Icon, ...options }) => (
+              <Link
+                key={label}
+                {...options}
+                resetScroll={options.hash ? false : undefined}
+                onClick={navigation.closeMenu}
+              >
+                <Icon aria-hidden='true' stroke={1.7} />
+                {label}
+              </Link>
+            ))}
           </nav>
         </PopoverContent>
       </Popover>

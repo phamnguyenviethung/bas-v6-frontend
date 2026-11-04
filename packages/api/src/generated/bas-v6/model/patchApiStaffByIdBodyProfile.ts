@@ -8,6 +8,7 @@
 import type { PatchApiStaffByIdBodyProfileWorkingStatus } from './patchApiStaffByIdBodyProfileWorkingStatus.ts';
 
 export type PatchApiStaffByIdBodyProfile = {
+  nickname?: string | null;
   generation?: string | number | null;
   dob?: string | null;
   sex?: 'male' | 'female' | 'other' | null;

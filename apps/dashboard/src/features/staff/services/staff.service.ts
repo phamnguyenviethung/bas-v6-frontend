@@ -37,6 +37,7 @@ export function staffFormErrors(
   creating: boolean
 ): Partial<Record<keyof StaffFormValues, string>> {
   const errors: Partial<Record<keyof StaffFormValues, string>> = {};
+  if (values.nickname.trim().length > 80) errors.nickname = 'Nickname tối đa 80 ký tự.';
   if (!values.name.trim()) errors.name = 'Vui lòng nhập họ tên.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Vui lòng nhập email hợp lệ.';
   if (creating && values.password && (values.password.length < 8 || values.password.length > 128))
@@ -67,6 +68,7 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
     name: values.name.trim(),
     email: values.email.trim(),
     profile: {
+      nickname: values.nickname.trim() || null,
       generation: values.generation ? Number(values.generation) : null,
       dob: values.dob || null,
       sex: values.sex || null,

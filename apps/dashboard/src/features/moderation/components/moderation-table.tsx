@@ -4,14 +4,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { EmptyRows } from '@/shared/components/query-feedback';
 import { formatDateTime } from '@bas/utils';
-import type { ModerationConfession } from '../types';
+import type { ModerationItemView } from '../types';
 import { StatusBadge } from './status-badge';
 export function ModerationTable({
   items,
   loading,
   onOpen
 }: {
-  items: ModerationConfession[];
+  items: ModerationItemView[];
   loading: boolean;
   onOpen: (id: string) => void;
 }) {
@@ -49,7 +49,11 @@ export function ModerationTable({
                     </button>
                   </TableCell>
                   <TableCell>
-                    <StatusBadge status={item.status} />
+                    <div className='status-application'>
+                      <StatusBadge status={item.status} />
+                      <small>{item.appliedTimestamp}</small>
+                      <small>Bởi {item.actorLabel}</small>
+                    </div>
                   </TableCell>
                   <TableCell>
                     {item.mediaCount ? (

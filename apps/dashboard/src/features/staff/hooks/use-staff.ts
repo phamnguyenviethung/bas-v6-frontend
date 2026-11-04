@@ -48,6 +48,7 @@ export function useStaff(userId: string) {
       const person = detail.data;
       setValues({
         name: person.name,
+        nickname: person.profile.nickname ?? '',
         email: person.email,
         password: '',
         generation: person.profile.generation?.toString() ?? '',

@@ -7,11 +7,15 @@
  */
 import type { ModerationPageItemsItemMediaItem } from './moderationPageItemsItemMediaItem.ts';
 import type { ModerationPageItemsItemStatus } from './moderationPageItemsItemStatus.ts';
+import type { ModerationPageItemsItemStatusAppliedBy } from './moderationPageItemsItemStatusAppliedBy.ts';
 
 export type ModerationPageItemsItem = {
   id: string;
   content: string;
   status: ModerationPageItemsItemStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ModerationPageItemsItemStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;

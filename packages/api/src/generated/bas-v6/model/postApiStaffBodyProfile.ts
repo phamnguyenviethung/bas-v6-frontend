@@ -8,6 +8,7 @@
 import type { PostApiStaffBodyProfileWorkingStatus } from './postApiStaffBodyProfileWorkingStatus.ts';
 
 export type PostApiStaffBodyProfile = {
+  nickname?: string | null;
   generation?: string | number | null;
   dob?: string | null;
   sex?: 'male' | 'female' | 'other' | null;

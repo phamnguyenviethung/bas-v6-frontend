@@ -8,7 +8,7 @@
     "build": "nx run-many -t build",
     "dev": "pnpm --filter @bas/confessions dev",
     "dev:dashboard": "pnpm --filter @bas/dashboard dev",
-    "dev:all": "nx run-many -t dev -p dashboard confessions --parallel=2",
+    "dev:all": "pnpm --parallel --filter @bas/confessions --filter @bas/dashboard dev",
     "typecheck": "nx run-many -t typecheck",
     "gen:api": "pnpm --filter @bas/api generate",
     "gen:api:watch": "pnpm --filter @bas/api generate:watch",

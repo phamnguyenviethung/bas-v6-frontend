@@ -116,13 +116,15 @@ FingerprintJS starts after hydration. Submission and mine share one visitor ID, 
 
 Signed uploads go directly to Cloudinary, whose URLs may remain public. The BFF must not expose upstream URLs, headers, stack traces or server configuration. Enable `TRUST_PROXY` only behind a trusted proxy that overwrites forwarding headers.
 
+The Confessions Netlify plugin keeps deployment support and local platform emulation, with unused Edge Functions emulation disabled. Local SSR runs through TanStack Start without requiring the Netlify Deno edge runtime.
+
 Styles enter through app `styles.css`: global tokens/reset stay there, app shell CSS lives in `shared/styles`, and business styles stay with the feature. Preserve responsive behavior and reduced-motion support. Theme follows the system until a user clicks the single light/dark button; subsequent clicks toggle and persist the chosen mode.
 
 ## Dashboard access and data
 
 The dashboard is an internal SPA with a fixed left sidebar and a mobile drawer. Its two workspaces are:
 
-- **Moderation (staff/admin):** the overview shows counts and all submissions. `/moderation` opens a card queue with pending posts by default, selection across loaded posts, batch approval, and a detail editor for individual status changes. Both lists append older posts using an opaque cursor ordered by submission time and ID. The queue groups all loaded posts by local day. The service uses `/api/admin/confessions`; batch approval publishes pending posts and records their history in one transaction.
+- **Moderation (staff/admin):** the overview shows counts and all submissions. `/moderation` opens a card queue with pending posts by default, selection across loaded posts, batch approval, and a detail editor for individual status changes. Both lists append older posts using an opaque cursor ordered by submission time and ID. The queue groups all loaded posts by local day. The service uses `/api/admin/confessions`; batch approval opens a numbered-template review dialog before publishing pending posts and recording their history in one transaction. Template numbers are not persisted. Status metadata comes from the latest audit transition and the staff profile’s current nickname; public responses expose only the actor kind and nickname. Mine card headers group the current status, staff nickname, submission/application times and copyable confession ID; the body contains only the content and media.
 - **People (admin):** the `/staff` workspace has People and Roles tabs. People supports name/email search, role/generation/access/work-status filters, account/profile creation and edits, multiple role assignments and deletion. Roles manages names/descriptions and custom immutable codes through `/api/roles`; system roles cannot be deleted, and assigned custom roles must be unassigned before deletion.
 
 Better Auth handles login and logout at `/api/auth` using HTTP-only session cookies (`credentials: include`). Do not store tokens in browser storage. After hydration, cookie verification is followed by `/api/staff/me` to read the live profile and `roles[]`; the dashboard never reads authorization from legacy Better Auth user roles. The backend independently enforces current database roles and `isActive` for cookies and JWTs. Recheck identity on both 401 and 403, and hide cached workspace content on a failed session check. Scope data keys by the signed-in user, cancel and clear queries on logout, and recheck the session on 401 responses.
@@ -137,6 +139,7 @@ Configure the backend's `DASHBOARD_URL` to match the frontend origin for CORS an
 pnpm install
 pnpm dev                    # Confessions: 5234
 pnpm dev:dashboard          # Dashboard: 5235
+pnpm dev:all                # Both apps in parallel through pnpm (without Nx)
 pnpm check:architecture
 pnpm typecheck              # All five Nx projects
 pnpm test                   # Feature and utility tests; requires Bun

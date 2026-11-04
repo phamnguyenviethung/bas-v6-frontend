@@ -7,11 +7,15 @@
  */
 import type { ConfessionPageItemsItemMediaItem } from './confessionPageItemsItemMediaItem.ts';
 import type { ConfessionPageItemsItemStatus } from './confessionPageItemsItemStatus.ts';
+import type { ConfessionPageItemsItemStatusAppliedBy } from './confessionPageItemsItemStatusAppliedBy.ts';
 
 export type ConfessionPageItemsItem = {
   id: string;
   content: string;
   status: ConfessionPageItemsItemStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ConfessionPageItemsItemStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;

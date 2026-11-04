@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiAdminConfessionsByIdHistory200ItemActor } from './getApiAdminConfessionsByIdHistory200ItemActor.ts';
 import type { GetApiAdminConfessionsByIdHistory200ItemToStatus } from './getApiAdminConfessionsByIdHistory200ItemToStatus.ts';
 
 export type GetApiAdminConfessionsByIdHistory200Item = {
@@ -13,6 +14,7 @@ export type GetApiAdminConfessionsByIdHistory200Item = {
   fromStatus: 'pending' | 'published' | 'hidden' | 'rejected' | null;
   toStatus: GetApiAdminConfessionsByIdHistory200ItemToStatus;
   changedBy: string | null;
+  actor: GetApiAdminConfessionsByIdHistory200ItemActor;
   reason: string | null;
   createdAt: string;
 };

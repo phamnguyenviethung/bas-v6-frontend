@@ -12,7 +12,13 @@ export default defineConfig(({ mode }) => {
     if (process.env[key] === undefined && env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [tailwindcss(), tanstackStart(), netlify(), viteReact()],
+    plugins: [
+      tailwindcss(),
+      tanstackStart(),
+      // This app does not use Edge Functions; local SSR runs through TanStack Start.
+      netlify({ dev: { edgeFunctions: { enabled: false } } }),
+      viteReact()
+    ],
     envDir,
     resolve: {
       alias: {

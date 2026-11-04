@@ -132,7 +132,7 @@
   color: var(--foreground);
   background: var(--muted);
 }
-.nav-links .nav-share {
+.nav-links [aria-current='page'] {
   background: var(--secondary);
   color: var(--secondary-foreground);
 }
@@ -252,6 +252,9 @@
   }
 }
 @media (max-width: 850px) {
+  .floating-header {
+    width: calc(100% - 48px);
+  }
   .nav-sparkle,
   .nav-dots {
     display: none;

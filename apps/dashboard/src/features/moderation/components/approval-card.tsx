@@ -5,10 +5,10 @@ import { Checkbox } from '@bas/ui/components/ui/checkbox';
 import { formatDateTime } from '@bas/utils';
 import { useApprovalPreview } from '../hooks/use-approval-preview';
 import { StatusBadge } from './status-badge';
-import type { ModerationConfession } from '../types';
+import type { ModerationItemView } from '../types';
 
 type Props = {
-  item: ModerationConfession;
+  item: ModerationItemView;
   selected: boolean;
   selectionDisabled: boolean;
   detailDisabled: boolean;
@@ -70,6 +70,11 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           {preview.expanded ? <IconChevronUp aria-hidden='true' /> : <IconChevronDown aria-hidden='true' />}
         </Button>
       )}
+      <div className='status-application approval-card-status'>
+        <small>
+          Áp dụng lúc {item.appliedTimestamp} · Bởi {item.actorLabel}
+        </small>
+      </div>
       <div className='approval-card-footer'>
         <span>
           <IconPhoto aria-hidden='true' />

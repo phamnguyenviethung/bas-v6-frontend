@@ -7,11 +7,15 @@
  */
 import type { ConfessionMediaItem } from './confessionMediaItem.ts';
 import type { ConfessionStatus } from './confessionStatus.ts';
+import type { ConfessionStatusAppliedBy } from './confessionStatusAppliedBy.ts';
 
 export interface Confession {
   id: string;
   content: string;
   status: ConfessionStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ConfessionStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;

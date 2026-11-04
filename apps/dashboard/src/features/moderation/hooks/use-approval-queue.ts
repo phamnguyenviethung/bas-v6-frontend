@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
 import { approveSelectedConfessions, groupConfessionsByDay } from '../services/moderation.service';
 import { moderationKey } from '../queries/keys';
-import { BULK_APPROVAL_LIMIT } from '../types';
+import { BULK_APPROVAL_LIMIT, type ApprovalDialogModel, type ModerationConfession } from '../types';
+import { buildApprovalTemplate, selectedPendingConfessions } from '../services/approval-template.service';
+import { useCopyText } from '@bas/ui/hooks/use-copy-text';
 import { useModeration } from './use-moderation';
 
 export function useApprovalQueue(userId: string) {
   const model = useModeration(userId, { initialStatus: 'pending', editable: true });
   const client = useQueryClient();
+  const [reviewItems, setReviewItems] = useState<ModerationConfession[] | null>(null);
+  const [startNumber, setStartNumber] = useState('1');
+  const submitting = useRef(false);
+  const template = buildApprovalTemplate(reviewItems ?? [], startNumber);
+  const clipboard = useCopyText(template.text);
   const [selection, setSelection] = useState<Set<string>>(() => new Set());
   const eligible = model.listReady
     ? model.items.filter((item) => item.status === 'pending').map((item) => item.id)
@@ -19,16 +26,21 @@ export function useApprovalQueue(userId: string) {
     mutationFn: approveSelectedConfessions,
     onSuccess: async () => {
       setSelection(new Set());
+      setReviewItems(null);
       await refresh();
     },
     onError: async (error) => {
       if (dashboardErrorStatus(error) === 409) {
         setSelection(new Set());
+        setReviewItems(null);
         await refresh();
       }
+    },
+    onSettled: () => {
+      submitting.current = false;
     }
   });
-  const locked = approval.isPending || Boolean(model.detail.editor?.saving);
+  const locked = Boolean(reviewItems) || approval.isPending || Boolean(model.detail.editor?.saving);
   const canSelect = !locked && !model.refreshing && model.listReady;
 
   function resetSelection(action?: () => void) {
@@ -37,8 +49,36 @@ export function useApprovalQueue(userId: string) {
     action?.();
   }
 
+  const dialog: ApprovalDialogModel = {
+    open: reviewItems !== null,
+    count: reviewItems?.length ?? 0,
+    startNumber,
+    setStartNumber,
+    entries: template.entries,
+    validationError: template.error,
+    copied: clipboard.copied,
+    copyError: clipboard.copyError,
+    copy: () => {
+      if (!template.error && reviewItems?.length) void clipboard.copy();
+    },
+    close: () => {
+      if (!approval.isPending && !submitting.current) setReviewItems(null);
+    },
+    confirm: () => {
+      if (!reviewItems?.length || template.error || approval.isPending || submitting.current) return;
+      submitting.current = true;
+      approval.mutate(reviewItems.map((item) => item.id));
+    },
+    approving: approval.isPending,
+    error:
+      approval.isError && dashboardErrorStatus(approval.error) !== 409
+        ? dashboardErrorMessage(approval.error)
+        : undefined
+  };
+
   return {
     ...model,
+    approvalDialog: dialog,
     days: groupConfessionsByDay(model.items),
     setSearch: (value: string) => resetSelection(() => model.setSearch(value)),
     setStatus: (value: string) => resetSelection(() => model.setStatus(value)),
@@ -66,7 +106,10 @@ export function useApprovalQueue(userId: string) {
     },
     clearSelection: () => resetSelection(),
     approve: () => {
-      if (canSelect && selectedIds.size) approval.mutate([...selectedIds]);
+      if (!canSelect || !selectedIds.size) return;
+      approval.reset();
+      setStartNumber('1');
+      setReviewItems(selectedPendingConfessions(model.items, selectedIds));
     },
     approvedCount: approval.isSuccess ? approval.data.approvedIds.length : 0,
     approvalError: approval.isError

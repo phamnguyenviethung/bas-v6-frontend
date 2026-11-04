@@ -469,7 +469,7 @@
 .mine-page {
   width: min(850px, calc(100% - 48px));
   min-height: 65dvh;
-  margin: 42px auto 72px;
+  margin: 28px auto 56px;
 }
 .mine-back {
   display: flex;
@@ -484,36 +484,29 @@
   color: var(--primary);
 }
 .mine-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 18px 0 32px;
+  margin: 12px 0 24px;
 }
 .mine-heading h1 {
-  margin: 18px 0 12px;
-  font-size: clamp(30px, 4vw, 42px);
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 30px);
   font-weight: 600;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.8px;
   line-height: 1.35;
 }
-.mine-heading h1 span {
-  color: var(--primary);
-}
-.mine-heading > div > p:last-child {
+.mine-heading > p {
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .mine-list,
 .mine-loading {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 .mine-card {
-  gap: 16px;
-  padding-block: 24px;
+  gap: 18px;
+  padding-block: 16px 22px;
   box-shadow: var(--card-shadow);
 }
 .mine-card-meta {
@@ -521,11 +514,106 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px 16px;
+}
+.mine-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.mine-id-trigger {
+  padding-inline: 6px;
+  min-height: 44px;
+}
+.mine-id-trigger span {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.mine-copy-id[data-slot='button'] {
+  width: 44px;
+  height: 44px;
+}
+.mine-card-identity svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted-foreground);
+}
+.mine-status {
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.mine-status-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.mine-id-popover {
+  max-width: calc(100vw - 32px);
+  padding: 16px;
   gap: 12px;
 }
-.mine-card-meta time {
+.mine-id-popover code {
+  overflow-wrap: anywhere;
+  user-select: all;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.mine-id-label {
   color: var(--muted-foreground);
   font-size: 12px;
+}
+.mine-copy-error {
+  color: var(--destructive);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mine-card-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.mine-sent-at,
+.mine-applied-by {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.mine-card-context svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  align-self: center;
+}
+.mine-card-context time {
+  font-variant-numeric: tabular-nums;
+}
+.mine-applied-by {
+  align-items: flex-start;
+  max-width: 100%;
+}
+.mine-applied-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .mine-card-context {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .mine-applied-by {
+    align-items: flex-start;
+  }
 }
 .mine-content {
   color: var(--foreground);
@@ -589,10 +677,46 @@
   margin-top: 30px;
 }
 .mine-end {
-  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
   text-align: center;
   font-size: 12px;
   color: var(--muted-foreground);
+  animation: mine-end-reveal 400ms ease-out;
+}
+.mine-end-marker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(240px, 70%);
+}
+.mine-end-marker [data-slot='separator'] {
+  flex: 1;
+  width: auto;
+}
+.mine-end-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--secondary);
+}
+@keyframes mine-end-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (min-width: 480px) and (max-width: 767px) {
   .confessions-hero {
@@ -615,10 +739,6 @@
   }
 }
 @media (max-width: 850px) {
-  .mine-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
   .faq-section {
     margin-top: 78px;
   }
@@ -734,10 +854,7 @@
     margin-top: 24px;
   }
   .mine-heading h1 {
-    font-size: 30px;
-  }
-  .mine-heading > div > p:last-child {
-    font-size: 13px;
+    font-size: 24px;
   }
   .mine-empty {
     padding-inline: 20px;
@@ -863,4 +980,12 @@
   .media-grid-meta {
     flex-wrap: wrap;
   }
+}
+
+.mine-applied-text time {
+  white-space: nowrap;
+}
+.mine-applied-by svg {
+  margin-top: 3px;
+  align-self: flex-start;
 }

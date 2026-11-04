@@ -9,6 +9,7 @@ import type { GetApiStaff200UsersItemProfileWorkingStatus } from './getApiStaff2
 
 export type GetApiStaff200UsersItemProfile = {
   userId: string;
+  nickname: string | null;
   generation: string | number | null;
   dob: string | null;
   sex: 'male' | 'female' | 'other' | null;

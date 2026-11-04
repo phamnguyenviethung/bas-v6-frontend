@@ -6,19 +6,26 @@ import {
   patchApiAdminConfessionsByIdStatus,
   postApiAdminConfessionsApprove
 } from '@bas/api/dashboard';
-import { formatBytes } from '@bas/utils';
+import { formatDateTime, statusActorLabel, formatBytes } from '@bas/utils';
 import type { MediaPreviewItem } from '@bas/utils';
 import type { ConfessionStatus, ModerationConfession, StatusFilter } from '../types';
 export function moderationParams(status: StatusFilter, search: string, cursor?: string) {
   return { status: status === 'all' ? undefined : status, search: search.trim() || undefined, cursor, limit: 20 };
 }
-export const loadModeration = (status: StatusFilter, search: string, cursor: string | undefined, signal: AbortSignal) =>
-  getApiAdminConfessions(moderationParams(status, search, cursor), signal);
+export const loadModeration = async (
+  status: StatusFilter,
+  search: string,
+  cursor: string | undefined,
+  signal: AbortSignal
+) => presentModerationPage(await getApiAdminConfessions(moderationParams(status, search, cursor), signal));
 export const loadModerationSummary = (signal: AbortSignal) => getApiAdminConfessionsSummary(signal);
-export const loadModerationDetail = (id: string, signal: AbortSignal) =>
-  getApiAdminConfessionsById(encodeURIComponent(id), signal);
-export const loadModerationHistory = (id: string, signal: AbortSignal) =>
-  getApiAdminConfessionsByIdHistory(encodeURIComponent(id), signal);
+export const loadModerationDetail = async (id: string, signal: AbortSignal) =>
+  presentModerationItem(await getApiAdminConfessionsById(encodeURIComponent(id), signal));
+export const loadModerationHistory = async (id: string, signal: AbortSignal) =>
+  (await getApiAdminConfessionsByIdHistory(encodeURIComponent(id), signal)).map((entry) => ({
+    ...entry,
+    actorLabel: statusActorLabel(entry.actor)
+  }));
 export const changeConfessionStatus = (input: { id: string; status: ConfessionStatus; reason: string }) =>
   patchApiAdminConfessionsByIdStatus(encodeURIComponent(input.id), {
     status: input.status,
@@ -49,8 +56,8 @@ const submissionDay = new Intl.DateTimeFormat('vi-VN', {
 });
 
 /** The API returns each page newest first, including when a day spans pages. */
-export function groupConfessionsByDay(items: ModerationConfession[]) {
-  const days = new Map<string, ModerationConfession[]>();
+export function groupConfessionsByDay<T extends ModerationConfession>(items: T[]) {
+  const days = new Map<string, T[]>();
   for (const item of items) {
     const date = new Date(item.createdAt);
     const day = Number.isNaN(date.getTime()) ? 'Không rõ ngày gửi' : submissionDay.format(date);
@@ -59,4 +66,15 @@ export function groupConfessionsByDay(items: ModerationConfession[]) {
     else days.set(day, [item]);
   }
   return Array.from(days, ([day, items]) => ({ day, items }));
+}
+
+export function presentModerationItem(item: ModerationConfession) {
+  return {
+    ...item,
+    actorLabel: statusActorLabel(item.statusAppliedBy),
+    appliedTimestamp: item.statusAppliedAt ? formatDateTime(item.statusAppliedAt) : 'Chưa có thông tin'
+  };
+}
+function presentModerationPage(page: { items: ModerationConfession[]; nextCursor: string | null }) {
+  return { ...page, items: page.items.map(presentModerationItem) };
 }

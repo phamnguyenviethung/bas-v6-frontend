@@ -35,11 +35,11 @@ export type ModerationEditorModel = {
 export type ModerationDetailModel = {
   open: boolean;
   onClose: () => void;
-  item?: ModerationConfession;
+  item?: ModerationConfession & { actorLabel: string; appliedTimestamp: string };
   loading: boolean;
   error?: string;
   retry: () => void;
-  history: ConfessionHistory[];
+  history: (ConfessionHistory & { actorLabel: string })[];
   historyLoading: boolean;
   historyError?: string;
   retryHistory: () => void;
@@ -47,3 +47,21 @@ export type ModerationDetailModel = {
   media: MediaPreviewItem[];
   viewer: MediaViewerModel;
 };
+
+export type ApprovalDialogModel = {
+  open: boolean;
+  count: number;
+  startNumber: string;
+  setStartNumber: (value: string) => void;
+  entries: { id: string; number: number; timeString: string; content: string }[];
+  validationError?: string;
+  copied: boolean;
+  copyError?: string;
+  copy: () => void;
+  close: () => void;
+  confirm: () => void;
+  approving: boolean;
+  error?: string;
+};
+
+export type ModerationItemView = ModerationConfession & { actorLabel: string; appliedTimestamp: string };

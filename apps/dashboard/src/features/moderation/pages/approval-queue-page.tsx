@@ -8,6 +8,7 @@ import { EmptyRows, QueryError } from '@/shared/components/query-feedback';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
 import type { DashboardSession } from '@/shared/types';
 import { ApprovalCard } from '../components/approval-card';
+import { ApprovalDialog } from '../components/approval-dialog';
 import { ApprovalToolbar } from '../components/approval-toolbar';
 import { ModerationLoadMore } from '../components/moderation-load-more';
 import { ModerationDetail } from '../components/moderation-detail';
@@ -126,6 +127,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         )}
       </section>
       <ModerationDetail {...queue.detail} />
+      <ApprovalDialog {...queue.approvalDialog} />
     </DashboardLayout>
   );
 }

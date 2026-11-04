@@ -17,7 +17,7 @@ export function AuthBoundary({
     return (
       <main className='auth-loading' role='status'>
         <IconLoader2 className='spin' aria-hidden='true' />
-        <span>Đang mở workspace…</span>
+        <span>Đang mở không gian quản trị…</span>
       </main>
     );
   if (auth.forbidden)

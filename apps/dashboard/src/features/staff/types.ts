@@ -1,6 +1,7 @@
 export type { StaffUser, StaffRole as RoleRecord } from '@bas/api/dashboard';
 export type StaffFormValues = {
   name: string;
+  nickname: string;
   email: string;
   password: string;
   generation: string;
@@ -23,6 +24,7 @@ export type StaffConfirmation = { kind: 'delete' | 'roles'; userId: string; name
 export type RoleFormValues = { id?: string; code: string; name: string; description: string };
 export const emptyStaff: StaffFormValues = {
   name: '',
+  nickname: '',
   email: '',
   password: '',
   generation: '',

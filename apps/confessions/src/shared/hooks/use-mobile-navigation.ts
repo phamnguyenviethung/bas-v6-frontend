@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from '@tanstack/react-router';
 
 export function useMobileNavigation() {
+  const isHome = useLocation({ select: (location) => location.pathname === '/' });
+  const isFaq = useLocation({ select: (location) => location.hash === 'faq' });
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const interactedOutside = useRef(false);
@@ -22,6 +25,9 @@ export function useMobileNavigation() {
     if (!interactedOutside.current) menuTrigger.current?.focus({ preventScroll: true });
   }
   return {
+    isHome,
+    // The home page defaults to the composer unless its FAQ anchor is selected.
+    shareActiveOptions: { exact: true, includeHash: isFaq, includeSearch: false },
     menuOpen,
     menuTrigger,
     changeMenuOpen,

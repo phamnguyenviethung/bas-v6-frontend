@@ -35,7 +35,7 @@ pnpm dev
 ```
 
 `pnpm dev` starts the public Confessions app. Use `pnpm dev:dashboard` to start
-the dashboard, or `pnpm dev:all` to start both. Confessions uses port 5234;
+the dashboard, or `pnpm dev:all` to start both in parallel through pnpm (without Nx). Confessions uses port 5234;
 the dashboard uses port 5235.
 
 Confessions reads `BACKEND_API_URL` only on its server. The browser calls

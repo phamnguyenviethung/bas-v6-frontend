@@ -59,7 +59,7 @@ export function ApprovalToolbar({
         )}
         <Button disabled={!canSelect || count === 0} onClick={onApprove}>
           <Icon aria-hidden='true' className={approving ? 'spin' : undefined} />
-          {approving ? 'Đang duyệt…' : count ? `Duyệt và đăng (${count})` : 'Duyệt và đăng'}
+          {approving ? 'Đang duyệt…' : count ? `Duyệt bài (${count})` : 'Duyệt bài'}
         </Button>
       </div>
     </div>

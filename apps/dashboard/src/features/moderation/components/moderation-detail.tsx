@@ -52,6 +52,10 @@ export function ModerationDetail(props: ModerationDetailModel) {
               <div className={editor ? 'moderation-detail-grid' : undefined}>
                 <div className='detail-reading'>
                   <StatusBadge status={item.status} />
+                  <div className='status-application detail-status-application'>
+                    <small>Áp dụng trạng thái lúc {item.appliedTimestamp}</small>
+                    <p>Bởi {item.actorLabel}</p>
+                  </div>
                   <p className='detail-content'>{item.content}</p>
                   {item.media.length > 0 && (
                     <div className='detail-media-grid'>
@@ -96,7 +100,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
                                 {statusLabels[entry.toStatus]}
                               </strong>
                               <small>
-                                {formatDateTime(entry.createdAt)} · {entry.changedBy ? 'Nhân viên' : 'Hệ thống'}
+                                {formatDateTime(entry.createdAt)} · {entry.actorLabel}
                               </small>
                               {entry.reason && <p>{entry.reason}</p>}
                             </div>

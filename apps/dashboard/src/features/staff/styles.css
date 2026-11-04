@@ -40,9 +40,9 @@
   font-size: 11px;
 }
 .staff-dialog {
-  width: min(680px, calc(100vw - 32px));
-  max-width: min(680px, calc(100vw - 32px));
-  max-height: 90dvh;
+  width: calc(100% - 32px);
+  max-width: 680px;
+  max-height: calc(100% - 24px);
   overflow: auto;
   padding: 0;
   gap: 0;
@@ -157,10 +157,6 @@
 .staff-panel-message {
   padding: 24px;
 }
-.login-google {
-  width: 100%;
-  margin-top: 16px;
-}
 @media (max-width: 600px) {
   .staff-tab-heading {
     align-items: flex-start;
@@ -168,5 +164,19 @@
   }
   .staff-generation-filter {
     max-width: none;
+  }
+}
+
+.staff-dialog-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .staff-dialog-body input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .staff-dialog-body button[data-slot='button'] {
+    min-height: 44px;
   }
 }
