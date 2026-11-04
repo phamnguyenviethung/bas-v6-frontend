@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm exec nx run dashboard:build"
+  publish = "apps/dashboard/dist/client"
+
+[[redirects]]
+  from = "/*"
+  to = "/_shell.html"
+  status = 200

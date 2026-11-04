@@ -12,3 +12,6 @@ coverage
 .vinxi
 .nitro
 
+
+# Local Netlify folder
+.netlify
