@@ -15,7 +15,8 @@
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
-    "./media-viewer.css": "./src/media-viewer.css"
+    "./media-viewer.css": "./src/media-viewer.css",
+    "./brand-logo.css": "./src/brand-logo.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

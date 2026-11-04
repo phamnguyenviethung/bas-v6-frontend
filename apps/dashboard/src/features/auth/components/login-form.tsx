@@ -1,4 +1,5 @@
-import { IconArrowRight, IconEye, IconEyeOff, IconMessageCircle } from '@tabler/icons-react';
+import { IconArrowRight, IconEye, IconEyeOff } from '@tabler/icons-react';
+import { BrandLogo } from '@bas/ui/components/brand-logo';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
@@ -13,9 +14,7 @@ export function LoginForm({ connectionError, onRetry }: { connectionError?: stri
     <main className='login-page'>
       <header className='login-header'>
         <div className='login-brand' aria-label='BAS'>
-          <span>
-            <IconMessageCircle aria-hidden='true' stroke={1.8} />
-          </span>
+          <BrandLogo alt='' />
           <strong>BAS</strong>
         </div>
         <div className='login-theme'>

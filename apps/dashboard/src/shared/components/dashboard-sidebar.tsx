@@ -1,4 +1,5 @@
 import { ProfileAvatar } from './profile-avatar';
+import { BrandLogo } from '@bas/ui/components/brand-logo';
 import { Link } from '@tanstack/react-router';
 import {
   IconArrowUpRight,
@@ -93,9 +94,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
     <div className='sidebar-content'>
       <div className='sidebar-header'>
         <Link to='/' activeOptions={{ exact: true }} className='dashboard-brand' onClick={onNavigate}>
-          <span className='sidebar-brand-icon'>
-            <IconMessageCircle aria-hidden='true' />
-          </span>
+          <BrandLogo className='sidebar-brand-icon' alt='' />
           <span className='sidebar-brand-text'>
             <strong>BAS</strong>
             <span className='sidebar-brand-label'>Bảng quản trị</span>

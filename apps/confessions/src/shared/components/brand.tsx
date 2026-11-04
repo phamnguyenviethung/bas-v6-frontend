@@ -1,12 +1,10 @@
 import { Link } from '@tanstack/react-router';
-import { IconMessageCircle } from '@tabler/icons-react';
+import { BrandLogo } from '@bas/ui/components/brand-logo';
 
 export function Brand() {
   return (
     <Link to='/' className='brand' aria-label='BAS Confessions — về trang chủ'>
-      <span className='brand-symbol'>
-        <IconMessageCircle aria-hidden='true' stroke={1.8} />
-      </span>
+      <BrandLogo className='brand-symbol' alt='' />
       <span className='brand-name'>
         <span className='brand-prefix'>bas</span>
         <span className='brand-divider'>/</span>

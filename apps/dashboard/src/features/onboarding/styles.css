@@ -17,19 +17,6 @@
   align-items: center;
   gap: 10px;
 }
-.onboarding-brand > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-.onboarding-brand svg {
-  width: 21px;
-  height: 21px;
-}
 .onboarding-brand strong {
   font-size: 19px;
   letter-spacing: -0.6px;
