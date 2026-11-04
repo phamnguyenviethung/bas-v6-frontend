@@ -1,4 +1,5 @@
 import path from 'node:path';
+import netlify from '@netlify/vite-plugin-tanstack-start';
 import { defineConfig, loadEnv } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -11,7 +12,7 @@ export default defineConfig(({ mode }) => {
     if (process.env[key] === undefined && env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [tailwindcss(), tanstackStart(), viteReact()],
+    plugins: [tailwindcss(), tanstackStart(), netlify(), viteReact()],
     envDir,
     resolve: {
       alias: {
