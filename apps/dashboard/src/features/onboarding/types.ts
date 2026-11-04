@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import type { StaffUser } from '@bas/api/dashboard';
-export type AvatarStyle = 'notionists' | 'lorelei' | 'shapes';
+export type { LibraryAvatarStyle as AvatarStyle } from '@/shared/config/avatar-catalog';
+import type { LibraryAvatarStyle as AvatarStyle } from '@/shared/config/avatar-catalog';
 export type AvatarChoice =
   | { kind: 'dicebear'; style: AvatarStyle; seed: string }
   | { kind: 'upload'; file: File }
@@ -36,6 +37,9 @@ export type OnboardingModel = {
   style: AvatarStyle;
   setStyle: (value: string) => void;
   avatars: { seed: string; url: string }[];
+  avatarsLoading: boolean;
+  avatarsError?: string;
+  retryAvatars: () => void;
   selectAvatar: (seed: string) => void;
   shuffle: () => void;
   selectFile: (file?: File) => void;

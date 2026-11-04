@@ -2,31 +2,24 @@ import { useRef } from 'react';
 import { IconCheck, IconPhotoPlus, IconRefresh } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@bas/ui/components/ui/tabs';
-import { ToggleGroup, ToggleGroupItem } from '@bas/ui/components/ui/toggle-group';
+import { Skeleton } from '@bas/ui/components/ui/skeleton';
+import { avatarStyles } from '@/shared/config/avatar-catalog';
+import { AvatarStylePicker } from './avatar-style-picker';
 import { Field, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import type { OnboardingModel } from '../types';
 export function AvatarStep({ model }: { model: OnboardingModel }) {
   const picker = useRef<HTMLInputElement>(null);
+  const credit = avatarStyles.find((item) => item.value === model.style)!;
   return (
     <div className='onboarding-avatar-step'>
       <Tabs value={model.avatarTab} onValueChange={model.setAvatarTab}>
         <TabsList aria-label='Nguồn ảnh đại diện'>
-          <TabsTrigger value='library'>Thư viện DiceBear</TabsTrigger>
+          <TabsTrigger value='library'>Thư viện avatar</TabsTrigger>
           <TabsTrigger value='upload'>Tải ảnh lên</TabsTrigger>
         </TabsList>
         <TabsContent value='library'>
           <div className='onboarding-avatar-controls'>
-            <ToggleGroup
-              type='single'
-              value={model.style}
-              onValueChange={model.setStyle}
-              aria-label='Phong cách avatar'
-              variant='outline'
-            >
-              <ToggleGroupItem value='notionists'>Nét vẽ</ToggleGroupItem>
-              <ToggleGroupItem value='lorelei'>Chân dung</ToggleGroupItem>
-              <ToggleGroupItem value='shapes'>Hình khối</ToggleGroupItem>
-            </ToggleGroup>
+            <AvatarStylePicker value={model.style} onChange={model.setStyle} disabled={model.saving} />
             <Button
               variant='ghost'
               size='icon'
@@ -39,6 +32,10 @@ export function AvatarStep({ model }: { model: OnboardingModel }) {
             </Button>
           </div>
           <div className='onboarding-avatar-grid' role='group' aria-label='Chọn avatar'>
+            {model.avatarsLoading &&
+              Array.from({ length: 12 }, (_, index) => (
+                <Skeleton className='onboarding-avatar-placeholder' key={index} />
+              ))}
             {model.avatars.map((avatar, index) => {
               const selected =
                 model.values.avatar.kind === 'dicebear' &&
@@ -66,9 +63,27 @@ export function AvatarStep({ model }: { model: OnboardingModel }) {
               );
             })}
           </div>
-          <a className='onboarding-dicebear-credit' href='https://www.dicebear.com/' target='_blank' rel='noreferrer'>
-            Avatars by DiceBear
-          </a>
+          {model.avatarsError && (
+            <div className='inline-error' role='alert'>
+              {model.avatarsError}{' '}
+              <Button type='button' variant='ghost' onClick={model.retryAvatars}>
+                Thử lại
+              </Button>
+            </div>
+          )}
+          <details className='avatar-credits'>
+            <summary>Thông tin hình minh họa</summary>
+            <p>
+              {credit.author !== 'DiceBear' && <span>{credit.author} · </span>}
+              <a href={credit.source} target='_blank' rel='noreferrer'>
+                Bản gốc
+              </a>{' '}
+              ·{' '}
+              <a href={credit.licenseUrl} target='_blank' rel='noreferrer'>
+                {credit.license}
+              </a>
+            </p>
+          </details>
         </TabsContent>
         <TabsContent value='upload'>
           <FieldGroup>

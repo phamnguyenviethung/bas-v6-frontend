@@ -1,5 +1,5 @@
 import { IconArrowRight, IconEye, IconEyeOff } from '@tabler/icons-react';
-import { BrandLogo } from '@bas/ui/components/brand-logo';
+import { DashboardBrand } from '@/shared/components/dashboard-brand';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
@@ -13,9 +13,8 @@ export function LoginForm({ connectionError, onRetry }: { connectionError?: stri
   return (
     <main className='login-page'>
       <header className='login-header'>
-        <div className='login-brand' aria-label='BAS'>
-          <BrandLogo alt='' />
-          <strong>BAS</strong>
+        <div className='login-brand'>
+          <DashboardBrand />
         </div>
         <div className='login-theme'>
           <ThemeToggle />

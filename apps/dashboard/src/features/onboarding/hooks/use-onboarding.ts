@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { isAvatarStyle } from '@/shared/config/avatar-catalog';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
 import type { DashboardUser } from '@/shared/types';
@@ -98,16 +99,51 @@ export function useOnboarding(
     setFileError(undefined);
     update({ avatar: { kind: 'dicebear', style, seed } });
   }
-  const avatars = useMemo(() => seeds.map((seed) => ({ seed, url: avatarUrl(style, seed) })), [seeds, style]);
-  const avatarPreview = useMemo(
-    () =>
-      values.avatar.kind === 'dicebear'
-        ? avatarUrl(values.avatar.style, values.avatar.seed)
-        : values.avatar.kind === 'existing'
-          ? (user.image ?? undefined)
-          : previewUrl,
-    [values.avatar, user.image, previewUrl]
-  );
+  const [avatarBatch, setAvatarBatch] = useState<{
+    style: AvatarStyle;
+    seeds: string[];
+    avatars: { seed: string; url: string }[];
+  }>();
+  const [avatarsError, setAvatarsError] = useState<string>();
+  const [avatarRetry, setAvatarRetry] = useState(0);
+  const [preview, setPreview] = useState<{ choice: OnboardingValues['avatar']; url: string }>();
+  useEffect(() => {
+    let active = true;
+    setAvatarsError(undefined);
+    void Promise.all(seeds.map(async (seed) => ({ seed, url: await avatarUrl(style, seed) })))
+      .then((avatars) => {
+        if (active) setAvatarBatch({ style, seeds, avatars });
+      })
+      .catch(() => {
+        if (active) setAvatarsError('Chưa tải được avatar. Hãy thử lại.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [style, seeds, avatarRetry]);
+  useEffect(() => {
+    let active = true;
+    const choice = values.avatar;
+    if (choice.kind === 'dicebear')
+      void avatarUrl(choice.style, choice.seed)
+        .then((url) => {
+          if (active) setPreview({ choice, url });
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [values.avatar, avatarRetry]);
+  const batchReady = avatarBatch?.style === style && avatarBatch.seeds === seeds;
+  const avatars = batchReady ? avatarBatch.avatars : [];
+  const avatarPreview =
+    values.avatar.kind === 'dicebear'
+      ? preview?.choice === values.avatar
+        ? preview.url
+        : undefined
+      : values.avatar.kind === 'existing'
+        ? (user.image ?? undefined)
+        : previewUrl;
   return {
     headingRef,
     formRef,
@@ -141,7 +177,7 @@ export function useOnboarding(
     },
     style,
     setStyle: (value) => {
-      if (!['notionists', 'lorelei', 'shapes'].includes(value) || save.isPending) return;
+      if (!isAvatarStyle(value) || save.isPending) return;
       const next = value as AvatarStyle;
       setStyle(next);
       setFileError(undefined);
@@ -154,6 +190,9 @@ export function useOnboarding(
       });
     },
     avatars,
+    avatarsLoading: !batchReady && !avatarsError,
+    avatarsError,
+    retryAvatars: () => setAvatarRetry((value) => value + 1),
     selectAvatar,
     shuffle: () => {
       if (!save.isPending) setSeeds(Array.from({ length: 12 }, () => crypto.randomUUID()));

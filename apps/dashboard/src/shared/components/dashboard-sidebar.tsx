@@ -1,16 +1,13 @@
-import { ProfileAvatar } from './profile-avatar';
-import { BrandLogo } from '@bas/ui/components/brand-logo';
+import { DashboardBrand } from './dashboard-brand';
 import { Link } from '@tanstack/react-router';
 import {
   IconArrowUpRight,
   IconChevronDown,
   IconLayoutGrid,
   IconListCheck,
-  IconLogout,
   IconMessageCircle,
   IconUsers
 } from '@tabler/icons-react';
-import { Button } from '@bas/ui/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
 import { publicConfessionsUrl } from '../config/public-env';
 import type { DashboardSession } from '../types';
@@ -94,11 +91,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
     <div className='sidebar-content'>
       <div className='sidebar-header'>
         <Link to='/' activeOptions={{ exact: true }} className='dashboard-brand' onClick={onNavigate}>
-          <BrandLogo className='sidebar-brand-icon' alt='' />
-          <span className='sidebar-brand-text'>
-            <strong>BAS</strong>
-            <span className='sidebar-brand-label'>Bảng quản trị</span>
-          </span>
+          <DashboardBrand />
         </Link>
       </div>
       <nav className='sidebar-nav' aria-label='Điều hướng quản trị'>
@@ -119,23 +112,6 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
           <IconArrowUpRight aria-hidden='true' />
           <span>Mở trang chia sẻ</span>
         </a>
-        <div className='sidebar-user'>
-          <ProfileAvatar src={session.user.image} name={session.user.name} />
-          <div>
-            <strong>{session.user.name}</strong>
-            <span>{isAdmin ? 'Quản trị viên' : 'Nhân viên'}</span>
-          </div>
-          <Button
-            variant='ghost'
-            size='icon'
-            disabled={session.signingOut}
-            onClick={session.signOut}
-            aria-label='Đăng xuất'
-            title='Đăng xuất'
-          >
-            <IconLogout aria-hidden='true' />
-          </Button>
-        </div>
       </div>
     </div>
   );

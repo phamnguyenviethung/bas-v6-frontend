@@ -17,7 +17,7 @@ export function useDashboardNavigation() {
     close: () => setOpen(false),
     restoreFocus: (event: Event) => {
       event.preventDefault();
-      trigger.current?.focus({ preventScroll: true });
+      if (trigger.current?.getClientRects().length) trigger.current.focus({ preventScroll: true });
     }
   };
 }

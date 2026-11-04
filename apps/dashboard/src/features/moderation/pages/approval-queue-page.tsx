@@ -19,6 +19,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
   const queue = useApprovalQueue(session.user.id);
   return (
     <DashboardLayout session={session} section='moderation'>
+      <h1 className='sr-only'>Duyệt confession</h1>
       <div className='approval-filters'>
         <div className='search-field'>
           <IconSearch aria-hidden='true' />

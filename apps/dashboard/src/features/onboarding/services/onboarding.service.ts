@@ -4,11 +4,7 @@ import { libraryAvatarImage } from '@/shared/services/avatar-library';
 import { DashboardApiError } from '@/shared/services/error-message';
 import type { AvatarStyle, OnboardingErrors, OnboardingUser, OnboardingValues } from '../types';
 
-export const avatarStyles = [
-  { value: 'notionists', label: 'Nét vẽ' },
-  { value: 'lorelei', label: 'Chân dung' },
-  { value: 'shapes', label: 'Hình khối' }
-] as const;
+export { avatarStyles } from '@/shared/config/avatar-catalog';
 export function avatarUrl(style: AvatarStyle, seed: string) {
   return libraryAvatarImage(style, seed);
 }

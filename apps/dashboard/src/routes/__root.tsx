@@ -12,7 +12,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'BAS · Không gian quản trị' },
+      { title: 'BAS Workspace' },
       { name: 'robots', content: 'noindex, nofollow' }
     ],
     links: [{ rel: 'stylesheet', href: appCss }]

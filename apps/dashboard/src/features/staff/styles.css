@@ -261,3 +261,9 @@
     min-height: 44px;
   }
 }
+
+@media (max-width: 600px) {
+  .staff-toolbar .filter-select {
+    min-width: min(100%, 190px);
+  }
+}

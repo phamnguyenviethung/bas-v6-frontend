@@ -34,15 +34,6 @@
   align-items: center;
   gap: 10px;
 }
-.login-brand .bas-brand-logo {
-  width: 52px;
-  height: 52px;
-}
-.login-brand strong {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -1px;
-}
 .login-theme {
   position: absolute;
   right: 32px;

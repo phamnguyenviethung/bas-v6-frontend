@@ -75,9 +75,22 @@ test('a successful avatar upload is reused when the final profile save fails and
   expect(complete).toHaveBeenCalledTimes(2);
 });
 
-test('DiceBear previews render deterministically without network requests', () => {
-  const first = avatarUrl('notionists', 'test-seed');
+test('avatar previews render deterministically without network requests', async () => {
+  const first = await avatarUrl('notionists', 'test-seed');
   expect(first.startsWith('data:image/svg+xml')).toBe(true);
-  expect(avatarUrl('notionists', 'test-seed')).toBe(first);
-  expect(avatarUrl('lorelei', 'test-seed')).not.toBe(first);
+  expect(await avatarUrl('notionists', 'test-seed')).toBe(first);
+  expect(await avatarUrl('lorelei', 'test-seed')).not.toBe(first);
+});
+
+test('all catalogue styles render locally and saved avatar URLs resolve', async () => {
+  const { avatarStyles } = await import('@/shared/config/avatar-catalog');
+  const { resolveAvatarImage } = await import('@/shared/services/avatar-library');
+  expect(avatarStyles).toHaveLength(61);
+  for (const style of avatarStyles) {
+    const image = await avatarUrl(style.value, 'catalog-seed');
+    expect(image.startsWith('data:image/svg+xml')).toBe(true);
+    expect(await resolveAvatarImage(`https://api.dicebear.com/10.x/${style.value}/svg?seed=catalog-seed`)).toBe(image);
+  }
+  expect(await resolveAvatarImage('https://cdn.test/avatar.png')).toBe('https://cdn.test/avatar.png');
+  expect(await resolveAvatarImage(null)).toBeUndefined();
 });

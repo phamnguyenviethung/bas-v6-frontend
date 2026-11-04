@@ -9,7 +9,7 @@ export function SiteFooter() {
         <IconSparkles className='footer-sparkle' stroke={1.5} />
       </div>
       <Brand />
-      <p>© {new Date().getFullYear()} BAS Confessions</p>
+      <p>© {new Date().getFullYear()} BAS Confession</p>
     </footer>
   );
 }

@@ -22,6 +22,8 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  GetApiAdminConfessionsAnalytics200,
+  GetApiAdminConfessionsAnalyticsParams,
   GetApiAdminConfessionsByIdHistory200Item,
   GetApiAdminConfessionsParams,
   GetApiAdminConfessionsSummary200,
@@ -48,6 +50,122 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+/**
+ * @summary Get team and personal moderation analytics
+ */
+export const getApiAdminConfessionsAnalytics = (
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  signal?: AbortSignal
+) => {
+  return customInstance<GetApiAdminConfessionsAnalytics200>({
+    url: `/api/admin/confessions/analytics`,
+    method: 'GET',
+    params,
+    signal
+  });
+};
+
+export const getGetApiAdminConfessionsAnalyticsQueryKey = (params?: GetApiAdminConfessionsAnalyticsParams) => {
+  return [`/api/admin/confessions/analytics`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetApiAdminConfessionsAnalyticsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminConfessionsAnalyticsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>> = ({ signal }) =>
+    getApiAdminConfessionsAnalytics(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminConfessionsAnalyticsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+>;
+export type GetApiAdminConfessionsAnalyticsQueryError = unknown;
+
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params: undefined | GetApiAdminConfessionsAnalyticsParams,
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Get team and personal moderation analytics
+ */
+
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminConfessionsAnalyticsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
 
 /**
  * @summary Get moderation totals

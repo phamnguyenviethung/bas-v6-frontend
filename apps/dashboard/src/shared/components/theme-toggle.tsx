@@ -3,7 +3,7 @@ import { useTheme } from 'next-themes';
 import { IconMoon, IconSun } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 
-export function ThemeToggle() {
+export function ThemeToggle({ variant = 'outline' }: { variant?: 'outline' | 'ghost' }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -14,7 +14,7 @@ export function ThemeToggle() {
   return (
     <Button
       type='button'
-      variant='outline'
+      variant={variant}
       size='icon'
       aria-label='Chế độ tối'
       aria-pressed={isDark}

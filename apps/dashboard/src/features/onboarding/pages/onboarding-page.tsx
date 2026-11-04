@@ -1,11 +1,5 @@
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconCheck,
-  IconLoader2,
-  IconLogout
-} from '@tabler/icons-react';
-import { BrandLogo } from '@bas/ui/components/brand-logo';
+import { IconArrowLeft, IconArrowRight, IconCheck, IconLoader2, IconLogout } from '@tabler/icons-react';
+import { DashboardBrand } from '@/shared/components/dashboard-brand';
 import { Button } from '@bas/ui/components/ui/button';
 import { ProfileAvatar } from '@/shared/components/profile-avatar';
 import { ThemeToggle } from '@/shared/components/theme-toggle';
@@ -43,9 +37,7 @@ export function OnboardingPage({
     <main className='onboarding-shell'>
       <header className='onboarding-topbar'>
         <div className='onboarding-brand'>
-          <BrandLogo alt='' />
-          <strong>BAS</strong>
-          <span>Workspace</span>
+          <DashboardBrand />
         </div>
         <div className='onboarding-topbar-actions'>
           <ThemeToggle />
