@@ -29,12 +29,13 @@ import type {
   GetApiStaffParams,
   PatchApiStaffById200,
   PatchApiStaffByIdBody,
+  PatchApiStaffMe200,
+  PatchApiStaffMeBody,
   PostApiStaff200,
   PostApiStaffBody,
   PostApiStaffImport200,
   PostApiStaffImportBody,
   PostApiStaffMeAvatar200,
-  PostApiStaffMeAvatar409,
   PostApiStaffMeAvatarBody,
   PostApiStaffMeOnboarding200,
   PostApiStaffMeOnboardingBody,
@@ -136,7 +137,7 @@ export const usePostApiStaffMeOnboarding = <TError = unknown, TContext = unknown
   return useMutation(getPostApiStaffMeOnboardingMutationOptions(options), queryClient);
 };
 /**
- * @summary Upload an onboarding avatar
+ * @summary Upload your account avatar
  */
 export const postApiStaffMeAvatar = (postApiStaffMeAvatarBody: PostApiStaffMeAvatarBody, signal?: AbortSignal) => {
   const formData = new FormData();
@@ -153,7 +154,7 @@ export const postApiStaffMeAvatar = (postApiStaffMeAvatarBody: PostApiStaffMeAva
 
 export const getPostApiStaffMeAvatarMutationKey = () => ['postApiStaffMeAvatar'] as const;
 
-export const getPostApiStaffMeAvatarMutationOptions = <TError = PostApiStaffMeAvatar409, TContext = unknown>(options?: {
+export const getPostApiStaffMeAvatarMutationOptions = <TError = unknown, TContext = unknown>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
     TError,
@@ -187,13 +188,13 @@ export const getPostApiStaffMeAvatarMutationOptions = <TError = PostApiStaffMeAv
 
 export type PostApiStaffMeAvatarMutationResult = NonNullable<Awaited<ReturnType<typeof postApiStaffMeAvatar>>>;
 export type PostApiStaffMeAvatarMutationBody = PostApiStaffMeAvatarBody;
-export type PostApiStaffMeAvatarMutationError = PostApiStaffMeAvatar409;
+export type PostApiStaffMeAvatarMutationError = unknown;
 export type PostApiStaffMeAvatarMutationVariables = { data: PostApiStaffMeAvatarBody };
 
 /**
- * @summary Upload an onboarding avatar
+ * @summary Upload your account avatar
  */
-export const usePostApiStaffMeAvatar = <TError = PostApiStaffMeAvatar409, TContext = unknown>(
+export const usePostApiStaffMeAvatar = <TError = unknown, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiStaffMeAvatar>>,
@@ -293,6 +294,78 @@ export function useGetApiStaffMe<TData = Awaited<ReturnType<typeof getApiStaffMe
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * @summary Update your own identity and avatar
+ */
+export const patchApiStaffMe = (patchApiStaffMeBody: PatchApiStaffMeBody, signal?: AbortSignal) => {
+  return customInstance<PatchApiStaffMe200>({
+    url: `/api/staff/me`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: patchApiStaffMeBody,
+    signal
+  });
+};
+
+export const getPatchApiStaffMeMutationKey = () => ['patchApiStaffMe'] as const;
+
+export const getPatchApiStaffMeMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof patchApiStaffMe>>,
+    TError,
+    PatchApiStaffMeMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof patchApiStaffMe>>,
+  TError,
+  PatchApiStaffMeMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPatchApiStaffMeMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchApiStaffMe>>, PatchApiStaffMeMutationVariables> = (
+    props
+  ) => {
+    const { data } = props ?? {};
+
+    return patchApiStaffMe(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PatchApiStaffMeMutationResult = NonNullable<Awaited<ReturnType<typeof patchApiStaffMe>>>;
+export type PatchApiStaffMeMutationBody = PatchApiStaffMeBody;
+export type PatchApiStaffMeMutationError = unknown;
+export type PatchApiStaffMeMutationVariables = { data: PatchApiStaffMeBody };
+
+/**
+ * @summary Update your own identity and avatar
+ */
+export const usePatchApiStaffMe = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof patchApiStaffMe>>,
+      TError,
+      PatchApiStaffMeMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof patchApiStaffMe>>,
+  TError,
+  PatchApiStaffMeMutationVariables,
+  TContext
+> => {
+  return useMutation(getPatchApiStaffMeMutationOptions(options), queryClient);
+};
 /**
  * @summary List staff profiles and roles
  */

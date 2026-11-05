@@ -21,7 +21,8 @@ const titles = {
   moderation: 'Duyệt confession',
   staff: 'Nhân sự',
   categories: 'Danh mục CFS',
-  appearance: 'Giao diện'
+  appearance: 'Giao diện',
+  profile: 'Hồ sơ của tôi'
 };
 export function DashboardLayout({ session, section, children }: Props) {
   const navigation = useDashboardNavigation();

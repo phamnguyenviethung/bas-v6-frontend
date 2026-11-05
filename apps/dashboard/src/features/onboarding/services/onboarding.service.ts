@@ -1,4 +1,4 @@
-import { postApiStaffMeAvatar, postApiStaffMeOnboarding } from '@bas/api/dashboard';
+import { patchApiStaffMe, postApiStaffMeAvatar, postApiStaffMeOnboarding } from '@bas/api/dashboard';
 import type { PostApiStaffMeOnboardingBody, StaffUser } from '@bas/api/dashboard';
 import { libraryAvatarImage } from '@/shared/services/avatar-library';
 import { DashboardApiError } from '@/shared/services/error-message';
@@ -55,6 +55,8 @@ export function avatarFileError(file: File) {
   return undefined;
 }
 export type UploadedAvatar = { file: File; publicId: string; url: string };
+export const saveAccountProfile: typeof saveOnboarding = (values, uploaded, onUploaded, onPhase) =>
+  saveOnboarding(values, uploaded, onUploaded, onPhase, { upload: postApiStaffMeAvatar, complete: patchApiStaffMe });
 type SaveDependencies = {
   upload: (input: { file: File }) => Promise<{ publicId: string; url: string }>;
   complete: (input: PostApiStaffMeOnboardingBody) => Promise<{ user: StaffUser }>;

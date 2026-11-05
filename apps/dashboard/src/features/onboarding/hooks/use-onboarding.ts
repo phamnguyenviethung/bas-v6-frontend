@@ -9,6 +9,7 @@ import {
   initialOnboardingValues,
   onboardingErrors,
   saveOnboarding,
+  saveAccountProfile,
   vietnamToday,
   type UploadedAvatar
 } from '../services/onboarding.service';
@@ -16,7 +17,8 @@ import type { AvatarStyle, OnboardingErrors, OnboardingModel, OnboardingUser, On
 
 export function useOnboarding(
   user: OnboardingUser,
-  onCompleted: (user: DashboardUser) => Promise<void>
+  onCompleted: (user: DashboardUser) => Promise<void>,
+  mode: 'onboarding' | 'account' = 'onboarding'
 ): OnboardingModel {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -59,7 +61,7 @@ export function useOnboarding(
   }, [file]);
   const save = useMutation({
     mutationFn: (draft: OnboardingValues) =>
-      saveOnboarding(
+      (mode === 'account' ? saveAccountProfile : saveOnboarding)(
         draft,
         uploaded.current,
         (avatar) => {

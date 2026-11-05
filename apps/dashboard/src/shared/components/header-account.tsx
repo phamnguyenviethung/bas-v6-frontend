@@ -1,5 +1,6 @@
 import { IconLoader2, IconLogout } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
+import { Link } from '@tanstack/react-router';
 import { ProfileAvatar } from './profile-avatar';
 import type { DashboardSession } from '../types';
 
@@ -8,12 +9,12 @@ export function HeaderAccount({ session }: { session: DashboardSession }) {
   const logoutLabel = session.signingOut ? 'Đang đăng xuất…' : 'Đăng xuất';
   return (
     <div className='header-account-controls'>
-      <div className='header-account'>
+      <Link to='/profile' className='header-account' aria-label={`Hồ sơ của ${nickname}`}>
         <ProfileAvatar src={session.user.image} name={nickname} />
         <span className='header-account-nickname' title={nickname}>
           {nickname}
         </span>
-      </div>
+      </Link>
       <Button
         type='button'
         variant='ghost'

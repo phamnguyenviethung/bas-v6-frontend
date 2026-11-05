@@ -48,6 +48,7 @@ apps/
       moderation/                 # Review, filters, category assignment, cursor pages and audit history
       categories/                 # Admin confession taxonomy CRUD and shared category queries
       onboarding/                 # Required first-use profile wizard and avatar selection
+      profile/                    # Self-service account identity, avatar and personal moderation statistics
       staff/                      # Staff profiles, email import, role catalogue and assignments
         components/
         hooks/

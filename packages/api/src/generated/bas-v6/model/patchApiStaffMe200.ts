@@ -5,7 +5,8 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PatchApiStaffMe200User } from './patchApiStaffMe200User.ts';
 
-export type PostApiStaffMeAvatar409 = {
-  message: string;
+export type PatchApiStaffMe200 = {
+  user: PatchApiStaffMe200User;
 };

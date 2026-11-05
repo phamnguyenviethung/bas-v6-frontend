@@ -8,6 +8,7 @@ import {
   IconMessageCircle,
   IconUsers,
   IconPalette,
+  IconUserCircle,
   IconTags
 } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
@@ -19,6 +20,7 @@ const sidebarPages = {
   moderation: { to: '/moderation', label: 'Duyệt bài', icon: IconListCheck },
   categories: { to: '/categories', label: 'Danh mục CFS', icon: IconTags },
   appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette },
+  profile: { to: '/profile', label: 'Hồ sơ của tôi', icon: IconUserCircle },
   staff: { to: '/staff', label: 'Nhân sự', icon: IconUsers }
 } as const;
 
@@ -112,6 +114,9 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         )}
       </nav>
       <div className='sidebar-bottom'>
+        <ul className='sidebar-items'>
+          <SidebarLink page='profile' section={section} onNavigate={onNavigate} />
+        </ul>
         <a href={publicConfessionsUrl} target='_blank' rel='noreferrer' className='sidebar-item'>
           <IconArrowUpRight aria-hidden='true' />
           <span>Mở trang chia sẻ</span>
