@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MineRouteImport } from './routes/mine'
+import { Route as ThemePreviewRouteImport } from './routes/theme-preview'
+import { Route as ApiSiteAppearanceRouteImport } from './routes/api.site-appearance'
 import { Route as ApiConfessionsIndexRouteImport } from './routes/api.confessions.index'
 import { Route as ApiConfessionsMineRouteImport } from './routes/api.confessions.mine'
 import { Route as ApiConfessionsUploadSignatureRouteImport } from './routes/api.confessions.upload.signature'
@@ -23,6 +25,16 @@ const IndexRoute = IndexRouteImport.update({
 const MineRoute = MineRouteImport.update({
   id: '/mine',
   path: '/mine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThemePreviewRoute = ThemePreviewRouteImport.update({
+  id: '/theme-preview',
+  path: '/theme-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSiteAppearanceRoute = ApiSiteAppearanceRouteImport.update({
+  id: '/api/site-appearance',
+  path: '/api/site-appearance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConfessionsIndexRoute = ApiConfessionsIndexRouteImport.update({
@@ -45,6 +57,8 @@ const ApiConfessionsUploadSignatureRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mine': typeof MineRoute
+  '/theme-preview': typeof ThemePreviewRoute
+  '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -52,6 +66,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mine': typeof MineRoute
+  '/theme-preview': typeof ThemePreviewRoute
+  '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -60,6 +76,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/mine': typeof MineRoute
+  '/theme-preview': typeof ThemePreviewRoute
+  '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -69,6 +87,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/mine'
+    | '/theme-preview'
+    | '/api/site-appearance'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
@@ -76,6 +96,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/mine'
+    | '/theme-preview'
+    | '/api/site-appearance'
     | '/api/confessions/mine'
     | '/api/confessions'
     | '/api/confessions/upload/signature'
@@ -83,6 +105,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/mine'
+    | '/theme-preview'
+    | '/api/site-appearance'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
@@ -91,6 +115,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MineRoute: typeof MineRoute
+  ThemePreviewRoute: typeof ThemePreviewRoute
+  ApiSiteAppearanceRoute: typeof ApiSiteAppearanceRoute
   ApiConfessionsMineRoute: typeof ApiConfessionsMineRoute
   ApiConfessionsIndexRoute: typeof ApiConfessionsIndexRoute
   ApiConfessionsUploadSignatureRoute: typeof ApiConfessionsUploadSignatureRoute
@@ -110,6 +136,20 @@ declare module '@tanstack/react-router' {
       path: '/mine'
       fullPath: '/mine'
       preLoaderRoute: typeof MineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/theme-preview': {
+      id: '/theme-preview'
+      path: '/theme-preview'
+      fullPath: '/theme-preview'
+      preLoaderRoute: typeof ThemePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/site-appearance': {
+      id: '/api/site-appearance'
+      path: '/api/site-appearance'
+      fullPath: '/api/site-appearance'
+      preLoaderRoute: typeof ApiSiteAppearanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/confessions/': {
@@ -139,6 +179,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MineRoute: MineRoute,
+  ThemePreviewRoute: ThemePreviewRoute,
+  ApiSiteAppearanceRoute: ApiSiteAppearanceRoute,
   ApiConfessionsMineRoute: ApiConfessionsMineRoute,
   ApiConfessionsIndexRoute: ApiConfessionsIndexRoute,
   ApiConfessionsUploadSignatureRoute: ApiConfessionsUploadSignatureRoute,

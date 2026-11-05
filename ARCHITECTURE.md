@@ -178,10 +178,41 @@ with BullMQ/ioredis and OpenRouter Luna Decisions. Redis/AI configuration, provi
 metadata stay on the backend; public CFS DTOs receive category summaries only. Existing confessions start
 unclassified and are not automatically backfilled. No new public Confessions UI or BFF endpoints are added.
 
-Moderation queue card headers use a plain-text ID and a semantic status badge.
-Submission and status-update times appear as wrapping muted text; actors and categories use neutral badges.
+Moderation queue card headers use a plain-text ID, followed by a shared row for the semantic status badge
+and neutral actor/category badges. Submission and status-update times appear separately as wrapping muted text.
 AI classification state is shown in the detail view; the queue footer contains only the detail action.
 At most four compact thumbnails render below the text, with an overflow count on the last thumbnail.
 Both images and videos open the shared lightbox; its previous/next buttons and arrow keys navigate every
 attachment, including hidden thumbnails. Video controls appear inside the lightbox. Media interaction does not toggle bulk selection. Text expansion is independent from the media
 grid. The shared Badge provides semantic info/success/warning/violet tones with light/dark tokens.
+
+## Confessions appearance
+
+Confessions `shared/theme` owns a preset registry, semantic light/dark tokens, decoration slots,
+public-settings adapter, SSR loader and effect lifecycle. `data-site-theme` selects `default`/`xmas`
+independently of next-themes' light/dark class and existing user storage. Decorations are isolated
+from feature logic, hidden from assistive technology and cannot capture input. Seasonal motion
+pauses for hidden tabs, reduced motion, editing, uploads and overlays; viewers can persist an opt-out.
+
+The admin-only dashboard `appearance` feature owns `/appearance`, draft settings and previews.
+`/theme-preview` renders the real Confessions views with inert composer state and sample cards,
+without fingerprinting or personal data. Preview mode forces light/dark without changing saved
+preferences. It is noindex and accepts only supported appearance options.
+
+Backend `site_appearance` is a constrained singleton with `themeId`, `decorEnabled`, `effectsEnabled`
+and update metadata. Public `GET /api/site-appearance` returns only appearance fields; admin GET/PUT
+use the existing live role/onboarding guard. Confessions uses a same-origin BFF and a compiler-extracted
+server function; `BACKEND_API_URL` stays server-only. Reads are no-store with a one-second upstream
+budget. SSR defaults safely on failure; an already open page retains its last successful settings
+and refreshes on navigation/focus. Apply the additive backend migration before the frontend release.
+
+Add presets by extending the registry, CSS tokens/decoration set and backend theme allowlist together,
+then regenerate Orval clients. Arbitrary CSS, SVG uploads, colour editing and scheduling are outside
+this version. Verify backend persistence/auth with `bun run test:appearance:integration` against
+local disposable PostgreSQL databases; frontend tests include `src/shared` theme rules and BFF behavior.
+
+The `brand` decoration slot adds the seasonal hat to the app wordmark without changing the shared
+BAS logo asset. Xmas illustrations remain local SVGs. Button snow caps and interaction glints live
+in the app theme stylesheet, with no changes to shared Button primitives. The provider publishes
+`data-site-decor` and `data-seasonal-motion` so these CSS details obey the same admin/viewer
+preferences and focus/overlay/reduced-motion policy as the surrounding decorations.

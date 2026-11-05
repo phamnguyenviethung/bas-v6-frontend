@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as StaffRouteImport } from './routes/staff'
@@ -17,6 +18,11 @@ import { Route as StaffRouteImport } from './routes/staff'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppearanceRoute = AppearanceRouteImport.update({
+  id: '/appearance',
+  path: '/appearance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriesRoute = CategoriesRouteImport.update({
@@ -37,12 +43,14 @@ const StaffRoute = StaffRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/moderation': typeof ModerationRoute
   '/staff': typeof StaffRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/moderation': typeof ModerationRoute
   '/staff': typeof StaffRoute
@@ -50,20 +58,23 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/moderation': typeof ModerationRoute
   '/staff': typeof StaffRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/categories' | '/moderation' | '/staff'
+  fullPaths: '/' | '/appearance' | '/categories' | '/moderation' | '/staff'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/categories' | '/moderation' | '/staff'
-  id: '__root__' | '/' | '/categories' | '/moderation' | '/staff'
+  to: '/' | '/appearance' | '/categories' | '/moderation' | '/staff'
+  id:
+    '__root__' | '/' | '/appearance' | '/categories' | '/moderation' | '/staff'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppearanceRoute: typeof AppearanceRoute
   CategoriesRoute: typeof CategoriesRoute
   ModerationRoute: typeof ModerationRoute
   StaffRoute: typeof StaffRoute
@@ -76,6 +87,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appearance': {
+      id: '/appearance'
+      path: '/appearance'
+      fullPath: '/appearance'
+      preLoaderRoute: typeof AppearanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categories': {
@@ -104,6 +122,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppearanceRoute: AppearanceRoute,
   CategoriesRoute: CategoriesRoute,
   ModerationRoute: ModerationRoute,
   StaffRoute: StaffRoute,

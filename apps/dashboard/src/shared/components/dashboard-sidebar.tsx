@@ -7,6 +7,7 @@ import {
   IconListCheck,
   IconMessageCircle,
   IconUsers,
+  IconPalette,
   IconTags
 } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
@@ -14,9 +15,10 @@ import { publicConfessionsUrl } from '../config/public-env';
 import type { DashboardSession } from '../types';
 
 const sidebarPages = {
-  confessions: { to: '/', label: 'Bảng điều khiển', icon: IconLayoutGrid },
+  confessions: { to: '/', label: 'Trang chủ', icon: IconLayoutGrid },
   moderation: { to: '/moderation', label: 'Duyệt bài', icon: IconListCheck },
   categories: { to: '/categories', label: 'Danh mục CFS', icon: IconTags },
+  appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette },
   staff: { to: '/staff', label: 'Nhân sự', icon: IconUsers }
 } as const;
 
@@ -105,7 +107,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         {isAdmin && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Hệ thống</p>
-            <SidebarItems items={['categories', 'staff']} section={section} onNavigate={onNavigate} />
+            <SidebarItems items={['categories', 'staff', 'appearance']} section={section} onNavigate={onNavigate} />
           </div>
         )}
       </nav>

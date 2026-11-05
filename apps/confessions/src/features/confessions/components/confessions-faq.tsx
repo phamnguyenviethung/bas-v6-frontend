@@ -1,4 +1,5 @@
-import { IconChevronDown, IconMessageQuestion, IconPaperclip } from '@tabler/icons-react';
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
+import { IconChevronDown } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
 import { faqs } from '../constants';
 import { useConfessionsFaq } from '../hooks/use-confessions-faq';
@@ -7,10 +8,7 @@ export function ConfessionsFaq() {
   const { openQuestion, setOpenQuestion } = useConfessionsFaq();
   return (
     <section id='faq' className='faq-section' aria-labelledby='faq-heading'>
-      <div className='faq-decoration' aria-hidden='true'>
-        <IconMessageQuestion className='faq-question-doodle' stroke={1.5} />
-        <IconPaperclip className='faq-clip-doodle' stroke={1.5} />
-      </div>
+      <ThemeDecoration slot='faq' />
       <h2 id='faq-heading'>Câu hỏi thường gặp</h2>
       <div className='faq-list'>
         {faqs.map(({ question, answer }, index) => (

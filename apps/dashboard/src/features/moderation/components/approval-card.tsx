@@ -54,7 +54,6 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           <div className='approval-card-heading'>
             <div className='approval-card-identity'>
               <h3 title={item.id}># {shortId}</h3>
-              <StatusBadge status={item.status} />
             </div>
             {item.status === 'pending' && (
               <label htmlFor={checkboxId} className='approval-card-select'>
@@ -69,7 +68,31 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
               </label>
             )}
           </div>
-          <div className='approval-card-timestamps' aria-label='Thông tin confession'>
+          <ul className='approval-card-badges' aria-label='Trạng thái, người duyệt và danh mục confession'>
+            <li>
+              <StatusBadge status={item.status} />
+            </li>
+            {item.statusAppliedBy.kind !== 'unknown' && (
+              <li>
+                <Badge variant='secondary'>
+                  <IconUser aria-hidden='true' />
+                  <span>{item.actorLabel}</span>
+                </Badge>
+              </li>
+            )}
+            {item.categories.map((category) => (
+              <li key={category.id}>
+                <Badge variant='secondary'>
+                  <IconTag aria-hidden='true' />
+                  <span>
+                    {category.name}
+                    {category.isActive ? '' : ' (ngừng hoạt động)'}
+                  </span>
+                </Badge>
+              </li>
+            ))}
+          </ul>
+          <div className='approval-card-timestamps' aria-label='Thời gian confession'>
             <span>
               <IconSend aria-hidden='true' />
               <time dateTime={item.createdAt}>Gửi {item.submittedTimestamp}</time>
@@ -80,28 +103,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
                 <time dateTime={item.statusAppliedAt}>Cập nhật {item.appliedTimestamp}</time>
               </span>
             )}
-            {item.statusAppliedBy.kind !== 'unknown' && (
-              <Badge variant='secondary'>
-                <IconUser aria-hidden='true' />
-                <span>{item.actorLabel}</span>
-              </Badge>
-            )}
           </div>
-          {item.categories.length > 0 && (
-            <ul className='approval-card-categories' aria-label='Danh mục confession'>
-              {item.categories.map((category) => (
-                <li key={category.id}>
-                  <Badge variant='secondary'>
-                    <IconTag aria-hidden='true' />
-                    <span>
-                      {category.name}
-                      {category.isActive ? '' : ' (ngừng hoạt động)'}
-                    </span>
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-          )}
         </header>
         <div className='approval-card-main'>
           <div id={contentId} className='approval-card-preview' style={{ maxHeight: preview.maxHeight }}>

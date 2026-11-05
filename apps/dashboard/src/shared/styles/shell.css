@@ -51,12 +51,12 @@
 .workspace-brand {
   display: inline-flex;
   flex-shrink: 0;
-  align-items: baseline;
+  align-items: center;
   white-space: nowrap;
   color: var(--foreground);
   font-size: 19px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1;
   letter-spacing: -0.8px;
 }
 .workspace-brand-divider {
@@ -177,6 +177,8 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 68px;
+  height: 68px;
+  flex: none;
   padding: 0 32px;
   background: var(--surface-subtle);
   background-image: var(--chrome-gradient);
@@ -187,6 +189,7 @@
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  align-self: stretch;
 }
 .dashboard-breadcrumb {
   display: flex;
@@ -498,6 +501,7 @@
   .dashboard-topbar {
     padding: 0 18px;
     min-height: 64px;
+    height: 64px;
   }
   .dashboard-main {
     padding: 24px 20px;
@@ -575,6 +579,7 @@
 .dashboard-topbar-start {
   display: flex;
   align-items: center;
+  align-self: stretch;
   gap: 10px;
   min-width: 0;
 }
@@ -611,6 +616,7 @@
   white-space: nowrap;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1;
 }
 .dashboard-topbar-actions button[data-slot='button'][data-size='icon'] {
   width: 36px;

@@ -1,6 +1,6 @@
 .analytics-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
@@ -13,26 +13,6 @@
 .analytics-toolbar > [data-slot='button'] {
   height: 38px;
   min-height: 38px;
-}
-.analytics-review-link {
-  display: inline-flex;
-  align-items: center;
-  justify-self: end;
-  gap: 6px;
-  min-height: 38px;
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  text-underline-offset: 4px;
-}
-.analytics-review-link:hover {
-  text-decoration: underline;
-}
-.analytics-review-link svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
 }
 .analytics-stats {
   display: grid;
@@ -397,9 +377,6 @@
 }
 
 @media (max-width: 900px) {
-  .analytics-review-link {
-    min-height: 44px;
-  }
   .analytics-toolbar > [data-slot='button'],
   .analytics-toolbar .filter-select {
     height: 44px;
@@ -417,8 +394,5 @@
   }
   .analytics-toolbar .filter-select {
     width: 100%;
-  }
-  .analytics-review-link {
-    grid-column: 1 / -1;
   }
 }

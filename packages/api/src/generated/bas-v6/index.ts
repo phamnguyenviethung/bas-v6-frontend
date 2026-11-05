@@ -6,3 +6,5 @@ export * from './model';
 export * from './endpoints/moderation/moderation.ts';
 export * from './endpoints/roles/roles.ts';
 export * from './endpoints/confession-categories/confession-categories.ts';
+export * from './endpoints/admin-appearance/admin-appearance.ts';
+export * from './endpoints/appearance/appearance.ts';

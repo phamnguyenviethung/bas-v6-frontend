@@ -1,5 +1,6 @@
+import { ThemeDecoration } from '../theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
-import { IconHelpCircle, IconHome, IconMenu2, IconPencil, IconSparkles, IconStack2, IconX } from '@tabler/icons-react';
+import { IconHelpCircle, IconHome, IconMenu2, IconPencil, IconStack2, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
 import { Brand } from './brand';
@@ -30,10 +31,7 @@ export function SiteHeader() {
       <Popover open={navigation.menuOpen} onOpenChange={navigation.changeMenuOpen} modal={false}>
         <PopoverAnchor asChild>
           <nav className='floating-nav' aria-label='Điều hướng chính'>
-            <div className='nav-decoration' aria-hidden='true'>
-              <IconSparkles className='nav-sparkle' stroke={1.4} />
-              <span className='nav-dots' />
-            </div>
+            <ThemeDecoration slot='header' />
             <Brand />
             <div className='nav-links'>
               {links.map(({ label, icon: Icon, ...options }) => (

@@ -1,3 +1,4 @@
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
 import { IconArrowLeft, IconCheck, IconLoader2, IconMessageCircle, IconPencil, IconRefresh } from '@tabler/icons-react';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
@@ -20,6 +21,7 @@ export function MinePage() {
           Về trang chủ
         </Link>
         <div className='mine-heading'>
+          <ThemeDecoration slot='mine' />
           <h1>Confession của tôi</h1>
           <p>Lời nhắn đã gửi và trạng thái duyệt.</p>
         </div>

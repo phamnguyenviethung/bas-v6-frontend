@@ -36,7 +36,7 @@ export function AuthBoundary({
       <main className='access-denied'>
         <IconShieldLock aria-hidden='true' />
         <h1>Bạn chưa có quyền truy cập</h1>
-        <p>Khu vực nhân sự chỉ dành cho quản trị viên.</p>
+        <p>Khu vực này chỉ dành cho quản trị viên.</p>
         <Button asChild>
           <Link to='/'>Về Confessions</Link>
         </Button>

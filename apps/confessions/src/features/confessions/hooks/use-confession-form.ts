@@ -1,3 +1,4 @@
+import type { ConfessionFormViewModel } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MIN_CONTENT_LENGTH } from '../constants';
@@ -7,7 +8,7 @@ import { cacheSubmittedConfession } from '../queries/mine-query';
 import { useAttachments } from './use-attachments';
 import { useVisitorIdentity } from './use-visitor-identity';
 
-export function useConfessionForm() {
+export function useConfessionForm(): ConfessionFormViewModel {
   const [content, setContent] = useState('');
   const [touched, setTouched] = useState(false);
   const [sent, setSent] = useState(false);

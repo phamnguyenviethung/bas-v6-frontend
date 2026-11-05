@@ -379,30 +379,31 @@
   font-size: 11px;
   line-height: 1.7;
 }
-.approval-card-timestamps > span:not([data-slot='badge']) {
+.approval-card-timestamps > span {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.approval-card-timestamps > span:not([data-slot='badge']) > svg {
+.approval-card-timestamps > span > svg {
   width: 13px;
   height: 13px;
   flex: none;
   align-self: flex-start;
   margin-top: 3px;
 }
-.approval-card-categories {
+.approval-card-badges {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   min-width: 0;
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.approval-card-categories li {
+.approval-card-badges li {
   display: flex;
   min-width: 0;
   max-width: 100%;

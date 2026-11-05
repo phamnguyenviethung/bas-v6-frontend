@@ -68,6 +68,7 @@ function backendService(publicConfessions = false): Options {
             const paths = normalized.paths;
             if (!paths) throw new Error('The backend OpenAPI document has no paths');
             normalized.paths = {
+              '/api/site-appearance': { get: paths['/api/site-appearance']?.get },
               '/api/confessions/': { post: paths['/api/confessions/']?.post },
               '/api/confessions/upload/signature': { post: paths['/api/confessions/upload/signature']?.post },
               '/api/confessions/mine': { get: paths['/api/confessions/mine']?.get }

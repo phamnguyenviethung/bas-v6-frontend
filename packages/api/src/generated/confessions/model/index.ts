@@ -26,6 +26,8 @@ export * from './confessionStatus.ts';
 export * from './confessionStatusAppliedBy.ts';
 export * from './confessionStatusAppliedByKind.ts';
 export * from './getApiConfessionsMineParams.ts';
+export * from './getApiSiteAppearance200.ts';
+export * from './getApiSiteAppearance200ThemeId.ts';
 export * from './moderationConfession.ts';
 export * from './moderationConfessionCategoriesItem.ts';
 export * from './moderationConfessionClassification.ts';

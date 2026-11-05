@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Link } from '@tanstack/react-router';
-import { IconArrowRight, IconRefresh } from '@tabler/icons-react';
+import { IconRefresh } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { FilterSelect } from '@/shared/components/filter-select';
@@ -25,7 +24,7 @@ function Workspace({ session }: { session: DashboardSession }) {
   const model = useModerationAnalytics(session.user.id);
   return (
     <DashboardLayout session={session} section='confessions'>
-      <h1 className='sr-only'>Tổng quan</h1>
+      <h1 className='sr-only'>Trang chủ</h1>
       <div className='analytics-toolbar'>
         <FilterSelect
           label='Khoảng thời gian thống kê'
@@ -44,10 +43,6 @@ function Workspace({ session }: { session: DashboardSession }) {
         >
           <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
         </Button>
-        <Link to='/moderation' className='analytics-review-link'>
-          Duyệt bài
-          <IconArrowRight aria-hidden='true' />
-        </Link>
       </div>
       {model.error && <QueryError message={model.error} onRetry={model.refresh} />}
       <AnalyticsStats data={model.data} days={model.days} loading={model.loading} />

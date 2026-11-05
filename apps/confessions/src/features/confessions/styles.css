@@ -1,12 +1,3 @@
-.faq-decoration {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.faq-decoration svg {
-  position: absolute;
-  opacity: 0.7;
-}
 .share-section {
   width: min(1104px, calc(100% - 48px));
   margin: 0 auto;
@@ -17,111 +8,13 @@
   width: min(100%, 740px);
   margin-inline: auto;
 }
-.composer-decoration {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.composer-decoration > * {
-  position: absolute;
-}
-.composer-square-left {
-  top: 60px;
-  left: -136px;
-  width: 84px;
-  height: 84px;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--doodle-blue) 22%, var(--background));
-  transform: rotate(-12deg);
-}
-.composer-circle-left {
-  bottom: 72px;
-  left: -92px;
-  width: 42px;
-  height: 42px;
-  border-radius: 100%;
-  background: color-mix(in srgb, var(--doodle-apricot) 20%, var(--background));
-}
-.composer-heart-left {
-  top: 48%;
-  left: -102px;
-  width: 38px;
-  height: 38px;
-  color: color-mix(in srgb, var(--doodle-pink) 23%, var(--background));
-  transform: rotate(12deg);
-}
-.composer-circle-right {
-  top: 116px;
-  right: -146px;
-  width: 88px;
-  height: 88px;
-  border-radius: 100%;
-  background: color-mix(in srgb, var(--doodle-teal) 22%, var(--background));
-}
-.composer-square-right {
-  right: -116px;
-  bottom: 52px;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--doodle-periwinkle) 21%, var(--background));
-  transform: rotate(14deg);
-}
-.composer-arch-right {
-  right: -96px;
-  top: 53%;
-  width: 44px;
-  height: 58px;
-  border-radius: 100% 100% 12px 12px;
-  background: color-mix(in srgb, var(--note-color) 15%, var(--background));
-  transform: rotate(-13deg);
-}
-@media (min-width: 940px) and (max-width: 1099px) {
-  .composer-square-left {
-    left: -76px;
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
-  }
-  .composer-circle-left {
-    left: -59px;
-    width: 32px;
-    height: 32px;
-  }
-  .composer-heart-left {
-    left: -66px;
-    width: 27px;
-    height: 27px;
-  }
-  .composer-circle-right {
-    right: -77px;
-    width: 52px;
-    height: 52px;
-  }
-  .composer-square-right {
-    right: -67px;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-  }
-  .composer-arch-right {
-    right: -62px;
-    width: 31px;
-    height: 41px;
-  }
-}
-@media (max-width: 939px) {
-  .composer-decoration {
-    display: none;
-  }
-}
 .confession-card {
   position: relative;
   padding: 26px;
   border: 1px solid var(--border);
-  border-radius: 26px;
+  border-radius: var(--surface-radius);
   background: var(--card);
-  box-shadow: 0 8px 30px -24px #132c2520;
+  box-shadow: var(--composer-shadow);
 }
 .confession-field [data-slot='textarea'] {
   min-height: 300px;
@@ -188,7 +81,7 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 23px;
+  border-radius: var(--surface-radius-mobile);
   background: var(--secondary);
   color: var(--primary);
 }
@@ -279,76 +172,10 @@
     transform: scaleX(1) rotate(-2deg);
   }
 }
-.hero-sticker {
-  position: absolute;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.hero-sticker svg {
-  width: 100%;
-  height: 100%;
-}
-.hero-notebook {
-  left: 40px;
-  top: 77px;
-  width: 58px;
-  height: 70px;
-  padding: 5px 3px;
-  border: 1.5px solid #a58ae5;
-  border-radius: 7px 10px 10px 7px;
-  background: #e8ddff;
-  color: #7b55c2;
-  box-shadow: 3px 3px 0 #b9a0eb;
-  transform: rotate(-12deg);
-}
-.hero-flower {
-  right: 42px;
-  top: 63px;
-  width: 47px;
-  height: 47px;
-  color: #fc927d;
-  transform: translateY(-7px) rotate(12deg);
-  filter: drop-shadow(2px 2px 0 #d471a0);
-}
-.hero-flower::after {
-  content: '';
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 100%;
-  background: #fff3a8;
-}
-.hero-star {
-  right: 95px;
-  bottom: 48px;
-  width: 30px;
-  height: 30px;
-  color: #f9ca57;
-  transform: translateY(5px) rotate(10deg);
-  filter: drop-shadow(2px 2px 0 #f18d6e);
-}
 .faq-section {
   position: relative;
   width: min(740px, calc(100% - 48px));
   margin: 64px auto 72px;
-}
-.faq-question-doodle {
-  top: 2px;
-  left: -69px;
-  width: 43px;
-  height: 43px;
-  color: var(--doodle-blue);
-  transform: rotate(-13deg);
-}
-.faq-clip-doodle {
-  right: -60px;
-  bottom: 39px;
-  width: 33px;
-  height: 33px;
-  color: var(--doodle-pink);
-  transform: rotate(23deg);
 }
 .faq-section > h2 {
   margin-bottom: 18px;
@@ -722,38 +549,10 @@
   .confessions-hero {
     padding-inline: 72px;
   }
-  .hero-notebook {
-    left: 10px;
-    width: 42px;
-    height: 52px;
-  }
-  .hero-flower {
-    right: 10px;
-    width: 36px;
-    height: 36px;
-  }
-  .hero-star {
-    right: 25px;
-    width: 24px;
-    height: 24px;
-  }
 }
 @media (max-width: 850px) {
   .faq-section {
     margin-top: 78px;
-  }
-  .faq-question-doodle {
-    top: -38px;
-    left: auto;
-    right: 7px;
-    width: 31px;
-    height: 31px;
-  }
-  .faq-clip-doodle {
-    right: 5px;
-    bottom: -40px;
-    width: 27px;
-    height: 27px;
   }
 }
 @media (max-width: 479px) {
@@ -774,31 +573,6 @@
   .hero-break {
     display: none;
   }
-  .hero-notebook {
-    left: 8px;
-    top: 14px;
-    width: 29px;
-    height: 36px;
-    padding: 3px;
-    border-radius: 5px 7px 7px 5px;
-  }
-  .hero-flower {
-    right: 10px;
-    top: 20px;
-    width: 29px;
-    height: 29px;
-  }
-  .hero-flower::after {
-    width: 7px;
-    height: 7px;
-  }
-  .hero-star {
-    top: 6px;
-    right: 62px;
-    bottom: auto;
-    width: 19px;
-    height: 19px;
-  }
   .hero-accent::after {
     bottom: 2px;
     height: 7px;
@@ -809,7 +583,7 @@
   }
   .confession-card {
     padding: 20px 17px;
-    border-radius: 23px;
+    border-radius: var(--surface-radius-mobile);
   }
   .confession-field [data-slot='textarea'] {
     min-height: 280px;
@@ -873,7 +647,6 @@
     min-height: 430px;
   }
 }
-
 .media-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -921,8 +694,8 @@
   position: absolute;
   width: 32px;
   height: 32px;
-  color: white;
-  filter: drop-shadow(0 1px 5px #0008);
+  color: var(--media-control);
+  filter: drop-shadow(0 1px 5px var(--media-control-shadow));
 }
 .media-grid-remove {
   position: absolute;
@@ -981,7 +754,6 @@
     flex-wrap: wrap;
   }
 }
-
 .mine-applied-text time {
   white-space: nowrap;
 }
