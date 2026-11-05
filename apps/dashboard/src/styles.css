@@ -28,6 +28,7 @@
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --surface-subtle: #fdfefd;
+  --page-gradient: none;
   --chrome-gradient: linear-gradient(135deg, #ffffff 0%, #ffffff 60%, #f6fbf8 100%);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
@@ -72,33 +73,34 @@
 }
 .dark {
   color-scheme: dark;
-  /* Forest-green surfaces keep the brand visible at every depth. */
-  --background: #101c16;
-  --foreground: #e9f2ec;
-  --card: #1a2b21;
+  /* Charcoal surfaces reserve green for actions and a quiet ambient glow. */
+  --background: #0b0d0c;
+  --foreground: #edf0ee;
+  --card: #171a18;
   --card-foreground: var(--foreground);
-  --surface-subtle: #16251c;
-  --chrome-gradient: none;
-  --popover: #203428;
+  --surface-subtle: #111412;
+  --page-gradient: radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 7%), transparent 75%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 5%) 0%, transparent 70%);
+  --popover: #1d211f;
   --popover-foreground: var(--foreground);
   --primary: #83d4a5;
   --primary-foreground: #102c1c;
-  --secondary: #253b2e;
-  --secondary-foreground: #d4e5da;
-  --muted: #213629;
-  --muted-foreground: #a5b8ac;
-  --accent: #2a4233;
-  --accent-foreground: #edf5ef;
-  --border: #344c3c;
-  --input: #6e8776;
+  --secondary: #202522;
+  --secondary-foreground: #dce2de;
+  --muted: #1e2320;
+  --muted-foreground: #adb5b0;
+  --accent: #252a27;
+  --accent-foreground: var(--foreground);
+  --border: #343b36;
+  --input: #748078;
   --ring: #83d4a5;
-  --sidebar: #14231a;
+  --sidebar: #101311;
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: #254633;
+  --sidebar-accent: #1c3024;
   --sidebar-accent-foreground: #a0e4ba;
-  --sidebar-selected-hover: #2e533d;
+  --sidebar-selected-hover: #233c2c;
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --destructive: #f2a29a;
@@ -115,7 +117,7 @@
   --status-published-soft: #234331;
   --status-submitted-soft: #263947;
   --status-rejected-soft: #402d29;
-  --panel-shadow: 0 3px 16px #00000014;
+  --panel-shadow: 0 3px 16px #00000033;
 }
 html,
 body {
@@ -127,6 +129,8 @@ body {
   font-size: 14px;
   line-height: 1.55;
   background: var(--background);
+  background-image: var(--page-gradient);
+  background-repeat: no-repeat;
   color: var(--foreground);
 }
 * {

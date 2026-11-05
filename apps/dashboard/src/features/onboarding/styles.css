@@ -2,6 +2,8 @@
   min-height: 100svh;
   padding: 24px clamp(16px, 4vw, 56px) 28px;
   background: var(--background);
+  background-image: var(--page-gradient);
+  background-repeat: no-repeat;
 }
 .onboarding-topbar {
   display: flex;
