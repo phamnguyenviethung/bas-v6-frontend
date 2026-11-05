@@ -84,4 +84,9 @@ export type ApprovalDialogModel = {
   error?: string;
 };
 
-export type ModerationItemView = ModerationConfession & { actorLabel: string; appliedTimestamp: string };
+export type ModerationItemView = ModerationConfession & {
+  actorLabel: string;
+  appliedTimestamp: string;
+  submittedTimestamp: string;
+  mediaPreviews: MediaPreviewItem[];
+};

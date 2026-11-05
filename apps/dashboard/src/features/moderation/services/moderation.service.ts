@@ -71,6 +71,8 @@ export function groupConfessionsByDay<T extends ModerationConfession>(items: T[]
 export function presentModerationItem(item: ModerationConfession) {
   return {
     ...item,
+    submittedTimestamp: formatDateTime(item.createdAt),
+    mediaPreviews: moderationMedia(item),
     actorLabel: statusActorLabel(item.statusAppliedBy),
     appliedTimestamp: item.statusAppliedAt ? formatDateTime(item.statusAppliedAt) : 'Chưa có thông tin'
   };
