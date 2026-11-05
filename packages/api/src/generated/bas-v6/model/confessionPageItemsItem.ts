@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ConfessionPageItemsItemCategoriesItem } from './confessionPageItemsItemCategoriesItem.ts';
 import type { ConfessionPageItemsItemMediaItem } from './confessionPageItemsItemMediaItem.ts';
 import type { ConfessionPageItemsItemStatus } from './confessionPageItemsItemStatus.ts';
 import type { ConfessionPageItemsItemStatusAppliedBy } from './confessionPageItemsItemStatusAppliedBy.ts';
@@ -23,4 +24,5 @@ export type ConfessionPageItemsItem = {
   createdAt: string;
   updatedAt: string;
   media: ConfessionPageItemsItemMediaItem[];
+  categories: ConfessionPageItemsItemCategoriesItem[];
 };

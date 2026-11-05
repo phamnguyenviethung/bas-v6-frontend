@@ -15,6 +15,9 @@ import type { ConfessionStatus, ModerationDetailModel, StatusFilter } from '../t
 import { moderationKey } from '../queries/keys';
 import { moderationListOptions } from '../queries/list';
 
+import { classificationPending } from '../services/classification.service';
+import { useClassificationEditor } from './use-classification-editor';
+
 export function useModeration(
   userId: string,
   { initialStatus = 'all', editable = false }: { initialStatus?: StatusFilter; editable?: boolean } = {}
@@ -37,8 +40,11 @@ export function useModeration(
   const detail = useQuery({
     queryKey: [...prefix, 'detail', selectedId],
     queryFn: ({ signal }) => loadModerationDetail(selectedId!, signal),
-    enabled: Boolean(selectedId)
+    enabled: Boolean(selectedId),
+    refetchInterval: (query) => (classificationPending(query.state.data) ? 5000 : false),
+    refetchIntervalInBackground: false
   });
+  const classificationEditor = useClassificationEditor(userId, detail.data, editable);
   const history = useQuery({
     queryKey: [...prefix, 'history', selectedId],
     queryFn: ({ signal }) => loadModerationHistory(selectedId!, signal),
@@ -69,7 +75,10 @@ export function useModeration(
   }
   const detailModel: ModerationDetailModel = {
     open: Boolean(selectedId),
-    onClose: () => select(undefined),
+    onClose: () => {
+      if (!classificationEditor.saving) select(undefined);
+    },
+    classificationEditor: editable ? classificationEditor : undefined,
     item: detail.data,
     loading: detail.isPending,
     error: detail.isError ? dashboardErrorMessage(detail.error) : undefined,

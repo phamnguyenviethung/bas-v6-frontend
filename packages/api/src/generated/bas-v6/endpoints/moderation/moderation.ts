@@ -31,7 +31,10 @@ import type {
   ModerationPage,
   PatchApiAdminConfessionsByIdStatusBody,
   PostApiAdminConfessionsApprove200,
-  PostApiAdminConfessionsApproveBody
+  PostApiAdminConfessionsApproveBody,
+  PostApiAdminConfessionsByIdClassificationRetry202,
+  PutApiAdminConfessionsByIdCategories200,
+  PutApiAdminConfessionsByIdCategoriesBody
 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
@@ -619,6 +622,166 @@ export const usePatchApiAdminConfessionsByIdStatus = <TError = unknown, TContext
   TContext
 > => {
   return useMutation(getPatchApiAdminConfessionsByIdStatusMutationOptions(options), queryClient);
+};
+/**
+ * @summary Replace confession categories manually
+ */
+export const putApiAdminConfessionsByIdCategories = (
+  id: string,
+  putApiAdminConfessionsByIdCategoriesBody: PutApiAdminConfessionsByIdCategoriesBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PutApiAdminConfessionsByIdCategories200>({
+    url: `/api/admin/confessions/${id}/categories`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: putApiAdminConfessionsByIdCategoriesBody,
+    signal
+  });
+};
+
+export const getPutApiAdminConfessionsByIdCategoriesMutationKey = () =>
+  ['putApiAdminConfessionsByIdCategories'] as const;
+
+export const getPutApiAdminConfessionsByIdCategoriesMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+    TError,
+    PutApiAdminConfessionsByIdCategoriesMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+  TError,
+  PutApiAdminConfessionsByIdCategoriesMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPutApiAdminConfessionsByIdCategoriesMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+    PutApiAdminConfessionsByIdCategoriesMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return putApiAdminConfessionsByIdCategories(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PutApiAdminConfessionsByIdCategoriesMutationResult = NonNullable<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>
+>;
+export type PutApiAdminConfessionsByIdCategoriesMutationBody = PutApiAdminConfessionsByIdCategoriesBody;
+export type PutApiAdminConfessionsByIdCategoriesMutationError = unknown;
+export type PutApiAdminConfessionsByIdCategoriesMutationVariables = {
+  id: string;
+  data: PutApiAdminConfessionsByIdCategoriesBody;
+};
+
+/**
+ * @summary Replace confession categories manually
+ */
+export const usePutApiAdminConfessionsByIdCategories = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+      TError,
+      PutApiAdminConfessionsByIdCategoriesMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+  TError,
+  PutApiAdminConfessionsByIdCategoriesMutationVariables,
+  TContext
+> => {
+  return useMutation(getPutApiAdminConfessionsByIdCategoriesMutationOptions(options), queryClient);
+};
+/**
+ * @summary Request AI category classification
+ */
+export const postApiAdminConfessionsByIdClassificationRetry = (id: string, signal?: AbortSignal) => {
+  return customInstance<PostApiAdminConfessionsByIdClassificationRetry202>({
+    url: `/api/admin/confessions/${id}/classification/retry`,
+    method: 'POST',
+    signal
+  });
+};
+
+export const getPostApiAdminConfessionsByIdClassificationRetryMutationKey = () =>
+  ['postApiAdminConfessionsByIdClassificationRetry'] as const;
+
+export const getPostApiAdminConfessionsByIdClassificationRetryMutationOptions = <
+  TError = unknown,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+    TError,
+    PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+  TError,
+  PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminConfessionsByIdClassificationRetryMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+    PostApiAdminConfessionsByIdClassificationRetryMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return postApiAdminConfessionsByIdClassificationRetry(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminConfessionsByIdClassificationRetryMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>
+>;
+
+export type PostApiAdminConfessionsByIdClassificationRetryMutationError = unknown;
+export type PostApiAdminConfessionsByIdClassificationRetryMutationVariables = { id: string };
+
+/**
+ * @summary Request AI category classification
+ */
+export const usePostApiAdminConfessionsByIdClassificationRetry = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+      TError,
+      PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+  TError,
+  PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminConfessionsByIdClassificationRetryMutationOptions(options), queryClient);
 };
 /**
  * @summary Read confession moderation history

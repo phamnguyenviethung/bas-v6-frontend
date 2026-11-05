@@ -4,6 +4,7 @@ import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
 import { formatDateTime } from '@bas/utils';
 import { useApprovalPreview } from '../hooks/use-approval-preview';
+import { ClassificationBadges } from './classification-badges';
 import { StatusBadge } from './status-badge';
 import type { ModerationItemView } from '../types';
 
@@ -53,6 +54,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           />
         )}
       </div>
+      <ClassificationBadges item={item} />
       <div id={contentId} className='approval-card-preview' style={{ maxHeight: preview.maxHeight }}>
         <p ref={preview.contentRef} className='approval-card-content'>
           {item.content}

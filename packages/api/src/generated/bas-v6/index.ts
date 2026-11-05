@@ -5,3 +5,4 @@ export * from './endpoints/staff/staff.ts';
 export * from './model';
 export * from './endpoints/moderation/moderation.ts';
 export * from './endpoints/roles/roles.ts';
+export * from './endpoints/confession-categories/confession-categories.ts';

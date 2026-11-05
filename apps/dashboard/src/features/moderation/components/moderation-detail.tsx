@@ -15,6 +15,8 @@ import { FilterSelect } from '@/shared/components/filter-select';
 import { QueryError } from '@/shared/components/query-feedback';
 import { formatDateTime } from '@bas/utils';
 import { statusLabels, statusOptions, type ModerationDetailModel } from '../types';
+import { ClassificationBadges } from './classification-badges';
+import { ClassificationEditor } from './classification-editor';
 import { StatusBadge } from './status-badge';
 export function ModerationDetail(props: ModerationDetailModel) {
   const editor = props.editor;
@@ -24,7 +26,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
       <Dialog
         open={props.open}
         onOpenChange={(open) => {
-          if (!open && !editor?.saving) props.onClose();
+          if (!open && !editor?.saving && !props.classificationEditor?.saving) props.onClose();
         }}
       >
         <DialogContent className='moderation-dialog' showCloseButton={false}>
@@ -36,7 +38,12 @@ export function ModerationDetail(props: ModerationDetailModel) {
               </DialogDescription>
             </div>
             <DialogClose asChild>
-              <Button variant='ghost' size='icon' aria-label='Đóng chi tiết' disabled={editor?.saving}>
+              <Button
+                variant='ghost'
+                size='icon'
+                aria-label='Đóng chi tiết'
+                disabled={editor?.saving || props.classificationEditor?.saving}
+              >
                 <IconX aria-hidden='true' />
               </Button>
             </DialogClose>
@@ -52,6 +59,12 @@ export function ModerationDetail(props: ModerationDetailModel) {
               <div className={editor ? 'moderation-detail-grid' : undefined}>
                 <div className='detail-reading'>
                   <StatusBadge status={item.status} />
+                  <ClassificationBadges item={item} />
+                  {item.classification?.error && (
+                    <p role='status' className='classification-info'>
+                      {item.classification.error}
+                    </p>
+                  )}
                   <div className='status-application detail-status-application'>
                     <small>Áp dụng trạng thái lúc {item.appliedTimestamp}</small>
                     <p>Bởi {item.actorLabel}</p>
@@ -163,6 +176,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
                         {editor.saving ? 'Đang lưu…' : 'Lưu trạng thái'}
                       </Button>
                     </form>
+                    {props.classificationEditor && <ClassificationEditor model={props.classificationEditor} />}
                   </aside>
                 )}
               </div>

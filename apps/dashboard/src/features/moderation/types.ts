@@ -32,6 +32,25 @@ export type ModerationEditorModel = {
   notice: string;
 };
 
+export type ClassificationEditorModel = {
+  options: { id: string; name: string; isActive: boolean }[];
+  selected: string[];
+  toggle: (id: string, checked: boolean) => void;
+  loading: boolean;
+  loadError?: string;
+  reload: () => void;
+  saving: boolean;
+  changed: boolean;
+  error?: string;
+  notice: string;
+  save: () => void;
+  canRetry: boolean;
+  confirmRetry: boolean;
+  askRetry: () => void;
+  cancelRetry: () => void;
+  retry: () => void;
+};
+
 export type ModerationDetailModel = {
   open: boolean;
   onClose: () => void;
@@ -44,6 +63,7 @@ export type ModerationDetailModel = {
   historyError?: string;
   retryHistory: () => void;
   editor?: ModerationEditorModel;
+  classificationEditor?: ClassificationEditorModel;
   media: MediaPreviewItem[];
   viewer: MediaViewerModel;
 };

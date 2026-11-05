@@ -13,6 +13,7 @@
 @import './shared/styles/shell.css';
 @import './features/auth/styles.css';
 @import './features/moderation/styles.css';
+@import './features/categories/styles.css';
 @import './features/moderation/analytics.css';
 @import './features/staff/styles.css';
 @import './features/onboarding/styles.css';

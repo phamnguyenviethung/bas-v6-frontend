@@ -16,7 +16,12 @@ import { DashboardSidebar, type DashboardSection } from '../components/dashboard
 import type { DashboardSession } from '../types';
 import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
-const titles = { confessions: 'Tổng quan', moderation: 'Duyệt confession', staff: 'Nhân sự' };
+const titles = {
+  confessions: 'Tổng quan',
+  moderation: 'Duyệt confession',
+  staff: 'Nhân sự',
+  categories: 'Danh mục CFS'
+};
 export function DashboardLayout({ session, section, children }: Props) {
   const navigation = useDashboardNavigation();
   return (

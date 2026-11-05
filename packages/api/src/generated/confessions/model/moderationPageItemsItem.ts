@@ -5,6 +5,8 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ModerationPageItemsItemCategoriesItem } from './moderationPageItemsItemCategoriesItem.ts';
+import type { ModerationPageItemsItemClassification } from './moderationPageItemsItemClassification.ts';
 import type { ModerationPageItemsItemMediaItem } from './moderationPageItemsItemMediaItem.ts';
 import type { ModerationPageItemsItemStatus } from './moderationPageItemsItemStatus.ts';
 import type { ModerationPageItemsItemStatusAppliedBy } from './moderationPageItemsItemStatusAppliedBy.ts';
@@ -23,4 +25,6 @@ export type ModerationPageItemsItem = {
   createdAt: string;
   updatedAt: string;
   media: ModerationPageItemsItemMediaItem[];
+  categories: ModerationPageItemsItemCategoriesItem[];
+  classification: ModerationPageItemsItemClassification;
 };

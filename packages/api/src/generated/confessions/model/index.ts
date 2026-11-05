@@ -7,6 +7,7 @@
  */
 
 export * from './confession.ts';
+export * from './confessionCategoriesItem.ts';
 export * from './confessionHistory.ts';
 export * from './confessionHistoryActor.ts';
 export * from './confessionHistoryActorKind.ts';
@@ -15,6 +16,7 @@ export * from './confessionMediaItem.ts';
 export * from './confessionMediaItemType.ts';
 export * from './confessionPage.ts';
 export * from './confessionPageItemsItem.ts';
+export * from './confessionPageItemsItemCategoriesItem.ts';
 export * from './confessionPageItemsItemMediaItem.ts';
 export * from './confessionPageItemsItemMediaItemType.ts';
 export * from './confessionPageItemsItemStatus.ts';
@@ -25,6 +27,9 @@ export * from './confessionStatusAppliedBy.ts';
 export * from './confessionStatusAppliedByKind.ts';
 export * from './getApiConfessionsMineParams.ts';
 export * from './moderationConfession.ts';
+export * from './moderationConfessionCategoriesItem.ts';
+export * from './moderationConfessionClassification.ts';
+export * from './moderationConfessionClassificationStatus.ts';
 export * from './moderationConfessionMediaItem.ts';
 export * from './moderationConfessionMediaItemType.ts';
 export * from './moderationConfessionStatus.ts';
@@ -32,6 +37,9 @@ export * from './moderationConfessionStatusAppliedBy.ts';
 export * from './moderationConfessionStatusAppliedByKind.ts';
 export * from './moderationPage.ts';
 export * from './moderationPageItemsItem.ts';
+export * from './moderationPageItemsItemCategoriesItem.ts';
+export * from './moderationPageItemsItemClassification.ts';
+export * from './moderationPageItemsItemClassificationStatus.ts';
 export * from './moderationPageItemsItemMediaItem.ts';
 export * from './moderationPageItemsItemMediaItemType.ts';
 export * from './moderationPageItemsItemStatus.ts';

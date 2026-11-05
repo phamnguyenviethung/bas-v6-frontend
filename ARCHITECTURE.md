@@ -45,7 +45,8 @@ apps/
     routes/
     features/
       auth/                       # Cookie session, login and access boundary
-      moderation/                 # Review, filters, cursor pages and audit history
+      moderation/                 # Review, filters, category assignment, cursor pages and audit history
+      categories/                 # Admin confession taxonomy CRUD and shared category queries
       onboarding/                 # Required first-use profile wizard and avatar selection
       staff/                      # Staff profiles, email import, role catalogue and assignments
         components/
@@ -156,3 +157,23 @@ After runtime changes, check SSR HTML, hydration, themes, upload/retry and mine 
 ## Dashboard static hosting
 
 Dashboard SPA builds prerender `dist/client/index.html`. The copied `public/_redirects` rewrites client routes to that entry, and the build verifies that the entry, rewrite and referenced assets exist. For the dashboard Netlify site, use repository root as base, `apps/dashboard` as the package directory, `pnpm exec nx run dashboard:build` as the build command and `apps/dashboard/dist/client` as publish directory. The root `netlify.toml` belongs to Confessions; the dashboard site must discover `apps/dashboard/netlify.toml`. Keep dashboard SPA hosting separate from the Confessions SSR adapter.
+
+## Confession taxonomy and AI classification
+
+The admin-only `/categories` page owns category CRUD (name, AI description, active state), filtering,
+activation and deletion. Staff can read the catalogue through `/api/admin/confession-categories`;
+only admins can mutate it. The `categories` feature exports its query options and contracts through
+its public entry; moderation reuses those to edit a confession's multi-category assignments.
+
+Moderation cards/detail display category summaries and classification state. Manual edits use
+`PUT /api/admin/confessions/:id/categories`; explicit AI reruns use
+`POST /api/admin/confessions/:id/classification/retry` after a replacement confirmation.
+A task generation prevents in-flight AI work overwriting manual edits. Inactive existing assignments
+remain visible; new selections must be active. Deleting an assigned category returns 409.
+Queries poll every five seconds only while a displayed task is pending/processing and the tab is visible;
+manual drafts survive background refetches. Category and moderation keys remain scoped to the signed-in user.
+
+The API records its classification outbox in the submission transaction and processes it asynchronously
+with BullMQ/ioredis and OpenRouter Luna Decisions. Redis/AI configuration, provider calls and diagnostic
+metadata stay on the backend; public CFS DTOs receive category summaries only. Existing confessions start
+unclassified and are not automatically backfilled. No new public Confessions UI or BFF endpoints are added.
