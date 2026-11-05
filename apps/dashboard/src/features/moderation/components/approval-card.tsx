@@ -3,21 +3,18 @@ import {
   IconArrowUpRight,
   IconChevronDown,
   IconChevronUp,
-  IconHash,
   IconSend,
   IconClockCheck,
   IconUser,
-  IconSparkles
+  IconTag
 } from '@tabler/icons-react';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
 import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { useApprovalCard } from '../hooks/use-approval-card';
-import { ClassificationBadges } from './classification-badges';
 import { StatusBadge } from './status-badge';
 import { ApprovalCardMedia } from './approval-card-media';
-import { classificationLabels } from '../classification.constants';
 import type { ModerationItemView } from '../types';
 
 type Props = {
@@ -54,31 +51,56 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
         }
       >
         <header className='approval-card-meta'>
-          <div className='approval-card-badges' aria-label='Thông tin confession'>
-            <h3>
-              <Badge variant='secondary' title={item.id}>
-                <IconHash aria-hidden='true' />
-                {shortId}
-              </Badge>
-            </h3>
-            <StatusBadge status={item.status} />
-            <Badge variant='info'>
+          <div className='approval-card-heading'>
+            <div className='approval-card-identity'>
+              <h3 title={item.id}># {shortId}</h3>
+              <StatusBadge status={item.status} />
+            </div>
+            {item.status === 'pending' && (
+              <label htmlFor={checkboxId} className='approval-card-select'>
+                <Checkbox
+                  id={checkboxId}
+                  aria-label={`Chọn confession ${shortId}`}
+                  checked={selected}
+                  disabled={selectionDisabled}
+                  onCheckedChange={(checked) => onSelect(checked === true)}
+                />
+                <span className='sr-only'>Chọn bài</span>
+              </label>
+            )}
+          </div>
+          <div className='approval-card-timestamps' aria-label='Thông tin confession'>
+            <span>
               <IconSend aria-hidden='true' />
               <time dateTime={item.createdAt}>Gửi {item.submittedTimestamp}</time>
-            </Badge>
-            <ClassificationBadges item={item} showClassification={false} />
+            </span>
+            {item.statusAppliedAt && (
+              <span>
+                <IconClockCheck aria-hidden='true' />
+                <time dateTime={item.statusAppliedAt}>Cập nhật {item.appliedTimestamp}</time>
+              </span>
+            )}
+            {item.statusAppliedBy.kind !== 'unknown' && (
+              <Badge variant='secondary'>
+                <IconUser aria-hidden='true' />
+                <span>{item.actorLabel}</span>
+              </Badge>
+            )}
           </div>
-          {item.status === 'pending' && (
-            <label htmlFor={checkboxId} className='approval-card-select'>
-              <Checkbox
-                id={checkboxId}
-                aria-label={`Chọn confession ${shortId}`}
-                checked={selected}
-                disabled={selectionDisabled}
-                onCheckedChange={(checked) => onSelect(checked === true)}
-              />
-              <span className='sr-only'>Chọn bài</span>
-            </label>
+          {item.categories.length > 0 && (
+            <ul className='approval-card-categories' aria-label='Danh mục confession'>
+              {item.categories.map((category) => (
+                <li key={category.id}>
+                  <Badge variant='secondary'>
+                    <IconTag aria-hidden='true' />
+                    <span>
+                      {category.name}
+                      {category.isActive ? '' : ' (ngừng hoạt động)'}
+                    </span>
+                  </Badge>
+                </li>
+              ))}
+            </ul>
           )}
         </header>
         <div className='approval-card-main'>
@@ -102,24 +124,6 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           <ApprovalCardMedia items={item.mediaPreviews} viewer={viewer} />
         </div>
         <footer className='approval-card-footer'>
-          <div className='approval-card-secondary'>
-            <span data-failed={item.classification?.status === 'failed' || undefined}>
-              <IconSparkles aria-hidden='true' />
-              {classificationLabels[item.classification?.status ?? 'unclassified']}
-            </span>
-            {item.statusAppliedAt && (
-              <span>
-                <IconClockCheck aria-hidden='true' />
-                <time dateTime={item.statusAppliedAt}>Cập nhật {item.appliedTimestamp}</time>
-              </span>
-            )}
-            {item.statusAppliedBy.kind !== 'unknown' && (
-              <span>
-                <IconUser aria-hidden='true' />
-                {item.actorLabel}
-              </span>
-            )}
-          </div>
           <Button
             variant='ghost'
             size='sm'

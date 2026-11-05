@@ -178,8 +178,9 @@ with BullMQ/ioredis and OpenRouter Luna Decisions. Redis/AI configuration, provi
 metadata stay on the backend; public CFS DTOs receive category summaries only. Existing confessions start
 unclassified and are not automatically backfilled. No new public Confessions UI or BFF endpoints are added.
 
-Moderation queue cards use a compact wrapping badge row for ID, status, submission time and categories.
-AI state, actor and status-update time appear as muted secondary text in the footer beside the detail action.
+Moderation queue card headers use a plain-text ID and a semantic status badge.
+Submission and status-update times appear as wrapping muted text; actors and categories use neutral badges.
+AI classification state is shown in the detail view; the queue footer contains only the detail action.
 At most four compact thumbnails render below the text, with an overflow count on the last thumbnail.
 Both images and videos open the shared lightbox; its previous/next buttons and arrow keys navigate every
 attachment, including hidden thumbnails. Video controls appear inside the lightbox. Media interaction does not toggle bulk selection. Text expansion is independent from the media

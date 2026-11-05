@@ -42,9 +42,6 @@
   padding-inline: 16px;
   border-bottom: 1px solid var(--border);
 }
-.dashboard-shell[data-section='moderation'] .sidebar-header {
-  min-height: 56px;
-}
 .dashboard-brand {
   display: flex;
   align-items: center;
@@ -219,6 +216,11 @@
 }
 .dashboard-menu-button {
   display: none;
+  flex: none;
+}
+.dashboard-menu-button svg {
+  width: 20px;
+  height: 20px;
 }
 .dashboard-main {
   width: 100%;
@@ -663,7 +665,15 @@
     display: none;
   }
   .dashboard-mobile-brand {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .dashboard-mobile-brand .workspace-brand {
+    line-height: 1;
+  }
+  .dashboard-topbar-start {
+    gap: 8px;
   }
   .header-account-nickname {
     display: none;
@@ -681,6 +691,7 @@
     height: 44px;
   }
   .dashboard-topbar {
+    min-height: 64px;
     gap: 10px;
     padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
   }

@@ -33,25 +33,21 @@ function Workspace({ session }: { session: DashboardSession }) {
           onChange={model.setDays}
           options={analyticsPeriodOptions}
         />
-        <div className='analytics-toolbar-actions'>
-          <Button
-            type='button'
-            variant='outline'
-            size='icon'
-            onClick={model.refresh}
-            disabled={model.refreshing}
-            aria-label='Làm mới thống kê'
-            title='Làm mới thống kê'
-          >
-            <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
-          </Button>
-          <Button asChild>
-            <Link to='/moderation'>
-              Duyệt bài
-              <IconArrowRight data-icon='inline-end' aria-hidden='true' />
-            </Link>
-          </Button>
-        </div>
+        <Button
+          type='button'
+          variant='outline'
+          size='icon'
+          onClick={model.refresh}
+          disabled={model.refreshing}
+          aria-label='Làm mới thống kê'
+          title='Làm mới thống kê'
+        >
+          <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
+        </Button>
+        <Link to='/moderation' className='analytics-review-link'>
+          Duyệt bài
+          <IconArrowRight aria-hidden='true' />
+        </Link>
       </div>
       {model.error && <QueryError message={model.error} onRetry={model.refresh} />}
       <AnalyticsStats data={model.data} days={model.days} loading={model.loading} />
