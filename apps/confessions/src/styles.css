@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @source "../../../packages/ui/src";
 @import '@bas/ui/styles.css';
+@import '@bas/ui/basic-rich-text.css';
 @import '@bas/ui/brand-logo.css';
 @import '@bas/ui/media-viewer.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-400.css';

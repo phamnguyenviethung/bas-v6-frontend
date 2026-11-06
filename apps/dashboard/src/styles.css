@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @source '../../../packages/ui/src';
 @import '@bas/ui/styles.css';
+@import '@bas/ui/basic-rich-text.css';
 @import '@bas/ui/media-viewer.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-400.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-500.css';
@@ -20,6 +21,7 @@
 @import './features/onboarding/styles.css';
 @import './features/appearance/styles.css';
 @import './features/profile/styles.css';
+@import './features/faqs/styles.css';
 @theme inline {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 }

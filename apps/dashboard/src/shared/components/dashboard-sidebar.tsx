@@ -8,7 +8,8 @@ import {
   IconUsers,
   IconPalette,
   IconUserCircle,
-  IconTags
+  IconTags,
+  IconHelp
 } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
 import type { DashboardSession } from '../types';
@@ -16,6 +17,7 @@ import type { DashboardSession } from '../types';
 const sidebarPages = {
   confessions: { to: '/', label: 'Trang chủ', icon: IconLayoutGrid },
   moderation: { to: '/moderation', label: 'Duyệt bài', icon: IconListCheck },
+  faqs: { to: '/faqs', label: 'FAQs', icon: IconHelp },
   categories: { to: '/categories', label: 'Danh mục CFS', icon: IconTags },
   appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette },
   profile: { to: '/profile', label: 'Hồ sơ của tôi', icon: IconUserCircle },
@@ -102,7 +104,11 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         <SidebarItems items={['confessions', 'profile']} section={section} onNavigate={onNavigate} />
         <div className='sidebar-group'>
           <p className='sidebar-label'>Nội dung</p>
-          <SidebarItems items={['moderation']} section={section} onNavigate={onNavigate} />
+          <SidebarItems
+            items={isAdmin ? ['moderation', 'faqs'] : ['moderation']}
+            section={section}
+            onNavigate={onNavigate}
+          />
         </div>
         {isAdmin && (
           <div className='sidebar-group'>

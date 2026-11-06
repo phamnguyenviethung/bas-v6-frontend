@@ -2,3 +2,4 @@
 export { ConfessionsHomePage } from './pages/confessions-home-page';
 export { MinePage } from './pages/mine-page';
 export { ThemePreviewPage } from './pages/theme-preview-page';
+export { prefetchFaqs } from './queries/faqs';

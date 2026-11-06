@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ThemePreviewPage } from '@/features/confessions';
+import { ThemePreviewPage, prefetchFaqs } from '@/features/confessions';
 export const Route = createFileRoute('/theme-preview')({
+  loader: ({ context }) => prefetchFaqs(context.queryClient),
   validateSearch: (search: Record<string, unknown>) => ({
     theme: search.theme === 'xmas' ? 'xmas' : 'default',
     decor: search.decor === 'off' ? 'off' : 'on',

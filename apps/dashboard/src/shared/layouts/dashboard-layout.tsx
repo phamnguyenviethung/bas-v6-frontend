@@ -22,6 +22,7 @@ const titles = {
   staff: 'Nhân sự',
   categories: 'Danh mục CFS',
   appearance: 'Giao diện',
+  faqs: 'FAQs',
   profile: 'Hồ sơ của tôi'
 };
 export function DashboardLayout({ session, section, children }: Props) {

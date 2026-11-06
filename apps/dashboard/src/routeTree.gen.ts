@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as StaffRouteImport } from './routes/staff'
@@ -29,6 +30,11 @@ const AppearanceRoute = AppearanceRouteImport.update({
 const CategoriesRoute = CategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModerationRoute = ModerationRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
+  '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/staff': typeof StaffRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
+  '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/staff': typeof StaffRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
+  '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/staff': typeof StaffRoute
@@ -75,15 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/appearance' | '/categories' | '/moderation' | '/profile' | '/staff'
+    | '/'
+    | '/appearance'
+    | '/categories'
+    | '/faqs'
+    | '/moderation'
+    | '/profile'
+    | '/staff'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/appearance' | '/categories' | '/moderation' | '/profile' | '/staff'
+    | '/'
+    | '/appearance'
+    | '/categories'
+    | '/faqs'
+    | '/moderation'
+    | '/profile'
+    | '/staff'
   id:
     | '__root__'
     | '/'
     | '/appearance'
     | '/categories'
+    | '/faqs'
     | '/moderation'
     | '/profile'
     | '/staff'
@@ -93,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppearanceRoute: typeof AppearanceRoute
   CategoriesRoute: typeof CategoriesRoute
+  FaqsRoute: typeof FaqsRoute
   ModerationRoute: typeof ModerationRoute
   ProfileRoute: typeof ProfileRoute
   StaffRoute: typeof StaffRoute
@@ -119,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/categories'
       preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/moderation': {
@@ -149,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppearanceRoute: AppearanceRoute,
   CategoriesRoute: CategoriesRoute,
+  FaqsRoute: FaqsRoute,
   ModerationRoute: ModerationRoute,
   ProfileRoute: ProfileRoute,
   StaffRoute: StaffRoute,

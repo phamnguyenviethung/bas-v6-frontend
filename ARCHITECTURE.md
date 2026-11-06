@@ -48,6 +48,7 @@ apps/
       moderation/                 # Review, filters, category assignment, cursor pages and audit history
       categories/                 # Admin confession taxonomy CRUD and shared category queries
       onboarding/                 # Required first-use profile wizard and avatar selection
+      faqs/                       # Admin FAQ list, restricted rich-text editor, preview and revision conflicts
       profile/                    # Self-service account identity, avatar and personal moderation statistics
       staff/                      # Staff profiles, email import, role catalogue and assignments
         components/
@@ -217,3 +218,30 @@ BAS logo asset. Xmas illustrations remain local SVGs. Button snow caps and inter
 in the app theme stylesheet, with no changes to shared Button primitives. The provider publishes
 `data-site-decor` and `data-seasonal-motion` so these CSS details obey the same admin/viewer
 preferences and focus/overlay/reduced-motion policy as the surrounding decorations.
+
+## FAQ content management
+
+The admin-only dashboard `/faqs` page owns ordered FAQ editing, addition/deletion,
+visibility, preview and save/cancel behavior. Its `faqs` feature follows the usual
+view → hook → service/query boundaries and uses generated `@bas/api/dashboard`
+clients. The complete list is saved through `PUT /api/admin/faqs` with its original
+revision. A 409 keeps the local draft and exposes an explicit comparison with the
+latest server record; choosing to replace it requires confirmation and that newer
+revision. Navigation and document unload warn about unsaved edits.
+
+The dashboard alone depends on Tiptap. Its editor enables paragraphs, hard breaks,
+bold, italic and a fixed color palette. `@bas/utils` provides the portable restricted
+JSON contract/validation; `@bas/ui/components/basic-rich-text` renders it with React
+text nodes and allowed marks. Both apps import `@bas/ui/basic-rich-text.css` for
+light/dark color tokens. The public app does not ship the editor or render raw HTML.
+
+Confessions' home and theme-preview route loaders call the feature's public
+`prefetchFaqs` entry to seed their per-request QueryClient. The compiler-extracted
+server function loads a fixed `/api/faqs` upstream path with a timeout, no browser
+credentials and no cache. Its implementation remains behind the server-only marker.
+The browser uses the generated public client through same-origin `/api/faqs` and
+refreshes on mount/navigation and window focus. Public responses discard audit
+metadata; the backend origin stays server-only. Failed SSR loads seed a null state
+that matches hydration and offers retry. A successful empty list hides the FAQ
+section; there is no hardcoded fallback. Backend migration 0008 seeds the original
+five entries and must be applied manually before rollout.
