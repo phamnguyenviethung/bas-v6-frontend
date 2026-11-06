@@ -112,7 +112,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           <div id={contentId} className='approval-card-preview' style={{ maxHeight: preview.maxHeight }}>
             <HighlightedContent
               content={item.content}
-              highlights={ai.result?.highlights}
+              highlights={ai.visible ? ai.result?.highlights : undefined}
               className='approval-card-content'
               contentRef={preview.contentRef}
             />

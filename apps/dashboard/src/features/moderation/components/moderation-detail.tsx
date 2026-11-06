@@ -70,7 +70,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
                     <small>Áp dụng trạng thái lúc {item.appliedTimestamp}</small>
                     <p>Bởi {item.actorLabel}</p>
                   </div>
-                  <DetailContent id={item.id} content={item.content} />
+                  <DetailContent id={item.id} content={item.content} saved={item.aiHighlight} />
                   {item.media.length > 0 && (
                     <div className='detail-media-grid'>
                       {props.media.map((media, index) => (

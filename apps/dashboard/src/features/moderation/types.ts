@@ -17,10 +17,12 @@ export type AiHighlight = AiHighlightResult['highlights'][number];
 export type ContentSegment = { text: string; highlight?: AiHighlight };
 export type AiHighlightModel = {
   result?: AiHighlightResult;
+  visible: boolean;
+  updatedLabel?: string;
   pending: boolean;
   error?: string;
   run: () => void;
-  clear: () => void;
+  toggle: () => void;
 };
 export type WelcomeGreeting = { lang: string; language: string; text: string; dir?: 'rtl' };
 export type WelcomeBannerModel = {

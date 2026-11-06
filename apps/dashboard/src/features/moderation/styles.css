@@ -888,3 +888,13 @@
     font-size: 18px;
   }
 }
+
+.ai-summary-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.approval-card-footer {
+  flex-wrap: wrap;
+}

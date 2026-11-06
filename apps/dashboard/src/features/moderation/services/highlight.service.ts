@@ -1,7 +1,19 @@
 import { postApiAdminConfessionsByIdAiHighlight } from '@bas/api/dashboard';
-import type { AiHighlight, ContentSegment } from '../types';
+import { formatDateTime } from '@bas/utils';
+import type { AiHighlight, AiHighlightResult, ContentSegment } from '../types';
 
 export const requestAiHighlight = (id: string) => postApiAdminConfessionsByIdAiHighlight(encodeURIComponent(id));
+
+/** A saved result and a freshly generated one can both exist; the newer one wins. */
+export function latestHighlight(saved?: AiHighlightResult | null, fresh?: AiHighlightResult | null) {
+  if (!saved || !fresh) return saved ?? fresh ?? undefined;
+  return Date.parse(fresh.updatedAt) >= Date.parse(saved.updatedAt) ? fresh : saved;
+}
+
+export function highlightUpdatedLabel(result: Pick<AiHighlightResult, 'updatedAt' | 'updatedBy'>) {
+  const time = formatDateTime(result.updatedAt);
+  return result.updatedBy ? `${result.updatedBy} · ${time}` : time;
+}
 
 export const highlightLabels: Record<AiHighlight['kind'], string> = {
   sensitive: 'Nhạy cảm / vi phạm',

@@ -10,4 +10,7 @@ import type { PostApiAdminConfessionsByIdAiHighlight200HighlightsItem } from './
 export type PostApiAdminConfessionsByIdAiHighlight200 = {
   summary: string;
   highlights: PostApiAdminConfessionsByIdAiHighlight200HighlightsItem[];
+  model: string;
+  updatedAt: string;
+  updatedBy: string | null;
 };

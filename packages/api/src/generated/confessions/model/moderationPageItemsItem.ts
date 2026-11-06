@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ModerationPageItemsItemAiHighlight } from './moderationPageItemsItemAiHighlight.ts';
 import type { ModerationPageItemsItemCategoriesItem } from './moderationPageItemsItemCategoriesItem.ts';
 import type { ModerationPageItemsItemClassification } from './moderationPageItemsItemClassification.ts';
 import type { ModerationPageItemsItemMediaItem } from './moderationPageItemsItemMediaItem.ts';
@@ -27,4 +28,5 @@ export type ModerationPageItemsItem = {
   media: ModerationPageItemsItemMediaItem[];
   categories: ModerationPageItemsItemCategoriesItem[];
   classification: ModerationPageItemsItemClassification;
+  aiHighlight: ModerationPageItemsItemAiHighlight;
 };

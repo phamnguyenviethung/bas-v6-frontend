@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ModerationConfessionAiHighlight } from './moderationConfessionAiHighlight.ts';
 import type { ModerationConfessionCategoriesItem } from './moderationConfessionCategoriesItem.ts';
 import type { ModerationConfessionClassification } from './moderationConfessionClassification.ts';
 import type { ModerationConfessionMediaItem } from './moderationConfessionMediaItem.ts';
@@ -27,4 +28,5 @@ export interface ModerationConfession {
   media: ModerationConfessionMediaItem[];
   categories: ModerationConfessionCategoriesItem[];
   classification: ModerationConfessionClassification;
+  aiHighlight: ModerationConfessionAiHighlight;
 }
