@@ -13,6 +13,8 @@ import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
 import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { useApprovalCard } from '../hooks/use-approval-card';
+import { AiHighlightButton, AiHighlightNotice } from './ai-highlight-controls';
+import { HighlightedContent } from './highlighted-content';
 import { StatusBadge } from './status-badge';
 import { ApprovalCardMedia } from './approval-card-media';
 import type { ModerationItemView } from '../types';
@@ -27,7 +29,7 @@ type Props = {
 };
 
 export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled, onSelect, onOpen }: Props) {
-  const { preview, viewer } = useApprovalCard(item);
+  const { preview, viewer, ai } = useApprovalCard(item);
   const contentId = useId();
   const checkboxId = useId();
   const shortId = item.id.slice(0, 8);
@@ -106,10 +108,14 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           </div>
         </header>
         <div className='approval-card-main'>
+          <AiHighlightNotice model={ai} />
           <div id={contentId} className='approval-card-preview' style={{ maxHeight: preview.maxHeight }}>
-            <p ref={preview.contentRef} className='approval-card-content'>
-              {item.content}
-            </p>
+            <HighlightedContent
+              content={item.content}
+              highlights={ai.result?.highlights}
+              className='approval-card-content'
+              contentRef={preview.contentRef}
+            />
           </div>
           {preview.overflows && (
             <Button
@@ -126,6 +132,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           <ApprovalCardMedia items={item.mediaPreviews} viewer={viewer} />
         </div>
         <footer className='approval-card-footer'>
+          <AiHighlightButton model={ai} />
           <Button
             variant='ghost'
             size='sm'

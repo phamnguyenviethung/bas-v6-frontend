@@ -1,12 +1,26 @@
 import type { MediaViewerModel } from '@bas/ui/hooks/use-media-viewer';
 import type { MediaPreviewItem } from '@bas/utils';
-import type { ConfessionHistory, ModerationConfession } from '@bas/api/dashboard';
+import type {
+  ConfessionHistory,
+  ModerationConfession,
+  PostApiAdminConfessionsByIdAiHighlight200
+} from '@bas/api/dashboard';
 export type {
   ModerationConfession,
   ModerationPage,
   ConfessionHistory,
   GetApiAdminConfessionsSummary200 as ModerationSummary
 } from '@bas/api/dashboard';
+export type AiHighlightResult = PostApiAdminConfessionsByIdAiHighlight200;
+export type AiHighlight = AiHighlightResult['highlights'][number];
+export type ContentSegment = { text: string; highlight?: AiHighlight };
+export type AiHighlightModel = {
+  result?: AiHighlightResult;
+  pending: boolean;
+  error?: string;
+  run: () => void;
+  clear: () => void;
+};
 export type ConfessionStatus = 'pending' | 'published' | 'hidden' | 'rejected';
 export type StatusFilter = ConfessionStatus | 'all';
 export const BULK_APPROVAL_LIMIT = 20;

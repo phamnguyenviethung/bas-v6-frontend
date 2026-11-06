@@ -15,6 +15,7 @@ import { FilterSelect } from '@/shared/components/filter-select';
 import { QueryError } from '@/shared/components/query-feedback';
 import { formatDateTime } from '@bas/utils';
 import { statusLabels, statusOptions, type ModerationDetailModel } from '../types';
+import { DetailContent } from './detail-content';
 import { ClassificationBadges } from './classification-badges';
 import { ClassificationEditor } from './classification-editor';
 import { StatusBadge } from './status-badge';
@@ -69,7 +70,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
                     <small>Áp dụng trạng thái lúc {item.appliedTimestamp}</small>
                     <p>Bởi {item.actorLabel}</p>
                   </div>
-                  <p className='detail-content'>{item.content}</p>
+                  <DetailContent id={item.id} content={item.content} />
                   {item.media.length > 0 && (
                     <div className='detail-media-grid'>
                       {props.media.map((media, index) => (

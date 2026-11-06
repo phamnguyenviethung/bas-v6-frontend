@@ -737,3 +737,23 @@
     background: var(--popover);
   }
 }
+.ai-summary {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ai-summary p {
+  margin: 2px 0 0;
+}
+.ai-highlight-error {
+  margin: 0;
+  color: var(--destructive);
+  font-size: 13px;
+}
+.approval-card-footer {
+  gap: 8px;
+}

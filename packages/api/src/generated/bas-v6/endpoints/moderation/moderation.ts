@@ -32,6 +32,7 @@ import type {
   PatchApiAdminConfessionsByIdStatusBody,
   PostApiAdminConfessionsApprove200,
   PostApiAdminConfessionsApproveBody,
+  PostApiAdminConfessionsByIdAiHighlight200,
   PostApiAdminConfessionsByIdClassificationRetry202,
   PutApiAdminConfessionsByIdCategories200,
   PutApiAdminConfessionsByIdCategoriesBody
@@ -782,6 +783,83 @@ export const usePostApiAdminConfessionsByIdClassificationRetry = <TError = unkno
   TContext
 > => {
   return useMutation(getPostApiAdminConfessionsByIdClassificationRetryMutationOptions(options), queryClient);
+};
+/**
+ * @summary Summarize and highlight a confession with AI
+ */
+export const postApiAdminConfessionsByIdAiHighlight = (id: string, signal?: AbortSignal) => {
+  return customInstance<PostApiAdminConfessionsByIdAiHighlight200>({
+    url: `/api/admin/confessions/${id}/ai-highlight`,
+    method: 'POST',
+    signal
+  });
+};
+
+export const getPostApiAdminConfessionsByIdAiHighlightMutationKey = () =>
+  ['postApiAdminConfessionsByIdAiHighlight'] as const;
+
+export const getPostApiAdminConfessionsByIdAiHighlightMutationOptions = <
+  TError = unknown,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+    TError,
+    PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+  TError,
+  PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminConfessionsByIdAiHighlightMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+    PostApiAdminConfessionsByIdAiHighlightMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return postApiAdminConfessionsByIdAiHighlight(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminConfessionsByIdAiHighlightMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>
+>;
+
+export type PostApiAdminConfessionsByIdAiHighlightMutationError = unknown;
+export type PostApiAdminConfessionsByIdAiHighlightMutationVariables = { id: string };
+
+/**
+ * @summary Summarize and highlight a confession with AI
+ */
+export const usePostApiAdminConfessionsByIdAiHighlight = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+      TError,
+      PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+  TError,
+  PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminConfessionsByIdAiHighlightMutationOptions(options), queryClient);
 };
 /**
  * @summary Read confession moderation history
