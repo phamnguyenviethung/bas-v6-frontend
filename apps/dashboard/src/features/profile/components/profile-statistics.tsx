@@ -17,7 +17,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@bas/
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@bas/ui/components/ui/chart';
 import { EmptyState } from '@bas/ui/components/empty-state';
 import type { ProfileAnalytics, ProfileStats } from '../types';
-import { chartDate, profileNumber as number } from '../format';
+import { chartDate, chartDay, profileNumber as number } from '../format';
 const chartConfig = { mine: { label: 'Bạn đã xử lý', color: 'var(--primary)' } };
 export function ProfileStatistics({ data, stats }: { data: ProfileAnalytics; stats: ProfileStats }) {
   const outcomes = [
@@ -120,9 +120,7 @@ export function ProfileStatistics({ data, stats }: { data: ProfileAnalytics; sta
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey='date' tickFormatter={chartDate} tickLine={false} axisLine={false} minTickGap={28} />
                   <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-                  <ChartTooltip
-                    content={<ChartTooltipContent labelFormatter={(value) => chartDate(String(value))} />}
-                  />
+                  <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => chartDay(String(value))} />} />
                   <Area
                     type='monotone'
                     dataKey='mine'
@@ -152,7 +150,7 @@ export function ProfileStatistics({ data, stats }: { data: ProfileAnalytics; sta
                   <tbody>
                     {data.daily.map((day) => (
                       <tr key={day.date}>
-                        <th scope='row'>{chartDate(day.date)}</th>
+                        <th scope='row'>{chartDay(day.date)}</th>
                         <td>{day.published}</td>
                         <td>{day.hidden}</td>
                         <td>{day.rejected}</td>

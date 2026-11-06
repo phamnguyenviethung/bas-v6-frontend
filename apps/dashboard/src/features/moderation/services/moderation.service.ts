@@ -6,7 +6,7 @@ import {
   patchApiAdminConfessionsByIdStatus,
   postApiAdminConfessionsApprove
 } from '@bas/api/dashboard';
-import { formatDateTime, statusActorLabel, formatBytes } from '@bas/utils';
+import { formatDate, formatDateTime, statusActorLabel, formatBytes } from '@bas/utils';
 import type { MediaPreviewItem } from '@bas/utils';
 import type { ConfessionStatus, ModerationConfession, StatusFilter } from '../types';
 export function moderationParams(status: StatusFilter, search: string, cursor?: string) {
@@ -48,19 +48,12 @@ export function parseStatusFilter(value: string): StatusFilter {
   return ['pending', 'published', 'hidden', 'rejected'].includes(value) ? (value as ConfessionStatus) : 'all';
 }
 
-const submissionDay = new Intl.DateTimeFormat('vi-VN', {
-  timeZone: 'Asia/Ho_Chi_Minh',
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric'
-});
-
 /** The API returns each page newest first, including when a day spans pages. */
 export function groupConfessionsByDay<T extends ModerationConfession>(items: T[]) {
   const days = new Map<string, T[]>();
   for (const item of items) {
     const date = new Date(item.createdAt);
-    const day = Number.isNaN(date.getTime()) ? 'Không rõ ngày gửi' : submissionDay.format(date);
+    const day = Number.isNaN(date.getTime()) ? 'Không rõ ngày gửi' : formatDate(date);
     const group = days.get(day);
     if (group) group.push(item);
     else days.set(day, [item]);

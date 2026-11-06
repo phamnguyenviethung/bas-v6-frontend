@@ -11,5 +11,6 @@ test('hourly chart ticks show Vietnam time and tooltips distinguish the date', (
   expect(analyticsDay('2026-11-04T05:00:00+07:00')).toBe('05:00');
   expect(analyticsTimestamp('2026-11-03T05:00:00Z')).toContain('12:00');
   expect(analyticsTimestamp('2026-11-03T05:00:00Z')).not.toBe(analyticsTimestamp('2026-11-04T05:00:00Z'));
-  expect(analyticsTimestamp('2026-11-03')).toBe(analyticsDay('2026-11-03'));
+  expect(analyticsTimestamp('2026-11-03')).toBe('03/11/2026');
+  expect(analyticsTimestamp('2026-11-03T05:00:00Z')).toBe('03/11/2026 12:00');
 });

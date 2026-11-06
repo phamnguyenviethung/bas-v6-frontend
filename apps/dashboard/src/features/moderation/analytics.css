@@ -1,16 +1,22 @@
 .analytics-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  margin-bottom: 16px;
 }
-.analytics-toolbar .filter-select {
+.analytics-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.analytics-toolbar-controls .filter-select {
   width: 200px;
   max-width: 100%;
   min-width: 0;
 }
-.analytics-toolbar > [data-slot='button'] {
+.analytics-toolbar-controls > [data-slot='button'] {
   height: 38px;
   min-height: 38px;
 }
@@ -377,8 +383,8 @@
 }
 
 @media (max-width: 900px) {
-  .analytics-toolbar > [data-slot='button'],
-  .analytics-toolbar .filter-select {
+  .analytics-toolbar-controls > [data-slot='button'],
+  .analytics-toolbar-controls .filter-select {
     height: 44px;
     min-height: 44px;
   }
@@ -389,10 +395,15 @@
 }
 
 @media (max-width: 600px) {
-  .analytics-toolbar {
-    grid-template-columns: minmax(0, 1fr) 44px;
-  }
-  .analytics-toolbar .filter-select {
+  .analytics-toolbar-controls {
     width: 100%;
+  }
+  .analytics-toolbar-controls .filter-select {
+    flex: 1;
+    width: auto;
+  }
+  .analytics-toolbar-controls > [data-slot='button'] {
+    flex: none;
+    width: 44px;
   }
 }

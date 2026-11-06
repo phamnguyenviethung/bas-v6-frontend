@@ -12,7 +12,7 @@ test('presents status, expansion and dates consistently in Vietnam time', () => 
   expect(result.statusLabel).toBe('Chờ duyệt');
   expect(result.statusVariant).toBe('outline');
   expect(result.canExpand).toBe(true);
-  expect(result.title).toBe('Confession ngày 3/11/2026');
+  expect(result.title).toBe('Confession ngày 03/11/2026');
   expect(result.timestamp).toContain('06:30');
 });
 

@@ -46,6 +46,8 @@ export * from './getApiAdminConfessionsByIdHistory200ItemActor.ts';
 export * from './getApiAdminConfessionsByIdHistory200ItemActorKind.ts';
 export * from './getApiAdminConfessionsByIdHistory200ItemToStatus.ts';
 export * from './getApiAdminConfessionsParams.ts';
+export * from './getApiAdminConfessionsPendingInsights200.ts';
+export * from './getApiAdminConfessionsPendingInsights200CategoriesItem.ts';
 export * from './getApiAdminConfessionsStatus.ts';
 export * from './getApiAdminConfessionsSummary200.ts';
 export * from './getApiAdminSiteAppearance200.ts';

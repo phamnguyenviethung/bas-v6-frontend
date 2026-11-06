@@ -1,3 +1,4 @@
+import { formatDateTime } from '@bas/utils';
 import type { ModerationConfession } from '../types';
 
 type TemplateData = { timeString: string; content: string };
@@ -11,19 +12,7 @@ export function generateTextTemplate(data: TemplateData, number: number) {
   return `\n#${number}\nGửi vào lúc: ${data.timeString}\n\n${data.content}`;
 }
 
-const dateTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Ho_Chi_Minh',
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23'
-});
-export function templateTime(value: string) {
-  const parts = Object.fromEntries(dateTime.formatToParts(new Date(value)).map(({ type, value }) => [type, value]));
-  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
-}
+export const templateTime = (value: string) => formatDateTime(value);
 export function selectedPendingConfessions(items: ModerationConfession[], ids: ReadonlySet<string>) {
   return items.filter((item) => item.status === 'pending' && ids.has(item.id));
 }

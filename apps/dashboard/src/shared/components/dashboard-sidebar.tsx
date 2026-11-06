@@ -1,7 +1,6 @@
 import { DashboardBrand } from './dashboard-brand';
 import { Link } from '@tanstack/react-router';
 import {
-  IconArrowUpRight,
   IconChevronDown,
   IconLayoutGrid,
   IconListCheck,
@@ -12,7 +11,6 @@ import {
   IconTags
 } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
-import { publicConfessionsUrl } from '../config/public-env';
 import type { DashboardSession } from '../types';
 
 const sidebarPages = {
@@ -101,7 +99,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         </Link>
       </div>
       <nav className='sidebar-nav' aria-label='Điều hướng quản trị'>
-        <SidebarItems items={['confessions']} section={section} onNavigate={onNavigate} />
+        <SidebarItems items={['confessions', 'profile']} section={section} onNavigate={onNavigate} />
         <div className='sidebar-group'>
           <p className='sidebar-label'>Nội dung</p>
           <SidebarItems items={['moderation']} section={section} onNavigate={onNavigate} />
@@ -113,14 +111,8 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
           </div>
         )}
       </nav>
-      <div className='sidebar-bottom'>
-        <ul className='sidebar-items'>
-          <SidebarLink page='profile' section={section} onNavigate={onNavigate} />
-        </ul>
-        <a href={publicConfessionsUrl} target='_blank' rel='noreferrer' className='sidebar-item'>
-          <IconArrowUpRight aria-hidden='true' />
-          <span>Mở trang chia sẻ</span>
-        </a>
+      <div className='sidebar-credit'>
+        <span>Developed by BAS</span>
       </div>
     </div>
   );

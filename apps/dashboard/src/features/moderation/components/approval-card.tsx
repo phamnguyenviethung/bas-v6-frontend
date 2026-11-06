@@ -74,7 +74,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
             <li>
               <StatusBadge status={item.status} />
             </li>
-            {item.statusAppliedBy.kind !== 'unknown' && (
+            {item.statusAppliedBy.kind === 'staff' && (
               <li>
                 <Badge variant='secondary'>
                   <IconUser aria-hidden='true' />
@@ -119,7 +119,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           </div>
           {preview.overflows && (
             <Button
-              variant='ghost'
+              variant='link'
               className='approval-read-more'
               onClick={preview.toggle}
               aria-expanded={preview.expanded}

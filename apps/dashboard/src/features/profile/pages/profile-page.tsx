@@ -21,6 +21,7 @@ import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { ProfileEditor } from '../components/profile-editor';
 import { ProfileStatistics } from '../components/profile-statistics';
 import { useProfile } from '../hooks/use-profile';
+import { formatDateTime } from '@bas/utils';
 import { profileDate, profileNumber } from '../format';
 function Workspace({ session }: { session: DashboardSession }) {
   const { user } = session;
@@ -39,7 +40,7 @@ function Workspace({ session }: { session: DashboardSession }) {
           </div>
           <Button variant='outline' asChild>
             <Link to='/moderation'>
-              Vào ca thôi <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
+              Duyệt bài thôi <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
             </Link>
           </Button>
         </div>
@@ -80,7 +81,6 @@ function Workspace({ session }: { session: DashboardSession }) {
               <IconCalendar aria-hidden='true' />
               Gia nhập {profileDate(user.profile.createdAt)}
             </span>
-            <span className='profile-passport-label'>BAS / THE HUMAN BEHIND THE CLICKS</span>
           </div>
         </section>
         <Tabs defaultValue='overview' className='profile-tabs'>
@@ -172,15 +172,7 @@ function Workspace({ session }: { session: DashboardSession }) {
                 </div>
                 <ProfileStatistics data={model.data} stats={model.stats} />
                 <p className='profile-data-note'>
-                  Cập nhật{' '}
-                  {new Intl.DateTimeFormat('vi-VN', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    day: '2-digit',
-                    month: '2-digit',
-                    timeZone: 'Asia/Ho_Chi_Minh'
-                  }).format(new Date(model.data.generatedAt))}{' '}
-                  · Múi giờ Việt Nam · Tự làm mới mỗi phút
+                  Cập nhật {formatDateTime(model.data.generatedAt)} · Múi giờ Việt Nam · Tự làm mới mỗi phút
                 </p>
               </>
             )}

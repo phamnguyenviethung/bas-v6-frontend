@@ -77,9 +77,6 @@ export function DashboardLayout({ session, section, children }: Props) {
         <main className='dashboard-main' id='dashboard-content' tabIndex={-1}>
           {children}
         </main>
-        <footer className='dashboard-footer'>
-          BAS Workspace <span>Nội bộ</span>
-        </footer>
       </div>
     </div>
   );

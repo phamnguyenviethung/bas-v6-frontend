@@ -1,4 +1,5 @@
 import type { GetApiAdminConfessionsAnalytics200 } from '@bas/api/dashboard';
+import { formatDate, formatDateTime } from '@bas/utils';
 export type ModerationAnalytics = GetApiAdminConfessionsAnalytics200;
 export type AnalyticsPeriod = 1 | 7 | 15 | 30;
 export const analyticsPeriodOptions = [
@@ -21,9 +22,7 @@ export function analyticsDay(value: string) {
   return value.includes('T') ? shortHour.format(new Date(value)) : shortDay.format(new Date(`${value}T12:00:00+07:00`));
 }
 export function analyticsTimestamp(value: string) {
-  return value.includes('T')
-    ? `${shortDay.format(new Date(value))} · ${shortHour.format(new Date(value))}`
-    : analyticsDay(value);
+  return value.includes('T') ? formatDateTime(value) : formatDate(`${value}T12:00:00+07:00`);
 }
 export const analyticsNumber = (value: number) => value.toLocaleString('vi-VN');
 export const ageLabels: Record<string, string> = {

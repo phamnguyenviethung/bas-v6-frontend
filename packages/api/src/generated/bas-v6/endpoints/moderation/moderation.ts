@@ -26,6 +26,7 @@ import type {
   GetApiAdminConfessionsAnalyticsParams,
   GetApiAdminConfessionsByIdHistory200Item,
   GetApiAdminConfessionsParams,
+  GetApiAdminConfessionsPendingInsights200,
   GetApiAdminConfessionsSummary200,
   ModerationConfession,
   ModerationPage,
@@ -268,6 +269,111 @@ export function useGetApiAdminConfessionsSummary<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiAdminConfessionsSummaryQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary Summarize pending confessions by category and age
+ */
+export const getApiAdminConfessionsPendingInsights = (signal?: AbortSignal) => {
+  return customInstance<GetApiAdminConfessionsPendingInsights200>({
+    url: `/api/admin/confessions/pending-insights`,
+    method: 'GET',
+    signal
+  });
+};
+
+export const getGetApiAdminConfessionsPendingInsightsQueryKey = () => {
+  return [`/api/admin/confessions/pending-insights`] as const;
+};
+
+export const getGetApiAdminConfessionsPendingInsightsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+}) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminConfessionsPendingInsightsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>> = ({ signal }) =>
+    getApiAdminConfessionsPendingInsights(signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminConfessionsPendingInsightsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+>;
+export type GetApiAdminConfessionsPendingInsightsQueryError = unknown;
+
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Summarize pending confessions by category and age
+ */
+
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminConfessionsPendingInsightsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;

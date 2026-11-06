@@ -1,6 +1,7 @@
 import type { MediaViewerModel } from '@bas/ui/hooks/use-media-viewer';
 import type { MediaPreviewItem } from '@bas/utils';
 import type {
+  GetApiAdminConfessionsPendingInsights200,
   ConfessionHistory,
   ModerationConfession,
   PostApiAdminConfessionsByIdAiHighlight200
@@ -21,6 +22,20 @@ export type AiHighlightModel = {
   run: () => void;
   clear: () => void;
 };
+export type WelcomeGreeting = { lang: string; language: string; text: string; dir?: 'rtl' };
+export type WelcomeBannerModel = {
+  greeting: WelcomeGreeting;
+  line: string;
+  nickname: string;
+  pending?: number;
+};
+export type PendingInsights = GetApiAdminConfessionsPendingInsights200;
+export type PendingInsightsView = {
+  stats: { label: string; value: string; warn?: boolean }[];
+  chips: { id: string; name: string; count: number; share: number; muted: boolean }[];
+  hiddenCount: number;
+};
+export type PendingInsightsModel = { loading: boolean; error?: string; view?: PendingInsightsView };
 export type ConfessionStatus = 'pending' | 'published' | 'hidden' | 'rejected';
 export type StatusFilter = ConfessionStatus | 'all';
 export const BULK_APPROVAL_LIMIT = 20;

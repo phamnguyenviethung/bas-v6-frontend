@@ -12,11 +12,14 @@ import { ApprovalDialog } from '../components/approval-dialog';
 import { ApprovalToolbar } from '../components/approval-toolbar';
 import { ModerationLoadMore } from '../components/moderation-load-more';
 import { ModerationDetail } from '../components/moderation-detail';
+import { PendingInsights } from '../components/pending-insights';
+import { usePendingInsights } from '../hooks/use-pending-insights';
 import { useApprovalQueue } from '../hooks/use-approval-queue';
 import { statusOptions } from '../types';
 
 function ApprovalWorkspace({ session }: { session: DashboardSession }) {
   const queue = useApprovalQueue(session.user.id);
+  const insights = usePendingInsights(session.user.id);
   return (
     <DashboardLayout session={session} section='moderation'>
       <h1 className='sr-only'>Duyệt confession</h1>
@@ -52,6 +55,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         </Button>
         {queue.summary && <span className='approval-pending-count'>{queue.summary.pending} bài chờ duyệt</span>}
       </div>
+      <PendingInsights {...insights} />
       <section className='approval-queue' aria-label='Danh sách duyệt confession'>
         <ApprovalToolbar
           count={queue.selectedIds.size}

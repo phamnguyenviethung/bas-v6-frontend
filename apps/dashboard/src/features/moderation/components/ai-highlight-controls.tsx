@@ -1,4 +1,4 @@
-import { IconSparkles, IconX } from '@tabler/icons-react';
+import { IconNotes, IconSparkles, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import type { AiHighlightModel } from '../types';
 
@@ -26,8 +26,11 @@ export function AiHighlightNotice({ model }: { model: AiHighlightModel }) {
   if (!model.result) return null;
   const { summary, highlights } = model.result;
   return (
-    <aside className='ai-summary' aria-label='Tóm tắt AI'>
-      <strong>Tóm tắt AI</strong>
+    <aside className='ai-summary' aria-label='Tóm tắt'>
+      <strong>
+        <IconNotes aria-hidden='true' />
+        Tóm tắt
+      </strong>
       <p>{summary || 'AI không tạo được tóm tắt cho bài này.'}</p>
       {highlights.length === 0 && <small>Không có đoạn nào cần chú ý.</small>}
     </aside>

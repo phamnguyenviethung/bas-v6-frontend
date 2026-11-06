@@ -9,6 +9,7 @@ import {
   IconMoon,
   IconSun
 } from '@tabler/icons-react';
+import { formatDateTime } from '@bas/utils';
 import { AuthBoundary } from '@/features/auth';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
 import type { DashboardSession } from '@/shared/types';
@@ -142,7 +143,7 @@ function Workspace({ session }: { session: DashboardSession }) {
             </div>
             <p className='appearance-save-hint'>
               {model.dirty ? 'Có thay đổi chưa áp dụng.' : 'Đang dùng cấu hình đã lưu.'}
-              {model.updatedAt && <> Cập nhật {new Date(model.updatedAt).toLocaleString('vi-VN')}.</>}
+              {model.updatedAt && <> Cập nhật {formatDateTime(model.updatedAt)}.</>}
             </p>
           </div>
           <Card className='appearance-preview-panel'>
