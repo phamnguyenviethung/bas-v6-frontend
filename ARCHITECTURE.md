@@ -227,7 +227,13 @@ view → hook → service/query boundaries and uses generated `@bas/api/dashboar
 clients. The complete list is saved through `PUT /api/admin/faqs` with its original
 revision. A 409 keeps the local draft and exposes an explicit comparison with the
 latest server record; choosing to replace it requires confirmation and that newer
-revision. Navigation and document unload warn about unsaved edits.
+revision. Navigation and document unload warn about unsaved edits. The FAQ workspace keeps
+save/cancel actions at the top and uses the dashboard's bottom-right Sonner host
+for dismissible save feedback. Accent-insensitive search matches questions and
+answer text; the compact list scrolls independently. Selecting or adding a question
+focuses its editor (and scrolls it into view on mobile). Validation focuses the
+first invalid field, and Ctrl/Cmd+S saves unless a confirmation dialog is open.
+Reorder/delete controls belong to the selected question; preview is collapsible.
 
 The dashboard alone depends on Tiptap. Its editor enables paragraphs, hard breaks,
 bold, italic and a fixed color palette. `@bas/utils` provides the portable restricted

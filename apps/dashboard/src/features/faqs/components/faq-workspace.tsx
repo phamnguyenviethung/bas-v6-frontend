@@ -1,14 +1,21 @@
-import { useState } from 'react';
-import { IconArrowDown, IconArrowUp, IconPlus, IconTrash, IconLoader2 } from '@tabler/icons-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  IconPlus,
+  IconLoader2,
+  IconCheck,
+  IconPencil,
+  IconDeviceFloppy,
+  IconEye,
+  IconChevronDown
+} from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@bas/ui/components/ui/card';
-import { Input } from '@bas/ui/components/ui/input';
-import { Switch } from '@bas/ui/components/ui/switch';
-import { Badge } from '@bas/ui/components/ui/badge';
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@bas/ui/components/ui/collapsible';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { formatDateTime } from '@bas/utils';
-import { FaqEditor } from './faq-editor';
+import { FaqQuestionList } from './faq-question-list';
+import { FaqEditPanel } from './faq-edit-panel';
 import { FaqPreview } from './faq-preview';
 import { FaqConfirmation } from './faq-confirmation';
 import type { FaqsModel } from '../types';
@@ -17,29 +24,84 @@ export function FaqWorkspace({ model }: { model: FaqsModel }) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [replaceOpen, setReplaceOpen] = useState(false);
   const [useLatestOpen, setUseLatestOpen] = useState(false);
-  const item = model.selected;
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const editorPanel = useRef<HTMLDivElement>(null);
   const disabled = model.saving || model.loading;
-  const questionError = item && model.fieldErrors[`${item.id}:question`];
-  const answerError = item && model.fieldErrors[`${item.id}:answer`];
+  useEffect(() => {
+    if (!model.focusRequest.id) return;
+    const frame = requestAnimationFrame(() => {
+      const panel = editorPanel.current;
+      if (!panel) return;
+      const target = model.focusRequest.invalid
+        ? panel.querySelector<HTMLElement>('[aria-invalid="true"]')
+        : panel.querySelector<HTMLElement>('#faq-question');
+      if (window.matchMedia('(max-width: 1000px)').matches || model.focusRequest.invalid) {
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      target?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [model.focusRequest]);
   return (
     <>
       <div className='page-heading faq-page-heading'>
         <div>
           <h1>Câu hỏi thường gặp</h1>
-          <p>Soạn câu trả lời rõ ràng, giúp mọi người chia sẻ dễ dàng hơn.</p>
+          <p>Quản lý nội dung hiển thị trên Confessions.</p>
         </div>
-        <Button onClick={model.add} disabled={disabled || Boolean(model.error && !model.items.length)}>
-          <IconPlus aria-hidden='true' />
+        <Button
+          variant='outline'
+          onClick={model.add}
+          disabled={disabled || Boolean(model.error && !model.items.length)}
+        >
+          <IconPlus data-icon='inline-start' aria-hidden='true' />
           Thêm câu hỏi
         </Button>
       </div>
-      {model.notice && (
-        <Alert role='status'>
-          <AlertDescription>{model.notice}</AlertDescription>
-        </Alert>
-      )}
+      <div className='faq-action-bar' data-dirty={model.dirty} aria-label='Lưu nội dung FAQ'>
+        <div className='faq-save-status' role='status'>
+          <span className='faq-status-icon' aria-hidden='true'>
+            {model.saving ? <IconLoader2 className='spin' /> : model.dirty ? <IconPencil /> : <IconCheck />}
+          </span>
+          <div>
+            <p>
+              {model.loading
+                ? 'Đang tải nội dung…'
+                : model.saving
+                  ? 'Đang lưu thay đổi…'
+                  : model.dirty
+                    ? 'Có thay đổi chưa lưu'
+                    : 'Đã lưu tất cả thay đổi'}
+            </p>
+            <span className='faq-save-hint'>
+              {model.dirty
+                ? 'Lưu để cập nhật lên Confessions.'
+                : model.updatedAt
+                  ? `Cập nhật ${formatDateTime(model.updatedAt)}`
+                  : 'Nội dung được lưu chung cho toàn bộ danh sách.'}
+            </span>
+          </div>
+        </div>
+        <div className='faq-save-actions'>
+          <Button variant='ghost' disabled={disabled || !model.dirty} onClick={() => setCancelOpen(true)}>
+            Hủy thay đổi
+          </Button>
+          <Button
+            disabled={disabled || !model.dirty || model.conflict}
+            onClick={model.save}
+            title='Lưu thay đổi (Ctrl/⌘ + S)'
+          >
+            {model.saving ? (
+              <IconLoader2 className='spin' aria-hidden='true' />
+            ) : (
+              <IconDeviceFloppy aria-hidden='true' />
+            )}
+            Lưu thay đổi
+          </Button>
+        </div>
+      </div>
       {model.error && (
-        <Alert variant='destructive'>
+        <Alert variant='destructive' className='faq-error'>
           <AlertDescription>
             {model.error}{' '}
             {model.conflict ? (
@@ -59,138 +121,32 @@ export function FaqWorkspace({ model }: { model: FaqsModel }) {
       ) : (
         <>
           <div className='faq-workspace'>
-            <Card className='faq-list-panel'>
-              <CardHeader>
-                <CardTitle>Danh sách FAQ</CardTitle>
-                <CardDescription>
-                  {model.items.length} câu hỏi · {model.items.filter((entry) => entry.visible).length} đang hiển thị
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {!model.items.length && <p className='faq-hint'>Chưa có câu hỏi. Thêm câu hỏi đầu tiên để bắt đầu.</p>}
-                <ol className='faq-admin-list'>
-                  {model.items.map((entry, index) => (
-                    <li key={entry.id} data-selected={entry.id === item?.id}>
-                      <button
-                        type='button'
-                        className='faq-select'
-                        disabled={model.saving}
-                        onClick={() => model.select(entry.id)}
-                        aria-current={entry.id === item?.id ? 'true' : undefined}
-                      >
-                        <span className='faq-number'>{index + 1}</span>
-                        <span className='faq-list-label'>
-                          <span>{entry.question || 'Câu hỏi mới'}</span>
-                          <Badge variant='outline'>{entry.visible ? 'Hiển thị' : 'Đang ẩn'}</Badge>
-                          {(model.fieldErrors[`${entry.id}:question`] || model.fieldErrors[`${entry.id}:answer`]) && (
-                            <span className='faq-field-error'>Cần bổ sung nội dung</span>
-                          )}
-                        </span>
-                      </button>
-                      <div className='faq-item-actions'>
-                        <Button
-                          variant='ghost'
-                          size='icon'
-                          disabled={model.saving || index === 0}
-                          onClick={() => model.move(entry.id, -1)}
-                          aria-label={`Đưa câu hỏi ${index + 1} lên`}
-                        >
-                          <IconArrowUp aria-hidden='true' />
-                        </Button>
-                        <Button
-                          variant='ghost'
-                          size='icon'
-                          disabled={model.saving || index === model.items.length - 1}
-                          onClick={() => model.move(entry.id, 1)}
-                          aria-label={`Đưa câu hỏi ${index + 1} xuống`}
-                        >
-                          <IconArrowDown aria-hidden='true' />
-                        </Button>
-                        <Button
-                          variant='ghost'
-                          size='icon'
-                          disabled={model.saving}
-                          onClick={() => model.askDelete(entry.id)}
-                          aria-label={`Xóa câu hỏi ${index + 1}`}
-                        >
-                          <IconTrash aria-hidden='true' />
-                        </Button>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </CardContent>
-            </Card>
-            <div className='faq-detail-panel'>
-              {item && (
-                <Card>
+            <FaqQuestionList model={model} />
+            <div className='faq-detail-panel' ref={editorPanel}>
+              <FaqEditPanel model={model} />
+              <Collapsible open={previewOpen} onOpenChange={setPreviewOpen}>
+                <Card className='faq-preview-panel'>
                   <CardHeader>
-                    <CardTitle>Chỉnh sửa câu hỏi</CardTitle>
-                    <CardDescription>Thay đổi chỉ áp dụng lên website khi bạn lưu.</CardDescription>
+                    <CardTitle>
+                      <CollapsibleTrigger className='faq-preview-toggle'>
+                        <span>
+                          <IconEye aria-hidden='true' />
+                          Xem trước
+                        </span>
+                        <IconChevronDown aria-hidden='true' />
+                      </CollapsibleTrigger>
+                    </CardTitle>
+                    <CardDescription>
+                      {model.visibleCount} câu hỏi sẽ hiển thị, theo thứ tự trong danh sách.
+                    </CardDescription>
                   </CardHeader>
-                  <CardContent className='faq-form'>
-                    <div>
-                      <label htmlFor='faq-question'>Câu hỏi</label>
-                      <Input
-                        id='faq-question'
-                        value={item.question}
-                        disabled={disabled}
-                        onChange={(event) => model.change({ ...item, question: event.target.value })}
-                        aria-invalid={Boolean(questionError)}
-                        aria-describedby={questionError ? 'faq-question-error' : undefined}
-                        placeholder='Bạn muốn giải đáp điều gì?'
-                      />
-                      {questionError && (
-                        <p id='faq-question-error' className='faq-field-error' role='alert'>
-                          {questionError}
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <label id='faq-answer-label' htmlFor='faq-answer'>
-                        Câu trả lời
-                      </label>
-                      <FaqEditor
-                        key={item.id}
-                        id='faq-answer'
-                        value={item.answer}
-                        disabled={disabled}
-                        error={answerError}
-                        onChange={(answer) => model.change({ ...item, answer })}
-                      />
-                      <p id='faq-answer-hint' className='faq-hint'>
-                        Chọn đoạn chữ để in đậm, in nghiêng hoặc đổi màu. Enter để tạo đoạn mới.
-                      </p>
-                      {answerError && (
-                        <p id='faq-answer-error' className='faq-field-error' role='alert'>
-                          {answerError}
-                        </p>
-                      )}
-                    </div>
-                    <div className='faq-visibility'>
-                      <div>
-                        <label htmlFor='faq-visible'>Hiển thị trên Confessions</label>
-                        <p className='faq-hint'>Có thể ẩn câu hỏi mà vẫn giữ nội dung để dùng lại.</p>
-                      </div>
-                      <Switch
-                        id='faq-visible'
-                        checked={item.visible}
-                        disabled={disabled}
-                        onCheckedChange={(visible) => model.change({ ...item, visible })}
-                      />
-                    </div>
-                  </CardContent>
+                  <CollapsibleContent>
+                    <CardContent>
+                      <FaqPreview items={model.items} />
+                    </CardContent>
+                  </CollapsibleContent>
                 </Card>
-              )}
-              <Card>
-                <CardHeader>
-                  <CardTitle>Xem trước</CardTitle>
-                  <CardDescription>Các câu hỏi đang hiển thị, theo thứ tự đã chọn.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <FaqPreview items={model.items} />
-                </CardContent>
-              </Card>
+              </Collapsible>
             </div>
           </div>
           {model.comparison && (
@@ -214,20 +170,6 @@ export function FaqWorkspace({ model }: { model: FaqsModel }) {
               </CardContent>
             </Card>
           )}
-          <div className='faq-save-bar'>
-            <div>
-              <p>{model.dirty ? 'Có thay đổi chưa lưu.' : 'Đang dùng nội dung đã lưu.'}</p>
-              {model.updatedAt && <p className='faq-hint'>Cập nhật {formatDateTime(model.updatedAt)}</p>}
-            </div>
-            <div className='faq-save-actions'>
-              <Button variant='outline' disabled={disabled || !model.dirty} onClick={() => setCancelOpen(true)}>
-                Hủy thay đổi
-              </Button>
-              <Button disabled={disabled || !model.dirty || model.conflict} onClick={model.save}>
-                {model.saving && <IconLoader2 className='spin' aria-hidden='true' />}Lưu thay đổi
-              </Button>
-            </div>
-          </div>
         </>
       )}
       <FaqConfirmation

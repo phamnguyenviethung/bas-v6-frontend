@@ -10,7 +10,12 @@ export type FaqsModel = {
   saving: boolean;
   dirty: boolean;
   error?: string;
-  notice: string;
+  search: string;
+  setSearch: (value: string) => void;
+  filteredItems: FaqItem[];
+  selectedPosition: number;
+  visibleCount: number;
+  focusRequest: { id: number; invalid: boolean };
   updatedAt?: string;
   fieldErrors: Record<string, string>;
   add: () => void;

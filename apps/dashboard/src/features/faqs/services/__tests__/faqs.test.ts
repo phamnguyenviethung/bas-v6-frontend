@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { editorAnswer, moveFaq, newFaq, validateFaqs } from '../faq.service';
+import { filterFaqs, editorAnswer, moveFaq, newFaq, validateFaqs } from '../faq.service';
 
 test('requires content even for hidden FAQs and keeps order and stable IDs', () => {
   const a = newFaq(),
@@ -48,4 +48,20 @@ test('normalizes pasted/editor attributes without losing supported marks or text
     { type: 'text', text: 'BAS' },
     { type: 'hardBreak' }
   ]);
+});
+
+test('FAQ search matches Vietnamese questions and answer text without requiring accents', () => {
+  const first = {
+    ...newFaq(),
+    question: 'Đăng nhập ở đâu?',
+    answer: editorAnswer({
+      type: 'doc',
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Mở trình duyệt của bạn.' }] }]
+    })
+  };
+  const second = { ...newFaq(), question: 'Gửi ảnh', answer: first.answer };
+  expect(filterFaqs([first, second], ' DANG NHAP ')).toEqual([first]);
+  expect(filterFaqs([first, second], 'trinh duyet')).toEqual([first, second]);
+  expect(filterFaqs([first, second], 'không có')).toEqual([]);
+  expect(filterFaqs([first, second], '   ')).toEqual([first, second]);
 });

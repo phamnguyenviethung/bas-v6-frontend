@@ -66,3 +66,16 @@ export function editorAnswer(json: JSONContent): BasicRichTextDocument {
     }));
   return { type: 'doc', content: content.length ? content : [{ type: 'paragraph' }] };
 }
+
+export function filterFaqs(items: FaqItem[], search: string) {
+  const normalize = (text: string) =>
+    text
+      .toLocaleLowerCase('vi')
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .replace(/đ/g, 'd');
+  const needle = normalize(search.trim());
+  return needle
+    ? items.filter((item) => normalize(`${item.question} ${basicRichTextPlainText(item.answer)}`).includes(needle))
+    : items;
+}
