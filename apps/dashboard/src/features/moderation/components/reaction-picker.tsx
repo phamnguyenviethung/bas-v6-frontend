@@ -2,14 +2,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerE
 import { IconMoodPlus } from '@tabler/icons-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
 import { reactionIcons } from '../reaction-icons';
-import {
-  REACTION_CODES,
-  reactionLabels,
-  reactionTotal,
-  topReactions,
-  type ReactionCode,
-  type ReactionSummary
-} from '../reactions';
+import { REACTION_CODES, reactionLabels, reactionTotal, type ReactionCode, type ReactionSummary } from '../reactions';
 
 type Props = {
   summary: ReactionSummary;
@@ -24,7 +17,7 @@ export function ReactionPicker({ summary, onReact }: Props) {
   const timer = useRef<number>(undefined);
   const byHover = useRef(false);
   const total = reactionTotal(summary);
-  const top = topReactions(summary);
+  const breakdown = REACTION_CODES.filter((code) => summary.counts[code] > 0);
   const mine = summary.mine;
 
   const schedule = (next: boolean, delay: number) => {
@@ -69,7 +62,7 @@ export function ReactionPicker({ summary, onReact }: Props) {
             aria-haspopup='dialog'
             aria-label={`${mine ? `Cảm xúc của bạn: ${reactionLabels[mine]}. Đổi cảm xúc` : 'Thả cảm xúc'}${
               total
-                ? `. ${total} cảm xúc: ${top.map((code) => `${reactionLabels[code]} ${summary.counts[code]}`).join(', ')}`
+                ? `. ${total} cảm xúc: ${breakdown.map((code) => `${reactionLabels[code]} ${summary.counts[code]}`).join(', ')}`
                 : ''
             }`}
             onPointerEnter={hover(true)}
@@ -83,11 +76,6 @@ export function ReactionPicker({ summary, onReact }: Props) {
           >
             {total > 0 && (
               <span className='reaction-summary' aria-hidden='true'>
-                <span className='reaction-stack'>
-                  {top.map((code) => (
-                    <img key={code} src={reactionIcons[code]} alt='' width={18} height={18} />
-                  ))}
-                </span>
                 <span className='reaction-count' key={total}>
                   {total}
                 </span>

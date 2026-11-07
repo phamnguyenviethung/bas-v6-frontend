@@ -1003,9 +1003,6 @@
   min-width: 1ch;
   animation: reaction-tick 0.2s ease-out;
 }
-.reaction-stack img {
-  animation: reaction-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 .reaction-trigger:focus-visible,
 .reaction-option:focus-visible {
   outline: 2px solid var(--ring);
@@ -1019,16 +1016,6 @@
   border-right: 1px solid var(--border);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-.reaction-stack {
-  display: inline-flex;
-}
-.reaction-stack img {
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--card, var(--background));
-}
-.reaction-stack img + img {
-  margin-left: -6px;
 }
 .reaction-popover {
   display: flex;
@@ -1095,8 +1082,7 @@
   }
   .reaction-trigger-icon,
   .reaction-summary,
-  .reaction-count,
-  .reaction-stack img {
+  .reaction-count {
     animation: none;
   }
   .reaction-option:hover,
