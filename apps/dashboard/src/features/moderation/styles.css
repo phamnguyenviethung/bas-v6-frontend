@@ -898,3 +898,57 @@
 .approval-card-footer {
   flex-wrap: wrap;
 }
+.reaction-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reaction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+button.reaction-chip {
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+button.reaction-chip:hover:not(:disabled) {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+button.reaction-chip:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.reaction-chip[aria-pressed='true'],
+.reaction-chip[data-active] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  font-weight: 600;
+}
+.reaction-chip:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button.reaction-chip {
+    transition: none;
+  }
+  button.reaction-chip:hover:not(:disabled) {
+    transform: none;
+  }
+}

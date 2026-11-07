@@ -83,6 +83,12 @@ export type ClassificationEditorModel = {
   retry: () => void;
 };
 
+export type ReactionModel = {
+  react: (code: import('./reactions').ReactionCode) => void;
+  pending: boolean;
+  error?: string;
+};
+
 export type ModerationDetailModel = {
   open: boolean;
   onClose: () => void;
@@ -98,6 +104,7 @@ export type ModerationDetailModel = {
   classificationEditor?: ClassificationEditorModel;
   media: MediaPreviewItem[];
   viewer: MediaViewerModel;
+  reaction: ReactionModel;
 };
 
 export type ApprovalDialogModel = {

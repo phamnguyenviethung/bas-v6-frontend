@@ -15,6 +15,7 @@ import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { useApprovalCard } from '../hooks/use-approval-card';
 import { AiHighlightButton, AiHighlightNotice } from './ai-highlight-controls';
 import { HighlightedContent } from './highlighted-content';
+import { ReactionBar } from './reaction-bar';
 import { StatusBadge } from './status-badge';
 import { ApprovalCardMedia } from './approval-card-media';
 import type { ModerationItemView } from '../types';
@@ -130,6 +131,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
             </Button>
           )}
           <ApprovalCardMedia items={item.mediaPreviews} viewer={viewer} />
+          <ReactionBar summary={item.reactions} />
         </div>
         <footer className='approval-card-footer'>
           <AiHighlightButton model={ai} />

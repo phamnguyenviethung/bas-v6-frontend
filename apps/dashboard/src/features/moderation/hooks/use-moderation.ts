@@ -18,6 +18,7 @@ import { moderationListOptions } from '../queries/list';
 
 import { classificationPending } from '../services/classification.service';
 import { useClassificationEditor } from './use-classification-editor';
+import { useReaction } from './use-reaction';
 
 export function useModeration(
   userId: string,
@@ -48,6 +49,7 @@ export function useModeration(
     refetchIntervalInBackground: false
   });
   const classificationEditor = useClassificationEditor(userId, detail.data, editable);
+  const reaction = useReaction(userId);
   const history = useQuery({
     queryKey: [...prefix, 'history', selectedId],
     queryFn: ({ signal }) => loadModerationHistory(selectedId!, signal),
@@ -113,7 +115,14 @@ export function useModeration(
         }
       : undefined,
     media,
-    viewer
+    viewer,
+    reaction: {
+      pending: reaction.pending,
+      error: reaction.error,
+      react: (code) => {
+        if (selectedId && detail.data) reaction.react(selectedId, detail.data.reactions, code);
+      }
+    }
   };
   return {
     search,

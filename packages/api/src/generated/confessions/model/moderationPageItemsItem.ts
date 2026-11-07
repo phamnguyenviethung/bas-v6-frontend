@@ -9,6 +9,7 @@ import type { ModerationPageItemsItemAiHighlight } from './moderationPageItemsIt
 import type { ModerationPageItemsItemCategoriesItem } from './moderationPageItemsItemCategoriesItem.ts';
 import type { ModerationPageItemsItemClassification } from './moderationPageItemsItemClassification.ts';
 import type { ModerationPageItemsItemMediaItem } from './moderationPageItemsItemMediaItem.ts';
+import type { ModerationPageItemsItemReactions } from './moderationPageItemsItemReactions.ts';
 import type { ModerationPageItemsItemStatus } from './moderationPageItemsItemStatus.ts';
 import type { ModerationPageItemsItemStatusAppliedBy } from './moderationPageItemsItemStatusAppliedBy.ts';
 
@@ -27,6 +28,7 @@ export type ModerationPageItemsItem = {
   updatedAt: string;
   media: ModerationPageItemsItemMediaItem[];
   categories: ModerationPageItemsItemCategoriesItem[];
+  reactions: ModerationPageItemsItemReactions;
   classification: ModerationPageItemsItemClassification;
   aiHighlight: ModerationPageItemsItemAiHighlight;
 };

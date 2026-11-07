@@ -18,6 +18,7 @@ import { statusLabels, statusOptions, type ModerationDetailModel } from '../type
 import { DetailContent } from './detail-content';
 import { ClassificationBadges } from './classification-badges';
 import { ClassificationEditor } from './classification-editor';
+import { ReactionBar } from './reaction-bar';
 import { StatusBadge } from './status-badge';
 export function ModerationDetail(props: ModerationDetailModel) {
   const editor = props.editor;
@@ -71,6 +72,16 @@ export function ModerationDetail(props: ModerationDetailModel) {
                     <p>Bởi {item.actorLabel}</p>
                   </div>
                   <DetailContent id={item.id} content={item.content} saved={item.aiHighlight} />
+                  <ReactionBar
+                    summary={item.reactions}
+                    onReact={props.reaction.react}
+                    disabled={props.reaction.pending}
+                  />
+                  {props.reaction.error && (
+                    <p role='alert' className='inline-error'>
+                      {props.reaction.error}
+                    </p>
+                  )}
                   {item.media.length > 0 && (
                     <div className='detail-media-grid'>
                       {props.media.map((media, index) => (

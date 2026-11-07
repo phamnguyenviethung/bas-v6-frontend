@@ -42,7 +42,9 @@ import type {
   PostApiAdminConfessionsByIdClassificationRetry403,
   PutApiAdminConfessionsByIdCategories200,
   PutApiAdminConfessionsByIdCategories403,
-  PutApiAdminConfessionsByIdCategoriesBody
+  PutApiAdminConfessionsByIdCategoriesBody,
+  PutApiAdminConfessionsByIdReaction200,
+  PutApiAdminConfessionsByIdReactionBody
 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
@@ -744,6 +746,88 @@ export const usePatchApiAdminConfessionsByIdStatus = <
   TContext
 > => {
   return useMutation(getPatchApiAdminConfessionsByIdStatusMutationOptions(options), queryClient);
+};
+/**
+ * @summary Set, change or clear my reaction on a confession
+ */
+export const putApiAdminConfessionsByIdReaction = (
+  id: string,
+  putApiAdminConfessionsByIdReactionBody: PutApiAdminConfessionsByIdReactionBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PutApiAdminConfessionsByIdReaction200>({
+    url: `/api/admin/confessions/${id}/reaction`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: putApiAdminConfessionsByIdReactionBody,
+    signal
+  });
+};
+
+export const getPutApiAdminConfessionsByIdReactionMutationKey = () => ['putApiAdminConfessionsByIdReaction'] as const;
+
+export const getPutApiAdminConfessionsByIdReactionMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+    TError,
+    PutApiAdminConfessionsByIdReactionMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+  TError,
+  PutApiAdminConfessionsByIdReactionMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPutApiAdminConfessionsByIdReactionMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+    PutApiAdminConfessionsByIdReactionMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return putApiAdminConfessionsByIdReaction(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PutApiAdminConfessionsByIdReactionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>
+>;
+export type PutApiAdminConfessionsByIdReactionMutationBody = PutApiAdminConfessionsByIdReactionBody;
+export type PutApiAdminConfessionsByIdReactionMutationError = unknown;
+export type PutApiAdminConfessionsByIdReactionMutationVariables = {
+  id: string;
+  data: PutApiAdminConfessionsByIdReactionBody;
+};
+
+/**
+ * @summary Set, change or clear my reaction on a confession
+ */
+export const usePutApiAdminConfessionsByIdReaction = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+      TError,
+      PutApiAdminConfessionsByIdReactionMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+  TError,
+  PutApiAdminConfessionsByIdReactionMutationVariables,
+  TContext
+> => {
+  return useMutation(getPutApiAdminConfessionsByIdReactionMutationOptions(options), queryClient);
 };
 /**
  * @summary Replace confession categories manually

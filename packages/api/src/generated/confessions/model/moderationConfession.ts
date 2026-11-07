@@ -9,6 +9,7 @@ import type { ModerationConfessionAiHighlight } from './moderationConfessionAiHi
 import type { ModerationConfessionCategoriesItem } from './moderationConfessionCategoriesItem.ts';
 import type { ModerationConfessionClassification } from './moderationConfessionClassification.ts';
 import type { ModerationConfessionMediaItem } from './moderationConfessionMediaItem.ts';
+import type { ModerationConfessionReactions } from './moderationConfessionReactions.ts';
 import type { ModerationConfessionStatus } from './moderationConfessionStatus.ts';
 import type { ModerationConfessionStatusAppliedBy } from './moderationConfessionStatusAppliedBy.ts';
 
@@ -27,6 +28,7 @@ export interface ModerationConfession {
   updatedAt: string;
   media: ModerationConfessionMediaItem[];
   categories: ModerationConfessionCategoriesItem[];
+  reactions: ModerationConfessionReactions;
   classification: ModerationConfessionClassification;
   aiHighlight: ModerationConfessionAiHighlight;
 }
