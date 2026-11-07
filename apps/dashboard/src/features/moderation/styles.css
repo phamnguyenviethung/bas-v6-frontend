@@ -918,8 +918,6 @@
 .reaction-picker {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
   min-width: 0;
   margin-top: 16px;
 }
@@ -931,7 +929,7 @@
   align-items: center;
   gap: 8px;
   min-height: 36px;
-  padding: 4px 12px 4px 8px;
+  padding: 4px 12px 4px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: transparent;
@@ -1017,7 +1015,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--muted-foreground);
+  padding-right: 8px;
+  border-right: 1px solid var(--border);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }

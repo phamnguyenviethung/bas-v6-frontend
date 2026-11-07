@@ -67,7 +67,11 @@ export function ReactionPicker({ summary, onReact }: Props) {
             className='reaction-trigger'
             data-active={mine || undefined}
             aria-haspopup='dialog'
-            aria-label={mine ? `Cảm xúc của bạn: ${reactionLabels[mine]}. Đổi cảm xúc` : 'Thả cảm xúc'}
+            aria-label={`${mine ? `Cảm xúc của bạn: ${reactionLabels[mine]}. Đổi cảm xúc` : 'Thả cảm xúc'}${
+              total
+                ? `. ${total} cảm xúc: ${top.map((code) => `${reactionLabels[code]} ${summary.counts[code]}`).join(', ')}`
+                : ''
+            }`}
             onPointerEnter={hover(true)}
             onPointerLeave={hover(false)}
             onClick={(event) => {
@@ -77,6 +81,18 @@ export function ReactionPicker({ summary, onReact }: Props) {
               else setOpen(!open);
             }}
           >
+            {total > 0 && (
+              <span className='reaction-summary' aria-hidden='true'>
+                <span className='reaction-stack'>
+                  {top.map((code) => (
+                    <img key={code} src={reactionIcons[code]} alt='' width={18} height={18} />
+                  ))}
+                </span>
+                <span className='reaction-count' key={total}>
+                  {total}
+                </span>
+              </span>
+            )}
             <span className='reaction-trigger-icon' key={mine ?? 'none'}>
               {mine ? (
                 <img src={reactionIcons[mine]} alt='' width={22} height={22} />
@@ -118,22 +134,6 @@ export function ReactionPicker({ summary, onReact }: Props) {
           ))}
         </PopoverContent>
       </Popover>
-      {total > 0 && (
-        <span
-          className='reaction-summary'
-          role='img'
-          aria-label={`${total} cảm xúc: ${top.map((code) => `${reactionLabels[code]} ${summary.counts[code]}`).join(', ')}`}
-        >
-          <span className='reaction-stack' aria-hidden='true'>
-            {top.map((code) => (
-              <img key={code} src={reactionIcons[code]} alt='' width={18} height={18} />
-            ))}
-          </span>
-          <span className='reaction-count' key={total} aria-hidden='true'>
-            {total}
-          </span>
-        </span>
-      )}
     </div>
   );
 }
