@@ -18,6 +18,7 @@
 @import './features/moderation/analytics.css';
 @import './features/moderation/welcome.css';
 @import './features/staff/styles.css';
+@import './features/roles/styles.css';
 @import './features/onboarding/styles.css';
 @import './features/appearance/styles.css';
 @import './features/profile/styles.css';

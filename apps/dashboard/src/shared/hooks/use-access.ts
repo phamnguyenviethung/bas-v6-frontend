@@ -1,7 +1,15 @@
 import { useWorkspaceAccess } from '../providers/workspace-access';
 import { allows, landingPage, pageAccess, type AccessSection } from '../services/access';
 
-export { accessFingerprint, allows, can, landingPage, pageAccess, Permission } from '../services/access';
+export {
+  accessFingerprint,
+  allows,
+  can,
+  landingPage,
+  navigationGroups,
+  pageAccess,
+  Permission
+} from '../services/access';
 export type { AccessRequirement, AccessSection, PermissionCode } from '../services/access';
 
 export function useAccessPolicy() {

@@ -5,7 +5,6 @@ import { importStaffEmails, parseStaffEmails } from '../services/staff-import.se
 import type { StaffImportModel } from '../types';
 export function useStaffImport(userId: string): StaffImportModel {
   const client = useQueryClient();
-  const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const parsed = parseStaffEmails(input);
@@ -16,15 +15,10 @@ export function useStaffImport(userId: string): StaffImportModel {
     }
   });
   return {
-    open,
-    show: () => {
+    reset: () => {
       setInput('');
       setSubmitted(false);
       mutation.reset();
-      setOpen(true);
-    },
-    close: () => {
-      if (!mutation.isPending) setOpen(false);
     },
     input,
     setInput: (value) => {

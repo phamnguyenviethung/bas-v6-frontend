@@ -1,7 +1,5 @@
 export type { StaffUser, StaffRole as RoleRecord } from '@bas/api/dashboard';
-import type { PermissionCode } from '@/shared/services/access';
 export type StaffFormValues = {
-  isSuperAdmin: boolean;
   name: string;
   nickname: string;
   email: string;
@@ -11,7 +9,6 @@ export type StaffFormValues = {
   sex: '' | 'male' | 'female' | 'other';
   isActive: boolean;
   workingStatus: 'active' | 'inactive';
-  roleIds: string[];
 };
 export type StaffFilters = {
   search: string;
@@ -22,16 +19,7 @@ export type StaffFilters = {
   workingStatus: string;
   page: number;
 };
-export type StaffConfirmation = { kind: 'delete' | 'roles'; userId: string; name: string; roleIds?: string[] };
-export type RoleFormValues = {
-  id?: string;
-  code: string;
-  name: string;
-  description: string;
-  permissions: PermissionCode[];
-};
 export const emptyStaff: StaffFormValues = {
-  isSuperAdmin: false,
   name: '',
   nickname: '',
   email: '',
@@ -40,14 +28,10 @@ export const emptyStaff: StaffFormValues = {
   dob: '',
   sex: '',
   isActive: true,
-  workingStatus: 'active',
-  roleIds: []
+  workingStatus: 'active'
 };
 
 export type StaffImportModel = {
-  open: boolean;
-  show: () => void;
-  close: () => void;
   input: string;
   setInput: (value: string) => void;
   count: number;
@@ -57,4 +41,5 @@ export type StaffImportModel = {
   saveError?: string;
   result?: { imported: string[]; skipped: string[] };
   submit: () => void;
+  reset: () => void;
 };

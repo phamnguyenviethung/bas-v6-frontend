@@ -20,6 +20,7 @@ const titles = {
   confessions: 'Trang chủ',
   moderation: 'Duyệt confession',
   staff: 'Nhân sự',
+  roles: 'Vai trò & quyền',
   categories: 'Danh mục CFS',
   appearance: 'Giao diện',
   faqs: 'FAQs',

@@ -15,7 +15,14 @@ import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as StaffRouteImport } from './routes/staff'
+import { Route as RolesIndexRouteImport } from './routes/roles.index'
+import { Route as RolesRoleIdRouteImport } from './routes/roles.$roleId'
+import { Route as RolesNewRouteImport } from './routes/roles.new'
+import { Route as StaffIndexRouteImport } from './routes/staff.index'
+import { Route as StaffImportRouteImport } from './routes/staff.import'
+import { Route as StaffNewRouteImport } from './routes/staff.new'
+import { Route as StaffUserIdIndexRouteImport } from './routes/staff.$userId.index'
+import { Route as StaffUserIdAccessRouteImport } from './routes/staff.$userId.access'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +54,44 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StaffRoute = StaffRouteImport.update({
-  id: '/staff',
-  path: '/staff',
+const RolesIndexRoute = RolesIndexRouteImport.update({
+  id: '/roles/',
+  path: '/roles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesRoleIdRoute = RolesRoleIdRouteImport.update({
+  id: '/roles/$roleId',
+  path: '/roles/$roleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesNewRoute = RolesNewRouteImport.update({
+  id: '/roles/new',
+  path: '/roles/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffIndexRoute = StaffIndexRouteImport.update({
+  id: '/staff/',
+  path: '/staff/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffImportRoute = StaffImportRouteImport.update({
+  id: '/staff/import',
+  path: '/staff/import',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffNewRoute = StaffNewRouteImport.update({
+  id: '/staff/new',
+  path: '/staff/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffUserIdIndexRoute = StaffUserIdIndexRouteImport.update({
+  id: '/staff/$userId/',
+  path: '/staff/$userId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffUserIdAccessRoute = StaffUserIdAccessRouteImport.update({
+  id: '/staff/$userId/access',
+  path: '/staff/$userId/access',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -60,7 +102,14 @@ export interface FileRoutesByFullPath {
   '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
-  '/staff': typeof StaffRoute
+  '/roles/$roleId': typeof RolesRoleIdRoute
+  '/roles/new': typeof RolesNewRoute
+  '/staff/import': typeof StaffImportRoute
+  '/staff/new': typeof StaffNewRoute
+  '/roles/': typeof RolesIndexRoute
+  '/staff/': typeof StaffIndexRoute
+  '/staff/$userId/access': typeof StaffUserIdAccessRoute
+  '/staff/$userId/': typeof StaffUserIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +118,14 @@ export interface FileRoutesByTo {
   '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
-  '/staff': typeof StaffRoute
+  '/roles/$roleId': typeof RolesRoleIdRoute
+  '/roles/new': typeof RolesNewRoute
+  '/staff/import': typeof StaffImportRoute
+  '/staff/new': typeof StaffNewRoute
+  '/roles': typeof RolesIndexRoute
+  '/staff': typeof StaffIndexRoute
+  '/staff/$userId/access': typeof StaffUserIdAccessRoute
+  '/staff/$userId': typeof StaffUserIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +135,14 @@ export interface FileRoutesById {
   '/faqs': typeof FaqsRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
-  '/staff': typeof StaffRoute
+  '/roles/$roleId': typeof RolesRoleIdRoute
+  '/roles/new': typeof RolesNewRoute
+  '/staff/import': typeof StaffImportRoute
+  '/staff/new': typeof StaffNewRoute
+  '/roles/': typeof RolesIndexRoute
+  '/staff/': typeof StaffIndexRoute
+  '/staff/$userId/access': typeof StaffUserIdAccessRoute
+  '/staff/$userId/': typeof StaffUserIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,7 +153,14 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/moderation'
     | '/profile'
-    | '/staff'
+    | '/roles/$roleId'
+    | '/roles/new'
+    | '/staff/import'
+    | '/staff/new'
+    | '/roles/'
+    | '/staff/'
+    | '/staff/$userId/access'
+    | '/staff/$userId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -99,7 +169,14 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/moderation'
     | '/profile'
+    | '/roles/$roleId'
+    | '/roles/new'
+    | '/staff/import'
+    | '/staff/new'
+    | '/roles'
     | '/staff'
+    | '/staff/$userId/access'
+    | '/staff/$userId'
   id:
     | '__root__'
     | '/'
@@ -108,7 +185,14 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/moderation'
     | '/profile'
-    | '/staff'
+    | '/roles/$roleId'
+    | '/roles/new'
+    | '/staff/import'
+    | '/staff/new'
+    | '/roles/'
+    | '/staff/'
+    | '/staff/$userId/access'
+    | '/staff/$userId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,7 +202,14 @@ export interface RootRouteChildren {
   FaqsRoute: typeof FaqsRoute
   ModerationRoute: typeof ModerationRoute
   ProfileRoute: typeof ProfileRoute
-  StaffRoute: typeof StaffRoute
+  RolesRoleIdRoute: typeof RolesRoleIdRoute
+  RolesNewRoute: typeof RolesNewRoute
+  StaffImportRoute: typeof StaffImportRoute
+  StaffNewRoute: typeof StaffNewRoute
+  RolesIndexRoute: typeof RolesIndexRoute
+  StaffIndexRoute: typeof StaffIndexRoute
+  StaffUserIdAccessRoute: typeof StaffUserIdAccessRoute
+  StaffUserIdIndexRoute: typeof StaffUserIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,11 +256,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/staff': {
-      id: '/staff'
+    '/roles/': {
+      id: '/roles/'
+      path: '/roles'
+      fullPath: '/roles/'
+      preLoaderRoute: typeof RolesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/$roleId': {
+      id: '/roles/$roleId'
+      path: '/roles/$roleId'
+      fullPath: '/roles/$roleId'
+      preLoaderRoute: typeof RolesRoleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/new': {
+      id: '/roles/new'
+      path: '/roles/new'
+      fullPath: '/roles/new'
+      preLoaderRoute: typeof RolesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/': {
+      id: '/staff/'
       path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof StaffRouteImport
+      fullPath: '/staff/'
+      preLoaderRoute: typeof StaffIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/import': {
+      id: '/staff/import'
+      path: '/staff/import'
+      fullPath: '/staff/import'
+      preLoaderRoute: typeof StaffImportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/new': {
+      id: '/staff/new'
+      path: '/staff/new'
+      fullPath: '/staff/new'
+      preLoaderRoute: typeof StaffNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/$userId/': {
+      id: '/staff/$userId/'
+      path: '/staff/$userId'
+      fullPath: '/staff/$userId/'
+      preLoaderRoute: typeof StaffUserIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/$userId/access': {
+      id: '/staff/$userId/access'
+      path: '/staff/$userId/access'
+      fullPath: '/staff/$userId/access'
+      preLoaderRoute: typeof StaffUserIdAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -182,7 +322,14 @@ const rootRouteChildren: RootRouteChildren = {
   FaqsRoute: FaqsRoute,
   ModerationRoute: ModerationRoute,
   ProfileRoute: ProfileRoute,
-  StaffRoute: StaffRoute,
+  RolesRoleIdRoute: RolesRoleIdRoute,
+  RolesNewRoute: RolesNewRoute,
+  StaffImportRoute: StaffImportRoute,
+  StaffNewRoute: StaffNewRoute,
+  RolesIndexRoute: RolesIndexRoute,
+  StaffIndexRoute: StaffIndexRoute,
+  StaffUserIdAccessRoute: StaffUserIdAccessRoute,
+  StaffUserIdIndexRoute: StaffUserIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

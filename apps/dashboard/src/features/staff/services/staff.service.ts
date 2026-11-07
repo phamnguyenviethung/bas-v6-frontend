@@ -6,14 +6,11 @@ import {
   putApiStaffByIdRoles,
   postApiStaff,
   getApiRoles,
-  postApiRoles,
-  patchApiRolesById,
-  getApiPermissions,
-  deleteApiRolesById
+  getApiPermissions
 } from '@bas/api/dashboard';
 import type { GetApiStaffParams } from '@bas/api/dashboard';
 import { DashboardApiError } from '@/shared/services/error-message';
-import type { RoleFormValues, StaffConfirmation, StaffFilters, StaffFormValues } from '../types';
+import type { StaffFilters, StaffFormValues } from '../types';
 export function staffListParams(filters: StaffFilters): GetApiStaffParams {
   return {
     limit: 20,
@@ -67,7 +64,6 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
   if (error) throw new DashboardApiError(422, error);
   const values = input.values;
   const payload = {
-    isSuperAdmin: values.isSuperAdmin,
     name: values.name.trim(),
     email: values.email.trim(),
     profile: {
@@ -80,27 +76,10 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
     }
   };
   if (input.id) return patchApiStaffById(encodeURIComponent(input.id), payload);
-  return postApiStaff({
-    ...payload,
-    ...(values.password ? { password: values.password } : {}),
-    roleIds: values.roleIds
-  });
+  return postApiStaff({ ...payload, ...(values.password ? { password: values.password } : {}) });
 }
-export async function applyStaffAction(action: StaffConfirmation) {
-  if (action.kind === 'delete') return deleteApiStaffById(encodeURIComponent(action.userId));
-  return putApiStaffByIdRoles(encodeURIComponent(action.userId), { roleIds: action.roleIds ?? [] });
-}
-export async function saveRole(values: RoleFormValues) {
-  if (!values.name.trim()) throw new DashboardApiError(422, 'Vui lòng nhập tên vai trò.');
-  if (!values.id && !/^[a-z][a-z0-9_-]{0,63}$/.test(values.code))
-    throw new DashboardApiError(422, 'Mã vai trò gồm chữ thường, số, dấu gạch ngang hoặc gạch dưới; bắt đầu bằng chữ.');
-  const payload = {
-    name: values.name.trim(),
-    description: values.description.trim() || null,
-    permissions: values.permissions
-  };
-  return values.id
-    ? patchApiRolesById(encodeURIComponent(values.id), payload)
-    : postApiRoles({ ...payload, code: values.code });
-}
-export const removeRole = (id: string) => deleteApiRolesById(encodeURIComponent(id));
+export const removeStaff = (id: string) => deleteApiStaffById(encodeURIComponent(id));
+export const saveStaffRoles = (input: { id: string; roleIds: string[] }) =>
+  putApiStaffByIdRoles(encodeURIComponent(input.id), { roleIds: input.roleIds });
+export const saveSuperAdmin = (input: { id: string; isSuperAdmin: boolean }) =>
+  patchApiStaffById(encodeURIComponent(input.id), { isSuperAdmin: input.isSuperAdmin });

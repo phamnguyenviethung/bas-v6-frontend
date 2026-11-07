@@ -12,6 +12,7 @@ export const pageAccess = {
   moderation: { permissions: [Permission['confessions:read']] },
   faqs: { permissions: [Permission['content:manage']] },
   staff: { superAdminOnly: true },
+  roles: { superAdminOnly: true },
   categories: { superAdminOnly: true },
   appearance: { superAdminOnly: true },
   profile: {}
@@ -34,6 +35,20 @@ export function allows(user: DashboardUser, requirement: AccessRequirement): boo
     (!requirement.roles?.length || hasRole(user, requirement.roles)) &&
     (!requirement.permissions?.length || requirement.permissions.every((permission) => can(user, permission)))
   );
+}
+const navigationLayout = {
+  main: ['confessions', 'profile'],
+  content: ['moderation', 'faqs'],
+  system: ['categories', 'staff', 'roles', 'appearance']
+} as const satisfies Record<string, readonly AccessSection[]>;
+export function navigationGroups(user: DashboardUser) {
+  const visible = (sections: readonly AccessSection[]) =>
+    sections.filter((section) => allows(user, pageAccess[section]));
+  return {
+    main: visible(navigationLayout.main),
+    content: visible(navigationLayout.content),
+    system: visible(navigationLayout.system)
+  };
 }
 export function landingPage(user: DashboardUser) {
   return can(user, Permission['confessions:read'])
