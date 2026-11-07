@@ -12,7 +12,7 @@ import {
   moderationMedia,
   parseStatusFilter
 } from '../services/moderation.service';
-import type { ConfessionStatus, ModerationDetailModel, StatusFilter } from '../types';
+import type { ConfessionStatus, ModerationDetailModel, ReactionActions, StatusFilter } from '../types';
 import { moderationKey } from '../queries/keys';
 import { moderationListOptions } from '../queries/list';
 
@@ -146,6 +146,7 @@ export function useModeration(
     refresh: () => {
       void client.invalidateQueries({ queryKey: prefix });
     },
+    reactions: reaction as ReactionActions,
     openDetail: select,
     detail: detailModel
   };

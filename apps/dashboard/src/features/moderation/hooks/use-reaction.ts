@@ -5,25 +5,29 @@ import { patchCachedReactions } from '../queries/reactions';
 import type { ReactionCode, ReactionSummary } from '../reactions';
 import { applyReaction, saveReaction, toggleReaction } from '../services/reaction.service';
 
+const MUTATION_KEY = ['moderation', 'reaction'] as const;
+
 export function useReaction(userId: string) {
   const client = useQueryClient();
   const prefix = moderationKey(userId);
+  const lastInFlight = () => client.isMutating({ mutationKey: MUTATION_KEY }) <= 1;
   const mutation = useMutation({
+    mutationKey: MUTATION_KEY,
+    scope: { id: 'moderation-reaction' },
     mutationFn: saveReaction,
     onMutate: async ({ id, reaction }) => {
       await client.cancelQueries({ queryKey: prefix });
-      const snapshot = client.getQueriesData({ queryKey: prefix });
       patchCachedReactions(client, prefix, id, (summary) => applyReaction(summary, reaction));
-      return { snapshot };
     },
-    onError: (_error, _input, context) => {
-      for (const [key, data] of context?.snapshot ?? []) client.setQueryData(key, data);
+    onSuccess: (summary, { id }) => {
+      if (lastInFlight()) patchCachedReactions(client, prefix, id, () => summary);
     },
-    onSuccess: (summary, { id }) => patchCachedReactions(client, prefix, id, () => summary)
+    onError: () => client.invalidateQueries({ queryKey: prefix })
   });
   return {
     pending: mutation.isPending,
     error: mutation.isError ? dashboardErrorMessage(mutation.error) : undefined,
+    errorId: mutation.isError ? mutation.variables.id : undefined,
     react: (id: string, summary: ReactionSummary, code: ReactionCode) =>
       mutation.mutate({ id, reaction: toggleReaction(summary, code) })
   };

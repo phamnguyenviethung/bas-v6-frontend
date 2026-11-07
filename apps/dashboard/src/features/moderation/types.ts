@@ -1,5 +1,6 @@
 import type { MediaViewerModel } from '@bas/ui/hooks/use-media-viewer';
 import type { MediaPreviewItem } from '@bas/utils';
+import type { ReactionCode, ReactionSummary } from './reactions';
 import type {
   GetApiAdminConfessionsPendingInsights200,
   ConfessionHistory,
@@ -83,8 +84,15 @@ export type ClassificationEditorModel = {
   retry: () => void;
 };
 
+export type ReactionActions = {
+  react: (id: string, summary: ReactionSummary, code: ReactionCode) => void;
+  pending: boolean;
+  error?: string;
+  errorId?: string;
+};
+
 export type ReactionModel = {
-  react: (code: import('./reactions').ReactionCode) => void;
+  react: (code: ReactionCode) => void;
   pending: boolean;
   error?: string;
 };

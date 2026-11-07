@@ -105,6 +105,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
                       detailDisabled={queue.locked}
                       onSelect={(checked) => queue.toggle(item.id, checked)}
                       onOpen={() => queue.openDetail(item.id)}
+                      reaction={queue.reactions}
                     />
                   ))}
                 </div>

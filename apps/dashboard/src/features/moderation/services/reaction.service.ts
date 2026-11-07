@@ -13,6 +13,3 @@ export function applyReaction(summary: ReactionSummary, next: ReactionCode | nul
   if (next) counts[next] += 1;
   return { counts, mine: next };
 }
-
-export const reactionTotal = (summary: ReactionSummary) =>
-  Object.values(summary.counts).reduce((sum, count) => sum + count, 0);

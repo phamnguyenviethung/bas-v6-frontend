@@ -20,3 +20,11 @@ export const reactionLabels: Record<ReactionCode, string> = {
   sad: 'Buồn',
   angry: 'Phẫn nộ'
 };
+
+export const reactionTotal = (summary: ReactionSummary) =>
+  Object.values(summary.counts).reduce((sum, count) => sum + count, 0);
+
+export const topReactions = (summary: ReactionSummary, limit = 3) =>
+  REACTION_CODES.filter((code) => summary.counts[code] > 0)
+    .sort((a, b) => summary.counts[b] - summary.counts[a])
+    .slice(0, limit);

@@ -15,10 +15,10 @@ import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { useApprovalCard } from '../hooks/use-approval-card';
 import { AiHighlightButton, AiHighlightNotice } from './ai-highlight-controls';
 import { HighlightedContent } from './highlighted-content';
-import { ReactionBar } from './reaction-bar';
+import { ReactionPicker } from './reaction-picker';
 import { StatusBadge } from './status-badge';
 import { ApprovalCardMedia } from './approval-card-media';
-import type { ModerationItemView } from '../types';
+import type { ModerationItemView, ReactionActions } from '../types';
 
 type Props = {
   item: ModerationItemView;
@@ -27,9 +27,10 @@ type Props = {
   detailDisabled: boolean;
   onSelect: (checked: boolean) => void;
   onOpen: () => void;
+  reaction: ReactionActions;
 };
 
-export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled, onSelect, onOpen }: Props) {
+export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled, onSelect, onOpen, reaction }: Props) {
   const { preview, viewer, ai } = useApprovalCard(item);
   const contentId = useId();
   const checkboxId = useId();
@@ -131,21 +132,28 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
             </Button>
           )}
           <ApprovalCardMedia items={item.mediaPreviews} viewer={viewer} />
-          <ReactionBar summary={item.reactions} />
         </div>
         <footer className='approval-card-footer'>
-          <AiHighlightButton model={ai} />
-          <Button
-            variant='ghost'
-            size='sm'
-            disabled={detailDisabled}
-            onClick={onOpen}
-            aria-label={`Xem chi tiết ${shortId}`}
-          >
-            Chi tiết
-            <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
-          </Button>
+          <ReactionPicker summary={item.reactions} onReact={(code) => reaction.react(item.id, item.reactions, code)} />
+          <div className='approval-card-actions'>
+            <AiHighlightButton model={ai} />
+            <Button
+              variant='ghost'
+              size='sm'
+              disabled={detailDisabled}
+              onClick={onOpen}
+              aria-label={`Xem chi tiết ${shortId}`}
+            >
+              Chi tiết
+              <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
+            </Button>
+          </div>
         </footer>
+        {reaction.error && reaction.errorId === item.id && (
+          <p role='alert' className='inline-error approval-card-error'>
+            {reaction.error}
+          </p>
+        )}
       </article>
       <MediaLightbox viewer={viewer} />
     </>
