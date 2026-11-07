@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PostApiRolesBodyPermissionsItem } from './postApiRolesBodyPermissionsItem.ts';
 
 export type PostApiRolesBody = {
   /** @pattern ^[a-z][a-z0-9_-]{0,63}$ */
@@ -15,4 +16,5 @@ export type PostApiRolesBody = {
    */
   name: string;
   description?: string | null;
+  permissions?: PostApiRolesBodyPermissionsItem[];
 };

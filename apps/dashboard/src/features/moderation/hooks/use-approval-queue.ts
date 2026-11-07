@@ -1,3 +1,4 @@
+import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
@@ -9,6 +10,7 @@ import { useCopyText } from '@bas/ui/hooks/use-copy-text';
 import { useModeration } from './use-moderation';
 
 export function useApprovalQueue(userId: string) {
+  const { canManageCfs } = useWorkspaceAccess();
   const model = useModeration(userId, { initialStatus: 'pending', editable: true });
   const client = useQueryClient();
   const [reviewItems, setReviewItems] = useState<ModerationConfession[] | null>(null);
@@ -41,7 +43,7 @@ export function useApprovalQueue(userId: string) {
     }
   });
   const locked = Boolean(reviewItems) || approval.isPending || Boolean(model.detail.editor?.saving);
-  const canSelect = !locked && !model.refreshing && model.listReady;
+  const canSelect = canManageCfs && !locked && !model.refreshing && model.listReady;
 
   function resetSelection(action?: () => void) {
     setSelection(new Set());
@@ -65,7 +67,7 @@ export function useApprovalQueue(userId: string) {
       if (!approval.isPending && !submitting.current) setReviewItems(null);
     },
     confirm: () => {
-      if (!reviewItems?.length || template.error || approval.isPending || submitting.current) return;
+      if (!canManageCfs || !reviewItems?.length || template.error || approval.isPending || submitting.current) return;
       submitting.current = true;
       approval.mutate(reviewItems.map((item) => item.id));
     },
@@ -78,6 +80,7 @@ export function useApprovalQueue(userId: string) {
 
   return {
     ...model,
+    canManageCfs,
     approvalDialog: dialog,
     days: groupConfessionsByDay(model.items),
     setSearch: (value: string) => resetSelection(() => model.setSearch(value)),

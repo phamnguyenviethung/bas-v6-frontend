@@ -63,5 +63,5 @@ function Workspace({ session }: { session: DashboardSession }) {
   );
 }
 export function ModerationOverviewPage() {
-  return <AuthBoundary>{(session) => <Workspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='confessions'>{(session) => <Workspace session={session} />}</AuthBoundary>;
 }

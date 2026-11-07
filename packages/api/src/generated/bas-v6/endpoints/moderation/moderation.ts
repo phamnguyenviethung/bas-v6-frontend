@@ -24,18 +24,24 @@ import type {
 import type {
   GetApiAdminConfessionsAnalytics200,
   GetApiAdminConfessionsAnalyticsParams,
+  GetApiAdminConfessionsById403,
   GetApiAdminConfessionsByIdHistory200Item,
   GetApiAdminConfessionsParams,
   GetApiAdminConfessionsPendingInsights200,
   GetApiAdminConfessionsSummary200,
   ModerationConfession,
   ModerationPage,
+  PatchApiAdminConfessionsByIdStatus403,
   PatchApiAdminConfessionsByIdStatusBody,
   PostApiAdminConfessionsApprove200,
+  PostApiAdminConfessionsApprove403,
   PostApiAdminConfessionsApproveBody,
   PostApiAdminConfessionsByIdAiHighlight200,
+  PostApiAdminConfessionsByIdAiHighlight403,
   PostApiAdminConfessionsByIdClassificationRetry202,
+  PostApiAdminConfessionsByIdClassificationRetry403,
   PutApiAdminConfessionsByIdCategories200,
+  PutApiAdminConfessionsByIdCategories403,
   PutApiAdminConfessionsByIdCategoriesBody
 } from '../../model';
 
@@ -488,7 +494,10 @@ export const postApiAdminConfessionsApprove = (
 
 export const getPostApiAdminConfessionsApproveMutationKey = () => ['postApiAdminConfessionsApprove'] as const;
 
-export const getPostApiAdminConfessionsApproveMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPostApiAdminConfessionsApproveMutationOptions = <
+  TError = PostApiAdminConfessionsApprove403,
+  TContext = unknown
+>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>,
     TError,
@@ -524,13 +533,13 @@ export type PostApiAdminConfessionsApproveMutationResult = NonNullable<
   Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>
 >;
 export type PostApiAdminConfessionsApproveMutationBody = PostApiAdminConfessionsApproveBody;
-export type PostApiAdminConfessionsApproveMutationError = unknown;
+export type PostApiAdminConfessionsApproveMutationError = PostApiAdminConfessionsApprove403;
 export type PostApiAdminConfessionsApproveMutationVariables = { data: PostApiAdminConfessionsApproveBody };
 
 /**
  * @summary Approve and publish a selection of pending confessions
  */
-export const usePostApiAdminConfessionsApprove = <TError = unknown, TContext = unknown>(
+export const usePostApiAdminConfessionsApprove = <TError = PostApiAdminConfessionsApprove403, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>,
@@ -561,7 +570,7 @@ export const getGetApiAdminConfessionsByIdQueryKey = (id: string) => {
 
 export const getGetApiAdminConfessionsByIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> }
@@ -581,11 +590,11 @@ export const getGetApiAdminConfessionsByIdQueryOptions = <
 };
 
 export type GetApiAdminConfessionsByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getApiAdminConfessionsById>>>;
-export type GetApiAdminConfessionsByIdQueryError = unknown;
+export type GetApiAdminConfessionsByIdQueryError = GetApiAdminConfessionsById403;
 
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options: {
@@ -603,7 +612,7 @@ export function useGetApiAdminConfessionsById<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: {
@@ -621,7 +630,7 @@ export function useGetApiAdminConfessionsById<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> },
@@ -633,7 +642,7 @@ export function useGetApiAdminConfessionsById<
 
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> },
@@ -667,7 +676,10 @@ export const patchApiAdminConfessionsByIdStatus = (
 
 export const getPatchApiAdminConfessionsByIdStatusMutationKey = () => ['patchApiAdminConfessionsByIdStatus'] as const;
 
-export const getPatchApiAdminConfessionsByIdStatusMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPatchApiAdminConfessionsByIdStatusMutationOptions = <
+  TError = PatchApiAdminConfessionsByIdStatus403,
+  TContext = unknown
+>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>,
     TError,
@@ -703,7 +715,7 @@ export type PatchApiAdminConfessionsByIdStatusMutationResult = NonNullable<
   Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>
 >;
 export type PatchApiAdminConfessionsByIdStatusMutationBody = PatchApiAdminConfessionsByIdStatusBody;
-export type PatchApiAdminConfessionsByIdStatusMutationError = unknown;
+export type PatchApiAdminConfessionsByIdStatusMutationError = PatchApiAdminConfessionsByIdStatus403;
 export type PatchApiAdminConfessionsByIdStatusMutationVariables = {
   id: string;
   data: PatchApiAdminConfessionsByIdStatusBody;
@@ -712,7 +724,10 @@ export type PatchApiAdminConfessionsByIdStatusMutationVariables = {
 /**
  * @summary Update a confession status
  */
-export const usePatchApiAdminConfessionsByIdStatus = <TError = unknown, TContext = unknown>(
+export const usePatchApiAdminConfessionsByIdStatus = <
+  TError = PatchApiAdminConfessionsByIdStatus403,
+  TContext = unknown
+>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>,
@@ -750,7 +765,10 @@ export const putApiAdminConfessionsByIdCategories = (
 export const getPutApiAdminConfessionsByIdCategoriesMutationKey = () =>
   ['putApiAdminConfessionsByIdCategories'] as const;
 
-export const getPutApiAdminConfessionsByIdCategoriesMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPutApiAdminConfessionsByIdCategoriesMutationOptions = <
+  TError = PutApiAdminConfessionsByIdCategories403,
+  TContext = unknown
+>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
     TError,
@@ -786,7 +804,7 @@ export type PutApiAdminConfessionsByIdCategoriesMutationResult = NonNullable<
   Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>
 >;
 export type PutApiAdminConfessionsByIdCategoriesMutationBody = PutApiAdminConfessionsByIdCategoriesBody;
-export type PutApiAdminConfessionsByIdCategoriesMutationError = unknown;
+export type PutApiAdminConfessionsByIdCategoriesMutationError = PutApiAdminConfessionsByIdCategories403;
 export type PutApiAdminConfessionsByIdCategoriesMutationVariables = {
   id: string;
   data: PutApiAdminConfessionsByIdCategoriesBody;
@@ -795,7 +813,10 @@ export type PutApiAdminConfessionsByIdCategoriesMutationVariables = {
 /**
  * @summary Replace confession categories manually
  */
-export const usePutApiAdminConfessionsByIdCategories = <TError = unknown, TContext = unknown>(
+export const usePutApiAdminConfessionsByIdCategories = <
+  TError = PutApiAdminConfessionsByIdCategories403,
+  TContext = unknown
+>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
@@ -828,7 +849,7 @@ export const getPostApiAdminConfessionsByIdClassificationRetryMutationKey = () =
   ['postApiAdminConfessionsByIdClassificationRetry'] as const;
 
 export const getPostApiAdminConfessionsByIdClassificationRetryMutationOptions = <
-  TError = unknown,
+  TError = PostApiAdminConfessionsByIdClassificationRetry403,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<
@@ -866,13 +887,17 @@ export type PostApiAdminConfessionsByIdClassificationRetryMutationResult = NonNu
   Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>
 >;
 
-export type PostApiAdminConfessionsByIdClassificationRetryMutationError = unknown;
+export type PostApiAdminConfessionsByIdClassificationRetryMutationError =
+  PostApiAdminConfessionsByIdClassificationRetry403;
 export type PostApiAdminConfessionsByIdClassificationRetryMutationVariables = { id: string };
 
 /**
  * @summary Request AI category classification
  */
-export const usePostApiAdminConfessionsByIdClassificationRetry = <TError = unknown, TContext = unknown>(
+export const usePostApiAdminConfessionsByIdClassificationRetry = <
+  TError = PostApiAdminConfessionsByIdClassificationRetry403,
+  TContext = unknown
+>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
@@ -905,7 +930,7 @@ export const getPostApiAdminConfessionsByIdAiHighlightMutationKey = () =>
   ['postApiAdminConfessionsByIdAiHighlight'] as const;
 
 export const getPostApiAdminConfessionsByIdAiHighlightMutationOptions = <
-  TError = unknown,
+  TError = PostApiAdminConfessionsByIdAiHighlight403,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<
@@ -943,13 +968,16 @@ export type PostApiAdminConfessionsByIdAiHighlightMutationResult = NonNullable<
   Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>
 >;
 
-export type PostApiAdminConfessionsByIdAiHighlightMutationError = unknown;
+export type PostApiAdminConfessionsByIdAiHighlightMutationError = PostApiAdminConfessionsByIdAiHighlight403;
 export type PostApiAdminConfessionsByIdAiHighlightMutationVariables = { id: string };
 
 /**
  * @summary Summarize and highlight a confession with AI
  */
-export const usePostApiAdminConfessionsByIdAiHighlight = <TError = unknown, TContext = unknown>(
+export const usePostApiAdminConfessionsByIdAiHighlight = <
+  TError = PostApiAdminConfessionsByIdAiHighlight403,
+  TContext = unknown
+>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,

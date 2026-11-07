@@ -184,5 +184,5 @@ function Workspace({ session }: { session: DashboardSession }) {
   );
 }
 export function CategoriesPage() {
-  return <AuthBoundary adminOnly>{(session) => <Workspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='categories'>{(session) => <Workspace session={session} />}</AuthBoundary>;
 }

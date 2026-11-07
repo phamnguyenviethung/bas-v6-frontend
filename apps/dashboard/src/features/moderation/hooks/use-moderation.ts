@@ -1,3 +1,4 @@
+import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useEffect, useState } from 'react';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDebouncedValue } from '@bas/ui/hooks/use-debounced-value';
@@ -22,6 +23,8 @@ export function useModeration(
   userId: string,
   { initialStatus = 'all', editable = false }: { initialStatus?: StatusFilter; editable?: boolean } = {}
 ) {
+  const { canManageCfs } = useWorkspaceAccess();
+  editable = editable && canManageCfs;
   const client = useQueryClient();
   const prefix = moderationKey(userId);
   const [status, setStatus] = useState<StatusFilter>(initialStatus);
@@ -104,7 +107,7 @@ export function useModeration(
           saving: change.isPending,
           saveError: change.isError ? dashboardErrorMessage(change.error) : undefined,
           save: () => {
-            if (selectedId && detail.data && !change.isPending && nextStatus !== detail.data.status)
+            if (canManageCfs && selectedId && detail.data && !change.isPending && nextStatus !== detail.data.status)
               change.mutate({ id: selectedId, status: nextStatus, reason });
           }
         }

@@ -38,11 +38,13 @@ function Workspace({ session }: { session: DashboardSession }) {
             </h1>
             <p>Đằng sau những cú duyệt bài là một con người thú vị.</p>
           </div>
-          <Button variant='outline' asChild>
-            <Link to='/moderation'>
-              Duyệt bài thôi <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
-            </Link>
-          </Button>
+          {model.canReadCfs && (
+            <Button variant='outline' asChild>
+              <Link to='/moderation'>
+                Duyệt bài thôi <IconArrowUpRight data-icon='inline-end' aria-hidden='true' />
+              </Link>
+            </Button>
+          )}
         </div>
         <section className='profile-passport' aria-labelledby='profile-name'>
           <div className='profile-passport-art' aria-hidden='true'>
@@ -60,6 +62,7 @@ function Workspace({ session }: { session: DashboardSession }) {
               <h2 id='profile-name'>{nickname}</h2>
               <p>{user.profile.description || 'Nhân vật này chưa viết tiểu sử. Có lẽ đang bận tạo huyền thoại.'}</p>
               <div className='profile-role-list'>
+                {user.isSuperAdmin && <Badge>Super Admin</Badge>}
                 {user.roles.map((role) => (
                   <Badge variant='secondary' key={role.id}>
                     <IconShieldCheck aria-hidden='true' />
@@ -83,100 +86,104 @@ function Workspace({ session }: { session: DashboardSession }) {
             </span>
           </div>
         </section>
-        <Tabs defaultValue='overview' className='profile-tabs'>
+        <Tabs defaultValue={model.canReadCfs ? 'overview' : 'edit'} className='profile-tabs'>
           <TabsList aria-label='Nội dung hồ sơ'>
-            <TabsTrigger value='overview'>
-              <IconSparkles aria-hidden='true' />
-              Phong độ & thành tích
-            </TabsTrigger>
+            {model.canReadCfs && (
+              <TabsTrigger value='overview'>
+                <IconSparkles aria-hidden='true' />
+                Phong độ & thành tích
+              </TabsTrigger>
+            )}
             <TabsTrigger value='edit'>
               <IconEdit aria-hidden='true' />
               Chỉnh sửa hồ sơ
             </TabsTrigger>
           </TabsList>
-          <TabsContent value='overview'>
-            <div className='profile-section-heading'>
-              <div>
-                <h2>Bảng phong độ cá nhân</h2>
-                <p>Mọi con số bên dưới thuộc khoảng thời gian bạn chọn.</p>
-              </div>
-              <div className='profile-period-controls'>
-                <ToggleGroup
-                  type='single'
-                  variant='outline'
-                  value={String(model.days)}
-                  onValueChange={model.setDays}
-                  aria-label='Khoảng thời gian thống kê'
-                >
-                  {[7, 15, 30].map((days) => (
-                    <ToggleGroupItem value={String(days)} key={days}>
-                      {days} ngày
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-                <Button
-                  variant='ghost'
-                  size='icon'
-                  onClick={model.refresh}
-                  disabled={model.refreshing}
-                  aria-label='Làm mới thống kê'
-                >
-                  <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
-                </Button>
-              </div>
-            </div>
-            {model.error && (
-              <Alert variant='destructive'>
-                <AlertDescription role='alert'>
-                  {model.error}{' '}
-                  <Button variant='outline' onClick={model.refresh}>
-                    Thử lại
-                  </Button>
-                </AlertDescription>
-              </Alert>
-            )}
-            {model.loading && (
-              <div className='profile-loading' role='status'>
-                <span className='sr-only'>Đang tải thống kê cá nhân</span>
-                <Skeleton className='h-28 w-full' />
-                <Skeleton className='h-80 w-full' />
-              </div>
-            )}
-            {model.data && model.stats && (
-              <>
-                <div className='profile-level'>
-                  <span className='profile-level-icon'>
-                    <IconSparkles aria-hidden='true' />
-                  </span>
-                  <div>
-                    <span>DANH HIỆU TRONG KỲ</span>
-                    <strong>{model.stats.title}</strong>
-                  </div>
-                  <div className='profile-level-progress'>
-                    <div>
-                      <span>Mốc tiếp theo</span>
-                      <strong>
-                        {profileNumber(model.stats.processed)} / {profileNumber(model.stats.nextMilestone)} bài
-                      </strong>
-                    </div>
-                    <div
-                      role='progressbar'
-                      aria-label='Tiến độ mốc xử lý tiếp theo'
-                      aria-valuemin={0}
-                      aria-valuemax={model.stats.nextMilestone}
-                      aria-valuenow={model.stats.processed}
-                    >
-                      <span style={{ width: `${(model.stats.processed / model.stats.nextMilestone) * 100}%` }} />
-                    </div>
-                  </div>
+          {model.canReadCfs && (
+            <TabsContent value='overview'>
+              <div className='profile-section-heading'>
+                <div>
+                  <h2>Bảng phong độ cá nhân</h2>
+                  <p>Mọi con số bên dưới thuộc khoảng thời gian bạn chọn.</p>
                 </div>
-                <ProfileStatistics data={model.data} stats={model.stats} />
-                <p className='profile-data-note'>
-                  Cập nhật {formatDateTime(model.data.generatedAt)} · Múi giờ Việt Nam · Tự làm mới mỗi phút
-                </p>
-              </>
-            )}
-          </TabsContent>
+                <div className='profile-period-controls'>
+                  <ToggleGroup
+                    type='single'
+                    variant='outline'
+                    value={String(model.days)}
+                    onValueChange={model.setDays}
+                    aria-label='Khoảng thời gian thống kê'
+                  >
+                    {[7, 15, 30].map((days) => (
+                      <ToggleGroupItem value={String(days)} key={days}>
+                        {days} ngày
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                  <Button
+                    variant='ghost'
+                    size='icon'
+                    onClick={model.refresh}
+                    disabled={model.refreshing}
+                    aria-label='Làm mới thống kê'
+                  >
+                    <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
+                  </Button>
+                </div>
+              </div>
+              {model.error && (
+                <Alert variant='destructive'>
+                  <AlertDescription role='alert'>
+                    {model.error}{' '}
+                    <Button variant='outline' onClick={model.refresh}>
+                      Thử lại
+                    </Button>
+                  </AlertDescription>
+                </Alert>
+              )}
+              {model.loading && (
+                <div className='profile-loading' role='status'>
+                  <span className='sr-only'>Đang tải thống kê cá nhân</span>
+                  <Skeleton className='h-28 w-full' />
+                  <Skeleton className='h-80 w-full' />
+                </div>
+              )}
+              {model.data && model.stats && (
+                <>
+                  <div className='profile-level'>
+                    <span className='profile-level-icon'>
+                      <IconSparkles aria-hidden='true' />
+                    </span>
+                    <div>
+                      <span>DANH HIỆU TRONG KỲ</span>
+                      <strong>{model.stats.title}</strong>
+                    </div>
+                    <div className='profile-level-progress'>
+                      <div>
+                        <span>Mốc tiếp theo</span>
+                        <strong>
+                          {profileNumber(model.stats.processed)} / {profileNumber(model.stats.nextMilestone)} bài
+                        </strong>
+                      </div>
+                      <div
+                        role='progressbar'
+                        aria-label='Tiến độ mốc xử lý tiếp theo'
+                        aria-valuemin={0}
+                        aria-valuemax={model.stats.nextMilestone}
+                        aria-valuenow={model.stats.processed}
+                      >
+                        <span style={{ width: `${(model.stats.processed / model.stats.nextMilestone) * 100}%` }} />
+                      </div>
+                    </div>
+                  </div>
+                  <ProfileStatistics data={model.data} stats={model.stats} />
+                  <p className='profile-data-note'>
+                    Cập nhật {formatDateTime(model.data.generatedAt)} · Múi giờ Việt Nam · Tự làm mới mỗi phút
+                  </p>
+                </>
+              )}
+            </TabsContent>
+          )}
           <TabsContent value='edit'>
             <div className='profile-section-heading'>
               <div>

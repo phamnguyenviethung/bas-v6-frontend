@@ -56,6 +56,7 @@ export function StaffTable({
                   <TableCell>{user.profile.generation == null ? '—' : `Gen ${user.profile.generation}`}</TableCell>
                   <TableCell>
                     <div className='staff-role-badges'>
+                      {user.isSuperAdmin && <Badge>Super Admin</Badge>}
                       {user.roles.length ? (
                         user.roles.map((role) => (
                           <Badge key={role.id} variant='outline'>

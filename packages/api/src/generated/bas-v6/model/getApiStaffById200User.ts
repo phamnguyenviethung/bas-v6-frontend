@@ -5,10 +5,13 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiStaffById200UserPermissionsItem } from './getApiStaffById200UserPermissionsItem.ts';
 import type { GetApiStaffById200UserProfile } from './getApiStaffById200UserProfile.ts';
 import type { GetApiStaffById200UserRolesItem } from './getApiStaffById200UserRolesItem.ts';
 
 export type GetApiStaffById200User = {
+  isSuperAdmin: boolean;
+  permissions: GetApiStaffById200UserPermissionsItem[];
   id: string;
   name: string;
   email: string;

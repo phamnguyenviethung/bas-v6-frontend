@@ -22,7 +22,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
   const insights = usePendingInsights(session.user.id);
   return (
     <DashboardLayout session={session} section='moderation'>
-      <h1 className='sr-only'>Duyệt confession</h1>
+      <h1 className='sr-only'>{queue.canManageCfs ? 'Duyệt confession' : 'Danh sách confession'}</h1>
       <div className='approval-filters'>
         <div className='search-field'>
           <IconSearch aria-hidden='true' />
@@ -57,15 +57,17 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
       </div>
       <PendingInsights {...insights} />
       <section className='approval-queue' aria-label='Danh sách duyệt confession'>
-        <ApprovalToolbar
-          count={queue.selectedIds.size}
-          eligibleCount={queue.eligibleCount}
-          canSelect={queue.canSelect}
-          approving={queue.approving}
-          onSelectAll={queue.selectAll}
-          onClear={queue.clearSelection}
-          onApprove={queue.approve}
-        />
+        {queue.canManageCfs && (
+          <ApprovalToolbar
+            count={queue.selectedIds.size}
+            eligibleCount={queue.eligibleCount}
+            canSelect={queue.canSelect}
+            approving={queue.approving}
+            onSelectAll={queue.selectAll}
+            onClear={queue.clearSelection}
+            onApprove={queue.approve}
+          />
+        )}
         {queue.approvedCount > 0 && (
           <p className='approval-feedback inline-success' role='status'>
             Đã duyệt và đăng {queue.approvedCount} confession.
@@ -132,11 +134,11 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         )}
       </section>
       <ModerationDetail {...queue.detail} />
-      <ApprovalDialog {...queue.approvalDialog} />
+      {queue.canManageCfs && <ApprovalDialog {...queue.approvalDialog} />}
     </DashboardLayout>
   );
 }
 
 export function ApprovalQueuePage() {
-  return <AuthBoundary>{(session) => <ApprovalWorkspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='moderation'>{(session) => <ApprovalWorkspace session={session} />}</AuthBoundary>;
 }

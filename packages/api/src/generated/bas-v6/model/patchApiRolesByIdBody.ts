@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PatchApiRolesByIdBodyPermissionsItem } from './patchApiRolesByIdBodyPermissionsItem.ts';
 
 export type PatchApiRolesByIdBody = {
   /**
@@ -13,4 +14,5 @@ export type PatchApiRolesByIdBody = {
    */
   name?: string;
   description?: string | null;
+  permissions?: PatchApiRolesByIdBodyPermissionsItem[];
 };

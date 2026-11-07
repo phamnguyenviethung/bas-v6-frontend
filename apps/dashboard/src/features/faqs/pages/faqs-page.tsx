@@ -12,5 +12,7 @@ function Workspace({ session }: { session: DashboardSession }) {
   );
 }
 export function FaqsPage() {
-  return <AuthBoundary adminOnly>{(session) => <Workspace key={session.user.id} session={session} />}</AuthBoundary>;
+  return (
+    <AuthBoundary section='faqs'>{(session) => <Workspace key={session.user.id} session={session} />}</AuthBoundary>
+  );
 }

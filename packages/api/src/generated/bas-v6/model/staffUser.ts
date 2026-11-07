@@ -5,10 +5,13 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { StaffUserPermissionsItem } from './staffUserPermissionsItem.ts';
 import type { StaffUserProfile } from './staffUserProfile.ts';
 import type { StaffUserRolesItem } from './staffUserRolesItem.ts';
 
 export interface StaffUser {
+  isSuperAdmin: boolean;
+  permissions: StaffUserPermissionsItem[];
   id: string;
   name: string;
   email: string;

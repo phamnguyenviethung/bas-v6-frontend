@@ -3,6 +3,7 @@ import { Button } from '@bas/ui/components/ui/button';
 import type { AiHighlightModel } from '../types';
 
 export function AiHighlightButton({ model, label = 'AI highlight' }: { model: AiHighlightModel; label?: string }) {
+  if (!model.result && !model.canRun) return null;
   if (!model.result)
     return (
       <Button variant='ghost' size='sm' onClick={model.run} disabled={model.pending}>
@@ -20,10 +21,18 @@ export function AiHighlightButton({ model, label = 'AI highlight' }: { model: Ai
         )}
         {model.visible ? 'Ẩn highlight' : 'Hiện highlight'}
       </Button>
-      <Button variant='ghost' size='sm' onClick={model.run} disabled={model.pending} title='Tạo lại và ghi đè kết quả'>
-        <IconRefresh className={model.pending ? 'spin' : undefined} data-icon='inline-start' aria-hidden='true' />
-        {model.pending ? 'AI đang đọc…' : 'Tạo lại'}
-      </Button>
+      {model.canRun && (
+        <Button
+          variant='ghost'
+          size='sm'
+          onClick={model.run}
+          disabled={model.pending}
+          title='Tạo lại và ghi đè kết quả'
+        >
+          <IconRefresh className={model.pending ? 'spin' : undefined} data-icon='inline-start' aria-hidden='true' />
+          {model.pending ? 'AI đang đọc…' : 'Tạo lại'}
+        </Button>
+      )}
     </>
   );
 }

@@ -16,6 +16,7 @@ export type AiHighlightResult = PostApiAdminConfessionsByIdAiHighlight200;
 export type AiHighlight = AiHighlightResult['highlights'][number];
 export type ContentSegment = { text: string; highlight?: AiHighlight };
 export type AiHighlightModel = {
+  canRun: boolean;
   result?: AiHighlightResult;
   visible: boolean;
   updatedLabel?: string;

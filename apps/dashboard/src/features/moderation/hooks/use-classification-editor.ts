@@ -1,3 +1,4 @@
+import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { categoriesOptions } from '@/features/categories';
@@ -15,6 +16,8 @@ export function useClassificationEditor(
   item: ModerationConfession | undefined,
   enabled: boolean
 ): ClassificationEditorModel {
+  const { canManageCfs } = useWorkspaceAccess();
+  enabled = enabled && canManageCfs;
   const client = useQueryClient();
   const categories = useQuery({ ...categoriesOptions(userId), enabled: enabled && Boolean(item) });
   const [selected, setSelected] = useState<string[]>([]);
@@ -83,11 +86,13 @@ export function useClassificationEditor(
         ? dashboardErrorMessage(retry.error)
         : undefined,
     save: () => {
-      if (item && dirty && !save.isPending && !retry.isPending) save.mutate({ id: item.id, categoryIds: selected });
+      if (enabled && item && dirty && !save.isPending && !retry.isPending)
+        save.mutate({ id: item.id, categoryIds: selected });
     },
-    canRetry: Boolean(item) && !classificationPending(item),
+    canRetry: enabled && Boolean(item) && !classificationPending(item),
     confirmRetry,
     askRetry: () => {
+      if (!enabled) return;
       retry.reset();
       setConfirmRetry(true);
     },
@@ -95,7 +100,7 @@ export function useClassificationEditor(
       if (!retry.isPending) setConfirmRetry(false);
     },
     retry: () => {
-      if (item && !save.isPending && !retry.isPending && !classificationPending(item)) retry.mutate(item.id);
+      if (enabled && item && !save.isPending && !retry.isPending && !classificationPending(item)) retry.mutate(item.id);
     }
   };
 }

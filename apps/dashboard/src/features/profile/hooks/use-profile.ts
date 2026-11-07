@@ -1,3 +1,4 @@
+import { can, Permission } from '@/shared/services/access';
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useIdentityEditor } from '@/features/onboarding';
@@ -9,8 +10,10 @@ import { profileStats } from '../services/profile.service';
 import type { ProfilePeriod } from '../types';
 export function useProfile(user: DashboardUser) {
   const [days, setDays] = useState<ProfilePeriod>(30);
-  const query = useQuery(profileAnalyticsOptions(user.id, days));
+  const canReadCfs = can(user, Permission['confessions:read']);
+  const query = useQuery({ ...profileAnalyticsOptions(user.id, days), enabled: canReadCfs });
   return {
+    canReadCfs,
     days,
     setDays: (value: string) => {
       if (['7', '15', '30'].includes(value)) setDays(Number(value) as ProfilePeriod);
@@ -21,7 +24,7 @@ export function useProfile(user: DashboardUser) {
     refreshing: query.isFetching,
     error: query.isError ? dashboardErrorMessage(query.error) : undefined,
     refresh: () => {
-      void query.refetch();
+      if (canReadCfs) void query.refetch();
     }
   };
 }

@@ -5,10 +5,13 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PostApiStaffMeOnboarding200UserPermissionsItem } from './postApiStaffMeOnboarding200UserPermissionsItem.ts';
 import type { PostApiStaffMeOnboarding200UserProfile } from './postApiStaffMeOnboarding200UserProfile.ts';
 import type { PostApiStaffMeOnboarding200UserRolesItem } from './postApiStaffMeOnboarding200UserRolesItem.ts';
 
 export type PostApiStaffMeOnboarding200User = {
+  isSuperAdmin: boolean;
+  permissions: PostApiStaffMeOnboarding200UserPermissionsItem[];
   id: string;
   name: string;
   email: string;

@@ -10,3 +10,4 @@ export * from './endpoints/admin-appearance/admin-appearance.ts';
 export * from './endpoints/appearance/appearance.ts';
 export * from './endpoints/admin-faqs/admin-faqs.ts';
 export * from './endpoints/faqs/faqs.ts';
+export * from './endpoints/permissions/permissions.ts';

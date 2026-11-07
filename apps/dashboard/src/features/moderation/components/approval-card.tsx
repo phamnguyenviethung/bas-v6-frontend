@@ -57,7 +57,7 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
             <div className='approval-card-identity'>
               <h3 title={item.id}># {shortId}</h3>
             </div>
-            {item.status === 'pending' && (
+            {ai.canRun && item.status === 'pending' && (
               <label htmlFor={checkboxId} className='approval-card-select'>
                 <Checkbox
                   id={checkboxId}

@@ -5,8 +5,10 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PutApiStaffByIdRoles200UserRolesItemPermissionsItem } from './putApiStaffByIdRoles200UserRolesItemPermissionsItem.ts';
 
 export type PutApiStaffByIdRoles200UserRolesItem = {
+  permissions: PutApiStaffByIdRoles200UserRolesItemPermissionsItem[];
   id: string;
   code: string;
   name: string;

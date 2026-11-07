@@ -1,18 +1,25 @@
 import { expect, test } from 'bun:test';
 import { parseDashboardUser } from '../auth.service';
 const user = {
+  isSuperAdmin: false,
+  permissions: ['confessions:read'],
   id: 'u1',
   name: 'Test staff',
   email: 'staff@example.test',
   profile: { isActive: true, onboardingCompleted: true },
   roles: [
-    { id: 'r1', code: 'staff' },
-    { id: 'r2', code: 'admin' }
+    { id: 'r1', code: 'staff', permissions: ['confessions:read'] },
+    { id: 'r2', code: 'admin', permissions: [] }
   ]
 };
 test('dashboard trusts active profiles and recognized roles from current staff API', () => {
   expect(parseDashboardUser(user).roles).toHaveLength(2);
-  for (const roles of [[], [{ id: 'r1', code: 'administrator' }], 'admin', null])
+  expect(parseDashboardUser({ ...user, roles: [], permissions: [] }).roles).toHaveLength(0);
+  expect(
+    parseDashboardUser({ ...user, roles: [{ id: 'custom', code: 'content_team', permissions: ['content:manage'] }] })
+      .roles
+  ).toHaveLength(1);
+  for (const roles of [[{ id: 'r1', code: 'administrator' }], 'admin', null])
     expect(() => parseDashboardUser({ ...user, roles })).toThrow();
   expect(() => parseDashboardUser({ ...user, profile: { isActive: false } })).toThrow();
   expect(() => parseDashboardUser({ id: 'u1', name: 'N', email: 'e', role: 'admin' })).toThrow();

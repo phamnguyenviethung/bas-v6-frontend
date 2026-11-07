@@ -5,8 +5,10 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { StaffRolePermissionsItem } from './staffRolePermissionsItem.ts';
 
 export interface StaffRole {
+  permissions: StaffRolePermissionsItem[];
   id: string;
   code: string;
   name: string;

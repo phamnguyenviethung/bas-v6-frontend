@@ -202,6 +202,20 @@ export function StaffDialog(props: Props) {
                     />
                   </Field>
                   <Field data-disabled={own || props.saving}>
+                    <FieldLabel htmlFor='staff-super-admin'>Super Admin</FieldLabel>
+                    <Switch
+                      id='staff-super-admin'
+                      checked={props.values.isSuperAdmin}
+                      disabled={own || props.saving}
+                      onCheckedChange={(isSuperAdmin) => props.update({ isSuperAdmin })}
+                    />
+                    <FieldDescription>
+                      {own
+                        ? 'Bạn không thể tự gỡ quyền Super Admin.'
+                        : 'Có toàn quyền hệ thống, vượt qua mọi kiểm tra role và permission.'}
+                    </FieldDescription>
+                  </Field>
+                  <Field data-disabled={own || props.saving}>
                     <FieldLabel htmlFor='staff-active'>Cho phép truy cập</FieldLabel>
                     <Switch
                       id='staff-active'
@@ -250,7 +264,7 @@ export function StaffDialog(props: Props) {
                 <>
                   <section className='staff-permissions'>
                     <h3>Quyền truy cập</h3>
-                    <p>Quyền là tổng của các vai trò được gán. Vai trò tùy chỉnh cần được hỗ trợ trong hệ thống.</p>
+                    <p>Quyền là tổng quyền từ các vai trò được gán. Super Admin luôn có toàn quyền.</p>
                     {props.rolesError ? (
                       <QueryError message={props.rolesError} onRetry={props.retryRoles} />
                     ) : (

@@ -5,8 +5,10 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PatchApiRolesById200RolePermissionsItem } from './patchApiRolesById200RolePermissionsItem.ts';
 
 export type PatchApiRolesById200Role = {
+  permissions: PatchApiRolesById200RolePermissionsItem[];
   id: string;
   code: string;
   name: string;

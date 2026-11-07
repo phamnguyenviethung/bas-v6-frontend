@@ -10,6 +10,7 @@ import {
   saveStaff,
   staffFormErrors
 } from '../services/staff.service';
+import { sessionKey } from '@/features/auth';
 import { emptyStaff, type StaffConfirmation, type StaffFilters, type StaffFormValues } from '../types';
 export function useStaff(userId: string) {
   const client = useQueryClient();
@@ -29,6 +30,7 @@ export function useStaff(userId: string) {
   const [values, setValues] = useState<StaffFormValues>(emptyStaff);
   const [roleDraft, setRoleDraft] = useState<string[]>([]);
   const [errors, setErrors] = useState<Partial<Record<keyof StaffFormValues, string>>>({});
+  const [flagConfirmation, setFlagConfirmation] = useState<{ id?: string; values: StaffFormValues }>();
   const [notice, setNotice] = useState('');
   const [confirmation, setConfirmation] = useState<StaffConfirmation>();
   const hydrated = useRef<string | undefined>(undefined);
@@ -47,6 +49,7 @@ export function useStaff(userId: string) {
     if (detail.data && selectedId && hydrated.current !== selectedId) {
       const person = detail.data;
       setValues({
+        isSuperAdmin: person.isSuperAdmin,
         name: person.name,
         nickname: person.profile.nickname ?? '',
         email: person.email,
@@ -68,6 +71,7 @@ export function useStaff(userId: string) {
       close();
       setNotice('Đã lưu thông tin nhân sự.');
       void client.invalidateQueries({ queryKey: prefix });
+      void client.invalidateQueries({ queryKey: sessionKey });
     }
   });
   const action = useMutation({
@@ -78,12 +82,14 @@ export function useStaff(userId: string) {
       if (deleting) close();
       setNotice('Đã cập nhật.');
       void client.invalidateQueries({ queryKey: prefix });
+      void client.invalidateQueries({ queryKey: sessionKey });
     }
   });
   function close() {
     setSelectedId(undefined);
     setCreating(false);
     setErrors({});
+    setFlagConfirmation(undefined);
     hydrated.current = undefined;
     save.reset();
   }
@@ -114,6 +120,7 @@ export function useStaff(userId: string) {
     error: list.isError ? dashboardErrorMessage(list.error) : undefined,
     refresh: () => {
       void client.invalidateQueries({ queryKey: prefix });
+      void client.invalidateQueries({ queryKey: sessionKey });
       void client.invalidateQueries({ queryKey: ['roles', userId] });
     },
     previous: () => setFilters((v) => ({ ...v, page: Math.max(1, v.page - 1) })),
@@ -148,10 +155,21 @@ export function useStaff(userId: string) {
     setRoleDraft,
     rolesChanged:
       JSON.stringify([...roleDraft].sort()) !== JSON.stringify(detailUser?.roles.map((role) => role.id).sort() ?? []),
+    flagConfirmation,
+    cancelFlagChange: () => {
+      if (!save.isPending) setFlagConfirmation(undefined);
+    },
+    confirmFlagChange: () => {
+      if (flagConfirmation && !save.isPending) save.mutate(flagConfirmation);
+    },
     save: () => {
       const errors = staffFormErrors(values, creating);
       setErrors(errors);
-      if (!Object.keys(errors).length && !save.isPending) save.mutate({ id: selectedId, values });
+      if (!Object.keys(errors).length && !save.isPending) {
+        const input = { id: selectedId, values: { ...values } };
+        if (values.isSuperAdmin !== (detailUser?.isSuperAdmin ?? false)) setFlagConfirmation(input);
+        else save.mutate(input);
+      }
     },
     saving: save.isPending || action.isPending,
     saveError: save.isError ? dashboardErrorMessage(save.error) : undefined,

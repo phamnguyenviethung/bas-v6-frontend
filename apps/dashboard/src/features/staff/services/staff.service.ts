@@ -8,6 +8,7 @@ import {
   getApiRoles,
   postApiRoles,
   patchApiRolesById,
+  getApiPermissions,
   deleteApiRolesById
 } from '@bas/api/dashboard';
 import type { GetApiStaffParams } from '@bas/api/dashboard';
@@ -31,6 +32,7 @@ export function staffListParams(filters: StaffFilters): GetApiStaffParams {
 export const loadStaff = (filters: StaffFilters, signal: AbortSignal) => getApiStaff(staffListParams(filters), signal);
 export const loadStaffDetail = async (id: string, signal: AbortSignal) =>
   (await getApiStaffById(encodeURIComponent(id), signal)).user;
+export const loadPermissions = (signal?: AbortSignal) => getApiPermissions(signal);
 export const loadRoles = (signal?: AbortSignal) => getApiRoles(signal);
 export function staffFormErrors(
   values: StaffFormValues,
@@ -65,6 +67,7 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
   if (error) throw new DashboardApiError(422, error);
   const values = input.values;
   const payload = {
+    isSuperAdmin: values.isSuperAdmin,
     name: values.name.trim(),
     email: values.email.trim(),
     profile: {
@@ -91,7 +94,11 @@ export async function saveRole(values: RoleFormValues) {
   if (!values.name.trim()) throw new DashboardApiError(422, 'Vui lòng nhập tên vai trò.');
   if (!values.id && !/^[a-z][a-z0-9_-]{0,63}$/.test(values.code))
     throw new DashboardApiError(422, 'Mã vai trò gồm chữ thường, số, dấu gạch ngang hoặc gạch dưới; bắt đầu bằng chữ.');
-  const payload = { name: values.name.trim(), description: values.description.trim() || null };
+  const payload = {
+    name: values.name.trim(),
+    description: values.description.trim() || null,
+    permissions: values.permissions
+  };
   return values.id
     ? patchApiRolesById(encodeURIComponent(values.id), payload)
     : postApiRoles({ ...payload, code: values.code });

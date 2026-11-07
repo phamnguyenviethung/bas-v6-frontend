@@ -15,5 +15,6 @@ export type PatchApiStaffByIdBody = {
   name?: string;
   /** @maxLength 320 */
   email?: string;
+  isSuperAdmin?: boolean;
   profile?: PatchApiStaffByIdBodyProfile;
 };

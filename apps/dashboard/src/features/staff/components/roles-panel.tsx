@@ -2,7 +2,9 @@ import { IconPencil, IconPlus, IconTrash } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Textarea } from '@bas/ui/components/ui/textarea';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@bas/ui/components/field';
+import { Badge } from '@bas/ui/components/ui/badge';
+import { Checkbox } from '@bas/ui/components/ui/checkbox';
+import { FieldSet, FieldLegend, Field, FieldDescription, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@bas/ui/components/ui/dialog';
 import {
   AlertDialog,
@@ -21,7 +23,7 @@ export function RolesPanel({ userId }: { userId: string }) {
   return (
     <>
       <div className='staff-tab-heading'>
-        <p>Quản lý danh mục và mô tả vai trò.</p>
+        <p>Quản lý vai trò và các quyền được cấp cho từng vai trò.</p>
         <Button onClick={() => model.edit()}>
           <IconPlus data-icon='inline-start' aria-hidden='true' />
           Thêm vai trò
@@ -46,6 +48,7 @@ export function RolesPanel({ userId }: { userId: string }) {
                 <TableHead>Vai trò</TableHead>
                 <TableHead>Mã</TableHead>
                 <TableHead>Mô tả</TableHead>
+                <TableHead>Quyền</TableHead>
                 <TableHead>Thao tác</TableHead>
               </TableRow>
             </TableHeader>
@@ -57,6 +60,17 @@ export function RolesPanel({ userId }: { userId: string }) {
                     <code>{role.code}</code>
                   </TableCell>
                   <TableCell>{role.description || '—'}</TableCell>
+                  <TableCell>
+                    <div className='staff-role-badges'>
+                      {role.permissions.length
+                        ? role.permissions.map((code) => (
+                            <Badge key={code} variant='secondary'>
+                              {model.catalogue.find((p) => p.code === code)?.name ?? code}
+                            </Badge>
+                          ))
+                        : 'Chưa có quyền'}
+                    </div>
+                  </TableCell>
                   <TableCell>
                     <div className='staff-role-actions'>
                       <Button
@@ -94,7 +108,7 @@ export function RolesPanel({ userId }: { userId: string }) {
           <DialogHeader>
             <DialogTitle>{model.values.id ? 'Chỉnh sửa vai trò' : 'Thêm vai trò'}</DialogTitle>
             <DialogDescription>
-              Mã vai trò được giữ cố định sau khi tạo. Vai trò tùy chỉnh chỉ có quyền khi được hệ thống hỗ trợ.
+              Mã vai trò được giữ cố định sau khi tạo. Quyền của thành viên là tổng quyền từ các vai trò được gán.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -139,6 +153,42 @@ export function RolesPanel({ userId }: { userId: string }) {
                 />
               </Field>
             </FieldGroup>
+            <FieldSet disabled={model.saving} className='mt-5'>
+              <FieldLegend>Quyền của vai trò</FieldLegend>
+              <FieldDescription>
+                Quản lý CFS bao gồm quyền xem CFS. Vai trò có thể chưa được cấp quyền nào.
+              </FieldDescription>
+              {model.catalogueLoading ? (
+                <p role='status'>Đang tải danh mục quyền…</p>
+              ) : model.catalogueError ? (
+                <QueryError message={model.catalogueError} onRetry={model.retryCatalogue} />
+              ) : (
+                <FieldGroup>
+                  {model.catalogue.map((permission) => {
+                    const implied = model.catalogue.some(
+                      (p) => model.values.permissions.includes(p.code) && p.includes.includes(permission.code)
+                    );
+                    return (
+                      <Field key={permission.code} orientation='horizontal' data-disabled={implied || model.saving}>
+                        <Checkbox
+                          id={`permission-${permission.code}`}
+                          checked={model.values.permissions.includes(permission.code)}
+                          disabled={implied || model.saving}
+                          onCheckedChange={(checked) => model.togglePermission(permission.code, checked === true)}
+                        />
+                        <div>
+                          <FieldLabel htmlFor={`permission-${permission.code}`}>
+                            {permission.name}
+                            {implied ? ' (được bao hàm)' : ''}
+                          </FieldLabel>
+                          <FieldDescription>{permission.description}</FieldDescription>
+                        </div>
+                      </Field>
+                    );
+                  })}
+                </FieldGroup>
+              )}
+            </FieldSet>
             {model.saveError && (
               <p className='inline-error' role='alert'>
                 {model.saveError}
@@ -148,7 +198,7 @@ export function RolesPanel({ userId }: { userId: string }) {
               <Button type='button' variant='outline' disabled={model.saving} onClick={model.close}>
                 Hủy
               </Button>
-              <Button type='submit' disabled={model.saving}>
+              <Button type='submit' disabled={model.saving || model.catalogueLoading || Boolean(model.catalogueError)}>
                 {model.saving ? 'Đang lưu…' : 'Lưu vai trò'}
               </Button>
             </div>

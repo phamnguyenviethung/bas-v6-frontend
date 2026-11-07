@@ -1,3 +1,4 @@
+import { SuperAdminConfirmation } from '../components/super-admin-confirmation';
 import {
   IconMailPlus,
   IconChevronLeft,
@@ -188,6 +189,15 @@ function Workspace({ session }: { session: DashboardSession }) {
         rolesChanged={model.rolesChanged}
         ask={model.ask}
       />
+      <SuperAdminConfirmation
+        open={Boolean(model.flagConfirmation)}
+        granting={model.flagConfirmation?.values.isSuperAdmin ?? false}
+        name={model.flagConfirmation?.values.name}
+        cancel={model.cancelFlagChange}
+        confirm={model.confirmFlagChange}
+        pending={model.saving}
+        error={model.saveError}
+      />
       <StaffConfirmation
         action={model.confirmation}
         cancel={model.cancelAction}
@@ -199,5 +209,5 @@ function Workspace({ session }: { session: DashboardSession }) {
   );
 }
 export function StaffPage() {
-  return <AuthBoundary adminOnly>{(session) => <Workspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='staff'>{(session) => <Workspace session={session} />}</AuthBoundary>;
 }

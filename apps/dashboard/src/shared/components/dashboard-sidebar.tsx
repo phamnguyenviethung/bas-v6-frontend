@@ -1,3 +1,4 @@
+import { allows, can, pageAccess, Permission } from '../hooks/use-access';
 import { DashboardBrand } from './dashboard-brand';
 import { Link } from '@tanstack/react-router';
 import {
@@ -35,13 +36,14 @@ type SidebarEntry =
     };
 
 type NavigationProps = {
+  user: DashboardSession['user'];
   section: DashboardSection;
   onNavigate?: () => void;
 };
 
-type Props = NavigationProps & { session: DashboardSession };
+type Props = Omit<NavigationProps, 'user'> & { session: DashboardSession };
 
-function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: DashboardSection }) {
+function SidebarLink({ page, section, onNavigate, user }: NavigationProps & { page: DashboardSection }) {
   const { to, label, icon: Icon } = sidebarPages[page];
   return (
     <li>
@@ -53,7 +55,7 @@ function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: Da
         aria-current={page === section ? 'page' : undefined}
       >
         <Icon aria-hidden='true' />
-        <span>{label}</span>
+        <span>{page === 'moderation' && !can(user, Permission['confessions:manage']) ? 'Danh sách CFS' : label}</span>
       </Link>
     </li>
   );
@@ -62,36 +64,38 @@ function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: Da
 function SidebarItems({ items, ...navigation }: NavigationProps & { items: readonly SidebarEntry[] }) {
   return (
     <ul className='sidebar-items'>
-      {items.map((item) => {
-        if (typeof item === 'string') return <SidebarLink key={item} page={item} {...navigation} />;
-        const current = item.children.includes(navigation.section);
-        const Icon = item.icon;
+      {items
+        .filter((item) => typeof item !== 'string' || allows(navigation.user, pageAccess[item]))
+        .map((item) => {
+          if (typeof item === 'string') return <SidebarLink key={item} page={item} {...navigation} />;
+          const current = item.children.includes(navigation.section);
+          const Icon = item.icon;
 
-        return (
-          <Collapsible asChild defaultOpen={current} key={item.label}>
-            <li className='sidebar-branch' data-current={current}>
-              <CollapsibleTrigger type='button' className='sidebar-item sidebar-branch-trigger'>
-                <Icon aria-hidden='true' />
-                <span>{item.label}</span>
-                <IconChevronDown className='sidebar-chevron' aria-hidden='true' />
-              </CollapsibleTrigger>
-              <CollapsibleContent asChild>
-                <ul className='sidebar-subitems'>
-                  {item.children.map((page) => (
-                    <SidebarLink key={page} page={page} {...navigation} />
-                  ))}
-                </ul>
-              </CollapsibleContent>
-            </li>
-          </Collapsible>
-        );
-      })}
+          return (
+            <Collapsible asChild defaultOpen={current} key={item.label}>
+              <li className='sidebar-branch' data-current={current}>
+                <CollapsibleTrigger type='button' className='sidebar-item sidebar-branch-trigger'>
+                  <Icon aria-hidden='true' />
+                  <span>{item.label}</span>
+                  <IconChevronDown className='sidebar-chevron' aria-hidden='true' />
+                </CollapsibleTrigger>
+                <CollapsibleContent asChild>
+                  <ul className='sidebar-subitems'>
+                    {item.children.map((page) => (
+                      <SidebarLink key={page} page={page} {...navigation} />
+                    ))}
+                  </ul>
+                </CollapsibleContent>
+              </li>
+            </Collapsible>
+          );
+        })}
     </ul>
   );
 }
 
 export function DashboardSidebar({ session, section, onNavigate }: Props) {
-  const isAdmin = session.user.roles.some((role) => role.code === 'admin');
+  const contentPages = (['moderation', 'faqs'] as const).filter((page) => allows(session.user, pageAccess[page]));
 
   return (
     <div className='sidebar-content'>
@@ -101,19 +105,27 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         </Link>
       </div>
       <nav className='sidebar-nav' aria-label='Điều hướng quản trị'>
-        <SidebarItems items={['confessions', 'profile']} section={section} onNavigate={onNavigate} />
-        <div className='sidebar-group'>
-          <p className='sidebar-label'>Nội dung</p>
-          <SidebarItems
-            items={isAdmin ? ['moderation', 'faqs'] : ['moderation']}
-            section={section}
-            onNavigate={onNavigate}
-          />
-        </div>
-        {isAdmin && (
+        <SidebarItems
+          user={session.user}
+          items={['confessions', 'profile']}
+          section={section}
+          onNavigate={onNavigate}
+        />
+        {contentPages.length > 0 && (
+          <div className='sidebar-group'>
+            <p className='sidebar-label'>Nội dung</p>
+            <SidebarItems user={session.user} items={contentPages} section={section} onNavigate={onNavigate} />
+          </div>
+        )}
+        {session.user.isSuperAdmin && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Hệ thống</p>
-            <SidebarItems items={['categories', 'staff', 'appearance']} section={section} onNavigate={onNavigate} />
+            <SidebarItems
+              user={session.user}
+              items={['categories', 'staff', 'appearance']}
+              section={section}
+              onNavigate={onNavigate}
+            />
           </div>
         )}
       </nav>
