@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { DashboardUser } from '@/shared/types';
-import { regenerateMcpKey } from '../services/profile.service';
+import { regenerateMcpKey, getMcpServerUrl } from '../services/profile.service';
 
 export function useMcpToken(user: DashboardUser) {
   const [apiKey, setApiKey] = useState<string | null>(user.profile.mcpApiKey ?? null);
@@ -12,12 +12,13 @@ export function useMcpToken(user: DashboardUser) {
   const [error, setError] = useState<string | null>(null);
 
   const displayKey = apiKey || 'Đang tạo khóa...';
+  const mcpUrl = getMcpServerUrl();
 
   const claudeConfig = JSON.stringify(
     {
       mcpServers: {
         'bas-confessions': {
-          url: 'https://mcp.yourdomain.com',
+          url: mcpUrl,
           headers: {
             Authorization: `Bearer ${apiKey || 'YOUR_KEY_HERE'}`
           }
