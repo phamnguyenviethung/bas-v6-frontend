@@ -5,6 +5,7 @@ import {
   IconEdit,
   IconMail,
   IconRefresh,
+  IconRobot,
   IconShieldCheck,
   IconSparkles
 } from '@tabler/icons-react';
@@ -19,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@bas/ui/components/ui/
 import { ToggleGroup, ToggleGroupItem } from '@bas/ui/components/ui/toggle-group';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { ProfileEditor } from '../components/profile-editor';
+import { McpTokenCard } from '../components/mcp-token-card';
 import { ProfileStatistics } from '../components/profile-statistics';
 import { useProfile } from '../hooks/use-profile';
 import { formatDateTime } from '@bas/utils';
@@ -97,6 +99,10 @@ function Workspace({ session }: { session: DashboardSession }) {
             <TabsTrigger value='edit'>
               <IconEdit aria-hidden='true' />
               Chỉnh sửa hồ sơ
+            </TabsTrigger>
+            <TabsTrigger value='mcp'>
+              <IconRobot aria-hidden='true' />
+              Khóa Trợ lý AI (MCP)
             </TabsTrigger>
           </TabsList>
           {model.canReadCfs && (
@@ -192,6 +198,15 @@ function Workspace({ session }: { session: DashboardSession }) {
               </div>
             </div>
             <ProfileEditor user={user} />
+          </TabsContent>
+          <TabsContent value='mcp'>
+            <div className='profile-section-heading'>
+              <div>
+                <h2>Kết nối Trợ lý AI (Claude Desktop & ChatGPT)</h2>
+                <p>Khóa xác thực cá nhân dành riêng cho bạn để kiểm duyệt confession bằng AI.</p>
+              </div>
+            </div>
+            <McpTokenCard user={user} />
           </TabsContent>
         </Tabs>
       </div>

@@ -1,7 +1,12 @@
-import { getApiAdminConfessionsAnalytics } from '@bas/api/dashboard';
+import { getApiAdminConfessionsAnalytics, customInstance } from '@bas/api/dashboard';
 import type { ProfileAnalytics, ProfilePeriod, ProfileStats } from '../types';
 export const loadProfileAnalytics = (days: ProfilePeriod, signal: AbortSignal) =>
   getApiAdminConfessionsAnalytics({ days: String(days) as '7' | '15' | '30' }, signal);
+export const regenerateMcpKey = () =>
+  customInstance<{ user: { profile: { mcpApiKey?: string | null } } }>({
+    url: '/api/staff/me/mcp-key/regenerate',
+    method: 'POST'
+  });
 export function profileStats(data: ProfileAnalytics): ProfileStats {
   const processed = data.personal.processed;
   return {
