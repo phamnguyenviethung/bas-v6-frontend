@@ -1,8 +1,10 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import {
+  IconArrowBackUp,
   IconArrowUpRight,
   IconChevronDown,
   IconChevronUp,
+  IconRefresh,
   IconSend,
   IconClockCheck,
   IconUser,
@@ -11,6 +13,16 @@ import {
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from '@bas/ui/components/ui/alert-dialog';
 import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { useApprovalCard } from '../hooks/use-approval-card';
 import { AiHighlightButton, AiHighlightNotice } from './ai-highlight-controls';
@@ -28,10 +40,24 @@ type Props = {
   onSelect: (checked: boolean) => void;
   onOpen: () => void;
   reaction: ReactionActions;
+  canRevert?: boolean;
+  onRevert?: (id: string) => Promise<void> | void;
 };
 
-export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled, onSelect, onOpen, reaction }: Props) {
+export function ApprovalCard({
+  item,
+  selected,
+  selectionDisabled,
+  detailDisabled,
+  onSelect,
+  onOpen,
+  reaction,
+  canRevert,
+  onRevert
+}: Props) {
   const { preview, viewer, ai } = useApprovalCard(item);
+  const [revertOpen, setRevertOpen] = useState(false);
+  const [isReverting, setIsReverting] = useState(false);
   const contentId = useId();
   const checkboxId = useId();
   const shortId = item.id.slice(0, 8);
@@ -136,6 +162,22 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
         <footer className='approval-card-footer'>
           <ReactionPicker summary={item.reactions} onReact={(code) => reaction.react(item.id, item.reactions, code)} />
           <div className='approval-card-actions'>
+            {canRevert && item.status === 'published' && (
+              <Button
+                variant='ghost'
+                size='icon-sm'
+                className='approval-revert-btn'
+                disabled={detailDisabled || isReverting}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setRevertOpen(true);
+                }}
+                title='Chuyển về chờ duyệt'
+                aria-label={`Chuyển confession ${shortId} về chờ duyệt`}
+              >
+                <IconArrowBackUp aria-hidden='true' />
+              </Button>
+            )}
             <AiHighlightButton model={ai} />
             <Button
               variant='ghost'
@@ -155,6 +197,41 @@ export function ApprovalCard({ item, selected, selectionDisabled, detailDisabled
           </p>
         )}
       </article>
+      <AlertDialog open={revertOpen} onOpenChange={(open) => !isReverting && setRevertOpen(open)}>
+        <AlertDialogContent onClick={(event) => event.stopPropagation()}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Chuyển về chờ duyệt?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Confession #{shortId} sẽ được chuyển từ trạng thái Đã đăng về Chờ duyệt để kiểm duyệt lại.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isReverting}>Hủy</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isReverting}
+              onClick={async (event) => {
+                event.preventDefault();
+                setIsReverting(true);
+                try {
+                  await onRevert?.(item.id);
+                  setRevertOpen(false);
+                } finally {
+                  setIsReverting(false);
+                }
+              }}
+            >
+              {isReverting ? (
+                <>
+                  <IconRefresh className='spin' aria-hidden='true' />
+                  <span>Đang chuyển...</span>
+                </>
+              ) : (
+                <span>Xác nhận chuyển</span>
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <MediaLightbox viewer={viewer} />
     </>
   );

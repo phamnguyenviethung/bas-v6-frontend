@@ -14,16 +14,18 @@ export function DetailContent({
 }) {
   const ai = useAiHighlight(id, saved);
   return (
-    <>
-      <div>
+    <div className='detail-content-block'>
+      <div className='detail-ai-toolbar'>
         <AiHighlightButton model={ai} />
       </div>
       <AiHighlightNotice model={ai} />
-      <HighlightedContent
-        content={content}
-        highlights={ai.visible ? ai.result?.highlights : undefined}
-        className='detail-content'
-      />
-    </>
+      <div className='detail-reading-surface'>
+        <HighlightedContent
+          content={content}
+          highlights={ai.visible ? ai.result?.highlights : undefined}
+          className='detail-content-text'
+        />
+      </div>
+    </div>
   );
 }

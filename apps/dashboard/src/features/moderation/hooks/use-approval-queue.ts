@@ -2,7 +2,7 @@ import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
-import { approveSelectedConfessions, groupConfessionsByDay } from '../services/moderation.service';
+import { approveSelectedConfessions, changeConfessionStatus, groupConfessionsByDay } from '../services/moderation.service';
 import { moderationKey } from '../queries/keys';
 import { BULK_APPROVAL_LIMIT, type ApprovalDialogModel, type ModerationConfession } from '../types';
 import { buildApprovalTemplate, selectedPendingConfessions } from '../services/approval-template.service';
@@ -24,6 +24,16 @@ export function useApprovalQueue(userId: string) {
     : [];
   const selectedIds = new Set(eligible.filter((id) => selection.has(id)));
   const refresh = () => client.invalidateQueries({ queryKey: moderationKey(userId) });
+  const revertMutation = useMutation({
+    mutationFn: (id: string) =>
+      changeConfessionStatus({ id, status: 'pending', reason: 'Chuyển về chờ duyệt' }),
+    onSuccess: async () => {
+      await refresh();
+    }
+  });
+  const revert = async (id: string) => {
+    await revertMutation.mutateAsync(id);
+  };
   const approval = useMutation({
     mutationFn: approveSelectedConfessions,
     onSuccess: async () => {
@@ -42,7 +52,8 @@ export function useApprovalQueue(userId: string) {
       submitting.current = false;
     }
   });
-  const locked = Boolean(reviewItems) || approval.isPending || Boolean(model.detail.editor?.saving);
+  const locked =
+    Boolean(reviewItems) || approval.isPending || revertMutation.isPending || Boolean(model.detail.editor?.saving);
   const canSelect = canManageCfs && !locked && !model.refreshing && model.listReady;
 
   function resetSelection(action?: () => void) {
@@ -108,6 +119,8 @@ export function useApprovalQueue(userId: string) {
       setSelection(new Set(ids));
     },
     clearSelection: () => resetSelection(),
+    revert,
+    isReverting: revertMutation.isPending,
     approve: () => {
       if (!canSelect || !selectedIds.size) return;
       approval.reset();

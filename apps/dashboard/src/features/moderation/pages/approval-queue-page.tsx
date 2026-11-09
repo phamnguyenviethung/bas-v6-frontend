@@ -106,6 +106,8 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
                       onSelect={(checked) => queue.toggle(item.id, checked)}
                       onOpen={() => queue.openDetail(item.id)}
                       reaction={queue.reactions}
+                      canRevert={queue.canManageCfs}
+                      onRevert={queue.revert}
                     />
                   ))}
                 </div>
