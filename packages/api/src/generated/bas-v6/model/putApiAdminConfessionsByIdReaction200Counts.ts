@@ -7,10 +7,9 @@
  */
 
 export type PutApiAdminConfessionsByIdReaction200Counts = {
-  like: number;
+  red_flag: number;
+  green_flag: number;
+  yellow_flag: number;
   love: number;
-  haha: number;
-  wow: number;
-  sad: number;
   angry: number;
 };

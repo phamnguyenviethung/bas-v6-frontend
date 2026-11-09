@@ -9,5 +9,5 @@ import type { PutApiAdminConfessionsByIdReaction200Counts } from './putApiAdminC
 
 export type PutApiAdminConfessionsByIdReaction200 = {
   counts: PutApiAdminConfessionsByIdReaction200Counts;
-  mine: 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry' | null;
+  mine: 'red_flag' | 'green_flag' | 'yellow_flag' | 'love' | 'angry' | null;
 };

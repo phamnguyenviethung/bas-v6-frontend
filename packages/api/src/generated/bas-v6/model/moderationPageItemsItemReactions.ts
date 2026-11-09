@@ -9,5 +9,5 @@ import type { ModerationPageItemsItemReactionsCounts } from './moderationPageIte
 
 export type ModerationPageItemsItemReactions = {
   counts: ModerationPageItemsItemReactionsCounts;
-  mine: 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry' | null;
+  mine: 'red_flag' | 'green_flag' | 'yellow_flag' | 'love' | 'angry' | null;
 };

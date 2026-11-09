@@ -4,20 +4,18 @@ export type ReactionSummary = ModerationConfession['reactions'];
 export type ReactionCode = keyof ReactionSummary['counts'];
 
 export const REACTION_CODES = [
-  'like',
+  'red_flag',
+  'green_flag',
+  'yellow_flag',
   'love',
-  'haha',
-  'wow',
-  'sad',
   'angry'
 ] as const satisfies readonly ReactionCode[];
 
 export const reactionLabels: Record<ReactionCode, string> = {
-  like: 'Thích',
+  red_flag: 'Cờ đỏ',
+  green_flag: 'Cờ xanh lá',
+  yellow_flag: 'Cờ vàng',
   love: 'Yêu thích',
-  haha: 'Haha',
-  wow: 'Wow',
-  sad: 'Buồn',
   angry: 'Phẫn nộ'
 };
 

@@ -9,5 +9,5 @@ import type { ModerationConfessionReactionsCounts } from './moderationConfession
 
 export type ModerationConfessionReactions = {
   counts: ModerationConfessionReactionsCounts;
-  mine: 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry' | null;
+  mine: 'red_flag' | 'green_flag' | 'yellow_flag' | 'love' | 'angry' | null;
 };

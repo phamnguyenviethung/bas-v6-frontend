@@ -7,5 +7,5 @@
  */
 
 export type PutApiAdminConfessionsByIdReactionBody = {
-  reaction: 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry' | null;
+  reaction: 'red_flag' | 'green_flag' | 'yellow_flag' | 'love' | 'angry' | null;
 };
