@@ -4,16 +4,29 @@ import {
   IconEye,
   IconEyeOff,
   IconKey,
-  IconRefresh,
-  IconRobot,
-  IconAlertCircle,
-  IconBrandOpenai,
-  IconSparkles
+  IconRefresh
 } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent
+} from '@bas/ui/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from '@bas/ui/components/ui/alert-dialog';
 import type { DashboardUser } from '@/shared/types';
 import { useMcpToken } from '../hooks/use-mcp-token';
 
@@ -25,152 +38,123 @@ export function McpTokenCard({ user }: McpTokenCardProps) {
   const model = useMcpToken(user);
 
   return (
-    <div className='mcp-token-card'>
-      <div className='mcp-token-header'>
-        <div className='mcp-token-icon'>
-          <IconRobot aria-hidden='true' />
-        </div>
-        <div>
-          <div className='mcp-token-title-row'>
-            <h3>Khóa cá nhân kết nối Trợ lý AI (Claude / ChatGPT)</h3>
-            <Badge variant='secondary'>
-              <IconSparkles aria-hidden='true' /> Dành cho Moderator
-            </Badge>
+    <Card className='mcp-card'>
+      <CardHeader>
+        <div className='mcp-card-header-inner'>
+          <div>
+            <CardTitle>Mã khóa API</CardTitle>
+            <CardDescription>
+              Giữ bí mật mã khóa. Dùng để xác thực trợ lý AI cá nhân.
+            </CardDescription>
           </div>
-          <p>
-            Mã khóa này định danh tài khoản <strong>{user.name}</strong> khi kết nối với Claude Desktop hoặc Custom GPT.
-            Mọi bài viết được duyệt hoặc từ chối thông qua AI sẽ tự động ghi nhận minh bạch dưới tên của bạn.
-          </p>
+          <Badge variant='outline' className='mcp-status-badge'>
+            <span className={model.apiKey ? 'mcp-status-dot active' : 'mcp-status-dot'} aria-hidden='true' />
+            {model.apiKey ? 'Đang hoạt động' : 'Chưa có khóa'}
+          </Badge>
         </div>
-      </div>
+      </CardHeader>
 
-      {model.error && (
-        <Alert variant='destructive'>
-          <AlertDescription>{model.error}</AlertDescription>
-        </Alert>
-      )}
+      <CardContent>
+        {model.error && (
+          <Alert variant='destructive' className='mb-4'>
+            <AlertDescription role='alert'>{model.error}</AlertDescription>
+          </Alert>
+        )}
 
-      <div className='mcp-key-field-box'>
-        <label htmlFor='mcp-key-input' className='profile-eyebrow'>
-          MÃ KHÓA API CỦA BẠN (GIỮ BÍ MẬT)
-        </label>
-        <div className='mcp-input-group'>
-          <div className='mcp-input-wrapper'>
-            <IconKey className='mcp-input-prefix-icon' aria-hidden='true' />
+        <div className='mcp-control-row'>
+          <div className='mcp-input-container'>
+            <IconKey className='mcp-input-icon' aria-hidden='true' />
             <Input
               id='mcp-key-input'
               type={model.showKey ? 'text' : 'password'}
               value={model.displayKey}
               readOnly
+              aria-label='Mã khóa API MCP'
               className='mcp-key-input'
             />
             <Button
               type='button'
               variant='ghost'
               size='icon'
-              className='mcp-toggle-visibility'
+              className='mcp-eye-btn'
               onClick={() => model.setShowKey(!model.showKey)}
-              title={model.showKey ? 'Ẩn khóa' : 'Xem khóa'}
+              title={model.showKey ? 'Ẩn khóa' : 'Hiện khóa'}
+              aria-label={model.showKey ? 'Ẩn khóa' : 'Hiện khóa'}
             >
               {model.showKey ? <IconEyeOff aria-hidden='true' /> : <IconEye aria-hidden='true' />}
             </Button>
           </div>
 
-          <Button
-            type='button'
-            variant='default'
-            onClick={model.copyKey}
-            className='mcp-copy-btn'
-          >
-            {model.copiedKey ? (
-              <>
-                <IconCheck aria-hidden='true' /> Đã sao chép!
-              </>
-            ) : (
-              <>
-                <IconCopy aria-hidden='true' /> Sao chép khóa
-              </>
-            )}
-          </Button>
+          <div className='mcp-actions-group'>
+            <Button
+              type='button'
+              variant='default'
+              onClick={model.copyKey}
+              className='mcp-copy-btn'
+              disabled={!model.apiKey}
+            >
+              {model.copiedKey ? (
+                <>
+                  <IconCheck aria-hidden='true' />
+                  <span>Đã sao chép</span>
+                </>
+              ) : (
+                <>
+                  <IconCopy aria-hidden='true' />
+                  <span>Sao chép</span>
+                </>
+              )}
+            </Button>
 
-          {model.confirmingRegen ? (
-            <div className='mcp-confirm-box'>
-              <span className='mcp-confirm-label'>Khóa cũ sẽ hết hiệu lực ngay!</span>
-              <Button
-                type='button'
-                variant='destructive'
-                size='sm'
-                onClick={model.triggerRegenerate}
-                disabled={model.isRegenerating}
-              >
-                {model.isRegenerating ? 'Đang tạo...' : 'Xác nhận tạo mới'}
-              </Button>
-              <Button
-                type='button'
-                variant='ghost'
-                size='sm'
-                onClick={() => model.setConfirmingRegen(false)}
-              >
-                Hủy
-              </Button>
-            </div>
-          ) : (
             <Button
               type='button'
               variant='outline'
               onClick={() => model.setConfirmingRegen(true)}
-              title='Tạo lại khóa mới nếu nghi ngờ bị lộ'
+              className='mcp-regen-btn'
+              disabled={model.isRegenerating}
             >
-              <IconRefresh aria-hidden='true' /> Đổi khóa mới
+              <IconRefresh className={model.isRegenerating ? 'spin' : undefined} aria-hidden='true' />
+              <span>Đổi khóa mới</span>
             </Button>
-          )}
-        </div>
-      </div>
-
-      <div className='mcp-quick-setup-grid'>
-        {/* Hướng dẫn Claude Desktop */}
-        <div className='mcp-setup-card'>
-          <div className='mcp-setup-header'>
-            <IconRobot aria-hidden='true' />
-            <h4>Cấu hình cho Claude Desktop</h4>
           </div>
-          <p>
-            Mở file <code>claude_desktop_config.json</code> trên máy tính của bạn và dán đoạn cấu hình đã điền sẵn mã khóa của bạn:
-          </p>
-          <Button
-            type='button'
-            variant='outline'
-            size='sm'
-            onClick={model.copyClaudeConfig}
-            className='mcp-copy-config-btn'
-          >
-            {model.copiedConfig ? (
-              <>
-                <IconCheck aria-hidden='true' /> Đã chép file cấu hình Claude!
-              </>
-            ) : (
-              <>
-                <IconCopy aria-hidden='true' /> Sao chép cấu hình Claude Desktop (JSON)
-              </>
-            )}
-          </Button>
         </div>
 
-        {/* Hướng dẫn ChatGPT Custom GPT */}
-        <div className='mcp-setup-card'>
-          <div className='mcp-setup-header'>
-            <IconBrandOpenai aria-hidden='true' />
-            <h4>Dùng với ChatGPT (Custom GPT)</h4>
-          </div>
-          <p>
-            Mở Custom GPT kiểm duyệt của team ➔ mục <strong>Authentication</strong> chọn <strong>API Key</strong> ➔ Chọn kiểu <strong>Bearer</strong> và dán mã khóa cá nhân ở trên vào.
-          </p>
-          <div className='mcp-setup-tip'>
-            <IconAlertCircle aria-hidden='true' />
-            <span>Mỗi người dùng mã khóa riêng để hệ thống ghi đúng lịch sử ai là người duyệt bài.</span>
-          </div>
-        </div>
-      </div>
-    </div>
+        <AlertDialog
+          open={model.confirmingRegen}
+          onOpenChange={(open) => {
+            if (!model.isRegenerating) model.setConfirmingRegen(open);
+          }}
+        >
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Tạo lại mã khóa MCP?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Mã khóa hiện tại sẽ hết hiệu lực ngay lập tức. Các trợ lý AI đang sử dụng khóa cũ sẽ cần được cập nhật khóa mới.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={model.isRegenerating}>Hủy</AlertDialogCancel>
+              <AlertDialogAction
+                variant='destructive'
+                onClick={(e) => {
+                  e.preventDefault();
+                  model.triggerRegenerate();
+                }}
+                disabled={model.isRegenerating}
+              >
+                {model.isRegenerating ? (
+                  <>
+                    <IconRefresh className='spin' aria-hidden='true' />
+                    <span>Đang tạo...</span>
+                  </>
+                ) : (
+                  <span>Xác nhận đổi khóa</span>
+                )}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </CardContent>
+    </Card>
   );
 }

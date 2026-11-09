@@ -3,9 +3,9 @@ import {
   IconArrowUpRight,
   IconCalendar,
   IconEdit,
+  IconKey,
   IconMail,
   IconRefresh,
-  IconRobot,
   IconShieldCheck,
   IconSparkles
 } from '@tabler/icons-react';
@@ -101,8 +101,8 @@ function Workspace({ session }: { session: DashboardSession }) {
               Chỉnh sửa hồ sơ
             </TabsTrigger>
             <TabsTrigger value='mcp'>
-              <IconRobot aria-hidden='true' />
-              Khóa Trợ lý AI (MCP)
+              <IconKey aria-hidden='true' />
+              Khóa MCP
             </TabsTrigger>
           </TabsList>
           {model.canReadCfs && (
@@ -202,8 +202,8 @@ function Workspace({ session }: { session: DashboardSession }) {
           <TabsContent value='mcp'>
             <div className='profile-section-heading'>
               <div>
-                <h2>Kết nối Trợ lý AI (Claude Desktop & ChatGPT)</h2>
-                <p>Khóa xác thực cá nhân dành riêng cho bạn để kiểm duyệt confession bằng AI.</p>
+                <h2>Khóa MCP</h2>
+                <p>Khóa xác thực cá nhân để kết nối trợ lý AI.</p>
               </div>
             </div>
             <McpTokenCard user={user} />
