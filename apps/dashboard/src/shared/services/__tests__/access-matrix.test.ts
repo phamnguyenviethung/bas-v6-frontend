@@ -65,17 +65,29 @@ describe('navigation groups', () => {
   test('hide empty groups and keep every entry inside the user policy', () => {
     for (const user of Object.values(personas)) {
       const groups = navigationGroups(user);
-      for (const section of [...groups.main, ...groups.content, ...groups.system])
+      for (const section of [...groups.main, ...groups.content, ...groups.account, ...groups.system])
         expect(allows(user, pageAccess[section])).toBe(true);
     }
-    expect(navigationGroups(personas['no permission'])).toEqual({ main: ['profile'], content: [], system: [] });
+    expect(navigationGroups(personas['no permission'])).toEqual({
+      main: ['profile'],
+      content: [],
+      account: [],
+      system: []
+    });
     expect(navigationGroups(personas['content manage']).content).toEqual(['faqs']);
     expect(navigationGroups(personas['cfs read']).content).toEqual(['moderation']);
+    expect(navigationGroups(personas['admin role without flag']).account).toEqual([]);
     expect(navigationGroups(personas['admin role without flag']).system).toEqual([]);
-    expect(navigationGroups(personas['super admin without roles']).system).toEqual([
-      'categories',
+    expect(navigationGroups(personas['super admin without roles']).content).toEqual([
+      'moderation',
+      'faqs',
+      'categories'
+    ]);
+    expect(navigationGroups(personas['super admin without roles']).account).toEqual([
       'staff',
-      'roles',
+      'roles'
+    ]);
+    expect(navigationGroups(personas['super admin without roles']).system).toEqual([
       'appearance'
     ]);
   });

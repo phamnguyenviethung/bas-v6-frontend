@@ -18,13 +18,13 @@ import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
 const titles = {
   confessions: 'Trang chủ',
-  moderation: 'Duyệt confession',
+  moderation: 'Duyệt bài',
   staff: 'Nhân sự',
-  roles: 'Vai trò & quyền',
-  categories: 'Danh mục CFS',
+  roles: 'Vai trò',
+  categories: 'Danh mục',
   appearance: 'Giao diện',
   faqs: 'FAQs',
-  profile: 'Hồ sơ của tôi'
+  profile: 'Hồ sơ'
 };
 export function DashboardLayout({ session, section, children }: Props) {
   const navigation = useDashboardNavigation();

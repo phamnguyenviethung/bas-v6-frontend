@@ -1,4 +1,4 @@
-import { can, navigationGroups, Permission } from '../hooks/use-access';
+import { navigationGroups } from '../hooks/use-access';
 import { DashboardBrand } from './dashboard-brand';
 import { Link } from '@tanstack/react-router';
 import {
@@ -18,13 +18,13 @@ import type { DashboardSession } from '../types';
 
 const sidebarPages = {
   confessions: { to: '/', label: 'Trang chủ', icon: IconLayoutGrid },
+  profile: { to: '/profile', label: 'Hồ sơ', icon: IconUserCircle },
   moderation: { to: '/moderation', label: 'Duyệt bài', icon: IconListCheck },
   faqs: { to: '/faqs', label: 'FAQs', icon: IconHelp },
-  categories: { to: '/categories', label: 'Danh mục CFS', icon: IconTags },
-  appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette },
-  profile: { to: '/profile', label: 'Hồ sơ của tôi', icon: IconUserCircle },
+  categories: { to: '/categories', label: 'Danh mục', icon: IconTags },
   staff: { to: '/staff', label: 'Nhân sự', icon: IconUsers },
-  roles: { to: '/roles', label: 'Vai trò & quyền', icon: IconShieldLock }
+  roles: { to: '/roles', label: 'Vai trò', icon: IconShieldLock },
+  appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette }
 } as const;
 
 export type DashboardSection = keyof typeof sidebarPages;
@@ -45,7 +45,7 @@ type NavigationProps = {
 
 type Props = Omit<NavigationProps, 'user'> & { session: DashboardSession };
 
-function SidebarLink({ page, section, onNavigate, user }: NavigationProps & { page: DashboardSection }) {
+function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: DashboardSection }) {
   const { to, label, icon: Icon } = sidebarPages[page];
   return (
     <li>
@@ -57,7 +57,7 @@ function SidebarLink({ page, section, onNavigate, user }: NavigationProps & { pa
         aria-current={page === section ? 'page' : undefined}
       >
         <Icon aria-hidden='true' />
-        <span>{page === 'moderation' && !can(user, Permission['confessions:manage']) ? 'Danh sách CFS' : label}</span>
+        <span>{label}</span>
       </Link>
     </li>
   );
@@ -110,6 +110,12 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
           <div className='sidebar-group'>
             <p className='sidebar-label'>Nội dung</p>
             <SidebarItems user={session.user} items={groups.content} section={section} onNavigate={onNavigate} />
+          </div>
+        )}
+        {groups.account.length > 0 && (
+          <div className='sidebar-group'>
+            <p className='sidebar-label'>Tài khoản</p>
+            <SidebarItems user={session.user} items={groups.account} section={section} onNavigate={onNavigate} />
           </div>
         )}
         {groups.system.length > 0 && (

@@ -38,8 +38,9 @@ export function allows(user: DashboardUser, requirement: AccessRequirement): boo
 }
 const navigationLayout = {
   main: ['confessions', 'profile'],
-  content: ['moderation', 'faqs'],
-  system: ['categories', 'staff', 'roles', 'appearance']
+  content: ['moderation', 'faqs', 'categories'],
+  account: ['staff', 'roles'],
+  system: ['appearance']
 } as const satisfies Record<string, readonly AccessSection[]>;
 export function navigationGroups(user: DashboardUser) {
   const visible = (sections: readonly AccessSection[]) =>
@@ -47,6 +48,7 @@ export function navigationGroups(user: DashboardUser) {
   return {
     main: visible(navigationLayout.main),
     content: visible(navigationLayout.content),
+    account: visible(navigationLayout.account),
     system: visible(navigationLayout.system)
   };
 }
