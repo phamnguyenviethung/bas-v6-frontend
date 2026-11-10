@@ -5,12 +5,17 @@ import { Badge } from '@bas/ui/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@bas/ui/components/ui/table';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { EmptyRows } from '@/shared/components/query-feedback';
+import { ProfileAvatar } from '@/shared/components/profile-avatar';
 import type { StaffUser } from '../types';
 
 function RoleBadges({ user }: { user: StaffUser }) {
   return (
     <div className='staff-role-badges'>
-      {user.isSuperAdmin && <Badge>Super Admin</Badge>}
+      {user.isSuperAdmin && (
+        <Badge variant='default' className='staff-superadmin-badge'>
+          Super Admin
+        </Badge>
+      )}
       {user.roles.map((role) => (
         <Badge key={role.id} variant='outline'>
           {role.name}
@@ -24,14 +29,28 @@ function RoleBadges({ user }: { user: StaffUser }) {
 function Person({ user }: { user: StaffUser }) {
   return (
     <Link to='/staff/$userId' params={{ userId: user.id }} className='staff-row-person'>
-      <span className='user-avatar'>{user.name.charAt(0).toUpperCase()}</span>
+      <ProfileAvatar src={user.image} name={user.profile.nickname || user.name} />
       <span>
-        <strong>{user.name}</strong>
+        <span className='staff-person-name'>
+          <strong>{user.name}</strong>
+          {user.profile.nickname && <span className='staff-nickname'>({user.profile.nickname})</span>}
+        </span>
         <small>{user.email}</small>
-        {!user.profile.onboardingCompleted && <small>Chưa hoàn thiện hồ sơ</small>}
-        {user.profile.nickname && <small>Nickname: {user.profile.nickname}</small>}
+        {!user.profile.onboardingCompleted && (
+          <small className='staff-onboarding-alert'>Chưa hoàn thiện hồ sơ</small>
+        )}
       </span>
     </Link>
+  );
+}
+
+function WorkingStatusCell({ status }: { status: string }) {
+  const isActive = status === 'active';
+  return (
+    <span className='staff-working-status'>
+      <span className={`staff-status-dot ${isActive ? 'active' : 'inactive'}`} aria-hidden='true' />
+      <span>{isActive ? 'Đang hoạt động' : 'Ngừng hoạt động'}</span>
+    </span>
   );
 }
 
@@ -76,12 +95,20 @@ export function StaffTable({ items, loading }: { items: StaffUser[]; loading: bo
                     <TableCell>
                       <Person user={user} />
                     </TableCell>
-                    <TableCell>{user.profile.generation == null ? '—' : `Gen ${user.profile.generation}`}</TableCell>
+                    <TableCell>
+                      {user.profile.generation == null ? (
+                        <span className='text-muted-foreground'>—</span>
+                      ) : (
+                        <Badge variant='outline' className='font-mono'>
+                          Gen {user.profile.generation}
+                        </Badge>
+                      )}
+                    </TableCell>
                     <TableCell>
                       <RoleBadges user={user} />
                     </TableCell>
                     <TableCell>
-                      {user.profile.workingStatus === 'active' ? 'Đang hoạt động' : 'Ngừng hoạt động'}
+                      <WorkingStatusCell status={user.profile.workingStatus} />
                     </TableCell>
                     <TableCell>
                       <AccessBadge user={user} />
@@ -89,7 +116,12 @@ export function StaffTable({ items, loading }: { items: StaffUser[]; loading: bo
                     <TableCell>
                       <div className='staff-role-actions'>
                         <Button variant='ghost' size='icon' asChild>
-                          <Link to='/staff/$userId' params={{ userId: user.id }} aria-label={`Sửa hồ sơ ${user.name}`}>
+                          <Link
+                            to='/staff/$userId'
+                            params={{ userId: user.id }}
+                            title={`Sửa hồ sơ ${user.name}`}
+                            aria-label={`Sửa hồ sơ ${user.name}`}
+                          >
                             <IconPencil aria-hidden='true' />
                           </Link>
                         </Button>
@@ -97,6 +129,7 @@ export function StaffTable({ items, loading }: { items: StaffUser[]; loading: bo
                           <Link
                             to='/staff/$userId/access'
                             params={{ userId: user.id }}
+                            title={`Phân quyền ${user.name}`}
                             aria-label={`Phân quyền ${user.name}`}
                           >
                             <IconShieldLock aria-hidden='true' />
@@ -122,8 +155,12 @@ export function StaffTable({ items, loading }: { items: StaffUser[]; loading: bo
                 <RoleBadges user={user} />
                 <div className='staff-card-meta'>
                   <AccessBadge user={user} />
-                  <span>{user.profile.workingStatus === 'active' ? 'Đang hoạt động' : 'Ngừng hoạt động'}</span>
-                  {user.profile.generation != null && <span>Gen {user.profile.generation}</span>}
+                  <WorkingStatusCell status={user.profile.workingStatus} />
+                  {user.profile.generation != null && (
+                    <Badge variant='outline' className='font-mono'>
+                      Gen {user.profile.generation}
+                    </Badge>
+                  )}
                 </div>
                 <div className='staff-card-actions'>
                   <Button variant='outline' asChild>
