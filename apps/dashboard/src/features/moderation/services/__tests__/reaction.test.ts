@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { applyReaction, toggleReaction } from '../reaction.service';
-import { REACTION_CODES, reactionTotal } from '../../reactions';
+import { REACTION_CODES, reactionTotal, topReactions } from '../../reactions';
 import type { ReactionSummary } from '../../reactions';
 
 const summary = (counts: Partial<ReactionSummary['counts']>, mine: ReactionSummary['mine']): ReactionSummary => ({
@@ -30,4 +30,15 @@ test('adding and clearing a reaction adjusts totals and never goes negative', ()
 
 test('the client knows every system emote the API accepts', () => {
   expect([...REACTION_CODES]).toEqual(['red_flag', 'green_flag', 'yellow_flag', 'love', 'angry']);
+});
+
+test('the summary stack shows only used emotes, most popular first', () => {
+  expect(topReactions(summary({}, null))).toEqual([]);
+  expect(topReactions(summary({ red_flag: 1, love: 5, angry: 3, yellow_flag: 2 }, null))).toEqual([
+    'love',
+    'angry',
+    'yellow_flag',
+    'red_flag'
+  ]);
+  expect(topReactions(summary({ red_flag: 1, love: 5 }, null), 1)).toEqual(['love']);
 });
