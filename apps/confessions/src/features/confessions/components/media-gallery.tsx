@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   IconCheck,
   IconFile,
@@ -10,12 +11,19 @@ import {
 import { Button } from '@bas/ui/components/ui/button';
 import type { GalleryMedia } from '../types';
 import { useMediaGallery } from '../hooks/use-media-gallery';
-import { MediaLightbox } from './media-lightbox';
+
+const MediaLightbox = lazy(() => import('./media-lightbox').then((module) => ({ default: module.MediaLightbox })));
 
 type Props = { items: GalleryMedia[]; onRemove?: (id: string) => void; disabled?: boolean };
 
 export function MediaGallery({ items, onRemove, disabled = false }: Props) {
   const viewer = useMediaGallery(items);
+  const [lightboxMounted, setLightboxMounted] = useState(false);
+
+  useEffect(() => {
+    if (viewer.current) setLightboxMounted(true);
+  }, [viewer.current]);
+
   return (
     <>
       <ul className='media-grid' aria-label='Tệp đính kèm'>
@@ -93,7 +101,11 @@ export function MediaGallery({ items, onRemove, disabled = false }: Props) {
           </li>
         ))}
       </ul>
-      <MediaLightbox viewer={viewer} />
+      {lightboxMounted && (
+        <Suspense fallback={null}>
+          <MediaLightbox viewer={viewer} />
+        </Suspense>
+      )}
     </>
   );
 }
