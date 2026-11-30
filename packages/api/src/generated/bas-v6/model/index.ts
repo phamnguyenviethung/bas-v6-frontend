@@ -7,7 +7,6 @@
  */
 
 export * from './confession.ts';
-export * from './confessionCategoriesItem.ts';
 export * from './confessionHistory.ts';
 export * from './confessionHistoryActor.ts';
 export * from './confessionHistoryActorKind.ts';
@@ -16,7 +15,6 @@ export * from './confessionMediaItem.ts';
 export * from './confessionMediaItemType.ts';
 export * from './confessionPage.ts';
 export * from './confessionPageItemsItem.ts';
-export * from './confessionPageItemsItemCategoriesItem.ts';
 export * from './confessionPageItemsItemMediaItem.ts';
 export * from './confessionPageItemsItemMediaItemType.ts';
 export * from './confessionPageItemsItemStatus.ts';
@@ -199,6 +197,13 @@ export * from './postApiStaffImport200.ts';
 export * from './postApiStaffImportBody.ts';
 export * from './postApiStaffMeAvatar200.ts';
 export * from './postApiStaffMeAvatarBody.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200User.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200UserPermissionsItem.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200UserProfile.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200UserProfileWorkingStatus.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200UserRolesItem.ts';
+export * from './postApiStaffMeMcpKeyRegenerate200UserRolesItemPermissionsItem.ts';
 export * from './postApiStaffMeOnboarding200.ts';
 export * from './postApiStaffMeOnboarding200User.ts';
 export * from './postApiStaffMeOnboarding200UserPermissionsItem.ts';

@@ -166,9 +166,34 @@
 .site-footer .brand-product {
   font-size: 13px;
 }
-.site-footer > p {
+.site-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
   font-size: 12px;
   color: var(--muted-foreground);
+}
+.site-footer-separator {
+  opacity: 0.6;
+}
+.site-footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+}
+a.site-footer-credit:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer-heart {
+  color: #e11d48;
+  flex-shrink: 0;
+}
+.dark .site-footer-heart {
+  color: #fb7185;
 }
 @media (max-width: 850px) {
   .floating-header {
@@ -222,7 +247,7 @@
     flex-direction: column;
     gap: 16px;
   }
-  .site-footer > p {
+  .site-footer-meta {
     font-size: 11px;
   }
 }

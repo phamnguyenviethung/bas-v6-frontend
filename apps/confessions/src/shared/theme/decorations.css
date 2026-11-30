@@ -334,6 +334,51 @@
   inset: 0;
   pointer-events: none;
 }
+.default-submit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.default-submit-sparkle {
+  position: absolute;
+  right: 12px;
+  bottom: 5px;
+  opacity: 0.2;
+  transform: rotate(-10deg);
+}
+.default-submit-dots {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 22px;
+  height: 10px;
+  opacity: 0.2;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 7px 7px;
+}
+.xmas-submit {
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.xmas-submit-tree {
+  right: 10px;
+  bottom: -4px;
+  opacity: 0.2;
+  transform: rotate(-8deg);
+}
+.xmas-submit-flake-a {
+  left: 14px;
+  top: 6px;
+  opacity: 0.22;
+}
+.xmas-submit-flake-b {
+  right: 40px;
+  top: 8px;
+  opacity: 0.18;
+}
 .xmas-decoration > svg,
 .xmas-decoration > img {
   position: absolute;
@@ -429,7 +474,24 @@
   animation: seasonal-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
   animation-play-state: paused;
 }
-.xmas-decoration[data-animate='true'] .seasonal-snow svg {
+.seasonal-nav-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.seasonal-nav-snow svg {
+  position: absolute;
+  top: -12px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--festive-snow);
+  opacity: 0;
+  animation: seasonal-nav-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  animation-play-state: paused;
+}
+.xmas-decoration[data-animate='true'] .seasonal-snow svg,
+.xmas-decoration[data-animate='true'] .seasonal-nav-snow svg {
   animation-play-state: running;
 }
 .xmas-decoration[data-animate='true'] .xmas-header-lights {
@@ -556,9 +618,6 @@
   height: 54px;
   transform: rotate(7deg);
 }
-.seasonal-effects-toggle[data-slot='button'] {
-  min-height: 44px;
-}
 @keyframes seasonal-snowfall {
   from {
     transform: translate3d(0, -45px, 0) rotate(0deg);
@@ -570,6 +629,20 @@
   }
   to {
     transform: translate3d(12px, 230px, 0) rotate(90deg);
+    opacity: 0;
+  }
+}
+@keyframes seasonal-nav-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 6px), 88px, 0) rotate(55deg);
     opacity: 0;
   }
 }
@@ -716,7 +789,8 @@
   }
 }
 @media (max-width: 600px) {
-  .seasonal-snow svg:nth-child(n + 7) {
+  .seasonal-snow svg:nth-child(n + 7),
+  .seasonal-nav-snow svg:nth-child(n + 8) {
     display: none;
   }
   .xmas-hero .seasonal-snow {
@@ -810,6 +884,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .seasonal-snow svg,
+  .seasonal-nav-snow svg,
   .xmas-header-lights {
     animation: none !important;
   }

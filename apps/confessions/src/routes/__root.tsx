@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
+import { loadWorkspaceUrl } from '@/shared/config/load-workspace-url';
 import { AppProviders } from '@/shared/providers/app-providers';
 import { loadInitialAppearance } from '@/shared/theme/load-appearance';
 import { defaultAppearance, previewAppearance } from '@/shared/theme/types';
@@ -15,8 +16,13 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   loader: async ({ location }) => {
     const preview = location.pathname === '/theme-preview';
     const search = Object.fromEntries(new URLSearchParams(location.searchStr));
+    const [appearance, workspaceUrl] = await Promise.all([
+      preview ? Promise.resolve(previewAppearance(search)) : loadInitialAppearance(),
+      loadWorkspaceUrl()
+    ]);
     return {
-      appearance: preview ? previewAppearance(search) : await loadInitialAppearance(),
+      appearance,
+      workspaceUrl,
       preview,
       mode: search.mode === 'dark' ? ('dark' as const) : ('light' as const)
     };
@@ -39,7 +45,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 });
 
 function Root() {
-  const { appearance, preview, mode } = Route.useLoaderData();
+  const { appearance, workspaceUrl, preview, mode } = Route.useLoaderData();
   return (
     <html
       lang='vi'
@@ -52,7 +58,7 @@ function Root() {
         <HeadContent />
       </head>
       <body>
-        <AppProviders appearance={appearance} preview={preview} mode={mode}>
+        <AppProviders appearance={appearance} workspaceUrl={workspaceUrl} preview={preview} mode={mode}>
           <Outlet />
         </AppProviders>
         <Scripts />

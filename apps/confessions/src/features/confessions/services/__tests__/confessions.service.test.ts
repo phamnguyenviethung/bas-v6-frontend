@@ -13,14 +13,11 @@ const signature: UploadSignature = {
 const confession: Confession = {
   id: 'created',
   content: 'x'.repeat(100),
-  visitorId: 'visitor-a',
   status: 'pending',
+  statusAppliedAt: null,
+  statusAppliedBy: { kind: 'system', nickname: null },
   media: [],
-  mediaCount: 0,
-  ipHash: null,
-  userAgent: null,
-  createdAt: '2026-11-03T00:00:00.000Z',
-  updatedAt: '2026-11-03T00:00:00.000Z'
+  createdAt: '2026-11-03T00:00:00.000Z'
 };
 
 function attachment(id: string): Attachment {
@@ -130,6 +127,30 @@ describe('confession submission service', () => {
       expect(input.onUploadsInvalidated).toHaveBeenCalledTimes(status === 429 ? 0 : 1);
     });
   }
+
+  test('omits visitorId when saveToMine is false, even without or with a visitorId', async () => {
+    const { input, dependencies } = fixture();
+    input.saveToMine = false;
+    input.visitorId = undefined;
+    await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
+    expect(dependencies.create).toHaveBeenCalledWith(
+      {
+        content: confession.content,
+        media: []
+      },
+      input.signal
+    );
+
+    input.visitorId = 'visitor-a';
+    await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
+    expect(dependencies.create).toHaveBeenLastCalledWith(
+      {
+        content: confession.content,
+        media: []
+      },
+      input.signal
+    );
+  });
 
   test('does not send after cancellation or before valid identity/content/files', async () => {
     const { input, dependencies } = fixture();

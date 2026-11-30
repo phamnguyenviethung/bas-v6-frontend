@@ -51,6 +51,8 @@ export interface ConfessionFormViewModel {
   remainingCharacters: number;
   tooShort: boolean;
   minLength: number;
+  saveToMine: boolean;
+  savedToMine: boolean;
   sent: boolean;
   isPending: boolean;
   errorMessage?: string;
@@ -60,6 +62,7 @@ export interface ConfessionFormViewModel {
   identity: VisitorIdentity;
   attachments: AttachmentsViewModel;
   changeContent: (value: string) => void;
+  changeSaveToMine: (value: boolean) => void;
   blurContent: () => void;
   submit: () => void;
   writeAnother: () => void;

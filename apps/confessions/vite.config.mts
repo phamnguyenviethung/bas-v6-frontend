@@ -18,7 +18,7 @@ function splitVendorChunk(id: string) {
 export default defineConfig(({ mode }) => {
   const envDir = path.resolve(import.meta.dirname, '../../');
   const env = loadEnv(mode, envDir, '');
-  for (const key of ['BACKEND_API_URL', 'TRUST_PROXY']) {
+  for (const key of ['BACKEND_API_URL', 'TRUST_PROXY', 'WORKSPACE_URL']) {
     if (process.env[key] === undefined && env[key]) process.env[key] = env[key];
   }
   const isVercel = process.env.DEPLOY_TARGET === 'vercel' || process.env.VERCEL === '1';

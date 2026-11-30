@@ -9,15 +9,8 @@ import type { ConfessionPageItemsItemMediaItemType } from './confessionPageItems
 
 export type ConfessionPageItemsItemMediaItem = {
   id: string;
-  confessionId: string;
   type: ConfessionPageItemsItemMediaItemType;
-  publicId: string;
   url: string;
-  format: string | null;
-  width: number | null;
-  height: number | null;
   bytes: number | null;
-  duration: number | null;
   position: number;
-  createdAt: string;
 };

@@ -5,9 +5,12 @@ import { IconCheck, IconLoader2, IconPencil, IconSend } from '@tabler/icons-reac
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Button } from '@bas/ui/components/ui/button';
+import { Switch } from '@bas/ui/components/ui/switch';
 import { Textarea } from '@bas/ui/components/ui/textarea';
 import { AttachmentPicker } from './attachment-picker';
 import { IdentityNotice } from './identity-notice';
+import { TrackingHelpPopover } from './tracking-help-popover';
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 
 export function ConfessionForm() {
   const form = useConfessionForm();
@@ -25,12 +28,22 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
           <h2 ref={form.successHeading} tabIndex={-1}>
             Đã gửi confession.
           </h2>
-          <p>Bài sẽ được đăng sau khi được duyệt.</p>
+          <p>
+            {form.savedToMine
+              ? 'Bài sẽ được đăng sau khi được duyệt.'
+              : 'Bài sẽ được đăng sau khi được duyệt (không lưu trong “Của tôi”).'}
+          </p>
           <div className='success-actions'>
-            <Button asChild className='h-12 rounded-full px-6'>
-              <Link to='/mine'>Xem confession của tôi</Link>
-            </Button>
-            <Button variant='outline' onClick={form.writeAnother} className='h-12 rounded-full px-6'>
+            {form.savedToMine && (
+              <Button asChild className='h-12 rounded-full px-6'>
+                <Link to='/mine'>Xem confession của tôi</Link>
+              </Button>
+            )}
+            <Button
+              variant={form.savedToMine ? 'outline' : 'default'}
+              onClick={form.writeAnother}
+              className='h-12 rounded-full px-6'
+            >
               Viết bài khác
               <IconPencil data-icon='inline-end' aria-hidden='true' />
             </Button>
@@ -80,15 +93,27 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
             </Field>
           </FieldGroup>
           <AttachmentPicker attachments={form.attachments} disabled={preview || form.isPending} />
-          <IdentityNotice identity={form.identity} />
+          {form.saveToMine && <IdentityNotice identity={form.identity} />}
           {form.errorMessage && (
             <Alert variant='destructive' className='mt-4'>
               <AlertDescription>{form.errorMessage}</AlertDescription>
             </Alert>
           )}
           <div className='composer-actions'>
-            <p>Nội dung được chia sẻ với cộng đồng.</p>
-            <Button type='submit' className='h-12 rounded-full px-6' disabled={!form.canSubmit}>
+            <div className='composer-save-toggle'>
+              <Switch
+                id='save-to-mine'
+                checked={form.saveToMine}
+                disabled={preview || form.isPending}
+                onCheckedChange={form.changeSaveToMine}
+              />
+              <FieldLabel htmlFor='save-to-mine' className='composer-save-label'>
+                Theo dõi trạng thái
+              </FieldLabel>
+              <TrackingHelpPopover />
+            </div>
+            <Button type='submit' className='composer-submit-btn h-12 rounded-full px-6' disabled={!form.canSubmit}>
+              <ThemeDecoration slot='submit' />
               {form.isPending ? (
                 <>
                   <IconLoader2 className='loading-icon' data-icon='inline-start' aria-hidden='true' />
@@ -96,8 +121,8 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
                 </>
               ) : (
                 <>
+                  <IconSend data-icon='inline-start' aria-hidden='true' />
                   Gửi confession
-                  <IconSend data-icon='inline-end' aria-hidden='true' />
                 </>
               )}
             </Button>
