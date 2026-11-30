@@ -95,6 +95,26 @@ function Snow() {
     </span>
   );
 }
+type NavSnowStyle = CSSProperties & Record<'--snow-delay' | '--snow-duration' | '--snow-size' | '--snow-drift', string>;
+const headerFlakes: NavSnowStyle[] = [
+  { left: '7%', '--snow-delay': '-1.8s', '--snow-duration': '11s', '--snow-size': '10px', '--snow-drift': '8px' },
+  { left: '19%', '--snow-delay': '-6.4s', '--snow-duration': '13s', '--snow-size': '8px', '--snow-drift': '-6px' },
+  { left: '31%', '--snow-delay': '-3.2s', '--snow-duration': '10s', '--snow-size': '11px', '--snow-drift': '10px' },
+  { left: '44%', '--snow-delay': '-8.5s', '--snow-duration': '14s', '--snow-size': '9px', '--snow-drift': '-7px' },
+  { left: '57%', '--snow-delay': '-2.4s', '--snow-duration': '12s', '--snow-size': '10px', '--snow-drift': '6px' },
+  { left: '69%', '--snow-delay': '-5.9s', '--snow-duration': '11s', '--snow-size': '8px', '--snow-drift': '-8px' },
+  { left: '81%', '--snow-delay': '-9.1s', '--snow-duration': '13.5s', '--snow-size': '11px', '--snow-drift': '7px' },
+  { left: '92%', '--snow-delay': '-4.3s', '--snow-duration': '10.5s', '--snow-size': '9px', '--snow-drift': '-5px' }
+];
+function HeaderSnow() {
+  return (
+    <span className='seasonal-nav-snow'>
+      {headerFlakes.map((style, i) => (
+        <IconSnowflake key={i} style={style} stroke={1.25} />
+      ))}
+    </span>
+  );
+}
 function XmasDecoration({ slot }: { slot: DecorationSlot }) {
   const { effectsOn, paused } = useSiteTheme();
   return (
@@ -102,6 +122,7 @@ function XmasDecoration({ slot }: { slot: DecorationSlot }) {
       {slot === 'brand' && <img className='xmas-brand-hat' src={hat} alt='' />}
       {slot === 'header' && (
         <>
+          <HeaderSnow />
           <img className='xmas-header-lights' src={lights} alt='' />
           <IconStarFilled className='xmas-header-star' />
         </>

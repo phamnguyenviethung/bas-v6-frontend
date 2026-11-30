@@ -197,6 +197,21 @@
   line-height: 1.9;
   text-wrap: pretty;
 }
+.hero-mine-link {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+.hero-mine-link:hover,
+.hero-mine-link:focus-visible {
+  text-decoration-color: var(--primary);
+}
 @keyframes hero-reveal {
   from {
     opacity: 0;

@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 
 export function ConfessionsHero() {
@@ -12,7 +13,11 @@ export function ConfessionsHero() {
         </h1>
         <p>
           Gửi confession ẩn danh, đính kèm ảnh hoặc video. <br className='hero-break' />
-          Xem lại những điều đã viết trong “Của tôi”.
+          Xem lại những điều đã viết trong{' '}
+          <Link to='/mine' className='hero-mine-link'>
+            “Của tôi”
+          </Link>
+          .
         </p>
       </div>
     </section>

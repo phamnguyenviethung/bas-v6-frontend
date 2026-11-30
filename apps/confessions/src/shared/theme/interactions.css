@@ -1,7 +1,6 @@
 /* Add seasonal detail to existing primitives; labels, state colours and targets stay intact. */
 :root[data-site-theme='xmas'][data-site-decor='on']
-  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon']),
-:root[data-site-theme='xmas'][data-site-decor='on'] .seasonal-effects-toggle {
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon']) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -35,8 +34,7 @@
   opacity: 0.55;
 }
 :root[data-site-theme='xmas'][data-site-decor='on']
-  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon'])::before,
-:root[data-site-theme='xmas'][data-site-decor='on'] .seasonal-effects-toggle::before {
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon'])::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -54,11 +52,6 @@
   [data-slot='button']:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {
   animation: seasonal-button-glint 850ms ease-out both;
 }
-:root[data-site-theme='xmas'][data-site-decor='on'][data-seasonal-motion='on']
-  .seasonal-effects-toggle:is(:hover, :focus-visible)
-  > svg {
-  animation: seasonal-snow-turn 700ms ease-out both;
-}
 @keyframes seasonal-button-glint {
   0% {
     transform: translateX(-110%);
@@ -71,14 +64,6 @@
   100% {
     transform: translateX(110%);
     opacity: 0;
-  }
-}
-@keyframes seasonal-snow-turn {
-  from {
-    transform: rotate(-25deg);
-  }
-  to {
-    transform: rotate(0deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
