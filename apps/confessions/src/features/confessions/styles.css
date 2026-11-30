@@ -58,10 +58,53 @@
   gap: 16px;
   margin-top: 25px;
 }
-.composer-actions > p {
+.composer-save-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.composer-save-label {
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+}
+.composer-save-toggle:has([data-slot='switch']:disabled) .composer-save-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.composer-save-help {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -4px;
+  border-radius: 999px;
   color: var(--muted-foreground);
-  font-size: 12px;
-  line-height: 1.8;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+.composer-save-help::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.composer-save-help:hover,
+.composer-save-help[aria-expanded='true'] {
+  color: var(--primary);
+  background: var(--secondary);
+}
+.composer-save-popover {
+  width: min(270px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--popover-foreground);
 }
 .composer-actions [data-slot='button'] {
   gap: 12px;
@@ -596,12 +639,11 @@
   .composer-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
-    margin-top: 22px;
+    gap: 12px;
+    margin-top: 20px;
   }
-  .composer-actions > p {
-    text-align: center;
-    font-size: 11px;
+  .composer-save-toggle {
+    justify-content: center;
   }
   .composer-actions [data-slot='button'] {
     width: 100%;

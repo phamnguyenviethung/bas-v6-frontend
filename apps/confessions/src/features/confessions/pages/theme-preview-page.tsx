@@ -13,6 +13,8 @@ const form: ConfessionFormViewModel = {
   remainingCharacters: 100,
   tooShort: false,
   minLength: 100,
+  saveToMine: true,
+  savedToMine: true,
   sent: false,
   isPending: false,
   canSubmit: false,
@@ -30,6 +32,7 @@ const form: ConfessionFormViewModel = {
     remove: noop
   },
   changeContent: noop,
+  changeSaveToMine: noop,
   blurContent: noop,
   submit: noop,
   writeAnother: noop

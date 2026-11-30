@@ -131,6 +131,30 @@ describe('confession submission service', () => {
     });
   }
 
+  test('omits visitorId when saveToMine is false, even without or with a visitorId', async () => {
+    const { input, dependencies } = fixture();
+    input.saveToMine = false;
+    input.visitorId = undefined;
+    await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
+    expect(dependencies.create).toHaveBeenCalledWith(
+      {
+        content: confession.content,
+        media: []
+      },
+      input.signal
+    );
+
+    input.visitorId = 'visitor-a';
+    await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
+    expect(dependencies.create).toHaveBeenLastCalledWith(
+      {
+        content: confession.content,
+        media: []
+      },
+      input.signal
+    );
+  });
+
   test('does not send after cancellation or before valid identity/content/files', async () => {
     const { input, dependencies } = fixture();
     input.signal = AbortSignal.abort();
