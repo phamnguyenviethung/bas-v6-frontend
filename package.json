@@ -4,6 +4,9 @@
   "license": "MIT",
   "private": true,
   "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "nx run-many -t build",
     "dev": "pnpm --filter @bas/confessions dev",

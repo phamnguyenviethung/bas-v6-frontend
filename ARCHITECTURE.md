@@ -120,7 +120,7 @@ FingerprintJS starts after hydration. Submission and mine share one visitor ID, 
 
 Signed uploads go directly to Cloudinary, whose URLs may remain public. The BFF must not expose upstream URLs, headers, stack traces or server configuration. Enable `TRUST_PROXY` only behind a trusted proxy that overwrites forwarding headers.
 
-The Confessions Netlify plugin keeps deployment support and local platform emulation, with unused Edge Functions emulation disabled. Local SSR runs through TanStack Start without requiring the Netlify Deno edge runtime.
+The Confessions app supports dual hosting adapters: Netlify for the `dev` environment (`@netlify/vite-plugin-tanstack-start`, with unused Edge Functions emulation disabled) and Vercel for production (`nitro` with `preset: 'vercel'`, selected automatically when `VERCEL=1` or `DEPLOY_TARGET=vercel`). Local SSR runs through TanStack Start without requiring the Netlify Deno edge runtime.
 
 Styles enter through app `styles.css`: global tokens/reset stay there, app shell CSS lives in `shared/styles`, and business styles stay with the feature. Preserve responsive behavior and reduced-motion support. Theme follows the system until a user clicks the single light/dark button; subsequent clicks toggle and persist the chosen mode.
 
@@ -158,7 +158,7 @@ After runtime changes, check SSR HTML, hydration, themes, upload/retry and mine 
 
 ## Dashboard static hosting
 
-Dashboard SPA builds prerender `dist/client/index.html`. The copied `public/_redirects` rewrites client routes to that entry, and the build verifies that the entry, rewrite and referenced assets exist. For the dashboard Netlify site, use repository root as base, `apps/dashboard` as the package directory, `pnpm exec nx run dashboard:build` as the build command and `apps/dashboard/dist/client` as publish directory. The root `netlify.toml` belongs to Confessions; the dashboard site must discover `apps/dashboard/netlify.toml`. Keep dashboard SPA hosting separate from the Confessions SSR adapter.
+Dashboard SPA builds prerender `dist/client/index.html`. For Netlify (`dev`), `public/_redirects` rewrites client routes to that entry (`apps/dashboard/netlify.toml` with repository root as base, `apps/dashboard` as package directory, `pnpm exec nx run dashboard:build` as build command and `apps/dashboard/dist/client` as publish directory). For Vercel, `apps/dashboard/vercel.json` sets `outputDirectory: "dist/client"`, SPA fallback rewrites, and immutable asset cache headers (configure Vercel Root Directory as `apps/dashboard` with workspace source files included). The build verification script checks both Netlify and Vercel SPA configurations. Keep dashboard SPA hosting separate from the Confessions SSR adapter.
 
 ## Confession taxonomy and AI classification
 
