@@ -13,14 +13,11 @@ const signature: UploadSignature = {
 const confession: Confession = {
   id: 'created',
   content: 'x'.repeat(100),
-  visitorId: 'visitor-a',
   status: 'pending',
+  statusAppliedAt: null,
+  statusAppliedBy: { kind: 'system', nickname: null },
   media: [],
-  mediaCount: 0,
-  ipHash: null,
-  userAgent: null,
-  createdAt: '2026-11-03T00:00:00.000Z',
-  updatedAt: '2026-11-03T00:00:00.000Z'
+  createdAt: '2026-11-03T00:00:00.000Z'
 };
 
 function attachment(id: string): Attachment {

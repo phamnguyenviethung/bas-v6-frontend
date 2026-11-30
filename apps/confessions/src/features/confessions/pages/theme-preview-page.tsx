@@ -42,16 +42,10 @@ const sample: Confession = {
   content:
     'Có những điều nhỏ xíu nhưng làm một ngày trở nên ấm áp hơn. Một lời hỏi thăm, một người chịu lắng nghe, hay một góc quen để kể chuyện. Chúc bạn luôn tìm thấy điều dịu dàng như thế.',
   status: 'pending',
-  mediaCount: 0,
   createdAt: '2026-12-01T09:00:00.000Z',
-  updatedAt: '2026-12-01T09:00:00.000Z',
-  visitorId: null,
-  ipHash: null,
-  userAgent: null,
   media: [],
   statusAppliedAt: null,
-  statusAppliedBy: { kind: 'system', nickname: null },
-  categories: []
+  statusAppliedBy: { kind: 'system', nickname: null }
 };
 export function ThemePreviewPage() {
   return (

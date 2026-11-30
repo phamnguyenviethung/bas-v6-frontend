@@ -37,6 +37,7 @@ import type {
   PostApiStaffImportBody,
   PostApiStaffMeAvatar200,
   PostApiStaffMeAvatarBody,
+  PostApiStaffMeMcpKeyRegenerate200,
   PostApiStaffMeOnboarding200,
   PostApiStaffMeOnboardingBody,
   PutApiStaffByIdRoles200,
@@ -365,6 +366,53 @@ export const usePatchApiStaffMe = <TError = unknown, TContext = unknown>(
   TContext
 > => {
   return useMutation(getPatchApiStaffMeMutationOptions(options), queryClient);
+};
+/**
+ * @summary Regenerate personal MCP API key
+ */
+export const postApiStaffMeMcpKeyRegenerate = (signal?: AbortSignal) => {
+  return customInstance<PostApiStaffMeMcpKeyRegenerate200>({
+    url: `/api/staff/me/mcp-key/regenerate`,
+    method: 'POST',
+    signal
+  });
+};
+
+export const getPostApiStaffMeMcpKeyRegenerateMutationKey = () => ['postApiStaffMeMcpKeyRegenerate'] as const;
+
+export const getPostApiStaffMeMcpKeyRegenerateMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>, TError, void, TContext>;
+}): UseMutationOptions<Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>, TError, void, TContext> => {
+  const mutationKey = getPostApiStaffMeMcpKeyRegenerateMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>, void> = () => {
+    return postApiStaffMeMcpKeyRegenerate();
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiStaffMeMcpKeyRegenerateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>
+>;
+
+export type PostApiStaffMeMcpKeyRegenerateMutationError = unknown;
+
+/**
+ * @summary Regenerate personal MCP API key
+ */
+export const usePostApiStaffMeMcpKeyRegenerate = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>, TError, void, TContext>;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<Awaited<ReturnType<typeof postApiStaffMeMcpKeyRegenerate>>, TError, void, TContext> => {
+  return useMutation(getPostApiStaffMeMcpKeyRegenerateMutationOptions(options), queryClient);
 };
 /**
  * @summary List staff profiles and roles

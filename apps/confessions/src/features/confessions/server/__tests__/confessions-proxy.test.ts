@@ -69,6 +69,56 @@ describe('same-origin Confessions server', () => {
     expect(response.status).toBe(200);
     expect(sentUrl).toBe(`${privateBackend}/api/confessions/mine?visitorId=a&cursor=opaque&limit=10`);
   });
+  test('strips visitorId, ipHash, userAgent and internal fields from public responses while preserving staff nickname', async () => {
+    upstream = () =>
+      Response.json({
+        items: [
+          {
+            id: 'c1',
+            content: 'Hello',
+            status: 'published',
+            statusAppliedAt: '2026-11-30T10:00:00.000Z',
+            statusAppliedBy: { kind: 'staff', nickname: 'Mây', id: 'staff-secret' },
+            visitorId: 'visitor-secret',
+            ipHash: 'ip-secret',
+            userAgent: 'UA-secret',
+            mediaCount: 1,
+            updatedAt: '2026-11-30T10:00:00.000Z',
+            categories: [{ id: 'cat', name: 'Internal', isActive: true }],
+            createdAt: '2026-11-30T09:00:00.000Z',
+            media: [
+              {
+                id: 'm1',
+                confessionId: 'c1',
+                publicId: 'cld/secret',
+                type: 'image',
+                url: 'https://cdn/1.png',
+                bytes: 512,
+                position: 0,
+                width: 100
+              }
+            ]
+          }
+        ],
+        nextCursor: null
+      });
+    const response = await proxyConfessions(new Request(`${origin}/api/confessions/mine?visitorId=a`), 'mine');
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      items: [
+        {
+          id: 'c1',
+          content: 'Hello',
+          status: 'published',
+          statusAppliedAt: '2026-11-30T10:00:00.000Z',
+          statusAppliedBy: { kind: 'staff', nickname: 'Mây' },
+          createdAt: '2026-11-30T09:00:00.000Z',
+          media: [{ id: 'm1', type: 'image', url: 'https://cdn/1.png', bytes: 512, position: 0 }]
+        }
+      ],
+      nextCursor: null
+    });
+  });
   test('signature is POST to the fixed upstream endpoint', async () => {
     await proxyConfessions(new Request(`${origin}/api/confessions/upload/signature`, { method: 'POST' }), 'signature');
     expect(sentUrl).toBe(`${privateBackend}/api/confessions/upload/signature`);

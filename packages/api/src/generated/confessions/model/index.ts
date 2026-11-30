@@ -7,7 +7,6 @@
  */
 
 export * from './confession.ts';
-export * from './confessionCategoriesItem.ts';
 export * from './confessionHistory.ts';
 export * from './confessionHistoryActor.ts';
 export * from './confessionHistoryActorKind.ts';
@@ -16,7 +15,6 @@ export * from './confessionMediaItem.ts';
 export * from './confessionMediaItemType.ts';
 export * from './confessionPage.ts';
 export * from './confessionPageItemsItem.ts';
-export * from './confessionPageItemsItemCategoriesItem.ts';
 export * from './confessionPageItemsItemMediaItem.ts';
 export * from './confessionPageItemsItemMediaItemType.ts';
 export * from './confessionPageItemsItemStatus.ts';

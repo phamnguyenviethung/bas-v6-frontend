@@ -28,6 +28,44 @@ function errorResponse(status: number) {
   );
 }
 
+const PUBLIC_CONFESSION_KEYS = ['id', 'content', 'status', 'statusAppliedAt', 'statusAppliedBy', 'createdAt'] as const;
+const PUBLIC_MEDIA_KEYS = ['id', 'type', 'url', 'bytes', 'position'] as const;
+
+function pickPresent(source: Record<string, unknown>, keys: readonly string[]) {
+  const result: Record<string, unknown> = {};
+  for (const key of keys) {
+    if (key in source) result[key] = source[key];
+  }
+  return result;
+}
+
+function sanitizePublicConfession(value: unknown) {
+  if (!value || typeof value !== 'object') return value;
+  const source = value as Record<string, unknown>;
+  const sanitized = pickPresent(source, PUBLIC_CONFESSION_KEYS);
+  if (sanitized.statusAppliedBy && typeof sanitized.statusAppliedBy === 'object') {
+    sanitized.statusAppliedBy = pickPresent(sanitized.statusAppliedBy as Record<string, unknown>, ['kind', 'nickname']);
+  }
+  if (Array.isArray(source.media)) {
+    sanitized.media = source.media.map((item) =>
+      item && typeof item === 'object' ? pickPresent(item as Record<string, unknown>, PUBLIC_MEDIA_KEYS) : item
+    );
+  }
+  return sanitized;
+}
+
+function sanitizeUpstreamPayload(endpoint: keyof typeof endpoints, payload: unknown) {
+  if (endpoint === 'create') return sanitizePublicConfession(payload);
+  if (endpoint === 'mine' && payload && typeof payload === 'object') {
+    const page = payload as Record<string, unknown>;
+    return {
+      ...page,
+      items: Array.isArray(page.items) ? page.items.map(sanitizePublicConfession) : page.items
+    };
+  }
+  return payload;
+}
+
 /** Only these three fixed upstream operations are exposed to the browser. */
 export async function proxyConfessions(request: Request, endpoint: keyof typeof endpoints, clientIp?: string) {
   const operation = endpoints[endpoint];
@@ -75,8 +113,8 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)])
     });
     if (!response.ok) return errorResponse(messages[response.status] ? response.status : 502);
-    // Re-encode JSON and drop upstream headers (including redirects and URLs).
-    return Response.json(await response.json(), {
+    // Re-encode JSON, drop upstream headers and strip any internal/tracking metadata.
+    return Response.json(sanitizeUpstreamPayload(endpoint, await response.json()), {
       status: response.status,
       headers: { 'Cache-Control': 'private, no-store' }
     });

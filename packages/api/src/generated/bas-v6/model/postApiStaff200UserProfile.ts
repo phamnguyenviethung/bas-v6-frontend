@@ -21,6 +21,7 @@ export type PostApiStaff200UserProfile = {
   sex: 'male' | 'female' | 'other' | null;
   isActive: boolean;
   workingStatus: PostApiStaff200UserProfileWorkingStatus;
+  mcpApiKey?: string | null;
   createdAt: string;
   updatedAt: string;
 };

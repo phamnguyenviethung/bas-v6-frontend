@@ -21,6 +21,7 @@ export type StaffUserProfile = {
   sex: 'male' | 'female' | 'other' | null;
   isActive: boolean;
   workingStatus: StaffUserProfileWorkingStatus;
+  mcpApiKey?: string | null;
   createdAt: string;
   updatedAt: string;
 };
