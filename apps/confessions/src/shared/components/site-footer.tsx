@@ -7,7 +7,7 @@ export function SiteFooter() {
   const workspaceUrl = useWorkspaceUrl();
   const credit = (
     <>
-      <span>Developed by BAS</span>
+      <span>Developed by BAS Team</span>
       <IconHeartFilled className='site-footer-heart' size={14} aria-hidden='true' />
     </>
   );
@@ -19,7 +19,7 @@ export function SiteFooter() {
       <div className='site-footer-meta'>
         <p>© {new Date().getFullYear()} BAS Confession</p>
         <span className='site-footer-separator' aria-hidden='true'>
-          ·
+          /
         </span>
         {workspaceUrl ? (
           <a
@@ -27,7 +27,7 @@ export function SiteFooter() {
             href={workspaceUrl}
             target='_blank'
             rel='noreferrer noopener'
-            aria-label='Developed by BAS (mở trong tab mới)'
+            aria-label='Developed by BAS Team (mở trong tab mới)'
           >
             {credit}
           </a>

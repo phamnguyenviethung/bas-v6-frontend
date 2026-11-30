@@ -10,6 +10,7 @@ import { Textarea } from '@bas/ui/components/ui/textarea';
 import { AttachmentPicker } from './attachment-picker';
 import { IdentityNotice } from './identity-notice';
 import { TrackingHelpPopover } from './tracking-help-popover';
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 
 export function ConfessionForm() {
   const form = useConfessionForm();
@@ -111,7 +112,8 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
               </FieldLabel>
               <TrackingHelpPopover />
             </div>
-            <Button type='submit' className='h-12 rounded-full px-6' disabled={!form.canSubmit}>
+            <Button type='submit' className='composer-submit-btn h-12 rounded-full px-6' disabled={!form.canSubmit}>
+              <ThemeDecoration slot='submit' />
               {form.isPending ? (
                 <>
                   <IconLoader2 className='loading-icon' data-icon='inline-start' aria-hidden='true' />
@@ -119,8 +121,8 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
                 </>
               ) : (
                 <>
+                  <IconSend data-icon='inline-start' aria-hidden='true' />
                   Gửi confession
-                  <IconSend data-icon='inline-end' aria-hidden='true' />
                 </>
               )}
             </Button>

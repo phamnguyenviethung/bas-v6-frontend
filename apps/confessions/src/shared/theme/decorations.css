@@ -334,6 +334,51 @@
   inset: 0;
   pointer-events: none;
 }
+.default-submit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.default-submit-sparkle {
+  position: absolute;
+  right: 12px;
+  bottom: 5px;
+  opacity: 0.2;
+  transform: rotate(-10deg);
+}
+.default-submit-dots {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 22px;
+  height: 10px;
+  opacity: 0.2;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 7px 7px;
+}
+.xmas-submit {
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.xmas-submit-tree {
+  right: 10px;
+  bottom: -4px;
+  opacity: 0.2;
+  transform: rotate(-8deg);
+}
+.xmas-submit-flake-a {
+  left: 14px;
+  top: 6px;
+  opacity: 0.22;
+}
+.xmas-submit-flake-b {
+  right: 40px;
+  top: 8px;
+  opacity: 0.18;
+}
 .xmas-decoration > svg,
 .xmas-decoration > img {
   position: absolute;
@@ -594,7 +639,7 @@
   }
   18%,
   78% {
-    opacity: 0.42;
+    opacity: 0.48;
   }
   100% {
     transform: translate3d(var(--snow-drift, 6px), 88px, 0) rotate(55deg);
@@ -745,7 +790,7 @@
 }
 @media (max-width: 600px) {
   .seasonal-snow svg:nth-child(n + 7),
-  .seasonal-nav-snow svg:nth-child(n + 6) {
+  .seasonal-nav-snow svg:nth-child(n + 8) {
     display: none;
   }
   .xmas-hero .seasonal-snow {
