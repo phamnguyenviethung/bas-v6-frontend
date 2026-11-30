@@ -1,12 +1,45 @@
 import type { MediaViewerModel } from '@bas/ui/hooks/use-media-viewer';
 import type { MediaPreviewItem } from '@bas/utils';
-import type { ConfessionHistory, ModerationConfession } from '@bas/api/dashboard';
+import type { ReactionCode, ReactionSummary } from './reactions';
+import type {
+  GetApiAdminConfessionsPendingInsights200,
+  ConfessionHistory,
+  ModerationConfession,
+  PostApiAdminConfessionsByIdAiHighlight200
+} from '@bas/api/dashboard';
 export type {
   ModerationConfession,
   ModerationPage,
   ConfessionHistory,
   GetApiAdminConfessionsSummary200 as ModerationSummary
 } from '@bas/api/dashboard';
+export type AiHighlightResult = PostApiAdminConfessionsByIdAiHighlight200;
+export type AiHighlight = AiHighlightResult['highlights'][number];
+export type ContentSegment = { text: string; highlight?: AiHighlight };
+export type AiHighlightModel = {
+  canRun: boolean;
+  result?: AiHighlightResult;
+  visible: boolean;
+  updatedLabel?: string;
+  pending: boolean;
+  error?: string;
+  run: () => void;
+  toggle: () => void;
+};
+export type WelcomeGreeting = { lang: string; language: string; text: string; dir?: 'rtl' };
+export type WelcomeBannerModel = {
+  greeting: WelcomeGreeting;
+  line: string;
+  nickname: string;
+  pending?: number;
+};
+export type PendingInsights = GetApiAdminConfessionsPendingInsights200;
+export type PendingInsightsView = {
+  stats: { label: string; value: string; warn?: boolean }[];
+  chips: { id: string; name: string; count: number; share: number; muted: boolean }[];
+  hiddenCount: number;
+};
+export type PendingInsightsModel = { loading: boolean; error?: string; view?: PendingInsightsView };
 export type ConfessionStatus = 'pending' | 'published' | 'hidden' | 'rejected';
 export type StatusFilter = ConfessionStatus | 'all';
 export const BULK_APPROVAL_LIMIT = 20;
@@ -32,18 +65,75 @@ export type ModerationEditorModel = {
   notice: string;
 };
 
+export type ClassificationEditorModel = {
+  options: { id: string; name: string; isActive: boolean }[];
+  selected: string[];
+  toggle: (id: string, checked: boolean) => void;
+  loading: boolean;
+  loadError?: string;
+  reload: () => void;
+  saving: boolean;
+  changed: boolean;
+  error?: string;
+  notice: string;
+  save: () => void;
+  canRetry: boolean;
+  confirmRetry: boolean;
+  askRetry: () => void;
+  cancelRetry: () => void;
+  retry: () => void;
+};
+
+export type ReactionActions = {
+  react: (id: string, summary: ReactionSummary, code: ReactionCode) => void;
+  pending: boolean;
+  error?: string;
+  errorId?: string;
+};
+
+export type ReactionModel = {
+  react: (code: ReactionCode) => void;
+  pending: boolean;
+  error?: string;
+};
+
 export type ModerationDetailModel = {
   open: boolean;
   onClose: () => void;
-  item?: ModerationConfession;
+  item?: ModerationConfession & { actorLabel: string; appliedTimestamp: string };
   loading: boolean;
   error?: string;
   retry: () => void;
-  history: ConfessionHistory[];
+  history: (ConfessionHistory & { actorLabel: string })[];
   historyLoading: boolean;
   historyError?: string;
   retryHistory: () => void;
   editor?: ModerationEditorModel;
+  classificationEditor?: ClassificationEditorModel;
   media: MediaPreviewItem[];
   viewer: MediaViewerModel;
+  reaction: ReactionModel;
+};
+
+export type ApprovalDialogModel = {
+  open: boolean;
+  count: number;
+  startNumber: string;
+  setStartNumber: (value: string) => void;
+  entries: { id: string; number: number; timeString: string; content: string }[];
+  validationError?: string;
+  copied: boolean;
+  copyError?: string;
+  copy: () => void;
+  close: () => void;
+  confirm: () => void;
+  approving: boolean;
+  error?: string;
+};
+
+export type ModerationItemView = ModerationConfession & {
+  actorLabel: string;
+  appliedTimestamp: string;
+  submittedTimestamp: string;
+  mediaPreviews: MediaPreviewItem[];
 };

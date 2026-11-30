@@ -22,14 +22,29 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  GetApiAdminConfessionsAnalytics200,
+  GetApiAdminConfessionsAnalyticsParams,
+  GetApiAdminConfessionsById403,
   GetApiAdminConfessionsByIdHistory200Item,
   GetApiAdminConfessionsParams,
+  GetApiAdminConfessionsPendingInsights200,
   GetApiAdminConfessionsSummary200,
   ModerationConfession,
   ModerationPage,
+  PatchApiAdminConfessionsByIdStatus403,
   PatchApiAdminConfessionsByIdStatusBody,
   PostApiAdminConfessionsApprove200,
-  PostApiAdminConfessionsApproveBody
+  PostApiAdminConfessionsApprove403,
+  PostApiAdminConfessionsApproveBody,
+  PostApiAdminConfessionsByIdAiHighlight200,
+  PostApiAdminConfessionsByIdAiHighlight403,
+  PostApiAdminConfessionsByIdClassificationRetry202,
+  PostApiAdminConfessionsByIdClassificationRetry403,
+  PutApiAdminConfessionsByIdCategories200,
+  PutApiAdminConfessionsByIdCategories403,
+  PutApiAdminConfessionsByIdCategoriesBody,
+  PutApiAdminConfessionsByIdReaction200,
+  PutApiAdminConfessionsByIdReactionBody
 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
@@ -48,6 +63,122 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+/**
+ * @summary Get team and personal moderation analytics
+ */
+export const getApiAdminConfessionsAnalytics = (
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  signal?: AbortSignal
+) => {
+  return customInstance<GetApiAdminConfessionsAnalytics200>({
+    url: `/api/admin/confessions/analytics`,
+    method: 'GET',
+    params,
+    signal
+  });
+};
+
+export const getGetApiAdminConfessionsAnalyticsQueryKey = (params?: GetApiAdminConfessionsAnalyticsParams) => {
+  return [`/api/admin/confessions/analytics`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetApiAdminConfessionsAnalyticsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminConfessionsAnalyticsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>> = ({ signal }) =>
+    getApiAdminConfessionsAnalytics(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminConfessionsAnalyticsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+>;
+export type GetApiAdminConfessionsAnalyticsQueryError = unknown;
+
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params: undefined | GetApiAdminConfessionsAnalyticsParams,
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Get team and personal moderation analytics
+ */
+
+export function useGetApiAdminConfessionsAnalytics<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>,
+  TError = unknown
+>(
+  params?: GetApiAdminConfessionsAnalyticsParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsAnalytics>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminConfessionsAnalyticsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
 
 /**
  * @summary Get moderation totals
@@ -146,6 +277,111 @@ export function useGetApiAdminConfessionsSummary<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiAdminConfessionsSummaryQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary Summarize pending confessions by category and age
+ */
+export const getApiAdminConfessionsPendingInsights = (signal?: AbortSignal) => {
+  return customInstance<GetApiAdminConfessionsPendingInsights200>({
+    url: `/api/admin/confessions/pending-insights`,
+    method: 'GET',
+    signal
+  });
+};
+
+export const getGetApiAdminConfessionsPendingInsightsQueryKey = () => {
+  return [`/api/admin/confessions/pending-insights`] as const;
+};
+
+export const getGetApiAdminConfessionsPendingInsightsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+}) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminConfessionsPendingInsightsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>> = ({ signal }) =>
+    getApiAdminConfessionsPendingInsights(signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminConfessionsPendingInsightsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+>;
+export type GetApiAdminConfessionsPendingInsightsQueryError = unknown;
+
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Summarize pending confessions by category and age
+ */
+
+export function useGetApiAdminConfessionsPendingInsights<
+  TData = Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsPendingInsights>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminConfessionsPendingInsightsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
@@ -260,7 +496,10 @@ export const postApiAdminConfessionsApprove = (
 
 export const getPostApiAdminConfessionsApproveMutationKey = () => ['postApiAdminConfessionsApprove'] as const;
 
-export const getPostApiAdminConfessionsApproveMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPostApiAdminConfessionsApproveMutationOptions = <
+  TError = PostApiAdminConfessionsApprove403,
+  TContext = unknown
+>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>,
     TError,
@@ -296,13 +535,13 @@ export type PostApiAdminConfessionsApproveMutationResult = NonNullable<
   Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>
 >;
 export type PostApiAdminConfessionsApproveMutationBody = PostApiAdminConfessionsApproveBody;
-export type PostApiAdminConfessionsApproveMutationError = unknown;
+export type PostApiAdminConfessionsApproveMutationError = PostApiAdminConfessionsApprove403;
 export type PostApiAdminConfessionsApproveMutationVariables = { data: PostApiAdminConfessionsApproveBody };
 
 /**
  * @summary Approve and publish a selection of pending confessions
  */
-export const usePostApiAdminConfessionsApprove = <TError = unknown, TContext = unknown>(
+export const usePostApiAdminConfessionsApprove = <TError = PostApiAdminConfessionsApprove403, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof postApiAdminConfessionsApprove>>,
@@ -333,7 +572,7 @@ export const getGetApiAdminConfessionsByIdQueryKey = (id: string) => {
 
 export const getGetApiAdminConfessionsByIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> }
@@ -353,11 +592,11 @@ export const getGetApiAdminConfessionsByIdQueryOptions = <
 };
 
 export type GetApiAdminConfessionsByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getApiAdminConfessionsById>>>;
-export type GetApiAdminConfessionsByIdQueryError = unknown;
+export type GetApiAdminConfessionsByIdQueryError = GetApiAdminConfessionsById403;
 
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options: {
@@ -375,7 +614,7 @@ export function useGetApiAdminConfessionsById<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: {
@@ -393,7 +632,7 @@ export function useGetApiAdminConfessionsById<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> },
@@ -405,7 +644,7 @@ export function useGetApiAdminConfessionsById<
 
 export function useGetApiAdminConfessionsById<
   TData = Awaited<ReturnType<typeof getApiAdminConfessionsById>>,
-  TError = unknown
+  TError = GetApiAdminConfessionsById403
 >(
   id: string,
   options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminConfessionsById>>, TError, TData>> },
@@ -439,7 +678,10 @@ export const patchApiAdminConfessionsByIdStatus = (
 
 export const getPatchApiAdminConfessionsByIdStatusMutationKey = () => ['patchApiAdminConfessionsByIdStatus'] as const;
 
-export const getPatchApiAdminConfessionsByIdStatusMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+export const getPatchApiAdminConfessionsByIdStatusMutationOptions = <
+  TError = PatchApiAdminConfessionsByIdStatus403,
+  TContext = unknown
+>(options?: {
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>,
     TError,
@@ -475,7 +717,7 @@ export type PatchApiAdminConfessionsByIdStatusMutationResult = NonNullable<
   Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>
 >;
 export type PatchApiAdminConfessionsByIdStatusMutationBody = PatchApiAdminConfessionsByIdStatusBody;
-export type PatchApiAdminConfessionsByIdStatusMutationError = unknown;
+export type PatchApiAdminConfessionsByIdStatusMutationError = PatchApiAdminConfessionsByIdStatus403;
 export type PatchApiAdminConfessionsByIdStatusMutationVariables = {
   id: string;
   data: PatchApiAdminConfessionsByIdStatusBody;
@@ -484,7 +726,10 @@ export type PatchApiAdminConfessionsByIdStatusMutationVariables = {
 /**
  * @summary Update a confession status
  */
-export const usePatchApiAdminConfessionsByIdStatus = <TError = unknown, TContext = unknown>(
+export const usePatchApiAdminConfessionsByIdStatus = <
+  TError = PatchApiAdminConfessionsByIdStatus403,
+  TContext = unknown
+>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof patchApiAdminConfessionsByIdStatus>>,
@@ -501,6 +746,338 @@ export const usePatchApiAdminConfessionsByIdStatus = <TError = unknown, TContext
   TContext
 > => {
   return useMutation(getPatchApiAdminConfessionsByIdStatusMutationOptions(options), queryClient);
+};
+/**
+ * @summary Set, change or clear my reaction on a confession
+ */
+export const putApiAdminConfessionsByIdReaction = (
+  id: string,
+  putApiAdminConfessionsByIdReactionBody: PutApiAdminConfessionsByIdReactionBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PutApiAdminConfessionsByIdReaction200>({
+    url: `/api/admin/confessions/${id}/reaction`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: putApiAdminConfessionsByIdReactionBody,
+    signal
+  });
+};
+
+export const getPutApiAdminConfessionsByIdReactionMutationKey = () => ['putApiAdminConfessionsByIdReaction'] as const;
+
+export const getPutApiAdminConfessionsByIdReactionMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+    TError,
+    PutApiAdminConfessionsByIdReactionMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+  TError,
+  PutApiAdminConfessionsByIdReactionMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPutApiAdminConfessionsByIdReactionMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+    PutApiAdminConfessionsByIdReactionMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return putApiAdminConfessionsByIdReaction(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PutApiAdminConfessionsByIdReactionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>
+>;
+export type PutApiAdminConfessionsByIdReactionMutationBody = PutApiAdminConfessionsByIdReactionBody;
+export type PutApiAdminConfessionsByIdReactionMutationError = unknown;
+export type PutApiAdminConfessionsByIdReactionMutationVariables = {
+  id: string;
+  data: PutApiAdminConfessionsByIdReactionBody;
+};
+
+/**
+ * @summary Set, change or clear my reaction on a confession
+ */
+export const usePutApiAdminConfessionsByIdReaction = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+      TError,
+      PutApiAdminConfessionsByIdReactionMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdReaction>>,
+  TError,
+  PutApiAdminConfessionsByIdReactionMutationVariables,
+  TContext
+> => {
+  return useMutation(getPutApiAdminConfessionsByIdReactionMutationOptions(options), queryClient);
+};
+/**
+ * @summary Replace confession categories manually
+ */
+export const putApiAdminConfessionsByIdCategories = (
+  id: string,
+  putApiAdminConfessionsByIdCategoriesBody: PutApiAdminConfessionsByIdCategoriesBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PutApiAdminConfessionsByIdCategories200>({
+    url: `/api/admin/confessions/${id}/categories`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: putApiAdminConfessionsByIdCategoriesBody,
+    signal
+  });
+};
+
+export const getPutApiAdminConfessionsByIdCategoriesMutationKey = () =>
+  ['putApiAdminConfessionsByIdCategories'] as const;
+
+export const getPutApiAdminConfessionsByIdCategoriesMutationOptions = <
+  TError = PutApiAdminConfessionsByIdCategories403,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+    TError,
+    PutApiAdminConfessionsByIdCategoriesMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+  TError,
+  PutApiAdminConfessionsByIdCategoriesMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPutApiAdminConfessionsByIdCategoriesMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+    PutApiAdminConfessionsByIdCategoriesMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return putApiAdminConfessionsByIdCategories(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PutApiAdminConfessionsByIdCategoriesMutationResult = NonNullable<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>
+>;
+export type PutApiAdminConfessionsByIdCategoriesMutationBody = PutApiAdminConfessionsByIdCategoriesBody;
+export type PutApiAdminConfessionsByIdCategoriesMutationError = PutApiAdminConfessionsByIdCategories403;
+export type PutApiAdminConfessionsByIdCategoriesMutationVariables = {
+  id: string;
+  data: PutApiAdminConfessionsByIdCategoriesBody;
+};
+
+/**
+ * @summary Replace confession categories manually
+ */
+export const usePutApiAdminConfessionsByIdCategories = <
+  TError = PutApiAdminConfessionsByIdCategories403,
+  TContext = unknown
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+      TError,
+      PutApiAdminConfessionsByIdCategoriesMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof putApiAdminConfessionsByIdCategories>>,
+  TError,
+  PutApiAdminConfessionsByIdCategoriesMutationVariables,
+  TContext
+> => {
+  return useMutation(getPutApiAdminConfessionsByIdCategoriesMutationOptions(options), queryClient);
+};
+/**
+ * @summary Request AI category classification
+ */
+export const postApiAdminConfessionsByIdClassificationRetry = (id: string, signal?: AbortSignal) => {
+  return customInstance<PostApiAdminConfessionsByIdClassificationRetry202>({
+    url: `/api/admin/confessions/${id}/classification/retry`,
+    method: 'POST',
+    signal
+  });
+};
+
+export const getPostApiAdminConfessionsByIdClassificationRetryMutationKey = () =>
+  ['postApiAdminConfessionsByIdClassificationRetry'] as const;
+
+export const getPostApiAdminConfessionsByIdClassificationRetryMutationOptions = <
+  TError = PostApiAdminConfessionsByIdClassificationRetry403,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+    TError,
+    PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+  TError,
+  PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminConfessionsByIdClassificationRetryMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+    PostApiAdminConfessionsByIdClassificationRetryMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return postApiAdminConfessionsByIdClassificationRetry(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminConfessionsByIdClassificationRetryMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>
+>;
+
+export type PostApiAdminConfessionsByIdClassificationRetryMutationError =
+  PostApiAdminConfessionsByIdClassificationRetry403;
+export type PostApiAdminConfessionsByIdClassificationRetryMutationVariables = { id: string };
+
+/**
+ * @summary Request AI category classification
+ */
+export const usePostApiAdminConfessionsByIdClassificationRetry = <
+  TError = PostApiAdminConfessionsByIdClassificationRetry403,
+  TContext = unknown
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+      TError,
+      PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdClassificationRetry>>,
+  TError,
+  PostApiAdminConfessionsByIdClassificationRetryMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminConfessionsByIdClassificationRetryMutationOptions(options), queryClient);
+};
+/**
+ * @summary Summarize and highlight a confession with AI
+ */
+export const postApiAdminConfessionsByIdAiHighlight = (id: string, signal?: AbortSignal) => {
+  return customInstance<PostApiAdminConfessionsByIdAiHighlight200>({
+    url: `/api/admin/confessions/${id}/ai-highlight`,
+    method: 'POST',
+    signal
+  });
+};
+
+export const getPostApiAdminConfessionsByIdAiHighlightMutationKey = () =>
+  ['postApiAdminConfessionsByIdAiHighlight'] as const;
+
+export const getPostApiAdminConfessionsByIdAiHighlightMutationOptions = <
+  TError = PostApiAdminConfessionsByIdAiHighlight403,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+    TError,
+    PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+  TError,
+  PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminConfessionsByIdAiHighlightMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+    PostApiAdminConfessionsByIdAiHighlightMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return postApiAdminConfessionsByIdAiHighlight(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminConfessionsByIdAiHighlightMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>
+>;
+
+export type PostApiAdminConfessionsByIdAiHighlightMutationError = PostApiAdminConfessionsByIdAiHighlight403;
+export type PostApiAdminConfessionsByIdAiHighlightMutationVariables = { id: string };
+
+/**
+ * @summary Summarize and highlight a confession with AI
+ */
+export const usePostApiAdminConfessionsByIdAiHighlight = <
+  TError = PostApiAdminConfessionsByIdAiHighlight403,
+  TContext = unknown
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+      TError,
+      PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminConfessionsByIdAiHighlight>>,
+  TError,
+  PostApiAdminConfessionsByIdAiHighlightMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminConfessionsByIdAiHighlightMutationOptions(options), queryClient);
 };
 /**
  * @summary Read confession moderation history

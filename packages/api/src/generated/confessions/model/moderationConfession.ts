@@ -5,13 +5,21 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ModerationConfessionAiHighlight } from './moderationConfessionAiHighlight.ts';
+import type { ModerationConfessionCategoriesItem } from './moderationConfessionCategoriesItem.ts';
+import type { ModerationConfessionClassification } from './moderationConfessionClassification.ts';
 import type { ModerationConfessionMediaItem } from './moderationConfessionMediaItem.ts';
+import type { ModerationConfessionReactions } from './moderationConfessionReactions.ts';
 import type { ModerationConfessionStatus } from './moderationConfessionStatus.ts';
+import type { ModerationConfessionStatusAppliedBy } from './moderationConfessionStatusAppliedBy.ts';
 
 export interface ModerationConfession {
   id: string;
   content: string;
   status: ModerationConfessionStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ModerationConfessionStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;
@@ -19,4 +27,8 @@ export interface ModerationConfession {
   createdAt: string;
   updatedAt: string;
   media: ModerationConfessionMediaItem[];
+  categories: ModerationConfessionCategoriesItem[];
+  reactions: ModerationConfessionReactions;
+  classification: ModerationConfessionClassification;
+  aiHighlight: ModerationConfessionAiHighlight;
 }

@@ -1,3 +1,4 @@
+import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useEffect, useState } from 'react';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDebouncedValue } from '@bas/ui/hooks/use-debounced-value';
@@ -11,14 +12,20 @@ import {
   moderationMedia,
   parseStatusFilter
 } from '../services/moderation.service';
-import type { ConfessionStatus, ModerationDetailModel, StatusFilter } from '../types';
+import type { ConfessionStatus, ModerationDetailModel, ReactionActions, StatusFilter } from '../types';
 import { moderationKey } from '../queries/keys';
 import { moderationListOptions } from '../queries/list';
+
+import { classificationPending } from '../services/classification.service';
+import { useClassificationEditor } from './use-classification-editor';
+import { useReaction } from './use-reaction';
 
 export function useModeration(
   userId: string,
   { initialStatus = 'all', editable = false }: { initialStatus?: StatusFilter; editable?: boolean } = {}
 ) {
+  const { canManageCfs } = useWorkspaceAccess();
+  editable = editable && canManageCfs;
   const client = useQueryClient();
   const prefix = moderationKey(userId);
   const [status, setStatus] = useState<StatusFilter>(initialStatus);
@@ -37,8 +44,12 @@ export function useModeration(
   const detail = useQuery({
     queryKey: [...prefix, 'detail', selectedId],
     queryFn: ({ signal }) => loadModerationDetail(selectedId!, signal),
-    enabled: Boolean(selectedId)
+    enabled: Boolean(selectedId),
+    refetchInterval: (query) => (classificationPending(query.state.data) ? 5000 : false),
+    refetchIntervalInBackground: false
   });
+  const classificationEditor = useClassificationEditor(userId, detail.data, editable);
+  const reaction = useReaction(userId);
   const history = useQuery({
     queryKey: [...prefix, 'history', selectedId],
     queryFn: ({ signal }) => loadModerationHistory(selectedId!, signal),
@@ -69,7 +80,10 @@ export function useModeration(
   }
   const detailModel: ModerationDetailModel = {
     open: Boolean(selectedId),
-    onClose: () => select(undefined),
+    onClose: () => {
+      if (!classificationEditor.saving) select(undefined);
+    },
+    classificationEditor: editable ? classificationEditor : undefined,
     item: detail.data,
     loading: detail.isPending,
     error: detail.isError ? dashboardErrorMessage(detail.error) : undefined,
@@ -95,13 +109,20 @@ export function useModeration(
           saving: change.isPending,
           saveError: change.isError ? dashboardErrorMessage(change.error) : undefined,
           save: () => {
-            if (selectedId && detail.data && !change.isPending && nextStatus !== detail.data.status)
+            if (canManageCfs && selectedId && detail.data && !change.isPending && nextStatus !== detail.data.status)
               change.mutate({ id: selectedId, status: nextStatus, reason });
           }
         }
       : undefined,
     media,
-    viewer
+    viewer,
+    reaction: {
+      pending: reaction.pending,
+      error: reaction.error,
+      react: (code) => {
+        if (selectedId && detail.data) reaction.react(selectedId, detail.data.reactions, code);
+      }
+    }
   };
   return {
     search,
@@ -125,6 +146,7 @@ export function useModeration(
     refresh: () => {
       void client.invalidateQueries({ queryKey: prefix });
     },
+    reactions: reaction as ReactionActions,
     openDetail: select,
     detail: detailModel
   };

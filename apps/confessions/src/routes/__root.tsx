@@ -1,6 +1,8 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import { AppProviders } from '@/shared/providers/app-providers';
+import { loadInitialAppearance } from '@/shared/theme/load-appearance';
+import { defaultAppearance, previewAppearance } from '@/shared/theme/types';
 import appCss from '../styles.css?url';
 
 export interface RouterAppContext {
@@ -8,11 +10,23 @@ export interface RouterAppContext {
 }
 
 export const Route = createRootRouteWithContext<RouterAppContext>()({
+  staleTime: 0,
+  loaderDeps: ({ search }) => search,
+  loader: async ({ location }) => {
+    const preview = location.pathname === '/theme-preview';
+    const search = Object.fromEntries(new URLSearchParams(location.searchStr));
+    return {
+      appearance: preview ? previewAppearance(search) : await loadInitialAppearance(),
+      preview,
+      mode: search.mode === 'dark' ? ('dark' as const) : ('light' as const)
+    };
+  },
+  headers: () => ({ 'Cache-Control': 'no-store' }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'BAS Confessions' },
+      { title: 'BAS Confession' },
       {
         name: 'description',
         content:
@@ -21,17 +35,28 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
     ],
     links: [{ rel: 'stylesheet', href: appCss }]
   }),
-  component: () => (
-    <html lang='vi' suppressHydrationWarning>
+  component: Root
+});
+
+function Root() {
+  const { appearance, preview, mode } = Route.useLoaderData();
+  return (
+    <html
+      lang='vi'
+      data-site-theme={(appearance ?? defaultAppearance).themeId}
+      data-site-decor={(appearance ?? defaultAppearance).decorEnabled ? 'on' : 'off'}
+      data-seasonal-motion='off'
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
       </head>
       <body>
-        <AppProviders>
+        <AppProviders appearance={appearance} preview={preview} mode={mode}>
           <Outlet />
         </AppProviders>
         <Scripts />
       </body>
     </html>
-  )
-});
+  );
+}

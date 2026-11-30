@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @source '../../../packages/ui/src';
 @import '@bas/ui/styles.css';
+@import '@bas/ui/basic-rich-text.css';
 @import '@bas/ui/media-viewer.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-400.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-500.css';
@@ -13,62 +14,116 @@
 @import './shared/styles/shell.css';
 @import './features/auth/styles.css';
 @import './features/moderation/styles.css';
+@import './features/categories/styles.css';
+@import './features/moderation/analytics.css';
+@import './features/moderation/welcome.css';
 @import './features/staff/styles.css';
+@import './features/roles/styles.css';
+@import './features/onboarding/styles.css';
+@import './features/appearance/styles.css';
+@import './features/profile/styles.css';
+@import './features/faqs/styles.css';
 @theme inline {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 }
 :root {
   color-scheme: light;
-  --background: #f6f6f6;
-  --foreground: #202020;
+  /* White workspace; quiet chrome leaves green for actions and selection. */
+  --background: #ffffff;
+  --foreground: #24332c;
   --card: #ffffff;
-  --card-foreground: #202020;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #fdfefd;
+  --page-gradient: radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 9%), transparent 75%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 6%) 0%, transparent 70%);
   --popover: #ffffff;
-  --popover-foreground: #202020;
-  --primary: #087d68;
+  --popover-foreground: var(--foreground);
+  --primary: #18734f;
   --primary-foreground: #ffffff;
-  --secondary: #f0f0f0;
-  --secondary-foreground: #404040;
-  --muted: #eeeeee;
-  --muted-foreground: #606060;
-  --accent: #ededed;
-  --accent-foreground: #242424;
-  --border: #e2e2e2;
-  --input: #bcbcbc;
-  --ring: #25927a;
+  --secondary: #eef3f0;
+  --secondary-foreground: #3f5549;
+  --muted: #f0f4f1;
+  --muted-foreground: #5f7066;
+  --accent: #eaf0ec;
+  --accent-foreground: #243b2e;
+  --border: #dfe7e2;
+  --input: #84948a;
+  --ring: #238153;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e4f2e9;
+  --sidebar-accent-foreground: #18673f;
+  --sidebar-selected-hover: #d9ecdf;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
   --destructive: #b33d3d;
-  --destructive-foreground: #fff;
+  --destructive-foreground: #ffffff;
   --success-foreground: #286143;
-  --pending-foreground: #795613;
+  --pending-foreground: #846018;
+  --status-pending: #987022;
+  --status-published: #278058;
+  --status-submitted: #477aa6;
+  --status-hidden: #837492;
+  --hidden-foreground: #6f627d;
+  --status-rejected: #b45f5b;
+  --status-pending-soft: #faf3e3;
+  --status-published-soft: #e8f4ec;
+  --status-submitted-soft: #edf3fa;
+  --status-rejected-soft: #faeeeb;
   --radius: 1rem;
   --panel-radius: 20px;
   --control-radius: 12px;
-  --panel-shadow: 0 3px 16px #00000008;
+  --panel-shadow: 0 2px 12px #18342605;
 }
 .dark {
   color-scheme: dark;
-  --background: #111111;
-  --foreground: #ededed;
-  --card: #1c1c1c;
-  --card-foreground: #ededed;
-  --popover: #1c1c1c;
-  --popover-foreground: #ededed;
-  --primary: #8cd2b4;
-  --primary-foreground: #142d23;
-  --secondary: #282828;
-  --secondary-foreground: #d6d6d6;
-  --muted: #262626;
-  --muted-foreground: #adadad;
-  --accent: #2d2d2d;
-  --accent-foreground: #eeeeee;
-  --border: #363636;
-  --input: #626262;
-  --ring: #8cd2b4;
-  --destructive: #ff9b92;
+  /* Charcoal surfaces reserve green for actions and a quiet ambient glow. */
+  --background: #0b0d0c;
+  --foreground: #edf0ee;
+  --card: #171a18;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #111412;
+  --page-gradient: radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 7%), transparent 75%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 5%) 0%, transparent 70%);
+  --popover: #1d211f;
+  --popover-foreground: var(--foreground);
+  --primary: #83d4a5;
+  --primary-foreground: #102c1c;
+  --secondary: #202522;
+  --secondary-foreground: #dce2de;
+  --muted: #1e2320;
+  --muted-foreground: #adb5b0;
+  --accent: #252a27;
+  --accent-foreground: var(--foreground);
+  --border: #343b36;
+  --input: #748078;
+  --ring: #83d4a5;
+  --sidebar: #101311;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1c3024;
+  --sidebar-accent-foreground: #a0e4ba;
+  --sidebar-selected-hover: #233c2c;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive: #f2a29a;
   --destructive-foreground: #341815;
-  --success-foreground: #a1d8b6;
-  --pending-foreground: #edcf86;
-  --panel-shadow: 0 3px 16px #0002;
+  --success-foreground: #98d8ad;
+  --pending-foreground: #e5c47c;
+  --status-pending: #d6b56e;
+  --status-published: #7bcca0;
+  --status-submitted: #90b9dc;
+  --status-hidden: #b8a4ce;
+  --hidden-foreground: #c4b2d6;
+  --status-rejected: #e3a097;
+  --status-pending-soft: #393322;
+  --status-published-soft: #234331;
+  --status-submitted-soft: #263947;
+  --status-rejected-soft: #402d29;
+  --panel-shadow: 0 3px 16px #00000033;
 }
 html,
 body {
@@ -80,6 +135,8 @@ body {
   font-size: 14px;
   line-height: 1.55;
   background: var(--background);
+  background-image: var(--page-gradient);
+  background-repeat: no-repeat;
   color: var(--foreground);
 }
 * {
@@ -120,7 +177,7 @@ button[data-slot='button'][data-size='icon'] {
 }
 @media (max-width: 900px) {
   button[data-slot='button'] {
-    min-height: 40px;
+    min-height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -129,5 +186,33 @@ button[data-slot='button'][data-size='icon'] {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+[data-slot='card'] {
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+[data-slot='dialog-content'] {
+  border-radius: var(--panel-radius);
+}
+@media (max-width: 900px) {
+  button[data-slot='button'][data-size^='icon'] {
+    width: 44px;
+    height: 44px;
+  }
+  [data-slot='input'],
+  [data-slot='textarea'],
+  [data-slot='select-trigger'] {
+    min-height: 44px;
+  }
+  [data-slot='input'],
+  [data-slot='textarea'] {
+    font-size: 16px;
+  }
+  [data-slot='select-item'],
+  [data-slot='dropdown-menu-item'] {
+    min-height: 44px;
   }
 }

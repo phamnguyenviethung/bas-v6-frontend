@@ -41,3 +41,8 @@ test('profile validation reports fields and rejects invalid/future dates and fra
   expect(staffFormErrors({ ...valid, dob: '2025-02-30' }, false)).toHaveProperty('dob');
   expect(staffFormError({ ...valid, dob: '2000-02-29', generation: '6' }, false)).toBeUndefined();
 });
+
+test('nickname is optional and limited to 80 characters', () => {
+  expect(staffFormErrors({ ...valid, nickname: '' }, false).nickname).toBeUndefined();
+  expect(staffFormErrors({ ...valid, nickname: 'x'.repeat(81) }, false).nickname).toBeDefined();
+});

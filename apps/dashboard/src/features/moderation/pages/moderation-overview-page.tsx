@@ -1,75 +1,67 @@
-import { IconRefresh, IconSearch } from '@tabler/icons-react';
+import { lazy, Suspense } from 'react';
+import { IconRefresh } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
-import { Input } from '@bas/ui/components/ui/input';
+import { Skeleton } from '@bas/ui/components/ui/skeleton';
+import { FilterSelect } from '@/shared/components/filter-select';
 import { AuthBoundary } from '@/features/auth';
 import type { DashboardSession } from '@/shared/types';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
-import { FilterSelect } from '@/shared/components/filter-select';
 import { QueryError } from '@/shared/components/query-feedback';
-import { statusOptions } from '../types';
-import { useModeration } from '../hooks/use-moderation';
-import { ModerationSummaryCards } from '../components/moderation-summary';
-import { ModerationTable } from '../components/moderation-table';
-import { ModerationLoadMore } from '../components/moderation-load-more';
-import { ModerationDetail } from '../components/moderation-detail';
+import { useModerationAnalytics } from '../hooks/use-moderation-analytics';
+import { WelcomeBanner } from '../components/welcome-banner';
+import { useWelcomeBanner } from '../hooks/use-welcome-banner';
+import { AnalyticsStats } from '../components/analytics/analytics-stats';
+import { analyticsPeriodOptions } from '../analytics';
+const AnalyticsCharts = lazy(() => import('../components/analytics/analytics-charts'));
+function ChartSkeletons() {
+  return (
+    <div className='analytics-charts' aria-label='Đang tải biểu đồ' aria-busy='true'>
+      {Array.from({ length: 4 }, (_, index) => (
+        <Skeleton className='analytics-panel-skeleton' key={index} />
+      ))}
+    </div>
+  );
+}
 function Workspace({ session }: { session: DashboardSession }) {
-  const model = useModeration(session.user.id);
+  const model = useModerationAnalytics(session.user.id);
+  const welcome = useWelcomeBanner(session.user);
   return (
     <DashboardLayout session={session} section='confessions'>
-      <div className='page-heading'>
-        <div>
-          <h1>Quản lý confession</h1>
-          <p>Xem tất cả bài gửi và theo dõi trạng thái.</p>
-        </div>
-        <Button variant='outline' onClick={model.refresh} disabled={model.refreshing}>
-          <IconRefresh data-icon='inline-start' className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
-          Làm mới
-        </Button>
-      </div>
-      <ModerationSummaryCards data={model.summary} />
-      {model.summaryError && <QueryError message={model.summaryError} onRetry={model.refresh} />}
-      <section className='data-panel' aria-label='Danh sách confession'>
-        <div className='panel-heading'>
-          <h2>Danh sách confession</h2>
-        </div>
-        <div className='table-toolbar'>
-          <div className='search-field'>
-            <IconSearch aria-hidden='true' />
-            <Input
-              aria-label='Tìm confession'
-              placeholder='Tìm nội dung hoặc mã confession…'
-              value={model.search}
-              onChange={(event) => model.setSearch(event.target.value)}
-            />
-          </div>
+      <h1 className='sr-only'>Trang chủ</h1>
+      <WelcomeBanner {...welcome} pending={model.data?.snapshot.pending} />
+      <div className='analytics-toolbar'>
+        <div className='analytics-toolbar-controls'>
           <FilterSelect
-            label='Lọc trạng thái'
-            value={model.status}
-            onChange={model.setStatus}
-            options={statusOptions}
+            label='Khoảng thời gian thống kê'
+            value={String(model.days)}
+            onChange={model.setDays}
+            options={analyticsPeriodOptions}
           />
-        </div>
-        {model.refreshError && <QueryError message={model.refreshError} onRetry={model.refresh} />}
-        {model.error ? (
-          <QueryError message={model.error} onRetry={model.refresh} />
-        ) : (
-          <ModerationTable items={model.items} loading={model.loading} onOpen={model.openDetail} />
-        )}
-        {model.listReady && model.items.length > 0 && (
-          <ModerationLoadMore
-            count={model.items.length}
-            hasMore={model.hasMore}
-            loading={model.loadingMore}
+          <Button
+            type='button'
+            variant='outline'
+            size='icon'
+            onClick={model.refresh}
             disabled={model.refreshing}
-            error={model.loadMoreError}
-            onLoadMore={model.loadMore}
-          />
-        )}
-      </section>
-      <ModerationDetail {...model.detail} />
+            aria-label='Làm mới thống kê'
+            title='Làm mới thống kê'
+          >
+            <IconRefresh className={model.refreshing ? 'spin' : undefined} aria-hidden='true' />
+          </Button>
+        </div>
+      </div>
+      {model.error && <QueryError message={model.error} onRetry={model.refresh} />}
+      <AnalyticsStats data={model.data} days={model.days} loading={model.loading} />
+      {model.data ? (
+        <Suspense fallback={<ChartSkeletons />}>
+          <AnalyticsCharts data={model.data} />
+        </Suspense>
+      ) : model.loading ? (
+        <ChartSkeletons />
+      ) : null}
     </DashboardLayout>
   );
 }
 export function ModerationOverviewPage() {
-  return <AuthBoundary>{(session) => <Workspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='confessions'>{(session) => <Workspace session={session} />}</AuthBoundary>;
 }

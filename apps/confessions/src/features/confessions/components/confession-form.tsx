@@ -1,3 +1,4 @@
+import type { ConfessionFormViewModel } from '../types';
 import { Link } from '@tanstack/react-router';
 import { useConfessionForm } from '../hooks/use-confession-form';
 import { IconCheck, IconLoader2, IconPencil, IconSend } from '@tabler/icons-react';
@@ -10,6 +11,10 @@ import { IdentityNotice } from './identity-notice';
 
 export function ConfessionForm() {
   const form = useConfessionForm();
+  return <ConfessionFormView form={form} />;
+}
+
+export function ConfessionFormView({ form, preview = false }: { form: ConfessionFormViewModel; preview?: boolean }) {
   return (
     <div className='confession-card'>
       {form.sent ? (
@@ -49,6 +54,7 @@ export function ConfessionForm() {
                 ref={form.contentInput}
                 id='confession-content'
                 name='content'
+                readOnly={preview}
                 autoComplete='off'
                 placeholder='Viết confession của bạn…'
                 value={form.content}
@@ -73,7 +79,7 @@ export function ConfessionForm() {
               )}
             </Field>
           </FieldGroup>
-          <AttachmentPicker attachments={form.attachments} disabled={form.isPending} />
+          <AttachmentPicker attachments={form.attachments} disabled={preview || form.isPending} />
           <IdentityNotice identity={form.identity} />
           {form.errorMessage && (
             <Alert variant='destructive' className='mt-4'>

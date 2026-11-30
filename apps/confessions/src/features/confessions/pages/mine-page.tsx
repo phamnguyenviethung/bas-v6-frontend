@@ -1,9 +1,11 @@
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
-import { IconArrowLeft, IconLoader2, IconMessageCircle, IconPencil, IconRefresh } from '@tabler/icons-react';
+import { IconArrowLeft, IconCheck, IconLoader2, IconMessageCircle, IconPencil, IconRefresh } from '@tabler/icons-react';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
+import { Separator } from '@bas/ui/components/ui/separator';
 import { SiteLayout } from '@/shared/layouts/site-layout';
 import { IdentityNotice } from '../components/identity-notice';
 import { ConfessionCard } from '../components/confession-card';
@@ -12,29 +14,16 @@ import { useMineConfessions } from '../hooks/use-mine-confessions';
 export function MinePage() {
   const mine = useMineConfessions();
   return (
-    <SiteLayout active='mine' skipTo='mine-content' skipLabel='Đến danh sách của tôi'>
+    <SiteLayout skipTo='mine-content' skipLabel='Đến danh sách của tôi'>
       <main id='mine-content' className='mine-page'>
         <Link to='/' className='mine-back'>
           <IconArrowLeft size={17} aria-hidden='true' />
-          Về góc chia sẻ
+          Về trang chủ
         </Link>
         <div className='mine-heading'>
-          <div>
-            <h1>
-              Confession của tôi<span>.</span>
-            </h1>
-            <p>
-              Nội dung, ảnh và video bạn đã chia sẻ.
-              <br />
-              Xem lại bài gửi và trạng thái tại đây.
-            </p>
-          </div>
-          <Button asChild className='h-12 rounded-full px-5'>
-            <Link to='/'>
-              <IconPencil data-icon='inline-start' aria-hidden='true' />
-              Viết lời nhắn mới
-            </Link>
-          </Button>
+          <ThemeDecoration slot='mine' />
+          <h1>Confession của tôi</h1>
+          <p>Lời nhắn đã gửi và trạng thái duyệt.</p>
         </div>
         <IdentityNotice identity={mine.identity} />
         {mine.loading && (
@@ -72,11 +61,7 @@ export function MinePage() {
                 <IconMessageCircle size={34} stroke={1.5} aria-hidden='true' />
               </span>
               <CardTitle>Bạn chưa gửi confession nào.</CardTitle>
-              <CardDescription>
-                Những lời nhắn bạn gửi sẽ xuất hiện ở đây.
-                <br />
-                Khi sẵn sàng, cứ bắt đầu bằng đôi dòng nhé.
-              </CardDescription>
+              <CardDescription>Lời nhắn đã gửi sẽ xuất hiện ở đây.</CardDescription>
             </CardHeader>
             <CardFooter>
               <Button asChild className='h-12 rounded-full px-6'>
@@ -114,7 +99,18 @@ export function MinePage() {
             </Button>
           </div>
         )}
-        {mine.showEnd && <p className='mine-end'>Bạn đã xem hết những điều mình từng sẻ chia.</p>}
+        {mine.showEnd && (
+          <div className='mine-end'>
+            <div className='mine-end-marker' aria-hidden='true'>
+              <Separator />
+              <span className='mine-end-icon'>
+                <IconCheck size={16} stroke={1.75} />
+              </span>
+              <Separator />
+            </div>
+            <p>Bạn đã xem hết lời nhắn.</p>
+          </div>
+        )}
       </main>
     </SiteLayout>
   );

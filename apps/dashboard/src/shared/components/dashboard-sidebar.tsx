@@ -1,22 +1,30 @@
+import { navigationGroups } from '../hooks/use-access';
+import { DashboardBrand } from './dashboard-brand';
 import { Link } from '@tanstack/react-router';
 import {
-  IconArrowUpRight,
   IconChevronDown,
   IconLayoutGrid,
   IconListCheck,
-  IconLogout,
   IconMessageCircle,
-  IconUsers
+  IconUsers,
+  IconPalette,
+  IconUserCircle,
+  IconTags,
+  IconHelp,
+  IconShieldLock
 } from '@tabler/icons-react';
-import { Button } from '@bas/ui/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
-import { publicConfessionsUrl } from '../config/public-env';
 import type { DashboardSession } from '../types';
 
 const sidebarPages = {
-  confessions: { to: '/', label: 'Bảng điều khiển', icon: IconLayoutGrid },
+  confessions: { to: '/', label: 'Trang chủ', icon: IconLayoutGrid },
+  profile: { to: '/profile', label: 'Hồ sơ', icon: IconUserCircle },
   moderation: { to: '/moderation', label: 'Duyệt bài', icon: IconListCheck },
-  staff: { to: '/staff', label: 'Nhân sự', icon: IconUsers }
+  faqs: { to: '/faqs', label: 'FAQs', icon: IconHelp },
+  categories: { to: '/categories', label: 'Danh mục', icon: IconTags },
+  staff: { to: '/staff', label: 'Nhân sự', icon: IconUsers },
+  roles: { to: '/roles', label: 'Vai trò', icon: IconShieldLock },
+  appearance: { to: '/appearance', label: 'Giao diện', icon: IconPalette }
 } as const;
 
 export type DashboardSection = keyof typeof sidebarPages;
@@ -30,11 +38,12 @@ type SidebarEntry =
     };
 
 type NavigationProps = {
+  user: DashboardSession['user'];
   section: DashboardSection;
   onNavigate?: () => void;
 };
 
-type Props = NavigationProps & { session: DashboardSession };
+type Props = Omit<NavigationProps, 'user'> & { session: DashboardSession };
 
 function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: DashboardSection }) {
   const { to, label, icon: Icon } = sidebarPages[page];
@@ -86,56 +95,38 @@ function SidebarItems({ items, ...navigation }: NavigationProps & { items: reado
 }
 
 export function DashboardSidebar({ session, section, onNavigate }: Props) {
-  const isAdmin = session.user.roles.some((role) => role.code === 'admin');
+  const groups = navigationGroups(session.user);
 
   return (
     <div className='sidebar-content'>
       <div className='sidebar-header'>
         <Link to='/' activeOptions={{ exact: true }} className='dashboard-brand' onClick={onNavigate}>
-          <span className='sidebar-brand-icon'>
-            <IconMessageCircle aria-hidden='true' />
-          </span>
-          <span className='sidebar-brand-text'>
-            <strong>BAS</strong>
-            <span className='sidebar-brand-label'>Bảng quản trị</span>
-          </span>
+          <DashboardBrand />
         </Link>
       </div>
       <nav className='sidebar-nav' aria-label='Điều hướng quản trị'>
-        <SidebarItems items={['confessions']} section={section} onNavigate={onNavigate} />
-        <div className='sidebar-group'>
-          <p className='sidebar-label'>Nội dung</p>
-          <SidebarItems items={['moderation']} section={section} onNavigate={onNavigate} />
-        </div>
-        {isAdmin && (
+        <SidebarItems user={session.user} items={groups.main} section={section} onNavigate={onNavigate} />
+        {groups.content.length > 0 && (
+          <div className='sidebar-group'>
+            <p className='sidebar-label'>Nội dung</p>
+            <SidebarItems user={session.user} items={groups.content} section={section} onNavigate={onNavigate} />
+          </div>
+        )}
+        {groups.account.length > 0 && (
+          <div className='sidebar-group'>
+            <p className='sidebar-label'>Tài khoản</p>
+            <SidebarItems user={session.user} items={groups.account} section={section} onNavigate={onNavigate} />
+          </div>
+        )}
+        {groups.system.length > 0 && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Hệ thống</p>
-            <SidebarItems items={['staff']} section={section} onNavigate={onNavigate} />
+            <SidebarItems user={session.user} items={groups.system} section={section} onNavigate={onNavigate} />
           </div>
         )}
       </nav>
-      <div className='sidebar-bottom'>
-        <a href={publicConfessionsUrl} target='_blank' rel='noreferrer' className='sidebar-item'>
-          <IconArrowUpRight aria-hidden='true' />
-          <span>Mở trang chia sẻ</span>
-        </a>
-        <div className='sidebar-user'>
-          <span className='user-avatar'>{session.user.name.charAt(0).toUpperCase()}</span>
-          <div>
-            <strong>{session.user.name}</strong>
-            <span>{isAdmin ? 'Quản trị viên' : 'Nhân viên'}</span>
-          </div>
-          <Button
-            variant='ghost'
-            size='icon'
-            disabled={session.signingOut}
-            onClick={session.signOut}
-            aria-label='Đăng xuất'
-            title='Đăng xuất'
-          >
-            <IconLogout aria-hidden='true' />
-          </Button>
-        </div>
+      <div className='sidebar-credit'>
+        <span>Developed by BAS</span>
       </div>
     </div>
   );

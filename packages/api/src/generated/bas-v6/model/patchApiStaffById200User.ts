@@ -5,10 +5,13 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { PatchApiStaffById200UserPermissionsItem } from './patchApiStaffById200UserPermissionsItem.ts';
 import type { PatchApiStaffById200UserProfile } from './patchApiStaffById200UserProfile.ts';
 import type { PatchApiStaffById200UserRolesItem } from './patchApiStaffById200UserRolesItem.ts';
 
 export type PatchApiStaffById200User = {
+  isSuperAdmin: boolean;
+  permissions: PatchApiStaffById200UserPermissionsItem[];
   id: string;
   name: string;
   email: string;

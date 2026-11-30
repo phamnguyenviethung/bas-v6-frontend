@@ -8,16 +8,21 @@ import { EmptyRows, QueryError } from '@/shared/components/query-feedback';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
 import type { DashboardSession } from '@/shared/types';
 import { ApprovalCard } from '../components/approval-card';
+import { ApprovalDialog } from '../components/approval-dialog';
 import { ApprovalToolbar } from '../components/approval-toolbar';
 import { ModerationLoadMore } from '../components/moderation-load-more';
 import { ModerationDetail } from '../components/moderation-detail';
+import { PendingInsights } from '../components/pending-insights';
+import { usePendingInsights } from '../hooks/use-pending-insights';
 import { useApprovalQueue } from '../hooks/use-approval-queue';
 import { statusOptions } from '../types';
 
 function ApprovalWorkspace({ session }: { session: DashboardSession }) {
   const queue = useApprovalQueue(session.user.id);
+  const insights = usePendingInsights(session.user.id);
   return (
     <DashboardLayout session={session} section='moderation'>
+      <h1 className='sr-only'>{queue.canManageCfs ? 'Duyệt confession' : 'Danh sách confession'}</h1>
       <div className='approval-filters'>
         <div className='search-field'>
           <IconSearch aria-hidden='true' />
@@ -50,16 +55,19 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         </Button>
         {queue.summary && <span className='approval-pending-count'>{queue.summary.pending} bài chờ duyệt</span>}
       </div>
+      <PendingInsights {...insights} />
       <section className='approval-queue' aria-label='Danh sách duyệt confession'>
-        <ApprovalToolbar
-          count={queue.selectedIds.size}
-          eligibleCount={queue.eligibleCount}
-          canSelect={queue.canSelect}
-          approving={queue.approving}
-          onSelectAll={queue.selectAll}
-          onClear={queue.clearSelection}
-          onApprove={queue.approve}
-        />
+        {queue.canManageCfs && (
+          <ApprovalToolbar
+            count={queue.selectedIds.size}
+            eligibleCount={queue.eligibleCount}
+            canSelect={queue.canSelect}
+            approving={queue.approving}
+            onSelectAll={queue.selectAll}
+            onClear={queue.clearSelection}
+            onApprove={queue.approve}
+          />
+        )}
         {queue.approvedCount > 0 && (
           <p className='approval-feedback inline-success' role='status'>
             Đã duyệt và đăng {queue.approvedCount} confession.
@@ -97,6 +105,9 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
                       detailDisabled={queue.locked}
                       onSelect={(checked) => queue.toggle(item.id, checked)}
                       onOpen={() => queue.openDetail(item.id)}
+                      reaction={queue.reactions}
+                      canRevert={queue.canManageCfs}
+                      onRevert={queue.revert}
                     />
                   ))}
                 </div>
@@ -126,10 +137,11 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         )}
       </section>
       <ModerationDetail {...queue.detail} />
+      {queue.canManageCfs && <ApprovalDialog {...queue.approvalDialog} />}
     </DashboardLayout>
   );
 }
 
 export function ApprovalQueuePage() {
-  return <AuthBoundary>{(session) => <ApprovalWorkspace session={session} />}</AuthBoundary>;
+  return <AuthBoundary section='moderation'>{(session) => <ApprovalWorkspace session={session} />}</AuthBoundary>;
 }

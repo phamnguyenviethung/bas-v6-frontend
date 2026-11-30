@@ -1,39 +1,46 @@
 import type { ReactNode } from 'react';
-import {
-  IconChevronRight,
-  IconLayoutSidebarLeftCollapse,
-  IconMenu2,
-  IconShieldCheck,
-  IconX
-} from '@tabler/icons-react';
+import { IconChevronRight, IconMenu2, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogTrigger,
-  DialogClose
-} from '@bas/ui/components/ui/dialog';
+  Drawer,
+  DrawerContent,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerTrigger,
+  DrawerClose
+} from '@bas/ui/components/ui/drawer';
 import { ThemeToggle } from '../components/theme-toggle';
+import { DashboardBrand } from '../components/dashboard-brand';
+import { HeaderAccount } from '../components/header-account';
 import { DashboardSidebar, type DashboardSection } from '../components/dashboard-sidebar';
 import type { DashboardSession } from '../types';
 import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
-
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
-
+const titles = {
+  confessions: 'Trang chủ',
+  moderation: 'Duyệt bài',
+  staff: 'Nhân sự',
+  roles: 'Vai trò',
+  categories: 'Danh mục',
+  appearance: 'Giao diện',
+  faqs: 'FAQs',
+  profile: 'Hồ sơ'
+};
 export function DashboardLayout({ session, section, children }: Props) {
   const navigation = useDashboardNavigation();
   return (
     <div className='dashboard-shell' data-section={section}>
+      <a href='#dashboard-content' className='dashboard-skip-link'>
+        Đến nội dung
+      </a>
       <aside className='dashboard-sidebar'>
         <DashboardSidebar session={session} section={section} />
       </aside>
       <div className='dashboard-body'>
         <header className='dashboard-topbar'>
-          <div className='dashboard-breadcrumb'>
-            <Dialog open={navigation.open} onOpenChange={navigation.setOpen}>
-              <DialogTrigger asChild>
+          <div className='dashboard-topbar-start'>
+            <Drawer autoFocus direction='left' open={navigation.open} onOpenChange={navigation.setOpen}>
+              <DrawerTrigger asChild>
                 <Button
                   ref={navigation.trigger}
                   variant='ghost'
@@ -43,49 +50,35 @@ export function DashboardLayout({ session, section, children }: Props) {
                 >
                   <IconMenu2 aria-hidden='true' />
                 </Button>
-              </DialogTrigger>
-              <DialogContent
-                className='dashboard-sidebar-dialog'
-                showCloseButton={false}
-                onCloseAutoFocus={navigation.restoreFocus}
-              >
-                <DialogTitle className='sr-only'>Điều hướng quản trị</DialogTitle>
-                <DialogDescription className='sr-only'>Các khu vực trong workspace BAS.</DialogDescription>
-                <DialogClose asChild>
-                  <Button variant='ghost' size='icon' className='sidebar-dialog-close' aria-label='Đóng menu'>
+              </DrawerTrigger>
+              <DrawerContent className='dashboard-navigation-drawer' onCloseAutoFocus={navigation.restoreFocus}>
+                <DrawerTitle className='sr-only'>Điều hướng quản trị</DrawerTitle>
+                <DrawerDescription className='sr-only'>Các khu vực trong workspace BAS.</DrawerDescription>
+                <DrawerClose asChild>
+                  <Button variant='ghost' size='icon' className='sidebar-drawer-close' aria-label='Đóng menu'>
                     <IconX aria-hidden='true' />
                   </Button>
-                </DialogClose>
+                </DrawerClose>
                 <DashboardSidebar session={session} section={section} onNavigate={navigation.close} />
-              </DialogContent>
-            </Dialog>
-            <IconLayoutSidebarLeftCollapse className='desktop-only' aria-hidden='true' />
-            {section === 'moderation' ? (
-              <h1>Duyệt confession</h1>
-            ) : (
-              <>
-                <span>Workspace</span>
-                <IconChevronRight aria-hidden='true' />
-                <strong>{section === 'staff' ? 'Nhân sự' : 'Confessions'}</strong>
-              </>
-            )}
+              </DrawerContent>
+            </Drawer>
+            <div className='dashboard-breadcrumb' aria-label='Vị trí hiện tại'>
+              <span>Workspace</span>
+              <IconChevronRight aria-hidden='true' />
+              <strong>{titles[section]}</strong>
+            </div>
+            <span className='dashboard-mobile-brand'>
+              <DashboardBrand />
+            </span>
           </div>
           <div className='dashboard-topbar-actions'>
-            {section !== 'moderation' && (
-              <span className='workspace-badge'>
-                <IconShieldCheck aria-hidden='true' />
-                Khu vực nội bộ
-              </span>
-            )}
-            <ThemeToggle />
+            <ThemeToggle variant='ghost' />
+            <HeaderAccount session={session} />
           </div>
         </header>
-        <main className='dashboard-main' id='dashboard-content'>
+        <main className='dashboard-main' id='dashboard-content' tabIndex={-1}>
           {children}
         </main>
-        <footer className='dashboard-footer'>
-          BAS Workspace <span>Nội bộ</span>
-        </footer>
       </div>
     </div>
   );

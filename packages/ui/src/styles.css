@@ -59,6 +59,14 @@
 }
 
 :root {
+  --badge-info-bg: #eaf2ff;
+  --badge-info-fg: #245b9d;
+  --badge-success-bg: #e9f5ed;
+  --badge-success-fg: #226643;
+  --badge-warning-bg: #fff4db;
+  --badge-warning-fg: #805600;
+  --badge-violet-bg: #f3edfc;
+  --badge-violet-fg: #694499;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -97,6 +105,14 @@
 }
 
 .dark {
+  --badge-info-bg: #203751;
+  --badge-info-fg: #a8cff8;
+  --badge-success-bg: #203d2c;
+  --badge-success-fg: #9addb2;
+  --badge-warning-bg: #43351b;
+  --badge-warning-fg: #f4d08b;
+  --badge-violet-bg: #392b4a;
+  --badge-violet-fg: #d6b4f6;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);

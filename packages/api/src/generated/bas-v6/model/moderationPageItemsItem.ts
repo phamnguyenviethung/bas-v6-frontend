@@ -5,13 +5,21 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ModerationPageItemsItemAiHighlight } from './moderationPageItemsItemAiHighlight.ts';
+import type { ModerationPageItemsItemCategoriesItem } from './moderationPageItemsItemCategoriesItem.ts';
+import type { ModerationPageItemsItemClassification } from './moderationPageItemsItemClassification.ts';
 import type { ModerationPageItemsItemMediaItem } from './moderationPageItemsItemMediaItem.ts';
+import type { ModerationPageItemsItemReactions } from './moderationPageItemsItemReactions.ts';
 import type { ModerationPageItemsItemStatus } from './moderationPageItemsItemStatus.ts';
+import type { ModerationPageItemsItemStatusAppliedBy } from './moderationPageItemsItemStatusAppliedBy.ts';
 
 export type ModerationPageItemsItem = {
   id: string;
   content: string;
   status: ModerationPageItemsItemStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ModerationPageItemsItemStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;
@@ -19,4 +27,8 @@ export type ModerationPageItemsItem = {
   createdAt: string;
   updatedAt: string;
   media: ModerationPageItemsItemMediaItem[];
+  categories: ModerationPageItemsItemCategoriesItem[];
+  reactions: ModerationPageItemsItemReactions;
+  classification: ModerationPageItemsItemClassification;
+  aiHighlight: ModerationPageItemsItemAiHighlight;
 };

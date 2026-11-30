@@ -1,0 +1,3 @@
+[build]
+  command = "pnpm exec nx run confessions:build"
+  publish = "apps/confessions/dist/client"

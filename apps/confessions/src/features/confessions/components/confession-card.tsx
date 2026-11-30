@@ -1,8 +1,10 @@
+import { IconCheck, IconCopy, IconHash, IconSend, IconUser } from '@tabler/icons-react';
 import type { Confession } from '../types';
 import { useConfessionCard } from '../hooks/use-confession-card';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
+import { Popover, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
 import { MediaGallery } from './media-gallery';
 
 export function ConfessionCard({ confession }: { confession: Confession }) {
@@ -11,13 +13,84 @@ export function ConfessionCard({ confession }: { confession: Confession }) {
     <Card className='mine-card rounded-3xl'>
       <CardHeader>
         <div className='mine-card-meta'>
-          <Badge variant={card.statusVariant}>{card.statusLabel}</Badge>
-          <time dateTime={confession.createdAt}>{card.timestamp}</time>
+          <div className='mine-card-identity'>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant='ghost'
+                  className='mine-id-trigger'
+                  aria-label={`Xem ID đầy đủ của confession ${card.shortId}`}
+                >
+                  <IconHash aria-hidden='true' />
+                  <span>{card.shortId}</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align='start' className='mine-id-popover'>
+                <p className='mine-id-label'>ID confession</p>
+                <code>{confession.id}</code>
+                <Button variant='outline' onClick={card.copy}>
+                  {card.copied ? <IconCheck aria-hidden='true' /> : <IconCopy aria-hidden='true' />}
+                  {card.copied ? 'Đã copy' : 'Copy ID đầy đủ'}
+                </Button>
+              </PopoverContent>
+            </Popover>
+            <Button
+              variant='ghost'
+              size='icon'
+              className='mine-copy-id'
+              onClick={card.copy}
+              aria-label={card.copied ? 'Đã copy ID' : `Copy ID đầy đủ của confession ${card.shortId}`}
+            >
+              {card.copied ? <IconCheck aria-hidden='true' /> : <IconCopy aria-hidden='true' />}
+            </Button>
+          </div>
+          <Badge variant={card.statusVariant} className='mine-status' data-status={confession.status}>
+            <span className='mine-status-dot' aria-hidden='true' />
+            {card.statusLabel}
+          </Badge>
+        </div>
+        <div className='mine-card-context'>
+          <span className='mine-sent-at'>
+            <IconSend aria-hidden='true' />
+            <time
+              dateTime={confession.createdAt}
+              title={`Đã gửi lúc ${card.timestamp}`}
+              aria-label={`Đã gửi lúc ${card.timestamp}`}
+            >
+              Gửi {card.timestamp}
+            </time>
+          </span>
+          <span className='mine-applied-by'>
+            <IconUser aria-hidden='true' />
+            <span className='mine-applied-text'>
+              {card.actorLabel}
+              <span aria-hidden='true'> · </span>
+              {confession.statusAppliedAt ? (
+                <time
+                  dateTime={confession.statusAppliedAt}
+                  title={`Áp dụng trạng thái lúc ${card.appliedTimestamp}`}
+                  aria-label={`Áp dụng trạng thái lúc ${card.appliedTimestamp}`}
+                >
+                  {card.appliedTimestamp}
+                </time>
+              ) : (
+                <span title='Chưa có thông tin thời điểm áp dụng trạng thái'>—</span>
+              )}
+            </span>
+          </span>
         </div>
         <CardTitle className='sr-only'>{card.title}</CardTitle>
+        <span className='sr-only' role='status'>
+          {card.copied ? 'Đã copy ID đầy đủ.' : ''}
+        </span>
+        {card.copyError && (
+          <p className='mine-copy-error' role='alert'>
+            {card.copyError}
+          </p>
+        )}
       </CardHeader>
       <CardContent>
-        <p className='mine-content' data-expanded={card.expanded}>
+        <p ref={card.contentRef} className='mine-content' data-expanded={card.expanded}>
           {confession.content}
         </p>
         {card.canExpand && (
@@ -27,9 +100,6 @@ export function ConfessionCard({ confession }: { confession: Confession }) {
         )}
         {card.media.length > 0 && <MediaGallery items={card.media} />}
       </CardContent>
-      <CardFooter>
-        <CardDescription>{card.mediaDescription}</CardDescription>
-      </CardFooter>
     </Card>
   );
 }

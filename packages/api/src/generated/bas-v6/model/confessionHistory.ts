@@ -5,6 +5,7 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ConfessionHistoryActor } from './confessionHistoryActor.ts';
 import type { ConfessionHistoryToStatus } from './confessionHistoryToStatus.ts';
 
 export interface ConfessionHistory {
@@ -13,6 +14,7 @@ export interface ConfessionHistory {
   fromStatus: 'pending' | 'published' | 'hidden' | 'rejected' | null;
   toStatus: ConfessionHistoryToStatus;
   changedBy: string | null;
+  actor: ConfessionHistoryActor;
   reason: string | null;
   createdAt: string;
 }

@@ -9,11 +9,19 @@ import type { StaffUserProfileWorkingStatus } from './staffUserProfileWorkingSta
 
 export type StaffUserProfile = {
   userId: string;
+  nickname: string | null;
+  description: string | null;
+  onboardingCompleted: boolean;
+  /** @nullable */
+  onboardingCompletedAt: string | null;
+  dobUndisclosed: boolean;
+  sexUndisclosed: boolean;
   generation: string | number | null;
   dob: string | null;
   sex: 'male' | 'female' | 'other' | null;
   isActive: boolean;
   workingStatus: StaffUserProfileWorkingStatus;
+  mcpApiKey?: string | null;
   createdAt: string;
   updatedAt: string;
 };

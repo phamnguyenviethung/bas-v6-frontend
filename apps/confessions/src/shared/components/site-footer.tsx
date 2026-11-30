@@ -1,15 +1,14 @@
-import { IconPlanet, IconSparkles } from '@tabler/icons-react';
+import { ThemeDecoration } from '../theme/theme-decoration';
+import { EffectsToggle } from '../theme/effects-toggle';
 import { Brand } from './brand';
 
 export function SiteFooter() {
   return (
     <footer className='site-footer'>
-      <div className='footer-decoration' aria-hidden='true'>
-        <IconPlanet className='footer-planet' stroke={1.5} />
-        <IconSparkles className='footer-sparkle' stroke={1.5} />
-      </div>
+      <ThemeDecoration slot='footer' />
       <Brand />
-      <p>© {new Date().getFullYear()} BAS Confessions</p>
+      <EffectsToggle />
+      <p>© {new Date().getFullYear()} BAS Confession</p>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 import { createAuthClient } from 'better-auth/client';
 import { DASHBOARD_API_BASE_URL, getApiStaffMe } from '@bas/api/dashboard';
+import { Permission } from '@/shared/services/access';
 import type { DashboardUser } from '@/shared/types';
 import { DashboardApiError } from '@/shared/services/error-message';
 const client = createAuthClient({ baseURL: DASHBOARD_API_BASE_URL, fetchOptions: { credentials: 'include' } });
@@ -11,12 +12,31 @@ export function parseDashboardUser(value: unknown): DashboardUser {
     typeof user.name !== 'string' ||
     typeof user.email !== 'string' ||
     user.profile?.isActive !== true ||
+    typeof user.profile.onboardingCompleted !== 'boolean' ||
     !Array.isArray(user.roles) ||
-    !user.roles.every((role) => role && typeof role.id === 'string' && typeof role.code === 'string') ||
-    !user.roles.some((role) => role.code === 'admin' || role.code === 'staff')
+    !user.roles.every(
+      (role) =>
+        role &&
+        typeof role.id === 'string' &&
+        typeof role.code === 'string' &&
+        Array.isArray(role.permissions) &&
+        role.permissions.every((permission) => Object.values(Permission).includes(permission))
+    ) ||
+    typeof user.isSuperAdmin !== 'boolean' ||
+    !Array.isArray(user.permissions) ||
+    !user.permissions.every((permission) => Object.values(Permission).includes(permission))
   )
     throw new DashboardApiError(403);
-  return { id: user.id, name: user.name, email: user.email, roles: user.roles, profile: user.profile };
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    image: user.image,
+    roles: user.roles,
+    permissions: user.permissions,
+    isSuperAdmin: user.isSuperAdmin,
+    profile: user.profile
+  };
 }
 export async function getDashboardSession() {
   const result = await client.getSession();

@@ -1,6 +1,7 @@
 export type { StaffUser, StaffRole as RoleRecord } from '@bas/api/dashboard';
 export type StaffFormValues = {
   name: string;
+  nickname: string;
   email: string;
   password: string;
   generation: string;
@@ -8,7 +9,6 @@ export type StaffFormValues = {
   sex: '' | 'male' | 'female' | 'other';
   isActive: boolean;
   workingStatus: 'active' | 'inactive';
-  roleIds: string[];
 };
 export type StaffFilters = {
   search: string;
@@ -19,16 +19,27 @@ export type StaffFilters = {
   workingStatus: string;
   page: number;
 };
-export type StaffConfirmation = { kind: 'delete' | 'roles'; userId: string; name: string; roleIds?: string[] };
-export type RoleFormValues = { id?: string; code: string; name: string; description: string };
 export const emptyStaff: StaffFormValues = {
   name: '',
+  nickname: '',
   email: '',
   password: '',
   generation: '',
   dob: '',
   sex: '',
   isActive: true,
-  workingStatus: 'active',
-  roleIds: []
+  workingStatus: 'active'
+};
+
+export type StaffImportModel = {
+  input: string;
+  setInput: (value: string) => void;
+  count: number;
+  duplicates: number;
+  error?: string;
+  pending: boolean;
+  saveError?: string;
+  result?: { imported: string[]; skipped: string[] };
+  submit: () => void;
+  reset: () => void;
 };

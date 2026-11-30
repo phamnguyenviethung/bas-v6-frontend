@@ -46,7 +46,7 @@ function keepJsonRequestBody(spec: Schema): void {
     for (const operation of Object.values(pathItem as Record<string, unknown>)) {
       const body = (operation as Schema)?.['requestBody'] as Schema | undefined;
       const content = body?.['content'] as Record<string, unknown> | undefined;
-      if (path === '/api/confessions/upload' && content?.['multipart/form-data']) {
+      if (['/api/confessions/upload', '/api/staff/me/avatar'].includes(path) && content?.['multipart/form-data']) {
         body!['content'] = { 'multipart/form-data': content['multipart/form-data'] };
       } else if (content?.['application/json']) {
         body!['content'] = { 'application/json': content['application/json'] };
@@ -68,6 +68,8 @@ function backendService(publicConfessions = false): Options {
             const paths = normalized.paths;
             if (!paths) throw new Error('The backend OpenAPI document has no paths');
             normalized.paths = {
+              '/api/faqs': { get: paths['/api/faqs']?.get },
+              '/api/site-appearance': { get: paths['/api/site-appearance']?.get },
               '/api/confessions/': { post: paths['/api/confessions/']?.post },
               '/api/confessions/upload/signature': { post: paths['/api/confessions/upload/signature']?.post },
               '/api/confessions/mine': { get: paths['/api/confessions/mine']?.get }

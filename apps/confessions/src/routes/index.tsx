@@ -1,4 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ConfessionsHomePage } from '@/features/confessions';
-
-export const Route = createFileRoute('/')({ component: ConfessionsHomePage });
+import { ConfessionsHomePage, prefetchFaqs } from '@/features/confessions';
+export const Route = createFileRoute('/')({
+  loader: ({ context }) => prefetchFaqs(context.queryClient),
+  headers: () => ({ 'Cache-Control': 'no-store' }),
+  component: ConfessionsHomePage
+});

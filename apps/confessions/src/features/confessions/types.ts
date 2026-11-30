@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 export type { Confession, ConfessionPage, ConfessionMediaItem } from '@bas/api/confessions';
 
 export type MediaType = 'image' | 'video';
@@ -43,3 +44,23 @@ export type GalleryMedia = {
 };
 
 export type { MediaViewerModel as MediaLightboxModel } from '@bas/ui/hooks/use-media-viewer';
+
+export interface ConfessionFormViewModel {
+  content: string;
+  length: number;
+  remainingCharacters: number;
+  tooShort: boolean;
+  minLength: number;
+  sent: boolean;
+  isPending: boolean;
+  errorMessage?: string;
+  canSubmit: boolean;
+  contentInput: RefObject<HTMLTextAreaElement | null>;
+  successHeading: RefObject<HTMLHeadingElement | null>;
+  identity: VisitorIdentity;
+  attachments: AttachmentsViewModel;
+  changeContent: (value: string) => void;
+  blurContent: () => void;
+  submit: () => void;
+  writeAnother: () => void;
+}

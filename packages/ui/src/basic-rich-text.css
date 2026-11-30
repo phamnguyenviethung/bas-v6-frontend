@@ -1,0 +1,33 @@
+.basic-rich-text,
+.faq-editor {
+  --faq-color-red: #b42333;
+  --faq-color-orange: #995000;
+  --faq-color-green: #18713c;
+  --faq-color-blue: #1d58be;
+  --faq-color-purple: #7939b3;
+}
+.dark .basic-rich-text,
+.dark .faq-editor {
+  --faq-color-red: #ff96a0;
+  --faq-color-orange: #ffc078;
+  --faq-color-green: #83d9a0;
+  --faq-color-blue: #93baff;
+  --faq-color-purple: #d5a6ff;
+}
+.basic-rich-text {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.basic-rich-text p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.basic-rich-text p + p {
+  margin-top: 0.7em;
+}
+.basic-rich-text strong {
+  font-weight: 700;
+}
+.basic-rich-text em {
+  font-style: italic;
+}

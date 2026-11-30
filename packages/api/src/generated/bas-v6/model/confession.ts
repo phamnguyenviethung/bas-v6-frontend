@@ -5,13 +5,18 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { ConfessionCategoriesItem } from './confessionCategoriesItem.ts';
 import type { ConfessionMediaItem } from './confessionMediaItem.ts';
 import type { ConfessionStatus } from './confessionStatus.ts';
+import type { ConfessionStatusAppliedBy } from './confessionStatusAppliedBy.ts';
 
 export interface Confession {
   id: string;
   content: string;
   status: ConfessionStatus;
+  /** @nullable */
+  statusAppliedAt: string | null;
+  statusAppliedBy: ConfessionStatusAppliedBy;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;
@@ -19,4 +24,5 @@ export interface Confession {
   createdAt: string;
   updatedAt: string;
   media: ConfessionMediaItem[];
+  categories: ConfessionCategoriesItem[];
 }

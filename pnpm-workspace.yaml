@@ -3,7 +3,9 @@ packages:
   - 'packages/*'
 allowBuilds:
   esbuild: true
+  netlify-cli: true
   nx: true
+  unix-dgram: false
 minimumReleaseAgeExclude:
   - '@better-auth/core@1.7.16'
   - '@better-auth/drizzle-adapter@1.7.16'

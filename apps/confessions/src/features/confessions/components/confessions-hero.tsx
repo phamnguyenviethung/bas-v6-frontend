@@ -1,17 +1,9 @@
-import { IconFlowerFilled, IconNotebook, IconStarFilled } from '@tabler/icons-react';
+import { ThemeDecoration } from '@/shared/theme/theme-decoration';
 
 export function ConfessionsHero() {
   return (
     <section className='confessions-hero' aria-labelledby='page-heading'>
-      <div className='hero-sticker hero-notebook' aria-hidden='true'>
-        <IconNotebook stroke={1.6} />
-      </div>
-      <div className='hero-sticker hero-flower' aria-hidden='true'>
-        <IconFlowerFilled />
-      </div>
-      <div className='hero-sticker hero-star' aria-hidden='true'>
-        <IconStarFilled />
-      </div>
+      <ThemeDecoration slot='hero' />
       <div className='hero-copy'>
         <h1 id='page-heading'>
           Chuyện của bạn,

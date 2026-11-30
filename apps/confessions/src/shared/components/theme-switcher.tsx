@@ -3,7 +3,7 @@ import { Button } from '@bas/ui/components/ui/button';
 import { useThemeSwitcher } from '../hooks/use-theme-switcher';
 
 export function ThemeSwitcher() {
-  const { mounted, isDark, toggleTheme } = useThemeSwitcher();
+  const { mounted, isDark, forced, toggleTheme } = useThemeSwitcher();
   const Icon = isDark ? IconMoon : IconSun;
   return (
     <Button
@@ -14,7 +14,7 @@ export function ThemeSwitcher() {
       aria-pressed={isDark}
       title={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
       onClick={toggleTheme}
-      disabled={!mounted}
+      disabled={!mounted || forced}
     >
       <Icon aria-hidden='true' stroke={1.7} />
     </Button>

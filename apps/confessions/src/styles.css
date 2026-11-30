@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @source "../../../packages/ui/src";
 @import '@bas/ui/styles.css';
+@import '@bas/ui/basic-rich-text.css';
+@import '@bas/ui/brand-logo.css';
 @import '@bas/ui/media-viewer.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-400.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-500.css';
@@ -10,76 +12,14 @@
 @import '@fontsource/be-vietnam-pro/latin-500.css';
 @import '@fontsource/be-vietnam-pro/latin-600.css';
 @import '@fontsource/be-vietnam-pro/latin-700.css';
+@import './shared/theme/tokens.css';
+@import './shared/theme/decorations.css';
+@import './shared/theme/interactions.css';
 @import './shared/styles/site.css';
 @import './features/confessions/styles.css';
 
 @theme inline {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-}
-:root {
-  color-scheme: light;
-  --background: #f6f8f6;
-  --foreground: #233b34;
-  --card: #ffffff;
-  --card-foreground: #233b34;
-  --popover: #ffffff;
-  --popover-foreground: #233b34;
-  --primary: #087d68;
-  --primary-foreground: #ffffff;
-  --secondary: #edf5f0;
-  --secondary-foreground: #24654f;
-  --muted: #eef2ee;
-  --muted-foreground: #617167;
-  --accent: #e8f2ec;
-  --accent-foreground: #185c47;
-  --border: #dfe7df;
-  --input: #bac9bc;
-  --ring: #25927a;
-  --destructive: #b33d3d;
-  --editor-background: #fafbf9;
-  --soft-accent: #e6efe3;
-  --note-color: #667d58;
-  --nav-background: #ffffffed;
-  --scrollbar-thumb: color-mix(in srgb, var(--primary) 75%, var(--background));
-  --doodle-blue: #609fc2;
-  --doodle-pink: #c979aa;
-  --doodle-apricot: #dfa465;
-  --doodle-teal: #6bafa0;
-  --doodle-periwinkle: #8192d4;
-  --card-shadow: 0 12px 48px -16px #253d2620, 0 2px 6px #253d2603;
-  --radius: 1rem;
-}
-.dark {
-  color-scheme: dark;
-  --background: #121b18;
-  --foreground: #e8f0e9;
-  --card: #1b2721;
-  --card-foreground: #e8f0e9;
-  --popover: #1b2721;
-  --popover-foreground: #e8f0e9;
-  --primary: #8cd2b4;
-  --primary-foreground: #142d23;
-  --secondary: #273c30;
-  --secondary-foreground: #b2dac1;
-  --muted: #26332b;
-  --muted-foreground: #a4b3a7;
-  --accent: #304536;
-  --accent-foreground: #cfecda;
-  --border: #344239;
-  --input: #607365;
-  --ring: #8cd2b4;
-  --destructive: #ff9b92;
-  --editor-background: #17221c;
-  --soft-accent: #293b2a;
-  --note-color: #a4b591;
-  --nav-background: #1b2721ed;
-  --scrollbar-thumb: color-mix(in srgb, var(--primary) 55%, var(--background));
-  --doodle-blue: #8fc4df;
-  --doodle-pink: #dfa0c8;
-  --doodle-apricot: #e9b885;
-  --doodle-teal: #8dc9b7;
-  --doodle-periwinkle: #a1b0ea;
-  --card-shadow: 0 12px 48px -16px #00000040, 0 2px 6px #00000010;
 }
 html {
   scroll-behavior: smooth;

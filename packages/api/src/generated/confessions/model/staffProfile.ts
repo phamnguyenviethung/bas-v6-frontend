@@ -9,6 +9,13 @@ import type { StaffProfileWorkingStatus } from './staffProfileWorkingStatus.ts';
 
 export interface StaffProfile {
   userId: string;
+  nickname: string | null;
+  description: string | null;
+  onboardingCompleted: boolean;
+  /** @nullable */
+  onboardingCompletedAt: string | null;
+  dobUndisclosed: boolean;
+  sexUndisclosed: boolean;
   generation: string | number | null;
   dob: string | null;
   sex: 'male' | 'female' | 'other' | null;

@@ -20,6 +20,7 @@ export type PostApiStaffBody = {
    * @maxLength 128
    */
   password?: string;
+  isSuperAdmin?: boolean;
   profile?: PostApiStaffBodyProfile;
   /**
    * @maxItems 100

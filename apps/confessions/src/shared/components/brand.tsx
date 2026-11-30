@@ -1,17 +1,19 @@
+import { ThemeDecoration } from '../theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
-import { IconMessageCircle } from '@tabler/icons-react';
+import { BrandLogo } from '@bas/ui/components/brand-logo';
 
 export function Brand() {
   return (
-    <Link to='/' className='brand' aria-label='BAS Confessions — về trang chủ'>
-      <span className='brand-symbol'>
-        <IconMessageCircle aria-hidden='true' stroke={1.8} />
-      </span>
+    <Link to='/' className='brand' aria-label='BAS Confession — về trang chủ'>
+      <BrandLogo className='brand-symbol' alt='' />
       <span className='brand-name'>
-        <span className='brand-prefix'>bas</span>
+        <span className='brand-prefix'>
+          bas
+          <ThemeDecoration slot='brand' />
+        </span>
         <span className='brand-divider'>/</span>
         <span className='brand-product'>
-          confessions<span className='brand-dot'>.</span>
+          confession<span className='brand-dot'>.</span>
         </span>
       </span>
     </Link>

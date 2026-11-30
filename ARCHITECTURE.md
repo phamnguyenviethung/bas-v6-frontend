@@ -45,8 +45,12 @@ apps/
     routes/
     features/
       auth/                       # Cookie session, login and access boundary
-      moderation/                 # Review, filters, cursor pages and audit history
-      staff/                      # Staff profiles, role catalogue and assignments
+      moderation/                 # Review, filters, category assignment, cursor pages and audit history
+      categories/                 # Admin confession taxonomy CRUD and shared category queries
+      onboarding/                 # Required first-use profile wizard and avatar selection
+      faqs/                       # Admin FAQ list, restricted rich-text editor, preview and revision conflicts
+      profile/                    # Self-service account identity, avatar and personal moderation statistics
+      staff/                      # Staff profiles, email import, role catalogue and assignments
         components/
         hooks/
         services/
@@ -116,18 +120,20 @@ FingerprintJS starts after hydration. Submission and mine share one visitor ID, 
 
 Signed uploads go directly to Cloudinary, whose URLs may remain public. The BFF must not expose upstream URLs, headers, stack traces or server configuration. Enable `TRUST_PROXY` only behind a trusted proxy that overwrites forwarding headers.
 
+The Confessions Netlify plugin keeps deployment support and local platform emulation, with unused Edge Functions emulation disabled. Local SSR runs through TanStack Start without requiring the Netlify Deno edge runtime.
+
 Styles enter through app `styles.css`: global tokens/reset stay there, app shell CSS lives in `shared/styles`, and business styles stay with the feature. Preserve responsive behavior and reduced-motion support. Theme follows the system until a user clicks the single light/dark button; subsequent clicks toggle and persist the chosen mode.
 
 ## Dashboard access and data
 
-The dashboard is an internal SPA with a fixed left sidebar and a mobile drawer. Its two workspaces are:
+The dashboard is an internal SPA with a fixed left sidebar and an accessible left mobile drawer. Account controls live beside the theme toggle in the header; breadcrumbs are desktop-only. Its two workspaces are:
 
-- **Moderation (staff/admin):** the overview shows counts and all submissions. `/moderation` opens a card queue with pending posts by default, selection across loaded posts, batch approval, and a detail editor for individual status changes. Both lists append older posts using an opaque cursor ordered by submission time and ID. The queue groups all loaded posts by local day. The service uses `/api/admin/confessions`; batch approval publishes pending posts and records their history in one transaction.
+- **Moderation (staff/admin):** the overview shows team and personal moderation analytics for the rolling past 24 hours or 7/15/30 local days, current status distribution and pending age. The 24-hour view groups by hour; longer periods group by Vietnam-local day. Analytics aggregate server-side, count only the first pending-to-resolved transition per post, and scope personal results to the session. `/moderation` opens a card queue with pending posts by default, selection across loaded posts, batch approval, and a detail editor for individual status changes. Both lists append older posts using an opaque cursor ordered by submission time and ID. The queue groups all loaded posts by local day. The service uses `/api/admin/confessions`; batch approval opens a numbered-template review dialog before publishing pending posts and recording their history in one transaction. Template numbers are not persisted. Status metadata comes from the latest audit transition and the staff profile’s current nickname; public responses expose only the actor kind and nickname. Mine card headers group the current status, staff nickname, submission/application times and copyable confession ID; the body contains only the content and media.
 - **People (admin):** the `/staff` workspace has People and Roles tabs. People supports name/email search, role/generation/access/work-status filters, account/profile creation and edits, multiple role assignments and deletion. Roles manages names/descriptions and custom immutable codes through `/api/roles`; system roles cannot be deleted, and assigned custom roles must be unassigned before deletion.
 
 Better Auth handles login and logout at `/api/auth` using HTTP-only session cookies (`credentials: include`). Do not store tokens in browser storage. After hydration, cookie verification is followed by `/api/staff/me` to read the live profile and `roles[]`; the dashboard never reads authorization from legacy Better Auth user roles. The backend independently enforces current database roles and `isActive` for cookies and JWTs. Recheck identity on both 401 and 403, and hide cached workspace content on a failed session check. Scope data keys by the signed-in user, cancel and clear queries on logout, and recheck the session on 401 responses.
 
-Services normalize errors before views render them. Confirmation dialogs guard role replacement and deletion. The UI and backend prevent self-deletion, self-deactivation and self-role changes. Staff profile fields are `generation`, `dob`, `sex`, `isActive` and `workingStatus`; optional demographic fields can be filled later. Work status is independent of account access. Views use explicit prop contracts, hooks coordinate queries, and services validate and map typed API payloads. Shared layouts receive session data and callbacks; they never import auth feature internals.
+Services normalize errors before views render them. Confirmation dialogs guard role replacement and deletion. The UI and backend prevent self-deletion, self-deactivation and self-role changes. Staff profiles include nickname, description, generation, birth date, sex, explicit non-disclosure choices and a once-only onboarding completion flag/time. All existing and newly provisioned staff complete the wizard once. `/api/staff/me` remains available before completion; workspace APIs independently require live onboarding completion. The wizard requires full name and nickname, offers all 61 locally rendered avatar styles with lazy definition loading and a searchable style picker or a validated Cloudinary image upload, and saves optional demographics as null when not disclosed. Self-onboarding cannot change email, roles, generation or access flags. Admin email import accepts at most 100 addresses per batch, normalizes/deduplicates them, skips existing identities and provisions Google-only accounts with the staff role. Work status is independent of account access. Views use explicit prop contracts, hooks coordinate queries, and services validate and map typed API payloads. Shared layouts receive session data and callbacks; they never import auth feature internals.
 
 Configure the backend's `DASHBOARD_URL` to match the frontend origin for CORS and Better Auth origin checks. Public staff signup is disabled. Google login accepts only a verified email matching an active pre-provisioned staff record; an omitted initial password creates a Google-only account. Register the backend Google callback URL and configure the client ID/secret there. Better Auth and the backend Drizzle adapter are pinned to 1.7.16. Authentication uses an encrypted eight-hour HttpOnly cookie without server-side session persistence or automatic renewal. Session listing/revocation is removed; logout clears local cookies, while copied tokens remain valid until expiry unless the profile is locked or deleted. Provision the initial admin locally with the backend's `bun run staff:create-admin` command; it prompts for credentials without a public bootstrap route. Keep dashboard credentials and test fixtures out of the public Confessions app.
 
@@ -137,6 +143,7 @@ Configure the backend's `DASHBOARD_URL` to match the frontend origin for CORS an
 pnpm install
 pnpm dev                    # Confessions: 5234
 pnpm dev:dashboard          # Dashboard: 5235
+pnpm dev:all                # Both apps in parallel through pnpm (without Nx)
 pnpm check:architecture
 pnpm typecheck              # All five Nx projects
 pnpm test                   # Feature and utility tests; requires Bun
@@ -148,3 +155,99 @@ pnpm gen:api                # Requires a running backend/OpenAPI endpoint
 Test service behavior with fake I/O, query behavior with a fresh QueryClient, and BFF behavior with Request/Response fixtures. Add hook/component integration tests when lifecycle or interactions need proof.
 
 After runtime changes, check SSR HTML, hydration, themes, upload/retry and mine pagination. Inspect production client assets and Network to confirm the private backend URL stays server-side. Distinguish mocked tests from checks against real services.
+
+## Dashboard static hosting
+
+Dashboard SPA builds prerender `dist/client/index.html`. The copied `public/_redirects` rewrites client routes to that entry, and the build verifies that the entry, rewrite and referenced assets exist. For the dashboard Netlify site, use repository root as base, `apps/dashboard` as the package directory, `pnpm exec nx run dashboard:build` as the build command and `apps/dashboard/dist/client` as publish directory. The root `netlify.toml` belongs to Confessions; the dashboard site must discover `apps/dashboard/netlify.toml`. Keep dashboard SPA hosting separate from the Confessions SSR adapter.
+
+## Confession taxonomy and AI classification
+
+The admin-only `/categories` page owns category CRUD (name, AI description, active state), filtering,
+activation and deletion. Staff can read the catalogue through `/api/admin/confession-categories`;
+only admins can mutate it. The `categories` feature exports its query options and contracts through
+its public entry; moderation reuses those to edit a confession's multi-category assignments.
+
+Moderation cards/detail display category summaries and classification state. Manual edits use
+`PUT /api/admin/confessions/:id/categories`; explicit AI reruns use
+`POST /api/admin/confessions/:id/classification/retry` after a replacement confirmation.
+A task generation prevents in-flight AI work overwriting manual edits. Inactive existing assignments
+remain visible; new selections must be active. Deleting an assigned category returns 409.
+Queries poll every five seconds only while a displayed task is pending/processing and the tab is visible;
+manual drafts survive background refetches. Category and moderation keys remain scoped to the signed-in user.
+
+The API records its classification outbox in the submission transaction and processes it asynchronously
+with BullMQ/ioredis and OpenRouter Luna Decisions. Redis/AI configuration, provider calls and diagnostic
+metadata stay on the backend; public CFS DTOs receive category summaries only. Existing confessions start
+unclassified and are not automatically backfilled. No new public Confessions UI or BFF endpoints are added.
+
+Moderation queue card headers use a plain-text ID, followed by a shared row for the semantic status badge
+and neutral actor/category badges. Submission and status-update times appear separately as wrapping muted text.
+AI classification state is shown in the detail view; the queue footer contains only the detail action.
+At most four compact thumbnails render below the text, with an overflow count on the last thumbnail.
+Both images and videos open the shared lightbox; its previous/next buttons and arrow keys navigate every
+attachment, including hidden thumbnails. Video controls appear inside the lightbox. Media interaction does not toggle bulk selection. Text expansion is independent from the media
+grid. The shared Badge provides semantic info/success/warning/violet tones with light/dark tokens.
+
+## Confessions appearance
+
+Confessions `shared/theme` owns a preset registry, semantic light/dark tokens, decoration slots,
+public-settings adapter, SSR loader and effect lifecycle. `data-site-theme` selects `default`/`xmas`
+independently of next-themes' light/dark class and existing user storage. Decorations are isolated
+from feature logic, hidden from assistive technology and cannot capture input. Seasonal motion
+pauses for hidden tabs, reduced motion, editing, uploads and overlays; viewers can persist an opt-out.
+
+The admin-only dashboard `appearance` feature owns `/appearance`, draft settings and previews.
+`/theme-preview` renders the real Confessions views with inert composer state and sample cards,
+without fingerprinting or personal data. Preview mode forces light/dark without changing saved
+preferences. It is noindex and accepts only supported appearance options.
+
+Backend `site_appearance` is a constrained singleton with `themeId`, `decorEnabled`, `effectsEnabled`
+and update metadata. Public `GET /api/site-appearance` returns only appearance fields; admin GET/PUT
+use the existing live role/onboarding guard. Confessions uses a same-origin BFF and a compiler-extracted
+server function; `BACKEND_API_URL` stays server-only. Reads are no-store with a one-second upstream
+budget. SSR defaults safely on failure; an already open page retains its last successful settings
+and refreshes on navigation/focus. Apply the additive backend migration before the frontend release.
+
+Add presets by extending the registry, CSS tokens/decoration set and backend theme allowlist together,
+then regenerate Orval clients. Arbitrary CSS, SVG uploads, colour editing and scheduling are outside
+this version. Verify backend persistence/auth with `bun run test:appearance:integration` against
+local disposable PostgreSQL databases; frontend tests include `src/shared` theme rules and BFF behavior.
+
+The `brand` decoration slot adds the seasonal hat to the app wordmark without changing the shared
+BAS logo asset. Xmas illustrations remain local SVGs. Button snow caps and interaction glints live
+in the app theme stylesheet, with no changes to shared Button primitives. The provider publishes
+`data-site-decor` and `data-seasonal-motion` so these CSS details obey the same admin/viewer
+preferences and focus/overlay/reduced-motion policy as the surrounding decorations.
+
+## FAQ content management
+
+The admin-only dashboard `/faqs` page owns ordered FAQ editing, addition/deletion,
+visibility, preview and save/cancel behavior. Its `faqs` feature follows the usual
+view → hook → service/query boundaries and uses generated `@bas/api/dashboard`
+clients. The complete list is saved through `PUT /api/admin/faqs` with its original
+revision. A 409 keeps the local draft and exposes an explicit comparison with the
+latest server record; choosing to replace it requires confirmation and that newer
+revision. Navigation and document unload warn about unsaved edits. The FAQ workspace keeps
+save/cancel actions at the top and uses the dashboard's bottom-right Sonner host
+for dismissible save feedback. Accent-insensitive search matches questions and
+answer text; the compact list scrolls independently. Selecting or adding a question
+focuses its editor (and scrolls it into view on mobile). Validation focuses the
+first invalid field, and Ctrl/Cmd+S saves unless a confirmation dialog is open.
+Reorder/delete controls belong to the selected question; preview is collapsible.
+
+The dashboard alone depends on Tiptap. Its editor enables paragraphs, hard breaks,
+bold, italic and a fixed color palette. `@bas/utils` provides the portable restricted
+JSON contract/validation; `@bas/ui/components/basic-rich-text` renders it with React
+text nodes and allowed marks. Both apps import `@bas/ui/basic-rich-text.css` for
+light/dark color tokens. The public app does not ship the editor or render raw HTML.
+
+Confessions' home and theme-preview route loaders call the feature's public
+`prefetchFaqs` entry to seed their per-request QueryClient. The compiler-extracted
+server function loads a fixed `/api/faqs` upstream path with a timeout, no browser
+credentials and no cache. Its implementation remains behind the server-only marker.
+The browser uses the generated public client through same-origin `/api/faqs` and
+refreshes on mount/navigation and window focus. Public responses discard audit
+metadata; the backend origin stays server-only. Failed SSR loads seed a null state
+that matches hydration and offers retry. A successful empty list hides the FAQ
+section; there is no hardcoded fallback. Backend migration 0008 seeds the original
+five entries and must be applied manually before rollout.

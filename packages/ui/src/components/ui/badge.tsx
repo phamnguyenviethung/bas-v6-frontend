@@ -8,6 +8,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        info: "bg-[var(--badge-info-bg)] text-[var(--badge-info-fg)]",
+        success: "bg-[var(--badge-success-bg)] text-[var(--badge-success-fg)]",
+        warning: "bg-[var(--badge-warning-bg)] text-[var(--badge-warning-fg)]",
+        violet: "bg-[var(--badge-violet-bg)] text-[var(--badge-violet-fg)]",
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",

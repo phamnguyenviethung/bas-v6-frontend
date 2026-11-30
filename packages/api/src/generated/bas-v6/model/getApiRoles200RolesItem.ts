@@ -5,8 +5,10 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiRoles200RolesItemPermissionsItem } from './getApiRoles200RolesItemPermissionsItem.ts';
 
 export type GetApiRoles200RolesItem = {
+  permissions: GetApiRoles200RolesItemPermissionsItem[];
   id: string;
   code: string;
   name: string;

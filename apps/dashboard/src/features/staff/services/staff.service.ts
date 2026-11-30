@@ -6,13 +6,11 @@ import {
   putApiStaffByIdRoles,
   postApiStaff,
   getApiRoles,
-  postApiRoles,
-  patchApiRolesById,
-  deleteApiRolesById
+  getApiPermissions
 } from '@bas/api/dashboard';
 import type { GetApiStaffParams } from '@bas/api/dashboard';
 import { DashboardApiError } from '@/shared/services/error-message';
-import type { RoleFormValues, StaffConfirmation, StaffFilters, StaffFormValues } from '../types';
+import type { StaffFilters, StaffFormValues } from '../types';
 export function staffListParams(filters: StaffFilters): GetApiStaffParams {
   return {
     limit: 20,
@@ -31,12 +29,14 @@ export function staffListParams(filters: StaffFilters): GetApiStaffParams {
 export const loadStaff = (filters: StaffFilters, signal: AbortSignal) => getApiStaff(staffListParams(filters), signal);
 export const loadStaffDetail = async (id: string, signal: AbortSignal) =>
   (await getApiStaffById(encodeURIComponent(id), signal)).user;
+export const loadPermissions = (signal?: AbortSignal) => getApiPermissions(signal);
 export const loadRoles = (signal?: AbortSignal) => getApiRoles(signal);
 export function staffFormErrors(
   values: StaffFormValues,
   creating: boolean
 ): Partial<Record<keyof StaffFormValues, string>> {
   const errors: Partial<Record<keyof StaffFormValues, string>> = {};
+  if (values.nickname.trim().length > 80) errors.nickname = 'Nickname tối đa 80 ký tự.';
   if (!values.name.trim()) errors.name = 'Vui lòng nhập họ tên.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Vui lòng nhập email hợp lệ.';
   if (creating && values.password && (values.password.length < 8 || values.password.length > 128))
@@ -67,6 +67,7 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
     name: values.name.trim(),
     email: values.email.trim(),
     profile: {
+      nickname: values.nickname.trim() || null,
       generation: values.generation ? Number(values.generation) : null,
       dob: values.dob || null,
       sex: values.sex || null,
@@ -75,23 +76,10 @@ export async function saveStaff(input: { id?: string; values: StaffFormValues })
     }
   };
   if (input.id) return patchApiStaffById(encodeURIComponent(input.id), payload);
-  return postApiStaff({
-    ...payload,
-    ...(values.password ? { password: values.password } : {}),
-    roleIds: values.roleIds
-  });
+  return postApiStaff({ ...payload, ...(values.password ? { password: values.password } : {}) });
 }
-export async function applyStaffAction(action: StaffConfirmation) {
-  if (action.kind === 'delete') return deleteApiStaffById(encodeURIComponent(action.userId));
-  return putApiStaffByIdRoles(encodeURIComponent(action.userId), { roleIds: action.roleIds ?? [] });
-}
-export async function saveRole(values: RoleFormValues) {
-  if (!values.name.trim()) throw new DashboardApiError(422, 'Vui lòng nhập tên vai trò.');
-  if (!values.id && !/^[a-z][a-z0-9_-]{0,63}$/.test(values.code))
-    throw new DashboardApiError(422, 'Mã vai trò gồm chữ thường, số, dấu gạch ngang hoặc gạch dưới; bắt đầu bằng chữ.');
-  const payload = { name: values.name.trim(), description: values.description.trim() || null };
-  return values.id
-    ? patchApiRolesById(encodeURIComponent(values.id), payload)
-    : postApiRoles({ ...payload, code: values.code });
-}
-export const removeRole = (id: string) => deleteApiRolesById(encodeURIComponent(id));
+export const removeStaff = (id: string) => deleteApiStaffById(encodeURIComponent(id));
+export const saveStaffRoles = (input: { id: string; roleIds: string[] }) =>
+  putApiStaffByIdRoles(encodeURIComponent(input.id), { roleIds: input.roleIds });
+export const saveSuperAdmin = (input: { id: string; isSuperAdmin: boolean }) =>
+  patchApiStaffById(encodeURIComponent(input.id), { isSuperAdmin: input.isSuperAdmin });
