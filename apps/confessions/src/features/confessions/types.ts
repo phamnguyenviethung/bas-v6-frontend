@@ -45,6 +45,27 @@ export type GalleryMedia = {
 
 export type { MediaViewerModel as MediaLightboxModel } from '@bas/ui/hooks/use-media-viewer';
 
+export type FaqRevealState = 'idle' | 'waiting' | 'revealed';
+
+export interface NotFoundExcuse {
+  id: string;
+  code: string;
+  statusLabel: string;
+  badgeVariant: 'secondary' | 'info' | 'warning' | 'violet';
+  message: string;
+}
+
+export interface NotFoundViewModel {
+  displayPath: string;
+  excuse: NotFoundExcuse;
+  clickCount: number;
+  pokeCount: number;
+  counterNote: string;
+  pokeReaction: string;
+  cycleExcuse: () => void;
+  pokeEmblem: () => void;
+}
+
 export interface ConfessionFormViewModel {
   content: string;
   length: number;

@@ -72,6 +72,20 @@ function DefaultDecoration({ slot }: { slot: DecorationSlot }) {
           <IconPaperclip className='faq-clip-doodle' stroke={1.5} />
         </div>
       );
+    case 'notFound':
+      return (
+        <>
+          <div className='hero-sticker not-found-notebook'>
+            <IconNotebook stroke={1.6} />
+          </div>
+          <div className='hero-sticker not-found-flower'>
+            <IconFlowerFilled />
+          </div>
+          <div className='hero-sticker not-found-star'>
+            <IconStarFilled />
+          </div>
+        </>
+      );
     case 'footer':
       return (
         <div className='footer-decoration'>
@@ -176,6 +190,14 @@ function XmasDecoration({ slot }: { slot: DecorationSlot }) {
         <>
           <img className='xmas-mine-tree' src={tree} alt='' />
           <IconSparkles className='xmas-mine-star' stroke={1.4} />
+        </>
+      )}
+      {slot === 'notFound' && (
+        <>
+          <img className='xmas-not-found-tree' src={tree} alt='' />
+          <img className='xmas-not-found-mail' src={mail} alt='' />
+          <img className='xmas-not-found-sprig' src={sprig} alt='' />
+          <IconSparkles className='xmas-not-found-sparkles' stroke={1.4} />
         </>
       )}
       {slot === 'footer' && (
