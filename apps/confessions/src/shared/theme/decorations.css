@@ -245,45 +245,6 @@
   transform: translateY(5px) rotate(10deg);
   filter: drop-shadow(2px 2px 0 var(--sticker-star-shadow));
 }
-.not-found-notebook {
-  left: 20px;
-  top: 40px;
-  width: 54px;
-  height: 66px;
-  padding: 5px 3px;
-  border: 1.5px solid var(--sticker-notebook-border);
-  border-radius: 7px 10px 10px 7px;
-  background: var(--sticker-notebook-bg);
-  color: var(--sticker-notebook-fg);
-  box-shadow: 3px 3px 0 var(--sticker-notebook-shadow);
-  transform: rotate(-12deg);
-}
-.not-found-flower {
-  right: 22px;
-  top: 28px;
-  width: 44px;
-  height: 44px;
-  color: var(--sticker-flower);
-  transform: rotate(12deg);
-  filter: drop-shadow(2px 2px 0 var(--sticker-flower-shadow));
-}
-.not-found-flower::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 100%;
-  background: var(--sticker-flower-centre);
-}
-.not-found-star {
-  right: 76px;
-  bottom: 24px;
-  width: 28px;
-  height: 28px;
-  color: var(--sticker-star);
-  transform: rotate(10deg);
-  filter: drop-shadow(2px 2px 0 var(--sticker-star-shadow));
-}
 .faq-question-doodle {
   top: 2px;
   left: -69px;
@@ -315,24 +276,6 @@
     right: 25px;
     width: 24px;
     height: 24px;
-  }
-  .not-found-notebook {
-    left: 4px;
-    top: 20px;
-    width: 40px;
-    height: 48px;
-  }
-  .not-found-flower {
-    right: 4px;
-    top: 16px;
-    width: 34px;
-    height: 34px;
-  }
-  .not-found-star {
-    right: 24px;
-    bottom: 14px;
-    width: 22px;
-    height: 22px;
   }
 }
 @media (max-width: 850px) {
@@ -375,31 +318,6 @@
     bottom: auto;
     width: 19px;
     height: 19px;
-  }
-  .not-found-notebook {
-    left: 2px;
-    top: 6px;
-    width: 28px;
-    height: 34px;
-    padding: 3px;
-    border-radius: 5px 7px 7px 5px;
-  }
-  .not-found-flower {
-    right: 4px;
-    top: 10px;
-    width: 26px;
-    height: 26px;
-  }
-  .not-found-flower::after {
-    width: 6px;
-    height: 6px;
-  }
-  .not-found-star {
-    top: 4px;
-    right: 46px;
-    bottom: auto;
-    width: 18px;
-    height: 18px;
   }
 }
 
@@ -538,34 +456,6 @@
   height: 24px;
   left: 124px;
   top: 48px;
-  color: var(--festive-gold);
-}
-.xmas-not-found-tree {
-  width: 108px;
-  height: 124px;
-  left: -4px;
-  top: 26px;
-  transform: rotate(-7deg);
-}
-.xmas-not-found-mail {
-  width: 108px;
-  height: 90px;
-  right: -4px;
-  bottom: 12px;
-  transform: rotate(8deg);
-}
-.xmas-not-found-sprig {
-  width: 102px;
-  height: 48px;
-  right: 8px;
-  top: 10px;
-  transform: rotate(15deg);
-}
-.xmas-not-found-sparkles {
-  width: 22px;
-  height: 22px;
-  left: 96px;
-  top: 32px;
   color: var(--festive-gold);
 }
 .seasonal-snow {
@@ -897,28 +787,6 @@
     width: 19px;
     height: 19px;
   }
-  .xmas-not-found-tree {
-    left: -8px;
-    top: 34px;
-    width: 68px;
-    height: 86px;
-  }
-  .xmas-not-found-mail {
-    right: -8px;
-    bottom: 14px;
-    width: 72px;
-    height: 62px;
-  }
-  .xmas-not-found-sprig {
-    right: -4px;
-    width: 72px;
-  }
-  .xmas-not-found-sparkles {
-    left: 4px;
-    top: 18px;
-    width: 17px;
-    height: 17px;
-  }
 }
 @media (max-width: 600px) {
   .seasonal-snow svg:nth-child(n + 7),
@@ -973,8 +841,7 @@
     left: 57%;
     opacity: 0.7;
   }
-  :root[data-site-theme='xmas'][data-site-decor='on'] .confessions-hero,
-  :root[data-site-theme='xmas'][data-site-decor='on'] .not-found-hero {
+  :root[data-site-theme='xmas'][data-site-decor='on'] .confessions-hero {
     padding-top: 76px;
   }
   .xmas-hero-tree {
@@ -1010,34 +877,6 @@
     top: 18px;
     width: 15px;
     height: 15px;
-  }
-  .xmas-not-found-tree {
-    left: -6px;
-    top: 4px;
-    width: 52px;
-    height: 58px;
-    transform: rotate(-8deg);
-  }
-  .xmas-not-found-mail {
-    right: -4px;
-    top: 8px;
-    bottom: auto;
-    width: 58px;
-    height: 46px;
-    transform: rotate(7deg);
-  }
-  .xmas-not-found-sprig {
-    top: -6px;
-    right: 36px;
-    width: 60px;
-    height: 28px;
-    transform: rotate(12deg);
-  }
-  .xmas-not-found-sparkles {
-    left: 52px;
-    top: 12px;
-    width: 14px;
-    height: 14px;
   }
   :root[data-site-theme='xmas'][data-site-decor='on'] .site-footer {
     padding-top: 34px;

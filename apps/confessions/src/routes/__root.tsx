@@ -40,7 +40,12 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
           'Một góc nhỏ để chia sẻ những điều trong lòng. Gửi confession ẩn danh với cộng đồng BAS, không cần tạo tài khoản.'
       }
     ],
-    links: [{ rel: 'stylesheet', href: appCss }]
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon.png' },
+      { rel: 'shortcut icon', type: 'image/png', href: '/favicon.png' },
+      { rel: 'apple-touch-icon', sizes: '192x192', href: '/apple-touch-icon.png' }
+    ]
   }),
   notFoundComponent: NotFoundPage,
   component: Root

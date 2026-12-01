@@ -14,9 +14,11 @@
 @import '@fontsource/be-vietnam-pro/latin-700.css';
 @import './shared/theme/tokens.css';
 @import './shared/theme/decorations.css';
+@import './shared/theme/not-found-decorations.css';
 @import './shared/theme/interactions.css';
 @import './shared/styles/site.css';
 @import './features/confessions/styles.css';
+@import './features/confessions/not-found.css';
 
 @theme inline {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
