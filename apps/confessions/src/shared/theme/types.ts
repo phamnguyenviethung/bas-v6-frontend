@@ -4,7 +4,7 @@ export interface SiteAppearance {
   decorEnabled: boolean;
   effectsEnabled: boolean;
 }
-export type DecorationSlot = 'brand' | 'header' | 'hero' | 'composer' | 'submit' | 'faq' | 'mine' | 'footer';
+export type DecorationSlot = 'brand' | 'header' | 'hero' | 'composer' | 'submit' | 'faq' | 'mine' | 'notFound' | 'footer';
 export const defaultAppearance: SiteAppearance = { themeId: 'default', decorEnabled: true, effectsEnabled: false };
 export const themePresets = {
   default: { name: 'Mặc định', effects: false },

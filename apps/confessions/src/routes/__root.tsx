@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
+import { NotFoundPage } from '@/features/confessions';
 import { loadWorkspaceUrl } from '@/shared/config/load-workspace-url';
 import { AppProviders } from '@/shared/providers/app-providers';
 import { loadInitialAppearance } from '@/shared/theme/load-appearance';
@@ -41,6 +42,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
     ],
     links: [{ rel: 'stylesheet', href: appCss }]
   }),
+  notFoundComponent: NotFoundPage,
   component: Root
 });
 
