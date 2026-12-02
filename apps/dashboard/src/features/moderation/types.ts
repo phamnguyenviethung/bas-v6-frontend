@@ -131,6 +131,18 @@ export type ApprovalDialogModel = {
   error?: string;
 };
 
+export type RejectDialogModel = {
+  open: boolean;
+  shortId: string;
+  excerpt: string;
+  reason: string;
+  setReason: (value: string) => void;
+  rejecting: boolean;
+  error?: string;
+  close: () => void;
+  confirm: () => void;
+};
+
 export type ModerationItemView = ModerationConfession & {
   actorLabel: string;
   appliedTimestamp: string;

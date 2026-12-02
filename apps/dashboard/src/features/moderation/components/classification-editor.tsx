@@ -1,3 +1,4 @@
+import { IconSparkles } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
 import { Field, FieldGroup, FieldLabel } from '@bas/ui/components/field';
@@ -11,15 +12,24 @@ import {
 } from '@bas/ui/components/ui/dialog';
 import { QueryError } from '@/shared/components/query-feedback';
 import type { ClassificationEditorModel } from '../types';
-export function ClassificationEditor({ model }: { model: ClassificationEditorModel }) {
+
+export function ClassificationEditor({
+  model,
+  showHeading = true
+}: {
+  model: ClassificationEditorModel;
+  showHeading?: boolean;
+}) {
   return (
     <section className='classification-editor' aria-label='Chỉnh danh mục confession'>
-      <h3>Danh mục</h3>
+      {showHeading && <h3 className='classification-editor-heading'>Danh mục</h3>}
       <p className='classification-info'>
-        Chỉnh thủ công để lưu lựa chọn của bạn. Kết quả AI đang chạy sẽ không ghi đè.
+        Chọn thủ công để lưu ngay; kết quả AI đang chạy sẽ không ghi đè lựa chọn của bạn.
       </p>
       {model.loading ? (
-        <p role='status'>Đang tải danh mục…</p>
+        <p className='classification-info' role='status'>
+          Đang tải danh mục…
+        </p>
       ) : model.loadError ? (
         <QueryError message={model.loadError} onRetry={model.reload} />
       ) : (
@@ -54,16 +64,27 @@ export function ClassificationEditor({ model }: { model: ClassificationEditorMod
           {model.notice}
         </p>
       )}
-      <Button
-        variant='outline'
-        onClick={model.save}
-        disabled={!model.changed || model.saving || model.loading || Boolean(model.loadError)}
-      >
-        {model.saving ? 'Đang lưu…' : 'Lưu danh mục'}
-      </Button>
-      <Button variant='ghost' onClick={model.askRetry} disabled={!model.canRetry || model.saving}>
-        Phân loại lại bằng AI
-      </Button>
+      <div className='classification-editor-actions'>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={model.save}
+          disabled={!model.changed || model.saving || model.loading || Boolean(model.loadError)}
+        >
+          {model.saving ? 'Đang lưu…' : 'Lưu danh mục'}
+        </Button>
+        <Button
+          type='button'
+          variant='ghost'
+          size='sm'
+          onClick={model.askRetry}
+          disabled={!model.canRetry || model.saving}
+        >
+          <IconSparkles data-icon='inline-start' aria-hidden='true' />
+          Phân loại lại AI
+        </Button>
+      </div>
       <Dialog
         open={model.confirmRetry}
         onOpenChange={(open) => {
