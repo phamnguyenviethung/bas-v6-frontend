@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  IconBan,
   IconCheck,
-  IconClock,
+  IconChevronDown,
   IconCopy,
   IconHistory,
+  IconLoader2,
   IconPlayerPlay,
-  IconRefresh,
-  IconUser,
   IconX
 } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
 import {
   Dialog,
   DialogClose,
@@ -18,13 +19,14 @@ import {
   DialogHeader,
   DialogTitle
 } from '@bas/ui/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@bas/ui/components/ui/select';
+import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { Textarea } from '@bas/ui/components/ui/textarea';
 import { MediaLightbox } from '@bas/ui/components/media-lightbox';
 import { QueryError } from '@/shared/components/query-feedback';
 import { formatDateTime } from '@bas/utils';
 import { statusLabels, type ConfessionStatus, type ModerationDetailModel } from '../types';
 import { DetailContent } from './detail-content';
-import { ClassificationBadges } from './classification-badges';
 import { ClassificationEditor } from './classification-editor';
 import { ReactionPicker } from './reaction-picker';
 import { StatusBadge } from './status-badge';
@@ -36,13 +38,22 @@ export function ModerationDetail(props: ModerationDetailModel) {
   const item = props.item;
   const shortId = item ? item.id.slice(0, 8) : '';
   const [copiedId, setCopiedId] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  const busy = Boolean(editor?.saving || props.classificationEditor?.saving);
+  const statusChanged = Boolean(editor && item && editor.status !== item.status);
+
+  useEffect(() => {
+    setCopiedId(false);
+    setHistoryOpen(false);
+  }, [props.open, item?.id]);
 
   const copyId = async () => {
     if (!item) return;
     try {
       await navigator.clipboard.writeText(item.id);
       setCopiedId(true);
-      setTimeout(() => setCopiedId(false), 2000);
+      window.setTimeout(() => setCopiedId(false), 2000);
     } catch {}
   };
 
@@ -51,14 +62,20 @@ export function ModerationDetail(props: ModerationDetailModel) {
       <Dialog
         open={props.open}
         onOpenChange={(open) => {
-          if (!open && !editor?.saving && !props.classificationEditor?.saving) props.onClose();
+          if (!open && !busy) props.onClose();
         }}
       >
         <DialogContent className='moderation-dialog' showCloseButton={false}>
-          <DialogHeader className='detail-dialog-header'>
-            <div className='detail-header-left'>
+          <div className='detail-sheet-grabber' aria-hidden='true'>
+            <span />
+          </div>
+
+          <DialogHeader className='moderation-detail-header'>
+            <div className='detail-header-main'>
               <div className='detail-header-title-row'>
-                <DialogTitle className='detail-header-title'>Confession #{shortId}</DialogTitle>
+                <DialogTitle className='detail-header-title'>
+                  {item ? `Confession #${shortId}` : 'Chi tiết confession'}
+                </DialogTitle>
                 {item && (
                   <Button
                     type='button'
@@ -66,11 +83,11 @@ export function ModerationDetail(props: ModerationDetailModel) {
                     size='icon-xs'
                     className='detail-copy-id-btn'
                     onClick={copyId}
-                    title={copiedId ? 'Đã sao chép ID đầy đủ' : 'Sao chép ID đầy đủ'}
-                    aria-label='Sao chép ID đầy đủ'
+                    title={copiedId ? 'Đã sao chép mã đầy đủ' : 'Sao chép mã đầy đủ'}
+                    aria-label={copiedId ? 'Đã sao chép mã đầy đủ' : 'Sao chép mã đầy đủ'}
                   >
                     {copiedId ? (
-                      <IconCheck className='text-emerald-500' aria-hidden='true' />
+                      <IconCheck className='detail-copied-icon' aria-hidden='true' />
                     ) : (
                       <IconCopy aria-hidden='true' />
                     )}
@@ -78,66 +95,178 @@ export function ModerationDetail(props: ModerationDetailModel) {
                 )}
               </div>
               <DialogDescription className='detail-header-meta'>
-                {item ? `Gửi lúc ${formatDateTime(item.createdAt)}` : 'Đang mở nội dung…'}
+                {item
+                  ? `Gửi ${formatDateTime(item.createdAt)}${item.statusAppliedAt ? ` · ${item.actorLabel} (${item.appliedTimestamp})` : ''}`
+                  : 'Đang tải thông tin confession…'}
               </DialogDescription>
             </div>
-            <div className='detail-header-right'>
-              {item && <StatusBadge status={item.status} />}
-              <DialogClose asChild>
-                <Button
-                  variant='ghost'
-                  size='icon-sm'
-                  aria-label='Đóng chi tiết'
-                  className='detail-close-btn'
-                  disabled={editor?.saving || props.classificationEditor?.saving}
-                >
-                  <IconX aria-hidden='true' />
-                </Button>
-              </DialogClose>
-            </div>
+            <DialogClose asChild>
+              <Button
+                type='button'
+                variant='ghost'
+                size='icon-sm'
+                aria-label='Đóng chi tiết'
+                className='detail-close-btn'
+                disabled={busy}
+              >
+                <IconX aria-hidden='true' />
+              </Button>
+            </DialogClose>
           </DialogHeader>
 
           {props.error ? (
-            <div className='p-6'>
+            <div className='detail-error-state'>
               <QueryError message={props.error} onRetry={props.retry} />
             </div>
           ) : props.loading ? (
-            <div className='detail-loading' role='status'>
-              <IconRefresh className='spin' aria-hidden='true' />
-              <span>Đang tải nội dung confession…</span>
+            <div className='detail-skeleton-body' role='status' aria-label='Đang tải nội dung confession'>
+              <div className='detail-skeleton-props'>
+                <Skeleton className='h-8 w-52 rounded-lg' />
+                <Skeleton className='h-7 w-64 rounded-lg' />
+              </div>
+              <div className='detail-skeleton-prose'>
+                <Skeleton className='h-4 w-full' />
+                <Skeleton className='h-4 w-11/12' />
+                <Skeleton className='h-4 w-10/12' />
+                <Skeleton className='h-4 w-3/4' />
+              </div>
             </div>
           ) : (
             item && (
-              <div className='moderation-detail-body'>
-                {/* Left Column: Reader Surface */}
-                <div className='detail-reading-pane'>
-                  {/* Category chips & metadata */}
-                  <div className='detail-meta-strip'>
-                    <ClassificationBadges item={item} />
-                    <div className='detail-actor-info'>
-                      <span>
-                        <IconUser aria-hidden='true' />
-                        {item.actorLabel}
-                      </span>
-                      {item.statusAppliedAt && (
-                        <span>
-                          <IconClock aria-hidden='true' />
-                          {item.appliedTimestamp}
-                        </span>
+              <div className='moderation-detail-scroll'>
+                {/* Linear-style compact properties strip */}
+                <section className='detail-properties' aria-label='Thuộc tính kiểm duyệt'>
+                  {/* Property 1: Status */}
+                  <div className='detail-property-row'>
+                    <span className='detail-property-label'>Trạng thái</span>
+                    <div className='detail-property-value'>
+                      {editor ? (
+                        <div className='detail-status-inline'>
+                          <Select value={editor.status} onValueChange={editor.setStatus} disabled={editor.saving}>
+                            <SelectTrigger
+                              className={`detail-status-trigger status-${editor.status}`}
+                              aria-label='Chọn trạng thái confession'
+                            >
+                              <SelectValue>
+                                <span className='detail-status-option-inner'>
+                                  <span
+                                    className={`detail-status-dot status-${editor.status}`}
+                                    aria-hidden='true'
+                                  />
+                                  <span>{statusLabels[editor.status]}</span>
+                                </span>
+                              </SelectValue>
+                            </SelectTrigger>
+                            <SelectContent align='start' className='detail-status-menu'>
+                              {STATUS_KEYS.map((statusKey) => (
+                                <SelectItem key={statusKey} value={statusKey}>
+                                  <span className='detail-status-option-inner'>
+                                    <span className={`detail-status-dot status-${statusKey}`} aria-hidden='true' />
+                                    <span>{statusLabels[statusKey]}</span>
+                                  </span>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+
+                          {item.status === 'pending' && !statusChanged && (
+                            <Button
+                              type='button'
+                              variant='ghost'
+                              size='sm'
+                              className='approval-reject-btn detail-quick-reject-btn'
+                              onClick={() => editor.setStatus('rejected')}
+                              disabled={editor.saving}
+                            >
+                              <IconBan data-icon='inline-start' aria-hidden='true' />
+                              Từ chối
+                            </Button>
+                          )}
+                        </div>
+                      ) : (
+                        <StatusBadge status={item.status} />
+                      )}
+
+                      {/* Progressive disclosure: note + confirm only when status actually changes */}
+                      {editor && statusChanged && (
+                        <div className='detail-status-confirm'>
+                          <div className='detail-status-transition'>
+                            <span>{statusLabels[item.status]}</span>
+                            <span className='detail-transition-arrow' aria-hidden='true'>
+                              →
+                            </span>
+                            <span className='detail-status-option-inner'>
+                              <span className={`detail-status-dot status-${editor.status}`} aria-hidden='true' />
+                              <strong>{statusLabels[editor.status]}</strong>
+                            </span>
+                          </div>
+                          <Textarea
+                            id='moderation-reason'
+                            value={editor.reason}
+                            onChange={(event) => editor.setReason(event.target.value)}
+                            maxLength={500}
+                            rows={2}
+                            placeholder='Thêm ghi chú kiểm duyệt (tùy chọn)…'
+                            aria-label='Ghi chú kiểm duyệt'
+                            disabled={editor.saving}
+                            className='detail-reason-textarea'
+                          />
+                          {editor.saveError && (
+                            <p role='alert' className='inline-error detail-inline-feedback'>
+                              {editor.saveError}
+                            </p>
+                          )}
+                          <div className='detail-status-confirm-actions'>
+                            <Button
+                              type='button'
+                              variant='ghost'
+                              size='sm'
+                              onClick={editor.reset}
+                              disabled={editor.saving}
+                            >
+                              Hủy
+                            </Button>
+                            <Button
+                              type='button'
+                              size='sm'
+                              variant={editor.status === 'rejected' ? 'destructive' : 'default'}
+                              onClick={editor.save}
+                              disabled={editor.saving}
+                            >
+                              {editor.saving && <IconLoader2 className='spin' aria-hidden='true' />}
+                              <span>
+                                {editor.saving
+                                  ? 'Đang lưu…'
+                                  : editor.status === 'rejected'
+                                    ? 'Xác nhận từ chối'
+                                    : 'Lưu trạng thái'}
+                              </span>
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+
+                      {editor && !statusChanged && editor.notice && (
+                        <p role='status' className='inline-success detail-inline-feedback'>
+                          {editor.notice}
+                        </p>
                       )}
                     </div>
                   </div>
 
-                  {item.classification?.error && (
-                    <p role='status' className='classification-info'>
-                      {item.classification.error}
-                    </p>
-                  )}
+                  {/* Property 2: Categories */}
+                  <div className='detail-property-row'>
+                    <span className='detail-property-label'>Danh mục</span>
+                    <div className='detail-property-value'>
+                      <ClassificationEditor item={item} model={props.classificationEditor} />
+                    </div>
+                  </div>
+                </section>
 
-                  {/* Confession reading surface */}
+                {/* Primary Reading Surface */}
+                <section className='detail-reading-section' aria-label='Nội dung confession'>
                   <DetailContent id={item.id} content={item.content} saved={item.aiHighlight} />
 
-                  {/* Media attachments */}
                   {item.media.length > 0 && (
                     <div className='detail-media-section'>
                       <h4 className='detail-subheading'>Đính kèm ({item.media.length})</h4>
@@ -166,114 +295,34 @@ export function ModerationDetail(props: ModerationDetailModel) {
                     </div>
                   )}
 
-                  {/* Reactions */}
                   <div className='detail-reactions-section'>
                     <ReactionPicker summary={item.reactions} onReact={props.reaction.react} />
                     {props.reaction.error && (
-                      <p role='alert' className='inline-error mt-2'>
+                      <p role='alert' className='inline-error detail-reaction-error'>
                         {props.reaction.error}
                       </p>
                     )}
                   </div>
-                </div>
+                </section>
 
-                {/* Right Column: Moderation & History */}
-                <div className='detail-sidebar-pane'>
-                  {editor && (
-                    <div className='detail-action-card'>
-                      <div className='detail-card-header'>
-                        <h3>Cập nhật trạng thái</h3>
-                        <span className='detail-card-desc'>Lựa chọn trạng thái và lưu lý do kiểm duyệt.</span>
-                      </div>
-
-                      {/* Status Selector Pills */}
-                      <div className='detail-status-grid' role='radiogroup' aria-label='Chọn trạng thái'>
-                        {STATUS_KEYS.map((statusKey) => {
-                          const isSelected = editor.status === statusKey;
-                          const isCurrent = item.status === statusKey;
-                          return (
-                            <button
-                              key={statusKey}
-                              type='button'
-                              onClick={() => editor.setStatus(statusKey)}
-                              disabled={editor.saving}
-                              className={`detail-status-btn status-${statusKey} ${isSelected ? 'active' : ''}`}
-                              aria-checked={isSelected}
-                              role='radio'
-                            >
-                              <span className='detail-status-dot' aria-hidden='true' />
-                              <span className='detail-status-text'>{statusLabels[statusKey]}</span>
-                              {isCurrent && <span className='detail-status-current-tag'>Hiện tại</span>}
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Note textarea */}
-                      <div className='detail-field'>
-                        <label htmlFor='moderation-reason' className='detail-field-label'>
-                          Ghi chú kiểm duyệt <span className='text-muted-foreground font-normal'>(tùy chọn)</span>
-                        </label>
-                        <Textarea
-                          id='moderation-reason'
-                          value={editor.reason}
-                          onChange={(event) => editor.setReason(event.target.value)}
-                          maxLength={500}
-                          placeholder='Nhập lý do thay đổi trạng thái…'
-                          disabled={editor.saving}
-                          className='detail-reason-textarea'
-                        />
-                      </div>
-
-                      {/* Feedback notices */}
-                      {editor.saveError && (
-                        <p role='alert' className='inline-error'>
-                          {editor.saveError}
-                        </p>
-                      )}
-                      {editor.notice && (
-                        <p role='status' className='inline-success'>
-                          {editor.notice}
-                        </p>
-                      )}
-
-                      {/* Save Button */}
-                      <Button
-                        type='button'
-                        className='detail-save-btn'
-                        disabled={editor.saving || (editor.status === item.status && !editor.reason.trim())}
-                        onClick={editor.save}
-                      >
-                        {editor.saving ? (
-                          <>
-                            <IconRefresh className='spin' aria-hidden='true' />
-                            <span>Đang lưu…</span>
-                          </>
-                        ) : (
-                          'Lưu trạng thái'
-                        )}
-                      </Button>
-                    </div>
-                  )}
-
-                  {props.classificationEditor && (
-                    <div className='detail-classification-card'>
-                      <ClassificationEditor model={props.classificationEditor} />
-                    </div>
-                  )}
-
-                  {/* History Section */}
-                  <div className='detail-history-card'>
-                    <div className='detail-history-header'>
-                      <div className='flex items-center gap-2'>
-                        <IconHistory className='size-4 text-muted-foreground' aria-hidden='true' />
-                        <h4>Lịch sử trạng thái</h4>
-                      </div>
-                      <span className='detail-history-count'>{props.history.length}</span>
-                    </div>
-
+                {/* Collapsible Audit History */}
+                <Collapsible open={historyOpen} onOpenChange={setHistoryOpen} className='detail-history-collapsible'>
+                  <CollapsibleTrigger asChild>
+                    <button type='button' className='detail-history-trigger'>
+                      <span className='detail-history-trigger-label'>
+                        <IconHistory aria-hidden='true' />
+                        <span>Lịch sử trạng thái</span>
+                        <span className='detail-tab-count'>{props.history.length}</span>
+                      </span>
+                      <IconChevronDown className='detail-history-chevron' aria-hidden='true' />
+                    </button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className='detail-history-content'>
                     {props.historyLoading ? (
-                      <p className='detail-history-empty'>Đang tải lịch sử…</p>
+                      <div className='detail-history-skeleton' role='status' aria-label='Đang tải lịch sử'>
+                        <Skeleton className='h-4 w-3/4' />
+                        <Skeleton className='h-3 w-1/2' />
+                      </div>
                     ) : props.historyError ? (
                       <QueryError message={props.historyError} onRetry={props.retryHistory} />
                     ) : props.history.length === 0 ? (
@@ -282,7 +331,7 @@ export function ModerationDetail(props: ModerationDetailModel) {
                       <ol className='detail-history-timeline'>
                         {props.history.map((entry) => (
                           <li key={entry.id} className='detail-timeline-item'>
-                            <span className='detail-timeline-dot' aria-hidden='true' />
+                            <span className={`detail-timeline-dot status-${entry.toStatus}`} aria-hidden='true' />
                             <div className='detail-timeline-content'>
                               <div className='detail-timeline-title'>
                                 {entry.fromStatus ? `${statusLabels[entry.fromStatus]} → ` : ''}
@@ -291,14 +340,14 @@ export function ModerationDetail(props: ModerationDetailModel) {
                               <span className='detail-timeline-meta'>
                                 {formatDateTime(entry.createdAt)} · {entry.actorLabel}
                               </span>
-                              {entry.reason && <p className='detail-timeline-reason'>"{entry.reason}"</p>}
+                              {entry.reason && <p className='detail-timeline-reason'>“{entry.reason}”</p>}
                             </div>
                           </li>
                         ))}
                       </ol>
                     )}
-                  </div>
-                </div>
+                  </CollapsibleContent>
+                </Collapsible>
               </div>
             )
           )}

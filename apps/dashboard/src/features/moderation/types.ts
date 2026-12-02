@@ -34,8 +34,15 @@ export type WelcomeBannerModel = {
   pending?: number;
 };
 export type PendingInsights = GetApiAdminConfessionsPendingInsights200;
+export type PendingInsightsStat = {
+  label: string;
+  value: string;
+  detail?: string;
+  tone?: 'pending' | 'published' | 'rejected' | 'muted';
+  warn?: boolean;
+};
 export type PendingInsightsView = {
-  stats: { label: string; value: string; warn?: boolean }[];
+  stats: PendingInsightsStat[];
   chips: { id: string; name: string; count: number; share: number; muted: boolean }[];
   hiddenCount: number;
 };
@@ -61,6 +68,7 @@ export type ModerationEditorModel = {
   setReason: (value: string) => void;
   saving: boolean;
   save: () => void;
+  reset: () => void;
   saveError?: string;
   notice: string;
 };
@@ -77,6 +85,7 @@ export type ClassificationEditorModel = {
   error?: string;
   notice: string;
   save: () => void;
+  reset: () => void;
   canRetry: boolean;
   confirmRetry: boolean;
   askRetry: () => void;
@@ -129,6 +138,18 @@ export type ApprovalDialogModel = {
   confirm: () => void;
   approving: boolean;
   error?: string;
+};
+
+export type RejectDialogModel = {
+  open: boolean;
+  shortId: string;
+  excerpt: string;
+  reason: string;
+  setReason: (value: string) => void;
+  rejecting: boolean;
+  error?: string;
+  close: () => void;
+  confirm: () => void;
 };
 
 export type ModerationItemView = ModerationConfession & {

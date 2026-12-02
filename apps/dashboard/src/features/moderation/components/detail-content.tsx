@@ -13,19 +13,20 @@ export function DetailContent({
   saved?: AiHighlightResult | null;
 }) {
   const ai = useAiHighlight(id, saved);
+  const hasAiControl = Boolean(ai.result || ai.canRun);
   return (
     <div className='detail-content-block'>
-      <div className='detail-ai-toolbar'>
-        <AiHighlightButton model={ai} />
-      </div>
+      {hasAiControl && (
+        <div className='detail-ai-toolbar'>
+          <AiHighlightButton model={ai} />
+        </div>
+      )}
       <AiHighlightNotice model={ai} />
-      <div className='detail-reading-surface'>
-        <HighlightedContent
-          content={content}
-          highlights={ai.visible ? ai.result?.highlights : undefined}
-          className='detail-content-text'
-        />
-      </div>
+      <HighlightedContent
+        content={content}
+        highlights={ai.visible ? ai.result?.highlights : undefined}
+        className='detail-content-text'
+      />
     </div>
   );
 }

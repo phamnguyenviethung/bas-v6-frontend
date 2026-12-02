@@ -13,13 +13,14 @@ import { ApprovalToolbar } from '../components/approval-toolbar';
 import { ModerationLoadMore } from '../components/moderation-load-more';
 import { ModerationDetail } from '../components/moderation-detail';
 import { PendingInsights } from '../components/pending-insights';
+import { RejectDialog } from '../components/reject-dialog';
 import { usePendingInsights } from '../hooks/use-pending-insights';
 import { useApprovalQueue } from '../hooks/use-approval-queue';
 import { statusOptions } from '../types';
 
 function ApprovalWorkspace({ session }: { session: DashboardSession }) {
   const queue = useApprovalQueue(session.user.id);
-  const insights = usePendingInsights(session.user.id);
+  const insights = usePendingInsights(session.user.id, queue.summary);
   return (
     <DashboardLayout session={session} section='moderation'>
       <h1 className='sr-only'>{queue.canManageCfs ? 'Duyệt confession' : 'Danh sách confession'}</h1>
@@ -53,7 +54,6 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         >
           <IconRefresh className={queue.refreshing ? 'spin' : undefined} aria-hidden='true' />
         </Button>
-        {queue.summary && <span className='approval-pending-count'>{queue.summary.pending} bài chờ duyệt</span>}
       </div>
       <PendingInsights {...insights} />
       <section className='approval-queue' aria-label='Danh sách duyệt confession'>
@@ -71,6 +71,11 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
         {queue.approvedCount > 0 && (
           <p className='approval-feedback inline-success' role='status'>
             Đã duyệt và đăng {queue.approvedCount} confession.
+          </p>
+        )}
+        {queue.rejectedShortId && (
+          <p className='approval-feedback inline-success' role='status'>
+            Đã từ chối confession #{queue.rejectedShortId}.
           </p>
         )}
         {queue.approvalError && (
@@ -108,6 +113,8 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
                       reaction={queue.reactions}
                       canRevert={queue.canManageCfs}
                       onRevert={queue.revert}
+                      canReject={queue.canManageCfs}
+                      onReject={() => queue.openReject(item)}
                     />
                   ))}
                 </div>
@@ -138,6 +145,7 @@ function ApprovalWorkspace({ session }: { session: DashboardSession }) {
       </section>
       <ModerationDetail {...queue.detail} />
       {queue.canManageCfs && <ApprovalDialog {...queue.approvalDialog} />}
+      {queue.canManageCfs && <RejectDialog {...queue.rejectDialog} />}
     </DashboardLayout>
   );
 }

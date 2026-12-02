@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { dashboardErrorMessage } from '@/shared/services/error-message';
 import { moderationKey } from '../queries/keys';
 import { loadPendingInsights, summarizePendingInsights } from '../services/pending-insights.service';
-import type { PendingInsightsModel } from '../types';
+import type { ModerationSummary, PendingInsightsModel } from '../types';
 
-export function usePendingInsights(userId: string): PendingInsightsModel {
+export function usePendingInsights(userId: string, summary?: ModerationSummary): PendingInsightsModel {
   const query = useQuery({
     queryKey: [...moderationKey(userId), 'pending-insights'],
     queryFn: ({ signal }) => loadPendingInsights(signal),
@@ -14,6 +14,6 @@ export function usePendingInsights(userId: string): PendingInsightsModel {
   return {
     loading: query.isPending,
     error: query.isError ? dashboardErrorMessage(query.error) : undefined,
-    view: query.data ? summarizePendingInsights(query.data) : undefined
+    view: query.data ? summarizePendingInsights(query.data, summary) : undefined
   };
 }

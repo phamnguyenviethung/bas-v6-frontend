@@ -10,16 +10,33 @@ const base = {
   categories: []
 };
 
-test('an empty queue has no insight section', () => {
-  expect(summarizePendingInsights({ ...base, total: 0 })).toBeUndefined();
+const summary = {
+  total: 120,
+  pending: 10,
+  published: 92,
+  hidden: 3,
+  rejected: 15
+};
+
+test('an empty queue still renders the statistics section without pending category chips', () => {
+  const view = summarizePendingInsights({ ...base, total: 0, overdue: 0, withMedia: 0, oldestAt: null }, summary);
+  expect(view.stats.map((stat) => stat.value)).toEqual(['0', '0', '92', '15']);
+  expect(view.stats[0]!.detail).toBe('Hàng chờ trống');
+  expect(view.stats[1]!.detail).toBe('Không có bài tồn');
+  expect(view.chips).toEqual([]);
+  expect(view.hiddenCount).toBe(0);
 });
 
-test('stats use Vietnam dd/mm/yyyy dates and flag overdue posts', () => {
-  const view = summarizePendingInsights(base)!;
-  expect(view.stats.map((stat) => stat.value)).toEqual(['10', '4', '2', '04/11/2026']);
+test('stats use Vietnam dd/mm/yyyy dates, include summary totals, and flag overdue posts', () => {
+  const view = summarizePendingInsights(base, summary);
+  expect(view.stats.map((stat) => stat.value)).toEqual(['10', '4', '92', '15']);
+  expect(view.stats[0]!.detail).toBe('2 có ảnh/video');
   expect(view.stats[1]!.warn).toBe(true);
-  expect(summarizePendingInsights({ ...base, overdue: 0, oldestAt: null })!.stats.at(-1)!.value).toBe('—');
-  expect(summarizePendingInsights({ ...base, overdue: 0 })!.stats[1]!.warn).toBe(false);
+  expect(view.stats[1]!.detail).toBe('Cũ nhất 04/11/2026');
+  expect(view.stats[2]!.detail).toBe('Tổng 120 bài');
+  expect(view.stats[3]!.detail).toBe('3 đã ẩn');
+  expect(summarizePendingInsights({ ...base, overdue: 0, oldestAt: null }).stats[1]!.warn).toBe(false);
+  expect(summarizePendingInsights({ ...base, overdue: 0, oldestAt: null }).stats[2]!.value).toBe('—');
 });
 
 test('categories are sorted by count, uncategorized is included, and shares never exceed the total', () => {
@@ -31,7 +48,7 @@ test('categories are sorted by count, uncategorized is included, and shares neve
       { id: 'b', name: 'Tình cảm', isActive: false, count: 9 },
       { id: 'c', name: 'Khác', isActive: true, count: 14 }
     ]
-  })!;
+  });
   expect(view.chips.map((chip) => chip.name)).toEqual([
     'Khác',
     'Tình cảm (ngừng hoạt động)',
@@ -49,7 +66,7 @@ test('long category lists collapse into a counter', () => {
     isActive: true,
     count: 1
   }));
-  const view = summarizePendingInsights({ ...base, categories })!;
+  const view = summarizePendingInsights({ ...base, categories });
   expect(view.chips).toHaveLength(MAX_VISIBLE_CATEGORIES);
   expect(view.hiddenCount).toBe(3);
 });

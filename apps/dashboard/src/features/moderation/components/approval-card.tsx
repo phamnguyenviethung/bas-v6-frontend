@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import {
   IconArrowBackUp,
   IconArrowUpRight,
+  IconBan,
   IconChevronDown,
   IconChevronUp,
   IconRefresh,
@@ -42,6 +43,8 @@ type Props = {
   reaction: ReactionActions;
   canRevert?: boolean;
   onRevert?: (id: string) => Promise<void> | void;
+  canReject?: boolean;
+  onReject?: () => void;
 };
 
 export function ApprovalCard({
@@ -53,7 +56,9 @@ export function ApprovalCard({
   onOpen,
   reaction,
   canRevert,
-  onRevert
+  onRevert,
+  canReject,
+  onReject
 }: Props) {
   const { preview, viewer, ai } = useApprovalCard(item);
   const [revertOpen, setRevertOpen] = useState(false);
@@ -179,6 +184,22 @@ export function ApprovalCard({
               </Button>
             )}
             <AiHighlightButton model={ai} />
+            {canReject && item.status === 'pending' && onReject && (
+              <Button
+                variant='ghost'
+                size='sm'
+                className='approval-reject-btn'
+                disabled={detailDisabled}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onReject();
+                }}
+                aria-label={`Từ chối confession ${shortId}`}
+              >
+                <IconBan data-icon='inline-start' aria-hidden='true' />
+                Từ chối
+              </Button>
+            )}
             <Button
               variant='ghost'
               size='sm'

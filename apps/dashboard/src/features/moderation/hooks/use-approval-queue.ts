@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
 import { approveSelectedConfessions, changeConfessionStatus, groupConfessionsByDay } from '../services/moderation.service';
 import { moderationKey } from '../queries/keys';
-import { BULK_APPROVAL_LIMIT, type ApprovalDialogModel, type ModerationConfession } from '../types';
+import { BULK_APPROVAL_LIMIT, type ApprovalDialogModel, type ModerationConfession, type RejectDialogModel } from '../types';
 import { buildApprovalTemplate, selectedPendingConfessions } from '../services/approval-template.service';
 import { useCopyText } from '@bas/ui/hooks/use-copy-text';
 import { useModeration } from './use-moderation';
@@ -14,6 +14,9 @@ export function useApprovalQueue(userId: string) {
   const model = useModeration(userId, { initialStatus: 'pending', editable: true });
   const client = useQueryClient();
   const [reviewItems, setReviewItems] = useState<ModerationConfession[] | null>(null);
+  const [rejectTarget, setRejectTarget] = useState<ModerationConfession | null>(null);
+  const [rejectReason, setRejectReason] = useState('');
+  const [rejectedShortId, setRejectedShortId] = useState<string>();
   const [startNumber, setStartNumber] = useState('1');
   const submitting = useRef(false);
   const template = buildApprovalTemplate(reviewItems ?? [], startNumber);
@@ -34,6 +37,27 @@ export function useApprovalQueue(userId: string) {
   const revert = async (id: string) => {
     await revertMutation.mutateAsync(id);
   };
+  const rejectMutation = useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
+      changeConfessionStatus({ id, status: 'rejected', reason }),
+    onSuccess: async (_data, variables) => {
+      setSelection((previous) => {
+        if (!previous.has(variables.id)) return previous;
+        const updated = new Set(previous);
+        updated.delete(variables.id);
+        return updated;
+      });
+      setRejectTarget(null);
+      setRejectReason('');
+      setRejectedShortId(variables.id.slice(0, 8));
+      await refresh();
+    },
+    onError: async (error) => {
+      if (dashboardErrorStatus(error) === 409) {
+        await refresh();
+      }
+    }
+  });
   const approval = useMutation({
     mutationFn: approveSelectedConfessions,
     onSuccess: async () => {
@@ -53,14 +77,46 @@ export function useApprovalQueue(userId: string) {
     }
   });
   const locked =
-    Boolean(reviewItems) || approval.isPending || revertMutation.isPending || Boolean(model.detail.editor?.saving);
+    Boolean(reviewItems) ||
+    Boolean(rejectTarget) ||
+    approval.isPending ||
+    revertMutation.isPending ||
+    rejectMutation.isPending ||
+    Boolean(model.detail.editor?.saving);
   const canSelect = canManageCfs && !locked && !model.refreshing && model.listReady;
 
   function resetSelection(action?: () => void) {
     setSelection(new Set());
+    setRejectedShortId(undefined);
     approval.reset();
+    rejectMutation.reset();
     action?.();
   }
+
+  const rejectDialog: RejectDialogModel = {
+    open: rejectTarget !== null,
+    shortId: rejectTarget ? rejectTarget.id.slice(0, 8) : '',
+    excerpt: rejectTarget?.content.trim() ?? '',
+    reason: rejectReason,
+    setReason: setRejectReason,
+    rejecting: rejectMutation.isPending,
+    error: rejectMutation.isError
+      ? dashboardErrorStatus(rejectMutation.error) === 409
+        ? 'Trạng thái bài viết vừa thay đổi. Danh sách đã được làm mới.'
+        : dashboardErrorMessage(rejectMutation.error)
+      : undefined,
+    close: () => {
+      if (!rejectMutation.isPending) {
+        setRejectTarget(null);
+        setRejectReason('');
+        rejectMutation.reset();
+      }
+    },
+    confirm: () => {
+      if (!canManageCfs || !rejectTarget || rejectMutation.isPending) return;
+      rejectMutation.mutate({ id: rejectTarget.id, reason: rejectReason });
+    }
+  };
 
   const dialog: ApprovalDialogModel = {
     open: reviewItems !== null,
@@ -93,6 +149,7 @@ export function useApprovalQueue(userId: string) {
     ...model,
     canManageCfs,
     approvalDialog: dialog,
+    rejectDialog,
     days: groupConfessionsByDay(model.items),
     setSearch: (value: string) => resetSelection(() => model.setSearch(value)),
     setStatus: (value: string) => resetSelection(() => model.setStatus(value)),
@@ -104,6 +161,7 @@ export function useApprovalQueue(userId: string) {
     approving: approval.isPending,
     toggle: (id: string, checked: boolean) => {
       if (!canSelect || !eligible.includes(id)) return;
+      setRejectedShortId(undefined);
       approval.reset();
       setSelection((previous) => {
         const updated = new Set(eligible.filter((candidate) => previous.has(candidate)));
@@ -114,6 +172,7 @@ export function useApprovalQueue(userId: string) {
     },
     selectAll: (checked: boolean) => {
       if (!canSelect) return;
+      setRejectedShortId(undefined);
       approval.reset();
       const ids = checked ? [...new Set([...selectedIds, ...eligible])].slice(0, BULK_APPROVAL_LIMIT) : [];
       setSelection(new Set(ids));
@@ -121,8 +180,18 @@ export function useApprovalQueue(userId: string) {
     clearSelection: () => resetSelection(),
     revert,
     isReverting: revertMutation.isPending,
+    openReject: (item: ModerationConfession) => {
+      if (!canManageCfs || locked || item.status !== 'pending') return;
+      setRejectedShortId(undefined);
+      approval.reset();
+      rejectMutation.reset();
+      setRejectReason('');
+      setRejectTarget(item);
+    },
+    rejectedShortId,
     approve: () => {
       if (!canSelect || !selectedIds.size) return;
+      setRejectedShortId(undefined);
       approval.reset();
       setStartNumber('1');
       setReviewItems(selectedPendingConfessions(model.items, selectedIds));
