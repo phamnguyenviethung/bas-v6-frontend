@@ -28,6 +28,7 @@
   gap: 14px;
   padding: 20px;
   border-radius: var(--panel-radius);
+  background: var(--card);
 }
 .reject-dialog-close {
   position: absolute;
@@ -44,7 +45,7 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface-subtle);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
   color: var(--muted-foreground);
   font-size: 13px;
   line-height: 1.55;
@@ -95,7 +96,7 @@
   flex-direction: column;
   border-radius: var(--panel-radius);
   border: 1px solid var(--border);
-  background: var(--popover);
+  background: var(--card);
   box-shadow: 0 24px 48px -20px rgb(12 24 18 / 28%);
 }
 .detail-sheet-grabber {
@@ -109,7 +110,7 @@
   gap: 12px;
   padding: 14px 16px 14px 24px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: transparent;
   flex-shrink: 0;
 }
 .detail-header-main {
@@ -192,7 +193,7 @@
 .detail-properties {
   padding: 16px 24px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -240,9 +241,14 @@
   padding-inline: 10px;
   border-radius: 10px;
   border-color: var(--border);
-  background: var(--card);
+  background: transparent;
   font-size: 13px;
   font-weight: 500;
+}
+@media (hover: hover) {
+  .detail-status-trigger[data-slot='select-trigger']:hover:not(:disabled) {
+    background: var(--accent);
+  }
 }
 .detail-status-option-inner {
   display: inline-flex;
@@ -283,7 +289,7 @@
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
 }
 .detail-status-transition {
   display: flex;
@@ -304,7 +310,7 @@
   min-height: 64px;
   font-size: 13px;
   resize: vertical;
-  background: var(--background);
+  background: var(--card);
 }
 .detail-status-confirm-actions {
   display: flex;
@@ -564,7 +570,7 @@ button[data-slot='button'].detail-category-ai-btn:hover:not(:disabled) {
 /* Collapsible Audit History */
 .detail-history-collapsible {
   border-top: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: transparent;
 }
 .detail-history-trigger {
   width: 100%;
@@ -682,7 +688,7 @@ button[data-slot='button'].detail-category-ai-btn:hover:not(:disabled) {
   margin: 4px 0 0;
   padding: 6px 9px;
   border-radius: 8px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
   border: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
@@ -713,7 +719,7 @@ button[data-slot='button'].detail-category-ai-btn:hover:not(:disabled) {
     display: flex;
     justify-content: center;
     padding: 8px 0 2px;
-    background: var(--surface-subtle);
+    background: transparent;
     flex-shrink: 0;
   }
   .detail-sheet-grabber > span {
