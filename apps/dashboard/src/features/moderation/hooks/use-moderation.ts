@@ -101,7 +101,11 @@ export function useModeration(
           status: nextStatus,
           setStatus: (value) => {
             const parsed = parseStatusFilter(value);
-            if (parsed !== 'all') setNextStatus(parsed);
+            if (parsed !== 'all') {
+              setNextStatus(parsed);
+              setNotice('');
+              change.reset();
+            }
           },
           reason,
           setReason,
@@ -111,6 +115,11 @@ export function useModeration(
           save: () => {
             if (canManageCfs && selectedId && detail.data && !change.isPending && nextStatus !== detail.data.status)
               change.mutate({ id: selectedId, status: nextStatus, reason });
+          },
+          reset: () => {
+            if (detail.data) setNextStatus(detail.data.status);
+            setReason('');
+            change.reset();
           }
         }
       : undefined,

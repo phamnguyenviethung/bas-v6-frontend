@@ -89,6 +89,11 @@ export function useClassificationEditor(
       if (enabled && item && dirty && !save.isPending && !retry.isPending)
         save.mutate({ id: item.id, categoryIds: selected });
     },
+    reset: () => {
+      setSelected(JSON.parse(categorySignature) as string[]);
+      setDirty(false);
+      save.reset();
+    },
     canRetry: enabled && Boolean(item) && !classificationPending(item),
     confirmRetry,
     askRetry: () => {
