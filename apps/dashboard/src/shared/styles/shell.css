@@ -16,6 +16,32 @@
 [data-slot='field-label'] {
   font-size: 12px;
 }
+.page-loader {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  color: var(--muted-foreground);
+}
+.page-loader-brand .workspace-brand {
+  font-size: 22px;
+}
+.page-loader-brand .workspace-brand-product {
+  font-size: 17px;
+}
+.page-loader-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+}
+.page-loader-label {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
 .dashboard-shell {
   --dashboard-sidebar-width: 16rem;
   min-height: 100dvh;

@@ -156,9 +156,20 @@
   animation: dashboard-star-twinkle 5.5s ease-in-out infinite;
 }
 
-/* Welcome/hello banner: full-width sculpted snow layer along the top edge. */
+/* Welcome/hello banner: full-width organic snow drift along the top edge. */
 [data-dashboard-theme='xmas'][data-dashboard-decor='on'] .welcome-banner {
-  padding-top: 34px;
+  padding-top: 38px;
+  background:
+    linear-gradient(180deg, #d5e6e4 0%, transparent 48%),
+    radial-gradient(ellipse 520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dark[data-dashboard-theme='xmas'][data-dashboard-decor='on'] .welcome-banner,
+[data-dashboard-theme='xmas'][data-dashboard-mode='dark'][data-dashboard-decor='on'] .welcome-banner {
+  background:
+    linear-gradient(180deg, rgb(24 54 44 / 72%) 0%, transparent 48%),
+    radial-gradient(ellipse 520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
 }
 .dash-xmas-welcome-banner {
   overflow: hidden;
@@ -170,39 +181,72 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 26px;
+  height: 30px;
   display: block;
-  filter: drop-shadow(0 2px 3px rgb(24 68 54 / 10%));
+  filter: drop-shadow(0 2px 4px rgb(32 82 94 / 16%));
+}
+.dash-xmas-snowcap-stop-top {
+  stop-color: #ffffff;
+}
+.dash-xmas-snowcap-stop-mid {
+  stop-color: #f3f9fc;
+}
+.dash-xmas-snowcap-stop-bottom {
+  stop-color: #d7ebf5;
 }
 .dash-xmas-snowcap-back {
-  fill: color-mix(in srgb, var(--festive-snow) 24%, #ffffff);
+  fill: #bad6e4;
+  opacity: 0.78;
 }
 .dash-xmas-snowcap-front {
-  fill: #ffffff;
-  opacity: 0.94;
+  opacity: 0.99;
+}
+.dash-xmas-snowcap-rim {
+  stroke: #7daec6;
+  stroke-width: 1.1;
+  stroke-opacity: 0.58;
+  vector-effect: non-scaling-stroke;
 }
 .dark .dash-xmas-welcome-snowcap,
 [data-dashboard-mode='dark'] .dash-xmas-welcome-snowcap {
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 28%));
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 42%));
+}
+.dark .dash-xmas-snowcap-stop-top,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-top {
+  stop-color: #f9fdff;
+}
+.dark .dash-xmas-snowcap-stop-mid,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-mid {
+  stop-color: #e4f2f8;
+}
+.dark .dash-xmas-snowcap-stop-bottom,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-bottom {
+  stop-color: #c4dfec;
 }
 .dark .dash-xmas-snowcap-back,
 [data-dashboard-mode='dark'] .dash-xmas-snowcap-back {
-  fill: color-mix(in srgb, var(--festive-snow) 22%, #192b24);
+  fill: #8bb4c7;
+  opacity: 0.42;
 }
 .dark .dash-xmas-snowcap-front,
 [data-dashboard-mode='dark'] .dash-xmas-snowcap-front {
-  fill: color-mix(in srgb, var(--festive-snow) 36%, #243b32);
-  opacity: 0.88;
+  opacity: 0.96;
+}
+.dark .dash-xmas-snowcap-rim,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-rim {
+  stroke: #ffffff;
+  stroke-width: 0.9;
+  stroke-opacity: 0.35;
 }
 .dash-xmas-welcome-snow {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 112px;
+  height: 122px;
   overflow: hidden;
 }
 .dash-xmas-welcome-snow svg {
   position: absolute;
-  top: 6px;
+  top: 10px;
   width: var(--snow-size);
   height: var(--snow-size);
   color: var(--festive-snow);
@@ -221,10 +265,10 @@
   }
   16%,
   72% {
-    opacity: 0.36;
+    opacity: 0.72;
   }
   100% {
-    transform: translate3d(var(--snow-drift, 6px), 92px, 0) rotate(55deg);
+    transform: translate3d(var(--snow-drift, 6px), 96px, 0) rotate(55deg);
     opacity: 0;
   }
 }
@@ -232,7 +276,7 @@
 @keyframes dashboard-snowcap-shimmer {
   0%,
   100% {
-    opacity: 0.92;
+    opacity: 0.94;
   }
   50% {
     opacity: 1;
@@ -246,7 +290,7 @@
   }
   18%,
   76% {
-    opacity: 0.42;
+    opacity: 0.68;
   }
   100% {
     transform: translate3d(var(--snow-drift, 6px), 80px, 0) rotate(50deg);
@@ -261,7 +305,7 @@
   }
   12%,
   82% {
-    opacity: 0.24;
+    opacity: 0.48;
   }
   100% {
     transform: translate3d(var(--snow-drift, 6px), 420px, 0) rotate(70deg);

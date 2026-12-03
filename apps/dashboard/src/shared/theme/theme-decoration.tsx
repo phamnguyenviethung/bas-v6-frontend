@@ -58,19 +58,31 @@ function SidebarSnow() {
 function WelcomeSnowCap() {
   return (
     <>
-      <svg className='dash-xmas-welcome-snowcap' viewBox='0 0 1200 40' preserveAspectRatio='none' fill='none'>
+      <svg className='dash-xmas-welcome-snowcap' viewBox='0 0 1200 44' preserveAspectRatio='none' fill='none'>
+        <defs>
+          <linearGradient id='dash-welcome-snowcap-fill' x1='0' y1='0' x2='0' y2='1'>
+            <stop className='dash-xmas-snowcap-stop-top' offset='0%' />
+            <stop className='dash-xmas-snowcap-stop-mid' offset='62%' />
+            <stop className='dash-xmas-snowcap-stop-bottom' offset='100%' />
+          </linearGradient>
+        </defs>
         <path
           className='dash-xmas-snowcap-back'
-          d='M0 0H1200V15C1145 27 1090 12 1030 22C965 32 910 14 845 24C785 33 725 13 660 22C595 31 535 12 470 23C405 33 345 14 280 24C215 34 155 15 95 23C50 29 22 20 0 17V0Z'
+          d='M0 0H1200V22C1110 29 1020 20 915 19C810 18 725 25 610 18C495 11 405 19 295 24C185 29 90 24 0 21V0Z'
         />
         <path
           className='dash-xmas-snowcap-front'
-          d='M0 0H1200V10C1150 21 1105 9 1045 16C980 24 925 8 860 17C795 26 735 9 670 16C605 24 545 8 480 17C415 25 355 9 290 17C225 25 165 9 105 16C58 22 24 14 0 12V0Z'
+          fill='url(#dash-welcome-snowcap-fill)'
+          d='M0 0H1200V17C1115 24 1025 14 920 14C815 14 730 20 615 13C500 6 410 15 300 19C190 23 95 19 0 16V0Z'
+        />
+        <path
+          className='dash-xmas-snowcap-rim'
+          d='M0 16C95 19 190 23 300 19C410 15 500 6 615 13C730 20 815 14 920 14C1025 14 1115 24 1200 17'
         />
       </svg>
       <span className='dash-xmas-welcome-snow'>
         {welcomeFlakes.map((style, index) => (
-          <IconSnowflake key={index} style={style} stroke={1.25} />
+          <IconSnowflake key={index} style={style} stroke={1.3} />
         ))}
       </span>
     </>

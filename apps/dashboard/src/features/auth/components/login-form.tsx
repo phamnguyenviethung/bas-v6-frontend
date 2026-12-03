@@ -46,7 +46,7 @@ export function LoginForm({ connectionError, onRetry }: { connectionError?: stri
         <section className='login-panel' aria-labelledby='login-title'>
           <div className='login-heading'>
             <h1 id='login-title'>Chào mừng trở lại</h1>
-            <p>Đăng nhập vào không gian quản trị BAS.</p>
+            <p>Đăng nhập vào workspace BAS.</p>
           </div>
           {connectionError && (
             <Alert variant='destructive' className='login-connection-error'>
@@ -134,7 +134,7 @@ export function LoginForm({ connectionError, onRetry }: { connectionError?: stri
             Tiếp tục với Google
           </Button>
         </section>
-        <p className='login-copyright'>BAS · Không gian quản trị</p>
+        <p className='login-copyright'>BAS · Workspace</p>
       </div>
     </main>
   );

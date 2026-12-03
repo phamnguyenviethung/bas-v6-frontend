@@ -25,6 +25,9 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src')
     }
   },
+  ssr: {
+    noExternal: ['react-spinners']
+  },
   environments: {
     client: {
       build: {
