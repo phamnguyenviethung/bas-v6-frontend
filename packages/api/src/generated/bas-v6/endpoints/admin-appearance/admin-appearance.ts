@@ -22,7 +22,11 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  GetApiAdminDashboardAppearance200,
   GetApiAdminSiteAppearance200,
+  PutApiAdminDashboardAppearance200,
+  PutApiAdminDashboardAppearance422,
+  PutApiAdminDashboardAppearanceBody,
   PutApiAdminSiteAppearance200,
   PutApiAdminSiteAppearance422,
   PutApiAdminSiteAppearanceBody
@@ -220,4 +224,190 @@ export const usePutApiAdminSiteAppearance = <TError = PutApiAdminSiteAppearance4
   TContext
 > => {
   return useMutation(getPutApiAdminSiteAppearanceMutationOptions(options), queryClient);
+};
+/**
+ * @summary Read dashboard appearance settings
+ */
+export const getApiAdminDashboardAppearance = (signal?: AbortSignal) => {
+  return customInstance<GetApiAdminDashboardAppearance200>({
+    url: `/api/admin/dashboard-appearance`,
+    method: 'GET',
+    signal
+  });
+};
+
+export const getGetApiAdminDashboardAppearanceQueryKey = () => {
+  return [`/api/admin/dashboard-appearance`] as const;
+};
+
+export const getGetApiAdminDashboardAppearanceQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+  TError = unknown
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>, TError, TData>>;
+}) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminDashboardAppearanceQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>> = ({ signal }) =>
+    getApiAdminDashboardAppearance(signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminDashboardAppearanceQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>
+>;
+export type GetApiAdminDashboardAppearanceQueryError = unknown;
+
+export function useGetApiAdminDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+  TError = unknown
+>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Read dashboard appearance settings
+ */
+
+export function useGetApiAdminDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminDashboardAppearance>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminDashboardAppearanceQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary Apply dashboard appearance settings
+ */
+export const putApiAdminDashboardAppearance = (
+  putApiAdminDashboardAppearanceBody: PutApiAdminDashboardAppearanceBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PutApiAdminDashboardAppearance200>({
+    url: `/api/admin/dashboard-appearance`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: putApiAdminDashboardAppearanceBody,
+    signal
+  });
+};
+
+export const getPutApiAdminDashboardAppearanceMutationKey = () => ['putApiAdminDashboardAppearance'] as const;
+
+export const getPutApiAdminDashboardAppearanceMutationOptions = <
+  TError = PutApiAdminDashboardAppearance422,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>,
+    TError,
+    PutApiAdminDashboardAppearanceMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>,
+  TError,
+  PutApiAdminDashboardAppearanceMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPutApiAdminDashboardAppearanceMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>,
+    PutApiAdminDashboardAppearanceMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return putApiAdminDashboardAppearance(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PutApiAdminDashboardAppearanceMutationResult = NonNullable<
+  Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>
+>;
+export type PutApiAdminDashboardAppearanceMutationBody = PutApiAdminDashboardAppearanceBody;
+export type PutApiAdminDashboardAppearanceMutationError = PutApiAdminDashboardAppearance422;
+export type PutApiAdminDashboardAppearanceMutationVariables = { data: PutApiAdminDashboardAppearanceBody };
+
+/**
+ * @summary Apply dashboard appearance settings
+ */
+export const usePutApiAdminDashboardAppearance = <TError = PutApiAdminDashboardAppearance422, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>,
+      TError,
+      PutApiAdminDashboardAppearanceMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof putApiAdminDashboardAppearance>>,
+  TError,
+  PutApiAdminDashboardAppearanceMutationVariables,
+  TContext
+> => {
+  return useMutation(getPutApiAdminDashboardAppearanceMutationOptions(options), queryClient);
 };

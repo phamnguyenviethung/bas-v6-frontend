@@ -18,7 +18,7 @@ import type {
   UseQueryResult
 } from '@tanstack/react-query';
 
-import type { GetApiSiteAppearance200 } from '../../model';
+import type { GetApiDashboardAppearance200, GetApiSiteAppearance200 } from '../../model';
 
 import { customInstance } from '../../../../mutator/bas-v6.ts';
 
@@ -112,6 +112,101 @@ export function useGetApiSiteAppearance<TData = Awaited<ReturnType<typeof getApi
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getGetApiSiteAppearanceQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary Read public Dashboard appearance
+ */
+export const getApiDashboardAppearance = (signal?: AbortSignal) => {
+  return customInstance<GetApiDashboardAppearance200>({ url: `/api/dashboard-appearance`, method: 'GET', signal });
+};
+
+export const getGetApiDashboardAppearanceQueryKey = () => {
+  return [`/api/dashboard-appearance`] as const;
+};
+
+export const getGetApiDashboardAppearanceQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+  TError = unknown
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardAppearance>>, TError, TData>>;
+}) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiDashboardAppearanceQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardAppearance>>> = ({ signal }) =>
+    getApiDashboardAppearance(signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiDashboardAppearanceQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardAppearance>>>;
+export type GetApiDashboardAppearanceQueryError = unknown;
+
+export function useGetApiDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+  TError = unknown
+>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardAppearance>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardAppearance>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardAppearance>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardAppearance>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardAppearance>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Read public Dashboard appearance
+ */
+
+export function useGetApiDashboardAppearance<
+  TData = Awaited<ReturnType<typeof getApiDashboardAppearance>>,
+  TError = unknown
+>(
+  options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardAppearance>>, TError, TData>> },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiDashboardAppearanceQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;

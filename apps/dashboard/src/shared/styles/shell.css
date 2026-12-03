@@ -30,12 +30,16 @@
   border-right: 1px solid var(--border);
 }
 .sidebar-content {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
+  overflow: hidden;
 }
 .sidebar-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   min-height: 68px;
@@ -43,6 +47,8 @@
   border-bottom: 1px solid var(--border);
 }
 .dashboard-brand {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -74,6 +80,8 @@
   color: var(--primary);
 }
 .sidebar-nav {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   padding: 10px 6px;
@@ -157,6 +165,8 @@
   rotate: 0deg;
 }
 .sidebar-credit {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 2px;
   padding: 12px 18px 14px;
@@ -165,6 +175,10 @@
   font-size: 11px;
   line-height: 1.4;
 }
+.sidebar-credit > span {
+  position: relative;
+  z-index: 1;
+}
 .dashboard-body {
   margin-left: var(--dashboard-sidebar-width);
   min-height: 100dvh;
@@ -172,6 +186,7 @@
   flex-direction: column;
 }
 .dashboard-topbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,8 +198,11 @@
   background: var(--surface-subtle);
   background-image: var(--chrome-gradient);
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
 }
 .dashboard-topbar-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -563,6 +581,8 @@
 }
 
 .dashboard-topbar-start {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   align-self: stretch;
