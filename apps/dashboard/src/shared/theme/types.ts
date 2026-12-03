@@ -6,7 +6,13 @@ export interface DashboardAppearance {
   effectsEnabled: boolean;
 }
 
-export type DashboardDecorationSlot = 'brand' | 'topbar' | 'sidebar-header' | 'sidebar-body' | 'sidebar-credit';
+export type DashboardDecorationSlot =
+  | 'brand'
+  | 'topbar'
+  | 'sidebar-header'
+  | 'sidebar-body'
+  | 'sidebar-credit'
+  | 'welcome-banner';
 
 export const APPEARANCE_STORAGE_KEY = 'bas-dashboard-appearance';
 

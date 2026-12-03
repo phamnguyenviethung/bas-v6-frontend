@@ -26,6 +26,15 @@ const sidebarFlakes: SnowStyle[] = [
   { left: '84%', '--snow-delay': '-9.0s', '--snow-duration': '17s', '--snow-size': '9px', '--snow-drift': '5px' }
 ];
 
+const welcomeFlakes: SnowStyle[] = [
+  { left: '8%', '--snow-delay': '-1.1s', '--snow-duration': '9.4s', '--snow-size': '10px', '--snow-drift': '8px' },
+  { left: '24%', '--snow-delay': '-4.6s', '--snow-duration': '11.2s', '--snow-size': '8px', '--snow-drift': '-6px' },
+  { left: '41%', '--snow-delay': '-2.8s', '--snow-duration': '10.0s', '--snow-size': '9px', '--snow-drift': '7px' },
+  { left: '59%', '--snow-delay': '-6.2s', '--snow-duration': '11.8s', '--snow-size': '8px', '--snow-drift': '-7px' },
+  { left: '76%', '--snow-delay': '-3.5s', '--snow-duration': '9.8s', '--snow-size': '10px', '--snow-drift': '6px' },
+  { left: '91%', '--snow-delay': '-7.4s', '--snow-duration': '10.6s', '--snow-size': '9px', '--snow-drift': '-5px' }
+];
+
 function TopbarSnow() {
   return (
     <span className='dash-xmas-topbar-snow'>
@@ -43,6 +52,28 @@ function SidebarSnow() {
         <IconSnowflake key={index} style={style} stroke={1.2} />
       ))}
     </span>
+  );
+}
+
+function WelcomeSnowCap() {
+  return (
+    <>
+      <svg className='dash-xmas-welcome-snowcap' viewBox='0 0 1200 40' preserveAspectRatio='none' fill='none'>
+        <path
+          className='dash-xmas-snowcap-back'
+          d='M0 0H1200V15C1145 27 1090 12 1030 22C965 32 910 14 845 24C785 33 725 13 660 22C595 31 535 12 470 23C405 33 345 14 280 24C215 34 155 15 95 23C50 29 22 20 0 17V0Z'
+        />
+        <path
+          className='dash-xmas-snowcap-front'
+          d='M0 0H1200V10C1150 21 1105 9 1045 16C980 24 925 8 860 17C795 26 735 9 670 16C605 24 545 8 480 17C415 25 355 9 290 17C225 25 165 9 105 16C58 22 24 14 0 12V0Z'
+        />
+      </svg>
+      <span className='dash-xmas-welcome-snow'>
+        {welcomeFlakes.map((style, index) => (
+          <IconSnowflake key={index} style={style} stroke={1.25} />
+        ))}
+      </span>
+    </>
   );
 }
 
@@ -83,6 +114,7 @@ export function DashboardDecoration({
             <IconStarFilled className='dash-xmas-credit-star' />
           </span>
         )}
+        {slot === 'welcome-banner' && <WelcomeSnowCap />}
       </div>
     </div>
   );

@@ -134,12 +134,21 @@ export function DashboardPreview({ values, mode, mobile }: Props) {
           </div>
         </header>
         <div className='dashboard-preview-main' aria-hidden='true'>
-          <div className='dashboard-preview-heading'>
-            <div>
-              <strong>Duyệt bài</strong>
+          <div className='dashboard-preview-welcome'>
+            <DashboardDecoration slot='welcome-banner' override={decorationOverride} />
+            <div className='dashboard-preview-welcome-copy'>
+              <span className='dashboard-preview-welcome-badge'>Tiếng Việt</span>
+              <strong>Xin chào, Admin!</strong>
               <span>Hàng chờ confession và trạng thái xử lý mới nhất.</span>
+              <div className='dashboard-preview-welcome-actions'>
+                <span className='dashboard-preview-cta' data-slot='button' data-variant='default'>
+                  Duyệt bài
+                </span>
+                <span className='dashboard-preview-outline-btn' data-slot='button' data-variant='outline'>
+                  Tải lại
+                </span>
+              </div>
             </div>
-            <span className='dashboard-preview-cta'>Tải lại</span>
           </div>
           <div className='dashboard-preview-stats'>
             <div className='dashboard-preview-stat'>

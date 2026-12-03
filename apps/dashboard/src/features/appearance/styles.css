@@ -249,31 +249,72 @@
   padding: 16px;
   gap: 14px;
 }
-.dashboard-preview-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.dashboard-preview-welcome {
+  position: relative;
+  padding: 22px 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
 }
-.dashboard-preview-heading > div {
+.dashboard-preview-frame[data-dashboard-theme='xmas'][data-dashboard-decor='on'] .dashboard-preview-welcome {
+  padding-top: 28px;
+}
+.dashboard-preview-welcome-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 6px;
 }
-.dashboard-preview-heading strong {
-  font-size: 20px;
+.dashboard-preview-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--primary);
+  font-size: 10px;
   font-weight: 600;
+}
+.dashboard-preview-welcome-copy strong {
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: -0.5px;
 }
-.dashboard-preview-heading span {
+.dashboard-preview-welcome-copy > span:not(.dashboard-preview-welcome-badge) {
   font-size: 12px;
   color: var(--muted-foreground);
 }
+.dashboard-preview-welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
 .dashboard-preview-cta {
+  display: inline-flex;
+  align-items: center;
   padding: 7px 14px;
-  border-radius: var(--control-radius);
+  border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dashboard-preview-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;

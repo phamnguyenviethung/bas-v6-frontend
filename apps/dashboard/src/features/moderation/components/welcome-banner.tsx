@@ -1,12 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { IconArrowRight, IconLanguage, IconSparkles } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
+import { DashboardDecoration } from '@/shared/theme/theme-decoration';
 import { analyticsNumber } from '../analytics';
 import type { WelcomeBannerModel } from '../types';
 
 export function WelcomeBanner({ greeting, line, nickname, pending }: WelcomeBannerModel) {
   return (
     <section className='welcome-banner' aria-labelledby='welcome-title'>
+      <DashboardDecoration slot='welcome-banner' />
       <div className='welcome-art' aria-hidden='true'>
         <span lang={greeting.lang} dir={greeting.dir}>
           {greeting.text}
