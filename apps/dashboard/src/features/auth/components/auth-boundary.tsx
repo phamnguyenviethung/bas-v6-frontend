@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate } from '@tanstack/react-router';
 import { Button } from '@bas/ui/components/ui/button';
-import { IconLoader2, IconShieldLock } from '@tabler/icons-react';
+import { IconShieldLock } from '@tabler/icons-react';
 import type { DashboardSession } from '@/shared/types';
+import { PageLoader } from '@/shared/components/page-loader';
 import { WorkspaceAccessProvider } from '@/shared/providers/workspace-access';
 import {
   accessFingerprint,
@@ -26,13 +27,7 @@ export function AuthBoundary({
   requirement?: AccessRequirement;
 }) {
   const auth = useAuthSession();
-  if (auth.loading)
-    return (
-      <main className='auth-loading' role='status'>
-        <IconLoader2 className='spin' aria-hidden='true' />
-        <span>Đang mở không gian quản trị…</span>
-      </main>
-    );
+  if (auth.loading) return <PageLoader />;
   if (auth.user && !auth.user.profile.onboardingCompleted)
     return (
       <OnboardingPage

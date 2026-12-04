@@ -1,6 +1,6 @@
 {
   "name": "@bas/ui",
-  "version": "0.0.1",
+  "version": "26.0.2",
   "private": true,
   "type": "module",
   "sideEffects": [
@@ -17,7 +17,8 @@
     "./hooks/*": "./src/hooks/*.ts",
     "./media-viewer.css": "./src/media-viewer.css",
     "./brand-logo.css": "./src/brand-logo.css",
-    "./basic-rich-text.css": "./src/basic-rich-text.css"
+    "./basic-rich-text.css": "./src/basic-rich-text.css",
+    "./xmas-assets": "./src/xmas-assets.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

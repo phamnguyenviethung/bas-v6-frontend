@@ -1,144 +1,175 @@
+<div align="center">
+
 # BAS v6 Frontend
 
-Frontend monorepo for BAS v6, using pnpm workspaces and Nx.
+**pnpm + Nx monorepo powering the public BAS v6 Confessions SSR portal (`apps/confessions`) and the internal BAS Workspace moderation SPA (`apps/dashboard`), unified by OpenAPI-generated React Query contracts (`@bas/api`) and a shared UI/domain system (`@bas/ui`, `@bas/utils`).**
 
-## Workspace
+<br />
 
-- `apps/dashboard` — staff dashboard (port 5235)
-- `apps/confessions` — TanStack Start SSR confession site (port 5234)
-- `packages/api` — Orval generated API client and Axios mutator
-- `packages/ui` — shared shadcn/ui components and theme
-- `packages/utils` — pure utilities shared across the workspace
+<p>
+  <a href="https://pnpm.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/pnpm-dark.svg" /><img src="./docs/assets/logos/pnpm-light.svg" height="28" alt="pnpm" title="pnpm" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://nx.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/nx-dark.svg" /><img src="./docs/assets/logos/nx-light.svg" height="28" alt="Nx" title="Nx" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://react.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/react-dark.svg" /><img src="./docs/assets/logos/react-light.svg" height="28" alt="React" title="React" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://tanstack.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/tanstack-dark.svg" /><img src="./docs/assets/logos/tanstack-light.svg" height="28" alt="TanStack Router & Start" title="TanStack Router & Start" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://tanstack.com/query"><img src="./docs/assets/logos/reactquery.svg" height="28" alt="TanStack Query" title="TanStack Query" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.typescriptlang.org/"><img src="./docs/assets/logos/typescript.svg" height="28" alt="TypeScript" title="TypeScript" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://tailwindcss.com/"><img src="./docs/assets/logos/tailwindcss.svg" height="28" alt="Tailwind CSS" title="Tailwind CSS" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://ui.shadcn.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/shadcn-ui-dark.svg" /><img src="./docs/assets/logos/shadcn-ui-light.svg" height="28" alt="shadcn/ui" title="shadcn/ui" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://vite.dev/"><img src="./docs/assets/logos/vite.svg" height="28" alt="Vite" title="Vite" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://bun.sh/"><img src="./docs/assets/logos/bun.svg" height="28" alt="Bun" title="Bun" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.better-auth.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/better-auth-dark.svg" /><img src="./docs/assets/logos/better-auth-light.svg" height="28" alt="Better Auth" title="Better Auth" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://cloudinary.com/"><img src="./docs/assets/logos/cloudinary.svg" height="28" alt="Cloudinary" title="Cloudinary" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.netlify.com/"><img src="./docs/assets/logos/netlify.svg" height="28" alt="Netlify" title="Netlify" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://vercel.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logos/vercel-dark.svg" /><img src="./docs/assets/logos/vercel-light.svg" height="28" alt="Vercel" title="Vercel" /></picture></a>
+</p>
 
-Nx projects are `dashboard`, `confessions`, `api`, `ui`, and `utils`. Run
-`pnpm exec nx graph` to inspect the workspace.
+<sub>Brand icons sourced from <a href="https://svgl.app/">svgl.app</a></sub>
 
-Apps organize business code under `src/features/<feature>`, app-local shared
-code under `src/shared`, and reusable workspace code in `packages`. Components
-render UI, hooks coordinate state, and services own business logic and I/O.
-See [ARCHITECTURE.md](./ARCHITECTURE.md) and [claude.md](./claude.md) for boundaries
-and contribution rules.
+</div>
 
-```sh
-pnpm check:architecture
-pnpm typecheck
-pnpm test # Bun is required
-pnpm build
-```
+---
 
-## Getting started
+## Overview
 
-```sh
-pnpm install
-cp .env.example .env.local
-pnpm dev
-```
+**BAS v6 Frontend** separates public confession intake from internal staff operations inside one strongly typed monorepo:
 
-`pnpm dev` starts the public Confessions app. Use `pnpm dev:dashboard` to start
-the dashboard, or `pnpm dev:all` to start both in parallel through pnpm (without Nx). Confessions uses port 5234;
-the dashboard uses port 5235.
+- **`apps/confessions`** (TanStack Start SSR, port `5234` in dev): Public anonymous confession submission portal, personal archive (`/mine`), FAQ page (`/faq`), theme preview (`/theme-preview`), and same-origin Nitro `/api/*` BFF endpoints proxying cleanly to the backend.
+- **`apps/dashboard`** (Static React + Vite SPA, port `5235` in dev): Internal **BAS Workspace** for confession triage, AI category & highlight review, analytics, staff onboarding, RBAC configuration, FAQ authoring, MCP PAT keys, and live dual-app seasonal appearance management.
 
-Confessions reads `BACKEND_API_URL` only on its server. The browser calls
-same-origin `/api/confessions/`, `/api/confessions/upload/signature` and
-`/api/confessions/mine`. No generic upstream proxy is exposed. Set this variable
-in the SSR runtime as well as local `.env.local`; never prefix it with `VITE_`.
-The dashboard independently keeps using `VITE_API_BASE_URL`.
+Both apps consume a single shared OpenAPI-derived SDK (`@bas/api`), design-system/effects kit (`@bas/ui`), and pure validation package (`@bas/utils`) while keeping zero cross-app dependencies.
 
-Set `TRUST_PROXY=true` only behind a trusted reverse proxy that overwrites
-`X-Forwarded-For`. Otherwise the Start server forwards its socket client IP.
+---
 
-The pages render on the server. FingerprintJS runs after hydration and supplies
-one shared browser ID to submission and the `/mine` archive. Mine is fetched on
-the client after identification; changing browser/device settings can change
-that ID. Posts previously sent without an ID cannot be recovered by mine.
+## Features
 
-Files are validated locally, then uploaded directly to Cloudinary with signed
-parameters obtained through the Start server. Cloudinary URLs remain visible;
-the actual backend URL stays on the server. The development-only backend
-multipart upload helper is not used by the public app.
+### Public Confessions Portal (`apps/confessions`)
 
-```sh
-pnpm --filter @bas/confessions test  # Bun is required for these tests
-pnpm --filter @bas/confessions typecheck
-pnpm --filter @bas/confessions build
-pnpm --filter @bas/confessions start # Preview the production SSR build
-```
+- **Anonymous Submission & Signed Media**: Validates 100+ character submissions and uploads up to 10 media attachments directly to Cloudinary using SSR-brokered upload signatures.
+- **Visitor Archive (`/mine`)**: Computes a visitor fingerprint strictly after client hydration and displays a visitor's submitted confessions with live status progression and published DTO details.
+- **FAQs & Remote Seasonal Themes**: Renders structured published FAQs (`/faq`) and applies remote seasonal theme presets (`default` and `xmas` with independent `decorEnabled` and `effectsEnabled` toggles) alongside an interactive `/theme-preview` route—automatically pausing motion while typing, opening overlays, or when `prefers-reduced-motion` is enabled.
 
-## Dashboard setup
+### Internal BAS Workspace (`apps/dashboard`)
 
-Start the backend on port 3344, set its `DASHBOARD_URL=http://localhost:5235`, then run `pnpm dev:dashboard`.
-`VITE_API_BASE_URL` configures the dashboard API; `VITE_CONFESSIONS_URL` configures its public-site link.
-For deployment, serve the dashboard and API on the same site (or behind a reverse proxy) so session cookies work reliably.
+- **Analytics Overview**: Displays moderation throughput, queue backlog, and personal/team review activity across `1`, `7`, `15`, and `30`-day windows.
+- **Moderation Queue (`/confessions`)**:
+  - Single and template-numbered batch approval workflows (up to 20 confessions at once).
+  - Per-staff reactions (`PUT /api/admin/confessions/:id/reaction`), pending queue insights, manual category overrides, and on-demand AI highlight summaries/flags.
+- **Staff Directory, Onboarding & RBAC (`/staff`, `/roles`)**:
+  - Interactive first-login staff onboarding with **61 selectable DiceBear avatar styles** (`@dicebear/core` + `@dicebear/collection`).
+  - Bulk pre-provisioning supporting up to 100 staff emails per batch, active status controls, and a non-hierarchical RBAC permission matrix editor.
+  - Personal `cfs_pat_...` key management for connecting external MCP AI clients.
+- **Rich-Text FAQ Studio**: Restricted Tiptap authoring (`@bas/ui/components/basic-rich-text`) synced with `@bas/utils` JSON schema contracts, optimistic `revision` conflict diffing (`409`), and `Ctrl/Cmd+S` save shortcuts.
+- **Appearance Studio (`/appearance`)**: Tabbed configuration for both **Confessions Site** (`/site-appearance`) and **BAS Workspace** (`/dashboard-appearance`) featuring scaled Light/Dark and Desktop/Mobile live previews, seasonal workspace snow shell, and a `ScaleLoader` (`react-spinners`) `PageLoader`.
 
-If the database has no administrator, run this **in the backend repository**:
+---
 
-```sh
-bun run staff:create-admin
-```
+## Architecture
 
-The CLI reads `.env.local` and prompts for name, email and a hidden password. For another environment, run
-`bun --env-file=<your-env-file> scripts/create-admin.ts`. Then sign in with that account. Public staff signup is disabled.
+### Monorepo & Runtime Architecture
 
-Staff can load older submissions in the dashboard and review cards at `/moderation`. The queue supports selecting up to 20 loaded pending posts for batch approval. New submissions stay pending until approved. The detail view on the moderation page supports individual status changes and audit history.
-Admins also manage people, roles and active sessions. The server enforces these permissions; hiding a link is only a UI convenience.
-API errors provide retry feedback, and logout clears cached workspace data.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/diagrams/frontend-architecture.dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/diagrams/frontend-architecture.light.svg" />
+    <img src="./docs/diagrams/frontend-architecture.light.svg" alt="BAS v6 Frontend Monorepo and Runtime Architecture" width="100%" />
+  </picture>
+</p>
 
-## Generate API client
+> Interactive diagram (with guided views, boundary focus, and pan/zoom): [`docs/diagrams/frontend-architecture.html`](./docs/diagrams/frontend-architecture.html)
 
-Start the backend, then run:
+### Unidirectional Layer & Transport Flow
 
-```sh
-pnpm gen:api
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/diagrams/frontend-layer-flow.dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/diagrams/frontend-layer-flow.light.svg" />
+    <img src="./docs/diagrams/frontend-layer-flow.light.svg" alt="BAS v6 Frontend Feature Layer and Runtime Flow" width="100%" />
+  </picture>
+</p>
 
-Or point generation at another OpenAPI JSON URL with:
+> Interactive diagram (with layer pipeline and SSR vs SPA views): [`docs/diagrams/frontend-layer-flow.html`](./docs/diagrams/frontend-layer-flow.html)
 
-```sh
-API_SCHEMA_URL=https://your-api/openapi/json pnpm gen:api
-```
+### Workspace Packages (`apps/*` & `packages/*`)
 
-Generated clients are written under `packages/api/src/generated/bas-v6`.
-Dashboard operations are exported from `@bas/api/dashboard` and should be regenerated when
-the backend's OpenAPI schema changes.
+| Workspace Package | Path               | Responsibility                                                                           |
+| :---------------- | :----------------- | :--------------------------------------------------------------------------------------- |
+| **Public Portal** | `apps/confessions` | TanStack Start SSR portal, Nitro `/api/*` BFF proxy, FingerprintJS archive               |
+| **BAS Workspace** | `apps/dashboard`   | Static Vite SPA for moderation, staff onboarding, RBAC, FAQs, and Appearance             |
+| **`@bas/api`**    | `packages/api`     | Orval-generated TypeScript clients, TanStack Query hooks, and Zod schemas from OpenAPI   |
+| **`@bas/ui`**     | `packages/ui`      | Shared shadcn/ui primitives, seasonal snow overlays, responsive shell, and Tiptap editor |
+| **`@bas/utils`**  | `packages/utils`   | Pure utilities and structured FAQ document rules shared across frontend UI and backend   |
 
-Generation also writes the three public Confessions operations to
-`packages/api/src/generated/confessions`, exported from `@bas/api/confessions`.
-This separate entry uses a same-origin Axios mutator and does not import the
-dashboard's backend URL configuration. Response models come from the backend's
-explicit OpenAPI schemas. Do not edit generated files manually.
+### Enforced Architectural Rules
 
-## Staff workspace
+Verified automatically in CI and locally by [`scripts/check-architecture.mjs`](./scripts/check-architecture.mjs):
 
-Run the backend database migrations before opening the redesigned staff workspace. Better Auth is pinned to 1.7.16
-in both applications. Login supports email/password and Google; Google must match an active staff email provisioned
-by an admin. Set the backend Google client ID/secret and register `<BETTER_AUTH_URL>/api/auth/callback/google`.
-Staff with no initial password use Google only.
+1. **Strict Clean Layering**: Routes render Views cleanly and delegate state/mutations exclusively through feature **Hooks → Domain Services → `@bas/api`**; UI components and routes are blocked from importing `fetch`/Axios or calling transport clients directly.
+2. **Zero Cross-App Imports**: `apps/confessions` and `apps/dashboard` never import each other; shared logic must live inside `@bas/api`, `@bas/ui`, or `@bas/utils`.
+3. **BFF vs Direct SPA Isolation**:
+   - `apps/confessions` proxies public API requests through same-origin Nitro SSR handlers reading server-only `BACKEND_API_URL`, preventing backend credentials from ever reaching public browser bundles.
+   - `apps/dashboard` communicates directly with the BAS v6 API using Better Auth 8-hour HttpOnly cookies and JWTs.
+4. **Post-Hydration Fingerprinting**: Visitor fingerprinting executes only after client hydration inside `apps/confessions` so SSR markup remains deterministic and privacy-safe.
 
-The staff workspace has People and Roles tabs. Profiles contain generation, date of birth, sex, access activation
-and an independent active/inactive work status. Each person can hold several roles. The role catalogue supports
-immutable codes with editable names/descriptions; admin/staff grant the existing permissions, while other codes
-have no permissions until supported by the backend. Sessions are encrypted cookies with a fixed eight-hour lifetime;
-no session registry or session management UI remains. The backend applies live profile and role changes to existing
-cookies and JWTs on the next request. See the backend README for migrations, bootstrap and integration tests.
+---
 
-## Dashboard onboarding and email import
+## Tech Stack
 
-Every active dashboard user completes onboarding once, including accounts created before this feature.
-The three steps collect required full name/nickname, an optional avatar/description, and optional birth date/sex.
-Each demographic field has its own “Không tiết lộ” checkbox; hidden values are cleared when saved.
-DiceBear previews render locally from the library. JPG/PNG/WebP uploads (up to 5 MB) are sent to the authenticated
-backend; configure `CLOUDINARY_AVATAR_UPLOAD_FOLDER` there. Completed profiles immediately update the sidebar.
+| Category                          | Technologies                                                                               |
+| :-------------------------------- | :----------------------------------------------------------------------------------------- |
+| **Monorepo & Tooling**            | `pnpm` Workspaces, Nx, Vite, Bun (tooling), Prettier                                       |
+| **UI & Styling**                  | React 19, TypeScript, Tailwind CSS, shadcn/ui, Lucide Icons, `react-spinners`              |
+| **Routing & Data**                | TanStack Router, TanStack Start (SSR / Nitro), TanStack Query, Axios                       |
+| **Forms, Rich Text & Validation** | Zod, Orval OpenAPI Codegen, Tiptap (`basic-rich-text`)                                     |
+| **Auth, Media & Identity**        | Better Auth Client, Cloudinary, FingerprintJS, DiceBear Avatars                            |
+| **Hosting & Adapters**            | Netlify (`@netlify/vite-plugin-tanstack-start` dev), Vercel (`nitro` preset `vercel` prod) |
 
-Admins can use **Nhân sự → Import email** to paste up to 100 email addresses separated by newlines, commas or
-semicolons. Existing accounts are skipped. New accounts receive the staff role, sign in with their verified
-Google email and complete their own profile. Imports do not send invitations or create passwords.
+---
 
-## Dashboard on Netlify
+## Getting Started
 
-Configure the dashboard site with base directory at the repository root, package directory `apps/dashboard`,
-build command `pnpm exec nx run dashboard:build`, and publish directory `apps/dashboard/dist/client`.
-Package-directory selection is a Netlify site setting, separate from the base directory. It selects the dashboard's
-`netlify.toml` rather than the root configuration used by Confessions.
+### Prerequisites
 
-The build emits `index.html` and `_redirects` for `/`, `/staff`, `/moderation` and refreshed/deep-linked SPA routes.
-A post-build verification rejects an output missing the HTML entry, SPA fallback or its referenced assets.
+- **Node.js** and **pnpm**
+- Running **BAS v6 Backend** instance (default `http://localhost:3344` for local dev & OpenAPI codegen)
+
+### Setup
+
+1. **Install workspace dependencies**:
+
+   ```bash
+   pnpm install
+   ```
+
+2. **Configure environment variables**:
+
+   Copy `.env.example` into `.env` (and app-level `.env` files as needed) and point `BACKEND_API_URL` / `VITE_API_URL` at your running BAS v6 Backend instance.
+
+3. **Start development servers**:
+
+   Run workspace tasks through Nx / pnpm workspace scripts (for example starting `confessions` or `dashboard` dev servers alongside backend `3344`).
+
+4. **Regenerate `@bas/api` after backend OpenAPI changes**:
+
+   With the backend running and serving `/openapi/json`:
+
+   ```bash
+   pnpm gen:api
+   ```
+
+   This runs Orval (`packages/api/orval.config.ts`) to regenerate strongly typed hooks, fetchers, and Zod validation schemas cleanly.
+
+---
+
+## Verification & Deployment
+
+| Check                          | Command                   |
+| :----------------------------- | :------------------------ |
+| **Architecture & Layer Guard** | `pnpm check:architecture` |
+| **Unit & Integration Tests**   | `pnpm test`               |
+| **Full Monorepo Build**        | `pnpm build`              |
+| **Regenerate OpenAPI SDK**     | `pnpm gen:api`            |
+
+### Hosting Profiles
+
+- **`apps/confessions` (SSR)**: Uses `@netlify/vite-plugin-tanstack-start` locally and targets **Vercel** Nitro serverless output when built with `VERCEL=1` or `DEPLOY_TARGET=vercel` (`apps/confessions/vercel.json`).
+- **`apps/dashboard` (Static SPA)**: Outputs a prerendered static `dist/client` SPA deployed on Netlify (`netlify.toml`, `apps/dashboard/netlify.toml`) or Vercel (`apps/dashboard/vercel.json`) with SPA fallback rewrites.

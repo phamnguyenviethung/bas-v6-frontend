@@ -1,5 +1,12 @@
 import { queryOptions } from '@tanstack/react-query';
 import { loadAppearance } from '../services/appearance.service';
-export const appearanceKey = (userId: string) => ['appearance', userId] as const;
-export const appearanceOptions = (userId: string) =>
-  queryOptions({ queryKey: appearanceKey(userId), queryFn: ({ signal }) => loadAppearance(signal), staleTime: 0 });
+import type { AppearanceTarget } from '../types';
+
+export const appearanceKey = (userId: string, target: AppearanceTarget) => ['appearance', target, userId] as const;
+
+export const appearanceOptions = (userId: string, target: AppearanceTarget) =>
+  queryOptions({
+    queryKey: appearanceKey(userId, target),
+    queryFn: ({ signal }) => loadAppearance(target, signal),
+    staleTime: 0
+  });

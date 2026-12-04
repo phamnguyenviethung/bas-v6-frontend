@@ -15,14 +15,12 @@ import {
 import type { CSSProperties } from 'react';
 import type { DecorationSlot, ThemeId } from './types';
 import { useSiteTheme } from './theme-provider';
-import lights from './assets/christmas-lights.svg?url';
+import { christmasLightsUrl as lights, pineSprigUrl as sprig, santaHatUrl as hat } from '@bas/ui/xmas-assets';
 import ornament from './assets/christmas-ornament.svg?url';
 import candy from './assets/candy-cane.svg?url';
-import hat from './assets/santa-hat.svg?url';
 import tree from './assets/cozy-tree.svg?url';
 import mail from './assets/warm-mail.svg?url';
 import cocoa from './assets/cozy-cocoa.svg?url';
-import sprig from './assets/pine-sprig.svg?url';
 
 function DefaultDecoration({ slot }: { slot: DecorationSlot }) {
   switch (slot) {

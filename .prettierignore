@@ -6,3 +6,4 @@ package.json
 .cursor/
 .txt
 .md
+docs/diagrams/*.html

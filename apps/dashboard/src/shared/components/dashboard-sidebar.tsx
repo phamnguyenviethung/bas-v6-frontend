@@ -1,5 +1,6 @@
 import { navigationGroups } from '../hooks/use-access';
 import { DashboardBrand } from './dashboard-brand';
+import { DashboardDecoration } from '../theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
 import {
   IconChevronDown,
@@ -99,7 +100,9 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
 
   return (
     <div className='sidebar-content'>
+      <DashboardDecoration slot='sidebar-body' />
       <div className='sidebar-header'>
+        <DashboardDecoration slot='sidebar-header' />
         <Link to='/' activeOptions={{ exact: true }} className='dashboard-brand' onClick={onNavigate}>
           <DashboardBrand />
         </Link>
@@ -127,6 +130,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
       </nav>
       <div className='sidebar-credit'>
         <span>Developed by BAS</span>
+        <DashboardDecoration slot='sidebar-credit' />
       </div>
     </div>
   );

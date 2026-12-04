@@ -13,6 +13,7 @@ import { ThemeToggle } from '../components/theme-toggle';
 import { DashboardBrand } from '../components/dashboard-brand';
 import { HeaderAccount } from '../components/header-account';
 import { DashboardSidebar, type DashboardSection } from '../components/dashboard-sidebar';
+import { DashboardDecoration } from '../theme/theme-decoration';
 import type { DashboardSession } from '../types';
 import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
@@ -38,6 +39,7 @@ export function DashboardLayout({ session, section, children }: Props) {
       </aside>
       <div className='dashboard-body'>
         <header className='dashboard-topbar'>
+          <DashboardDecoration slot='topbar' />
           <div className='dashboard-topbar-start'>
             <Drawer autoFocus direction='left' open={navigation.open} onOpenChange={navigation.setOpen}>
               <DrawerTrigger asChild>

@@ -1,0 +1,398 @@
+/* Dashboard seasonal decorations: restrained header/sidebar atmosphere only. */
+.dash-theme-decoration {
+  display: contents;
+  pointer-events: none;
+}
+.dash-theme-decoration * {
+  pointer-events: none;
+}
+.dash-xmas-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dash-xmas-decoration > img,
+.dash-xmas-decoration > svg {
+  position: absolute;
+  object-fit: contain;
+}
+
+/* Festive crimson dot on the wordmark when Xmas theme is active. */
+[data-dashboard-theme='xmas'] .workspace-brand-dot {
+  color: var(--festive-red);
+}
+
+/* Mini Santa hat perched lightly on "bas". */
+.workspace-brand-prefix {
+  position: relative;
+  display: inline-block;
+}
+.dash-xmas-brand {
+  overflow: visible;
+  z-index: 2;
+}
+.dash-xmas-brand-hat {
+  width: 24px;
+  height: 19px;
+  top: -13px;
+  left: -8px;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 1px 1px rgb(50 35 20 / 14%));
+}
+
+/* Subtle pine sprig tucked at the top-right edge of the sidebar header. */
+.dash-xmas-sidebar-header {
+  overflow: hidden;
+  z-index: 0;
+}
+.dash-xmas-sidebar-sprig {
+  top: -10px;
+  right: -12px;
+  width: 72px;
+  height: 36px;
+  opacity: 0.72;
+  transform: rotate(12deg);
+}
+
+/* Gentle, very light drifting snowflakes inside the sidebar backdrop. */
+.dash-xmas-sidebar-body {
+  overflow: hidden;
+  z-index: 0;
+}
+.dash-xmas-sidebar-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.dash-xmas-sidebar-snow svg {
+  position: absolute;
+  top: -14px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--festive-snow);
+  opacity: 0;
+  animation: dashboard-sidebar-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  animation-play-state: paused;
+}
+
+/* Small evergreen & star mark in the sidebar footer credit. */
+.dash-xmas-sidebar-credit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+  z-index: 0;
+}
+.dash-xmas-credit-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.78;
+}
+.dash-xmas-credit-tree {
+  width: 15px;
+  height: 15px;
+  color: var(--festive-pine);
+}
+.dash-xmas-credit-star {
+  width: 9px;
+  height: 9px;
+  color: var(--festive-gold);
+  transform: translateY(-3px);
+}
+
+/* Delicate topbar string lights + light snowfall. */
+.dash-xmas-topbar {
+  overflow: hidden;
+  z-index: 0;
+}
+.dash-xmas-topbar-lights {
+  width: 264px;
+  height: 44px;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.72;
+}
+.dark .dash-xmas-topbar-lights,
+[data-dashboard-mode='dark'] .dash-xmas-topbar-lights {
+  opacity: 0.85;
+}
+.dash-xmas-topbar-star {
+  width: 10px;
+  height: 10px;
+  right: 22%;
+  bottom: 9px;
+  color: var(--festive-gold);
+  opacity: 0.55;
+}
+.dash-xmas-topbar-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.dash-xmas-topbar-snow svg {
+  position: absolute;
+  top: -12px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--festive-snow);
+  opacity: 0;
+  animation: dashboard-topbar-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  animation-play-state: paused;
+}
+
+/* Run animations only when effects are enabled and not paused. */
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-topbar-snow svg,
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-sidebar-snow svg,
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-welcome-snow svg {
+  animation-play-state: running;
+}
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-topbar-lights {
+  animation: dashboard-lights-glow 7s ease-in-out infinite;
+}
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-topbar-star,
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-credit-star {
+  animation: dashboard-star-twinkle 5.5s ease-in-out infinite;
+}
+
+/* Welcome/hello banner: full-width organic snow drift along the top edge. */
+[data-dashboard-theme='xmas'][data-dashboard-decor='on'] .welcome-banner {
+  padding-top: 38px;
+  background:
+    linear-gradient(180deg, #d5e6e4 0%, transparent 48%),
+    radial-gradient(ellipse 520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dark[data-dashboard-theme='xmas'][data-dashboard-decor='on'] .welcome-banner,
+[data-dashboard-theme='xmas'][data-dashboard-mode='dark'][data-dashboard-decor='on'] .welcome-banner {
+  background:
+    linear-gradient(180deg, rgb(24 54 44 / 72%) 0%, transparent 48%),
+    radial-gradient(ellipse 520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dash-xmas-welcome-banner {
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 1;
+}
+.dash-xmas-welcome-snowcap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgb(32 82 94 / 16%));
+}
+.dash-xmas-snowcap-stop-top {
+  stop-color: #ffffff;
+}
+.dash-xmas-snowcap-stop-mid {
+  stop-color: #f3f9fc;
+}
+.dash-xmas-snowcap-stop-bottom {
+  stop-color: #d7ebf5;
+}
+.dash-xmas-snowcap-back {
+  fill: #bad6e4;
+  opacity: 0.78;
+}
+.dash-xmas-snowcap-front {
+  opacity: 0.99;
+}
+.dash-xmas-snowcap-rim {
+  stroke: #7daec6;
+  stroke-width: 1.1;
+  stroke-opacity: 0.58;
+  vector-effect: non-scaling-stroke;
+}
+.dark .dash-xmas-welcome-snowcap,
+[data-dashboard-mode='dark'] .dash-xmas-welcome-snowcap {
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 42%));
+}
+.dark .dash-xmas-snowcap-stop-top,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-top {
+  stop-color: #f9fdff;
+}
+.dark .dash-xmas-snowcap-stop-mid,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-mid {
+  stop-color: #e4f2f8;
+}
+.dark .dash-xmas-snowcap-stop-bottom,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-stop-bottom {
+  stop-color: #c4dfec;
+}
+.dark .dash-xmas-snowcap-back,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-back {
+  fill: #8bb4c7;
+  opacity: 0.42;
+}
+.dark .dash-xmas-snowcap-front,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-front {
+  opacity: 0.96;
+}
+.dark .dash-xmas-snowcap-rim,
+[data-dashboard-mode='dark'] .dash-xmas-snowcap-rim {
+  stroke: #ffffff;
+  stroke-width: 0.9;
+  stroke-opacity: 0.35;
+}
+.dash-xmas-welcome-snow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 122px;
+  overflow: hidden;
+}
+.dash-xmas-welcome-snow svg {
+  position: absolute;
+  top: 10px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--festive-snow);
+  opacity: 0;
+  animation: dashboard-welcome-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  animation-play-state: paused;
+}
+.dash-xmas-decoration[data-animate='true'] .dash-xmas-welcome-snowcap {
+  animation: dashboard-snowcap-shimmer 8s ease-in-out infinite;
+}
+
+@keyframes dashboard-welcome-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  16%,
+  72% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 6px), 96px, 0) rotate(55deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-snowcap-shimmer {
+  0%,
+  100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dashboard-topbar-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18%,
+  76% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 6px), 80px, 0) rotate(50deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-sidebar-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 6px), 420px, 0) rotate(70deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-lights-glow {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 0.94;
+  }
+}
+
+@keyframes dashboard-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-xmas-topbar-lights {
+    width: 164px;
+    height: 32px;
+    top: -8px;
+    left: 56%;
+    opacity: 0.65;
+  }
+  .dash-xmas-topbar-star {
+    display: none;
+  }
+  .dashboard-navigation-drawer .dash-xmas-sidebar-sprig {
+    right: 36px;
+    width: 60px;
+    height: 30px;
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-dashboard-theme='xmas'][data-dashboard-decor='on'] .welcome-banner {
+    padding-top: 28px;
+  }
+  .dash-xmas-welcome-snowcap {
+    height: 20px;
+  }
+  .dash-xmas-welcome-snow svg:nth-child(n + 5) {
+    display: none;
+  }
+  .dash-xmas-brand-hat {
+    width: 20px;
+    height: 16px;
+    top: -11px;
+    left: -6px;
+  }
+  .dash-xmas-topbar-lights {
+    width: 118px;
+    height: 26px;
+    top: -7px;
+    left: 60%;
+  }
+  .dash-xmas-topbar-snow svg:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-xmas-topbar-snow svg,
+  .dash-xmas-sidebar-snow svg,
+  .dash-xmas-welcome-snow svg,
+  .dash-xmas-welcome-snowcap,
+  .dash-xmas-topbar-lights,
+  .dash-xmas-topbar-star,
+  .dash-xmas-credit-star {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .dash-theme-decoration {
+    display: none;
+  }
+}

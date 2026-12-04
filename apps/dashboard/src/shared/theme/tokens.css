@@ -1,0 +1,185 @@
+:root,
+[data-dashboard-mode='light'] {
+  color-scheme: light;
+  /* White workspace; quiet chrome leaves green for actions and selection. */
+  --background: #ffffff;
+  --foreground: #24332c;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #fdfefd;
+  --page-gradient: radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 9%), transparent 75%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 6%) 0%, transparent 70%);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #18734f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3f0;
+  --secondary-foreground: #3f5549;
+  --muted: #f0f4f1;
+  --muted-foreground: #5f7066;
+  --accent: #eaf0ec;
+  --accent-foreground: #243b2e;
+  --border: #dfe7e2;
+  --input: #84948a;
+  --ring: #238153;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e4f2e9;
+  --sidebar-accent-foreground: #18673f;
+  --sidebar-selected-hover: #d9ecdf;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive: #b33d3d;
+  --destructive-foreground: #ffffff;
+  --success-foreground: #286143;
+  --pending-foreground: #846018;
+  --status-pending: #987022;
+  --status-published: #278058;
+  --status-submitted: #477aa6;
+  --status-hidden: #837492;
+  --hidden-foreground: #6f627d;
+  --status-rejected: #b45f5b;
+  --status-pending-soft: #faf3e3;
+  --status-published-soft: #e8f4ec;
+  --status-submitted-soft: #edf3fa;
+  --status-rejected-soft: #faeeeb;
+  --radius: 1rem;
+  --panel-radius: 20px;
+  --control-radius: 12px;
+  --panel-shadow: 0 2px 12px #18342605;
+}
+
+.dark,
+[data-dashboard-mode='dark'] {
+  color-scheme: dark;
+  /* Charcoal surfaces reserve green for actions and a quiet ambient glow. */
+  --background: #0b0d0c;
+  --foreground: #edf0ee;
+  --card: #171a18;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #111412;
+  --page-gradient: radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 7%), transparent 75%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 5%) 0%, transparent 70%);
+  --popover: #1d211f;
+  --popover-foreground: var(--foreground);
+  --primary: #83d4a5;
+  --primary-foreground: #102c1c;
+  --secondary: #202522;
+  --secondary-foreground: #dce2de;
+  --muted: #1e2320;
+  --muted-foreground: #adb5b0;
+  --accent: #252a27;
+  --accent-foreground: #edf0ee;
+  --border: #343b36;
+  --input: #748078;
+  --ring: #83d4a5;
+  --sidebar: #101311;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1c3024;
+  --sidebar-accent-foreground: #a0e4ba;
+  --sidebar-selected-hover: #233c2c;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive: #f2a29a;
+  --destructive-foreground: #341815;
+  --success-foreground: #98d8ad;
+  --pending-foreground: #e5c47c;
+  --status-pending: #d6b56e;
+  --status-published: #7bcca0;
+  --status-submitted: #90b9dc;
+  --status-hidden: #b8a4ce;
+  --hidden-foreground: #c4b2d6;
+  --status-rejected: #e3a097;
+  --status-pending-soft: #393322;
+  --status-published-soft: #234331;
+  --status-submitted-soft: #263947;
+  --status-rejected-soft: #402d29;
+  --panel-shadow: 0 3px 16px #00000033;
+}
+
+/* Dashboard seasonal preset and light/dark mode stay independent. Keep semantic status colors intact. */
+:root[data-dashboard-theme='xmas'],
+[data-dashboard-theme='xmas'][data-dashboard-mode='light'] {
+  color-scheme: light;
+  --background: #fbf9f5;
+  --foreground: #263830;
+  --card: #fffefb;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #faf6ee;
+  --page-gradient:
+    radial-gradient(ellipse 880px 560px at 100% 0%, rgb(166 50 70 / 6%), transparent 72%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(24 91 70 / 6%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(24 91 70 / 6%) 0%, rgb(180 138 50 / 5%) 55%, transparent 100%);
+  --popover: #fffefb;
+  --popover-foreground: var(--foreground);
+  --primary: #185b46;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2ea;
+  --secondary-foreground: #2a5440;
+  --muted: #f2efe7;
+  --muted-foreground: #5c685a;
+  --accent: #e9f0ea;
+  --accent-foreground: #22382f;
+  --border: #e1dfd4;
+  --input: #859283;
+  --ring: #a63246;
+  --sidebar: #fcfaf5;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e6f0e9;
+  --sidebar-accent-foreground: #17523f;
+  --sidebar-selected-hover: #dae9df;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-red: #a63246;
+  --festive-gold: #b48a32;
+  --festive-pine: #185b46;
+  --festive-snow: #588fa8;
+  --panel-shadow: 0 2px 12px #3c2e1c08;
+}
+
+:root[data-dashboard-theme='xmas'].dark,
+[data-dashboard-theme='xmas'][data-dashboard-mode='dark'] {
+  color-scheme: dark;
+  --background: #0d1613;
+  --foreground: #edf2ec;
+  --card: #15211c;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #111b17;
+  --page-gradient:
+    radial-gradient(ellipse 880px 560px at 100% 0%, rgb(226 150 163 / 6%), transparent 72%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(143 200 160 / 6%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(143 200 160 / 6%) 0%, rgb(227 196 127 / 5%) 55%, transparent 100%);
+  --popover: #1b2822;
+  --popover-foreground: var(--foreground);
+  --primary: #9ad1b0;
+  --primary-foreground: #102a1d;
+  --secondary: #203128;
+  --secondary-foreground: #d1e3d5;
+  --muted: #1c2a23;
+  --muted-foreground: #adbab0;
+  --accent: #1d2c24;
+  --accent-foreground: #edf2ec;
+  --border: #2e3f35;
+  --input: #708275;
+  --ring: #e3c47f;
+  --sidebar: #101915;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1d3428;
+  --sidebar-accent-foreground: #b2e2c4;
+  --sidebar-selected-hover: #254132;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-red: #e296a3;
+  --festive-gold: #e3c47f;
+  --festive-pine: #8fc8a0;
+  --festive-snow: #d8eef7;
+  --panel-shadow: 0 3px 16px #0000003d;
+}
