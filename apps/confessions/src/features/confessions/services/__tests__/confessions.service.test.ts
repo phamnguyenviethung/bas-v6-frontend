@@ -1,5 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import type { Confession, UploadSignature } from '@bas/api/confessions';
+import { SESSION_VISITOR } from '../../constants';
 import type { Attachment } from '../../types';
 import { submitConfession, type SubmissionDependencies, type SubmitConfessionInput } from '../confessions.service';
 
@@ -34,7 +35,6 @@ function attachment(id: string): Attachment {
 function fixture(files: Attachment[] = []) {
   const input: SubmitConfessionInput = {
     content: `  ${confession.content}  `,
-    visitorId: 'visitor-a',
     attachments: files,
     signal: new AbortController().signal,
     onAttachmentChange: mock(() => {}),
@@ -49,7 +49,7 @@ function fixture(files: Attachment[] = []) {
 }
 
 describe('confession submission service', () => {
-  test('sends trimmed text and identity without requiring upload, including content longer than 5,000 characters', async () => {
+  test('sends trimmed text and the session marker without requiring upload, including content longer than 5,000 characters', async () => {
     const { input, dependencies } = fixture();
     input.content = ` ${'Nội dung dài. '.repeat(1000)} `;
     await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
@@ -57,7 +57,7 @@ describe('confession submission service', () => {
     expect(dependencies.create).toHaveBeenCalledWith(
       {
         content: input.content.trim(),
-        visitorId: 'visitor-a',
+        visitorId: SESSION_VISITOR,
         media: []
       },
       input.signal
@@ -85,7 +85,7 @@ describe('confession submission service', () => {
     expect(dependencies.create).toHaveBeenCalledWith(
       {
         content: confession.content,
-        visitorId: 'visitor-a',
+        visitorId: SESSION_VISITOR,
         media: [
           { publicId: 'slow.png', type: 'image', position: 0 },
           { publicId: 'fast.png', type: 'image', position: 1 },
@@ -128,10 +128,9 @@ describe('confession submission service', () => {
     });
   }
 
-  test('omits visitorId when saveToMine is false, even without or with a visitorId', async () => {
+  test('omits the session marker when saveToMine is false', async () => {
     const { input, dependencies } = fixture();
     input.saveToMine = false;
-    input.visitorId = undefined;
     await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
     expect(dependencies.create).toHaveBeenCalledWith(
       {
@@ -140,26 +139,13 @@ describe('confession submission service', () => {
       },
       input.signal
     );
-
-    input.visitorId = 'visitor-a';
-    await expect(submitConfession(input, dependencies)).resolves.toEqual(confession);
-    expect(dependencies.create).toHaveBeenLastCalledWith(
-      {
-        content: confession.content,
-        media: []
-      },
-      input.signal
-    );
   });
 
-  test('does not send after cancellation or before valid identity/content/files', async () => {
+  test('does not send after cancellation or before valid content/files', async () => {
     const { input, dependencies } = fixture();
     input.signal = AbortSignal.abort();
     await expect(submitConfession(input, dependencies)).rejects.toMatchObject({ name: 'AbortError' });
     input.signal = new AbortController().signal;
-    input.visitorId = '';
-    await expect(submitConfession(input, dependencies)).rejects.toThrow('Chưa thể gửi bài');
-    input.visitorId = 'visitor-a';
     input.content = 'too short';
     await expect(submitConfession(input, dependencies)).rejects.toThrow('100 ký tự');
     input.content = confession.content;

@@ -2,21 +2,21 @@ import { infiniteQueryOptions, type InfiniteData, type QueryClient } from '@tans
 import type { Confession, ConfessionPage } from '../types';
 import { loadMine } from '../services/confessions.service';
 
-export const mineQueryKey = (visitorId: string) => ['confessions', 'mine', visitorId] as const;
-export function mineQueryOptions(visitorId: string) {
+export const mineQueryKey = ['confessions', 'mine'] as const;
+export function mineQueryOptions(ready: boolean) {
   return infiniteQueryOptions({
-    queryKey: mineQueryKey(visitorId),
-    queryFn: ({ pageParam, signal }) => loadMine(visitorId, pageParam, signal),
+    queryKey: mineQueryKey,
+    queryFn: ({ pageParam, signal }) => loadMine(pageParam, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
-    enabled: Boolean(visitorId),
+    enabled: ready,
     staleTime: 30_000,
     retry: 1
   });
 }
 
-export function cacheSubmittedConfession(client: QueryClient, visitorId: string, confession: Confession) {
-  client.setQueriesData<InfiniteData<ConfessionPage>>({ queryKey: mineQueryKey(visitorId) }, (old) => {
+export function cacheSubmittedConfession(client: QueryClient, confession: Confession) {
+  client.setQueriesData<InfiniteData<ConfessionPage>>({ queryKey: mineQueryKey }, (old) => {
     if (!old?.pages.length) return old;
     return {
       ...old,
@@ -25,5 +25,5 @@ export function cacheSubmittedConfession(client: QueryClient, visitorId: string,
       )
     };
   });
-  void client.invalidateQueries({ queryKey: mineQueryKey(visitorId) });
+  void client.invalidateQueries({ queryKey: mineQueryKey });
 }

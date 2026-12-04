@@ -1,4 +1,6 @@
 import '@tanstack/react-start/server-only';
+import { SESSION_VISITOR } from '../constants';
+import { isVisitorCookieConfigured, readVisitorId } from './visitor-cookie';
 
 const endpoints = {
   create: { method: 'POST', path: '/api/confessions/' },
@@ -85,8 +87,14 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
     return errorResponse(503);
   }
 
+  // The visitor identity only ever comes from the encrypted cookie, never from browser-supplied fields.
+  const visitorId = readVisitorId(request);
+  const missingVisitor = () => errorResponse(isVisitorCookieConfigured() ? 400 : 503);
+
   if (endpoint === 'mine') {
-    for (const name of ['visitorId', 'cursor', 'limit']) {
+    if (!visitorId) return missingVisitor();
+    upstream.searchParams.set('visitorId', visitorId);
+    for (const name of ['cursor', 'limit']) {
       const value = incoming.searchParams.get(name);
       if (value !== null) upstream.searchParams.set(name, value);
     }
@@ -100,7 +108,16 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
   let body: string | undefined;
   if (endpoint === 'create') {
     if (!request.headers.get('content-type')?.includes('application/json')) return errorResponse(400);
-    body = await request.text();
+    let payload: unknown;
+    try {
+      payload = await request.json();
+    } catch {
+      return errorResponse(400);
+    }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return errorResponse(400);
+    const { visitorId: marker, ...rest } = payload as Record<string, unknown>;
+    if (marker === SESSION_VISITOR && !visitorId) return missingVisitor();
+    body = JSON.stringify(marker === SESSION_VISITOR ? { ...rest, visitorId } : rest);
     headers.set('Content-Type', 'application/json');
   }
 

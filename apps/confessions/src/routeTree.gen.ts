@@ -15,6 +15,7 @@ import { Route as ThemePreviewRouteImport } from './routes/theme-preview'
 import { Route as ApiFaqsRouteImport } from './routes/api.faqs'
 import { Route as ApiSiteAppearanceRouteImport } from './routes/api.site-appearance'
 import { Route as ApiConfessionsIndexRouteImport } from './routes/api.confessions.index'
+import { Route as ApiConfessionsIdentityRouteImport } from './routes/api.confessions.identity'
 import { Route as ApiConfessionsMineRouteImport } from './routes/api.confessions.mine'
 import { Route as ApiConfessionsUploadSignatureRouteImport } from './routes/api.confessions.upload.signature'
 
@@ -48,6 +49,11 @@ const ApiConfessionsIndexRoute = ApiConfessionsIndexRouteImport.update({
   path: '/api/confessions/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiConfessionsIdentityRoute = ApiConfessionsIdentityRouteImport.update({
+  id: '/api/confessions/identity',
+  path: '/api/confessions/identity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiConfessionsMineRoute = ApiConfessionsMineRouteImport.update({
   id: '/api/confessions/mine',
   path: '/api/confessions/mine',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/theme-preview'
     | '/api/faqs'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/theme-preview'
     | '/api/faqs'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions'
     | '/api/confessions/upload/signature'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/theme-preview'
     | '/api/faqs'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   ThemePreviewRoute: typeof ThemePreviewRoute
   ApiFaqsRoute: typeof ApiFaqsRoute
   ApiSiteAppearanceRoute: typeof ApiSiteAppearanceRoute
+  ApiConfessionsIdentityRoute: typeof ApiConfessionsIdentityRoute
   ApiConfessionsMineRoute: typeof ApiConfessionsMineRoute
   ApiConfessionsIndexRoute: typeof ApiConfessionsIndexRoute
   ApiConfessionsUploadSignatureRoute: typeof ApiConfessionsUploadSignatureRoute
@@ -179,6 +192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiConfessionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/confessions/identity': {
+      id: '/api/confessions/identity'
+      path: '/api/confessions/identity'
+      fullPath: '/api/confessions/identity'
+      preLoaderRoute: typeof ApiConfessionsIdentityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/confessions/mine': {
       id: '/api/confessions/mine'
       path: '/api/confessions/mine'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThemePreviewRoute: ThemePreviewRoute,
   ApiFaqsRoute: ApiFaqsRoute,
   ApiSiteAppearanceRoute: ApiSiteAppearanceRoute,
+  ApiConfessionsIdentityRoute: ApiConfessionsIdentityRoute,
   ApiConfessionsMineRoute: ApiConfessionsMineRoute,
   ApiConfessionsIndexRoute: ApiConfessionsIndexRoute,
   ApiConfessionsUploadSignatureRoute: ApiConfessionsUploadSignatureRoute,

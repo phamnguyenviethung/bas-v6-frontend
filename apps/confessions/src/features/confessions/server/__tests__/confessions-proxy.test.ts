@@ -1,8 +1,12 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
+import { SESSION_VISITOR } from '../../constants';
 import { proxyConfessions } from '../confessions-proxy';
+import { sealVisitorId, VISITOR_COOKIE } from '../visitor-cookie';
 
 const originalFetch = globalThis.fetch;
 const originalBackend = process.env.BACKEND_API_URL;
+const originalSecret = process.env.VISITOR_COOKIE_SECRET;
+const visitorCookie = () => `${VISITOR_COOKIE}=${sealVisitorId('visitor-a')}`;
 const origin = 'http://confessions.test';
 const privateBackend = 'https://private-upstream.example';
 let sentUrl = '';
@@ -11,6 +15,7 @@ let upstream: () => Response | Promise<Response>;
 
 beforeEach(() => {
   process.env.BACKEND_API_URL = privateBackend;
+  process.env.VISITOR_COOKIE_SECRET = 'test-secret-with-enough-length';
   sentUrl = '';
   sentOptions = undefined;
   upstream = () => Response.json({ items: [], nextCursor: null });
@@ -24,15 +29,17 @@ afterEach(() => {
   globalThis.fetch = originalFetch;
   if (originalBackend === undefined) delete process.env.BACKEND_API_URL;
   else process.env.BACKEND_API_URL = originalBackend;
+  if (originalSecret === undefined) delete process.env.VISITOR_COOKIE_SECRET;
+  else process.env.VISITOR_COOKIE_SECRET = originalSecret;
 });
 
 function createRequest(
-  body = JSON.stringify({ content: 'x'.repeat(100), visitorId: 'visitor-a' }),
-  extra: Record<string, string> = {}
+  body = JSON.stringify({ content: 'x'.repeat(100), visitorId: SESSION_VISITOR }),
+  extra: Record<string, string> = { cookie: visitorCookie() }
 ) {
   return new Request(`${origin}/api/confessions/`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', origin, ...extra },
+    headers: { 'Content-Type': 'application/json', origin, cookie: visitorCookie(), ...extra },
     body
   });
 }
@@ -44,8 +51,7 @@ describe('same-origin Confessions server', () => {
       createRequest(undefined, {
         'user-agent': 'test-browser',
         'x-forwarded-for': 'spoofed',
-        authorization: 'not-forwarded',
-        cookie: 'not-forwarded'
+        authorization: 'not-forwarded'
       }),
       'create',
       '127.0.0.8'
@@ -61,13 +67,41 @@ describe('same-origin Confessions server', () => {
     expect(response.headers.get('X-Upstream')).toBeNull();
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
   });
-  test('mine allows only its documented query parameters', async () => {
+  test('mine takes the visitor from the cookie and allows only its documented query parameters', async () => {
     const response = await proxyConfessions(
-      new Request(`${origin}/api/confessions/mine?visitorId=a&cursor=opaque&limit=10&target=https://evil.example`),
+      new Request(
+        `${origin}/api/confessions/mine?visitorId=spoofed&cursor=opaque&limit=10&target=https://evil.example`,
+        { headers: { cookie: visitorCookie() } }
+      ),
       'mine'
     );
     expect(response.status).toBe(200);
-    expect(sentUrl).toBe(`${privateBackend}/api/confessions/mine?visitorId=a&cursor=opaque&limit=10`);
+    expect(sentUrl).toBe(`${privateBackend}/api/confessions/mine?visitorId=visitor-a&cursor=opaque&limit=10`);
+  });
+  test('mine requires a valid visitor cookie and never trusts a browser-supplied visitorId', async () => {
+    expect((await proxyConfessions(new Request(`${origin}/api/confessions/mine?visitorId=a`), 'mine')).status).toBe(
+      400
+    );
+    const tampered = new Request(`${origin}/api/confessions/mine`, {
+      headers: { cookie: `${visitorCookie()}x` }
+    });
+    expect((await proxyConfessions(tampered, 'mine')).status).toBe(400);
+    delete process.env.VISITOR_COOKIE_SECRET;
+    expect((await proxyConfessions(new Request(`${origin}/api/confessions/mine`), 'mine')).status).toBe(503);
+    expect(sentUrl).toBe('');
+  });
+  test('create replaces the session marker with the cookie visitor and drops spoofed ids', async () => {
+    await proxyConfessions(
+      createRequest(JSON.stringify({ content: 'x'.repeat(100), visitorId: 'spoofed-id' })),
+      'create'
+    );
+    expect(JSON.parse(String(sentOptions?.body))).toEqual({ content: 'x'.repeat(100) });
+    await proxyConfessions(createRequest(JSON.stringify({ content: 'x'.repeat(100) })), 'create');
+    expect(JSON.parse(String(sentOptions?.body))).toEqual({ content: 'x'.repeat(100) });
+    sentUrl = '';
+    const missingCookie = createRequest(undefined, { cookie: '' });
+    expect((await proxyConfessions(missingCookie, 'create')).status).toBe(400);
+    expect(sentUrl).toBe('');
   });
   test('strips visitorId, ipHash, userAgent and internal fields from public responses while preserving staff nickname', async () => {
     upstream = () =>
@@ -102,7 +136,10 @@ describe('same-origin Confessions server', () => {
         ],
         nextCursor: null
       });
-    const response = await proxyConfessions(new Request(`${origin}/api/confessions/mine?visitorId=a`), 'mine');
+    const response = await proxyConfessions(
+      new Request(`${origin}/api/confessions/mine`, { headers: { cookie: visitorCookie() } }),
+      'mine'
+    );
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       items: [
@@ -141,7 +178,7 @@ describe('same-origin Confessions server', () => {
     const content = 'Nội dung dài. '.repeat(10_000);
     upstream = () => Response.json({ content }, { status: 201 });
     const response = await proxyConfessions(
-      createRequest(JSON.stringify({ content, visitorId: 'long-content-browser' })),
+      createRequest(JSON.stringify({ content, visitorId: SESSION_VISITOR })),
       'create'
     );
     expect(response.status).toBe(201);

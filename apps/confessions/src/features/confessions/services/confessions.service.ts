@@ -1,17 +1,16 @@
 import { getApiConfessionsMine, postApiConfessions, postApiConfessionsUploadSignature } from '@bas/api/confessions';
 import { getHttpStatus } from '@bas/utils';
-import { MIN_CONTENT_LENGTH } from '../constants';
+import { MIN_CONTENT_LENGTH, SESSION_VISITOR } from '../constants';
 import type { Attachment, UploadedAsset } from '../types';
 import { apiErrorMessage } from './api-error.service';
 import { uploadMedia } from './upload-media.service';
 
-export function loadMine(visitorId: string, cursor: string | undefined, signal: AbortSignal) {
-  return getApiConfessionsMine({ visitorId, cursor, limit: 10 }, signal);
+export function loadMine(cursor: string | undefined, signal: AbortSignal) {
+  return getApiConfessionsMine({ cursor, limit: 10 }, signal);
 }
 
 export type SubmitConfessionInput = {
   content: string;
-  visitorId?: string;
   saveToMine?: boolean;
   attachments: readonly Attachment[];
   signal: AbortSignal;
@@ -33,8 +32,7 @@ const defaultDependencies: SubmissionDependencies = {
 };
 
 export async function submitConfession(input: SubmitConfessionInput, dependencies = defaultDependencies) {
-  const { content, visitorId, saveToMine = true, attachments, signal, onAttachmentChange, onUploadsInvalidated } = input;
-  if (saveToMine && !visitorId) throw new Error('Chưa thể gửi bài lúc này. Bạn thử lại nhé.');
+  const { content, saveToMine = true, attachments, signal, onAttachmentChange, onUploadsInvalidated } = input;
   if (content.trim().length < MIN_CONTENT_LENGTH) throw new Error('Nội dung cần ít nhất 100 ký tự.');
   if (attachments.some((item) => item.status === 'checking' || item.status === 'invalid'))
     throw new Error('Hãy kiểm tra các tệp đính kèm trước khi gửi.');
@@ -76,7 +74,7 @@ export async function submitConfession(input: SubmitConfessionInput, dependencie
     return await dependencies.create(
       {
         content: content.trim(),
-        ...(saveToMine && visitorId ? { visitorId } : {}),
+        ...(saveToMine ? { visitorId: SESSION_VISITOR } : {}),
         media: uploaded
           .filter((item): item is UploadedAsset => Boolean(item))
           .map((asset, position) => ({ ...asset, position }))

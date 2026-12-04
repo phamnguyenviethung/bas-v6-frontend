@@ -15,8 +15,7 @@ export type Attachment = {
 };
 
 export type VisitorIdentity = {
-  visitorId?: string;
-  status: 'pending' | 'ready' | 'error';
+  status: 'idle' | 'pending' | 'ready' | 'error';
   retry: () => void;
 };
 

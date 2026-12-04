@@ -18,7 +18,7 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const contentInput = useRef<HTMLTextAreaElement>(null);
   const controller = useRef<AbortController | null>(null);
   const submitting = useRef(false);
-  const identity = useVisitorIdentity();
+  const identity = useVisitorIdentity(saveToMine);
   const attachments = useAttachments();
   const queryClient = useQueryClient();
 
@@ -31,10 +31,8 @@ export function useConfessionForm(): ConfessionFormViewModel {
     retry: false,
     mutationFn: (input: SubmitConfessionInput) => submitConfession(input),
     onSuccess: (confession, input) => {
-      const wasSavedToMine = Boolean(input.saveToMine && input.visitorId);
-      if (wasSavedToMine && input.visitorId) {
-        cacheSubmittedConfession(queryClient, input.visitorId, confession);
-      }
+      const wasSavedToMine = Boolean(input.saveToMine);
+      if (wasSavedToMine) cacheSubmittedConfession(queryClient, confession);
       setSavedToMine(wasSavedToMine);
       setContent('');
       setTouched(false);
@@ -49,18 +47,17 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const length = content.trim().length;
   const canSubmit =
     length >= MIN_CONTENT_LENGTH &&
-    (!saveToMine || Boolean(identity.visitorId)) &&
+    (!saveToMine || identity.status === 'ready') &&
     !submission.isPending &&
     !attachments.isChecking &&
     !attachments.hasInvalidFiles;
 
   function submit() {
-    if (!canSubmit || (saveToMine && !identity.visitorId) || submitting.current) return;
+    if (!canSubmit || submitting.current) return;
     submitting.current = true;
     controller.current = new AbortController();
     submission.mutate({
       content,
-      visitorId: saveToMine ? identity.visitorId : undefined,
       saveToMine,
       attachments: attachments.items,
       signal: controller.current.signal,

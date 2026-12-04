@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { VisitorIdentity } from '../types';
-import { identifyVisitor } from '../services/visitor-identity.service';
+import { ensureVisitorSession } from '../services/visitor-identity.service';
 
-export function useVisitorIdentity(): VisitorIdentity {
+export function useVisitorIdentity(enabled = true): VisitorIdentity {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const query = useQuery({
-    queryKey: ['confessions', 'visitor-identity'],
-    queryFn: identifyVisitor,
-    enabled: hydrated,
+    queryKey: ['confessions', 'visitor-session'],
+    queryFn: ensureVisitorSession,
+    enabled: hydrated && enabled,
     staleTime: Infinity,
     gcTime: Infinity,
     retry: false
   });
   return {
-    visitorId: query.data,
-    status: query.isError ? 'error' : query.data ? 'ready' : 'pending',
+    status: query.data ? 'ready' : !enabled ? 'idle' : query.isError ? 'error' : 'pending',
     retry: () => {
       void query.refetch();
     }

@@ -5,16 +5,17 @@ import { useVisitorIdentity } from './use-visitor-identity';
 
 export function useMineConfessions() {
   const identity = useVisitorIdentity();
-  const query = useInfiniteQuery(mineQueryOptions(identity.visitorId ?? ''));
+  const query = useInfiniteQuery(mineQueryOptions(identity.status === 'ready'));
   const items = query.data?.pages.flatMap((page) => page.items) ?? [];
-  const loading = identity.status !== 'error' && (!identity.visitorId || query.isPending);
+  const ready = identity.status === 'ready';
+  const loading = identity.status !== 'error' && (!ready || query.isPending);
 
   return {
     identity,
     items,
     loading,
-    errorMessage: identity.visitorId && query.isError ? apiErrorMessage(query.error) : undefined,
-    empty: !loading && !query.isError && Boolean(identity.visitorId) && items.length === 0,
+    errorMessage: ready && query.isError ? apiErrorMessage(query.error) : undefined,
+    empty: !loading && !query.isError && ready && items.length === 0,
     hasNextPage: query.hasNextPage,
     isFetchingNextPage: query.isFetchingNextPage,
     showEnd: items.length > 0 && !query.hasNextPage && !query.isFetching,
