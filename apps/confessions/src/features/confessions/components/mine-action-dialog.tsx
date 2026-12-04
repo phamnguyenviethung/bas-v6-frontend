@@ -1,4 +1,5 @@
-import { IconEyeOff, IconLoader2 } from '@tabler/icons-react';
+import type { ComponentType } from 'react';
+import { IconLoader2 } from '@tabler/icons-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,34 +13,44 @@ import {
   AlertDialogTrigger
 } from '@bas/ui/components/ui/alert-dialog';
 import { Button } from '@bas/ui/components/ui/button';
-import type { HideConfessionModel } from '../hooks/use-hide-confession';
+import type { MineConfessionActionModel } from '../hooks/use-mine-confession-action';
 
-export function HideConfessionDialog({ shortId, model }: { shortId: string; model: HideConfessionModel }) {
+export type MineActionCopy = {
+  icon: ComponentType<{ 'aria-hidden'?: boolean | 'true'; className?: string }>;
+  triggerLabel: string;
+  title: string;
+  description: string;
+  confirmLabel: string;
+  pendingLabel: string;
+  dismissLabel: string;
+  tone: 'danger' | 'neutral';
+};
+
+export function MineActionDialog({ copy, model }: { copy: MineActionCopy; model: MineConfessionActionModel }) {
+  const Icon = copy.icon;
   return (
     <AlertDialog open={model.open} onOpenChange={model.onOpenChange}>
       <AlertDialogTrigger asChild>
-        <Button variant='ghost' size='icon' className='mine-hide' aria-label={`Ẩn confession ${shortId}`}>
-          <IconEyeOff aria-hidden='true' />
+        <Button variant={copy.tone === 'danger' ? 'outline' : 'ghost'} className='mine-action' data-tone={copy.tone}>
+          <Icon data-icon='inline-start' aria-hidden='true' />
+          {copy.triggerLabel}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogMedia>
-            <IconEyeOff aria-hidden='true' />
+          <AlertDialogMedia className='mine-action-media' data-tone={copy.tone}>
+            <Icon aria-hidden='true' />
           </AlertDialogMedia>
-          <AlertDialogTitle>Ẩn confession này?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Confession #{shortId} sẽ không còn hiển thị trong trang của bạn và không thể hoàn tác. Trạng thái duyệt
-            không thay đổi.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{copy.title}</AlertDialogTitle>
+          <AlertDialogDescription>{copy.description}</AlertDialogDescription>
         </AlertDialogHeader>
         {model.errorMessage && (
-          <p className='mine-hide-error' role='alert'>
+          <p className='mine-action-error' role='alert'>
             {model.errorMessage}
           </p>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={model.pending}>Huỷ</AlertDialogCancel>
+          <AlertDialogCancel disabled={model.pending}>{copy.dismissLabel}</AlertDialogCancel>
           <AlertDialogAction
             variant='destructive'
             disabled={model.pending}
@@ -52,10 +63,10 @@ export function HideConfessionDialog({ shortId, model }: { shortId: string; mode
             {model.pending ? (
               <>
                 <IconLoader2 data-icon='inline-start' className='loading-icon' aria-hidden='true' />
-                Đang ẩn…
+                {copy.pendingLabel}
               </>
             ) : (
-              'Ẩn confession'
+              copy.confirmLabel
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

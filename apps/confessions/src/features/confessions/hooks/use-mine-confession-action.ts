@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { removeMineConfession } from '../queries/mine-query';
-import { hideErrorMessage, hideMine } from '../services/confessions.service';
+import { cancelMine, hideMine, mineActionErrorMessage } from '../services/confessions.service';
 
-export type HideConfessionModel = {
+export type MineConfessionActionModel = {
   open: boolean;
   pending: boolean;
   errorMessage?: string;
@@ -11,11 +11,14 @@ export type HideConfessionModel = {
   confirm: () => void;
 };
 
-export function useHideConfession(id: string): HideConfessionModel {
+const actions = { hide: hideMine, cancel: cancelMine } as const;
+export type MineConfessionAction = keyof typeof actions;
+
+export function useMineConfessionAction(id: string, action: MineConfessionAction): MineConfessionActionModel {
   const client = useQueryClient();
   const [open, setOpen] = useState(false);
   const mutation = useMutation({
-    mutationFn: () => hideMine(id),
+    mutationFn: () => actions[action](id),
     onSuccess: () => {
       setOpen(false);
       removeMineConfession(client, id);
@@ -25,7 +28,7 @@ export function useHideConfession(id: string): HideConfessionModel {
   return {
     open,
     pending: mutation.isPending,
-    errorMessage: mutation.isError ? hideErrorMessage(mutation.error) : undefined,
+    errorMessage: mutation.isError ? mineActionErrorMessage(mutation.error) : undefined,
     onOpenChange: (next) => {
       if (mutation.isPending) return;
       setOpen(next);

@@ -1,6 +1,7 @@
 import {
   getApiConfessionsMine,
   postApiConfessions,
+  postApiConfessionsMineByIdCancel,
   postApiConfessionsMineByIdHide,
   postApiConfessionsUploadSignature
 } from '@bas/api/confessions';
@@ -18,8 +19,14 @@ export async function hideMine(id: string) {
   await postApiConfessionsMineByIdHide(id);
 }
 
-export function hideErrorMessage(error: unknown) {
-  if (getHttpStatus(error) === 404) return 'Không tìm thấy confession này. Có thể nó đã được ẩn trước đó.';
+export async function cancelMine(id: string) {
+  await postApiConfessionsMineByIdCancel(id);
+}
+
+export function mineActionErrorMessage(error: unknown) {
+  const status = getHttpStatus(error);
+  if (status === 404) return 'Không tìm thấy confession này. Có thể nó đã được ẩn trước đó.';
+  if (status === 409) return 'Confession này đã được duyệt nên không thể huỷ nữa. Bạn tải lại trang để xem trạng thái mới nhé.';
   return apiErrorMessage(error);
 }
 

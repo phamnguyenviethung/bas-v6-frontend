@@ -537,31 +537,48 @@
   font-size: 13px;
   letter-spacing: 0.02em;
 }
-.mine-copy-id[data-slot='button'],
-.mine-hide[data-slot='button'] {
+.mine-copy-id[data-slot='button'] {
   width: 44px;
   height: 44px;
 }
 .mine-card-actions {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
-.mine-hide[data-slot='button'] {
+.mine-action {
+  height: 40px;
+  padding-inline: 16px;
   border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mine-action[data-tone='neutral'] {
   color: var(--muted-foreground);
 }
-.mine-hide[data-slot='button']:hover {
-  color: var(--foreground);
+.mine-action[data-tone='danger'] {
+  color: var(--destructive);
 }
-.mine-hide svg {
-  width: 17px;
-  height: 17px;
+.mine-action[data-tone='danger']:hover {
+  color: var(--destructive);
+  border-color: color-mix(in oklab, var(--destructive) 40%, var(--border));
+  background: color-mix(in oklab, var(--destructive) 8%, transparent);
 }
-.mine-hide-error {
+.mine-action-media[data-tone='danger'] {
+  color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 12%, transparent);
+}
+.mine-action-error {
   font-size: 13px;
   color: var(--destructive);
+}
+@media (max-width: 479px) {
+  .mine-action {
+    flex: 1 1 0;
+  }
 }
 .mine-card-identity svg {
   width: 15px;

@@ -61,6 +61,7 @@ export * from './moderationPageItemsItemStatusAppliedByKind.ts';
 export * from './postApiConfessionsBody.ts';
 export * from './postApiConfessionsBodyMediaItem.ts';
 export * from './postApiConfessionsBodyMediaItemType.ts';
+export * from './postApiConfessionsMineByIdCancelParams.ts';
 export * from './postApiConfessionsMineByIdHideParams.ts';
 export * from './staffProfile.ts';
 export * from './staffProfileWorkingStatus.ts';

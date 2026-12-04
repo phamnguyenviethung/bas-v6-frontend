@@ -95,6 +95,24 @@ describe('same-origin Confessions server', () => {
     expect(missing.status).toBe(404);
     expect((await missing.json()).message).toContain('Không tìm thấy');
   });
+  test('cancel forwards the validated id and maps a decided confession to 409', async () => {
+    const id = '3f2b8c1e-5d4a-4e6b-9c7d-1a2b3c4d5e6f';
+    const cancelRequest = () =>
+      new Request(`${origin}/api/confessions/mine/${id}/cancel`, {
+        method: 'POST',
+        headers: { origin, cookie: visitorCookie() }
+      });
+    upstream = () => new Response(null, { status: 204 });
+    const response = await proxyConfessions(cancelRequest(), 'cancel', undefined, id);
+    expect(response.status).toBe(204);
+    expect(sentUrl).toBe(`${privateBackend}/api/confessions/mine/${id}/cancel?visitorId=visitor-a`);
+    expect((await proxyConfessions(cancelRequest(), 'cancel', undefined, 'not-an-id')).status).toBe(400);
+
+    upstream = () => Response.json({ message: 'Confession is no longer pending' }, { status: 409 });
+    const decided = await proxyConfessions(cancelRequest(), 'cancel', undefined, id);
+    expect(decided.status).toBe(409);
+    expect((await decided.json()).message).toContain('không thể huỷ');
+  });
   test('mine takes the visitor from the cookie and allows only its documented query parameters', async () => {
     const response = await proxyConfessions(
       new Request(

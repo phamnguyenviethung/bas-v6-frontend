@@ -28,6 +28,7 @@ import type {
   GetApiConfessionsParams,
   PatchApiConfessionsByIdStatusBody,
   PostApiConfessionsBody,
+  PostApiConfessionsMineByIdCancelParams,
   PostApiConfessionsMineByIdHideParams,
   PostApiConfessionsUploadBody,
   UploadSignature
@@ -501,6 +502,82 @@ export const usePostApiConfessionsMineByIdHide = <TError = unknown, TContext = u
   TContext
 > => {
   return useMutation(getPostApiConfessionsMineByIdHideMutationOptions(options), queryClient);
+};
+/**
+ * @summary Withdraw one of the current visitor's pending confessions
+ */
+export const postApiConfessionsMineByIdCancel = (
+  id: string,
+  params?: PostApiConfessionsMineByIdCancelParams,
+  signal?: AbortSignal
+) => {
+  return customInstance<unknown>({ url: `/api/confessions/mine/${id}/cancel`, method: 'POST', params, signal });
+};
+
+export const getPostApiConfessionsMineByIdCancelMutationKey = () => ['postApiConfessionsMineByIdCancel'] as const;
+
+export const getPostApiConfessionsMineByIdCancelMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+    TError,
+    PostApiConfessionsMineByIdCancelMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+  TError,
+  PostApiConfessionsMineByIdCancelMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiConfessionsMineByIdCancelMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+    PostApiConfessionsMineByIdCancelMutationVariables
+  > = (props) => {
+    const { id, params } = props ?? {};
+
+    return postApiConfessionsMineByIdCancel(id, params);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiConfessionsMineByIdCancelMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>
+>;
+
+export type PostApiConfessionsMineByIdCancelMutationError = unknown;
+export type PostApiConfessionsMineByIdCancelMutationVariables = {
+  id: string;
+  params?: PostApiConfessionsMineByIdCancelParams;
+};
+
+/**
+ * @summary Withdraw one of the current visitor's pending confessions
+ */
+export const usePostApiConfessionsMineByIdCancel = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+      TError,
+      PostApiConfessionsMineByIdCancelMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+  TError,
+  PostApiConfessionsMineByIdCancelMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiConfessionsMineByIdCancelMutationOptions(options), queryClient);
 };
 /**
  * @summary Get a confession by id

@@ -6,8 +6,12 @@ const endpoints = {
   create: { method: 'POST', path: '/api/confessions/' },
   signature: { method: 'POST', path: '/api/confessions/upload/signature' },
   mine: { method: 'GET', path: '/api/confessions/mine' },
-  hide: { method: 'POST', path: '/api/confessions/mine/:id/hide' }
+  hide: { method: 'POST', path: '/api/confessions/mine/:id/hide' },
+  cancel: { method: 'POST', path: '/api/confessions/mine/:id/cancel' }
 } as const;
+
+type Endpoint = keyof typeof endpoints;
+const idEndpoints: ReadonlySet<Endpoint> = new Set(['hide', 'cancel']);
 
 const CONFESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,6 +19,7 @@ const messages: Record<number, string> = {
   400: 'Yêu cầu chưa hợp lệ. Bạn thử tải lại trang nhé.',
   403: 'Yêu cầu này không được phép.',
   404: 'Không tìm thấy confession này. Có thể nó đã được ẩn.',
+  409: 'Confession này đã được duyệt nên không thể huỷ nữa.',
   413: 'Nội dung gửi lên quá lớn.',
   422: 'Nội dung hoặc tệp đính kèm chưa hợp lệ. Hãy kiểm tra rồi thử lại.',
   429: 'Bạn đã gửi khá nhiều lời nhắn. Hãy đợi một chút rồi thử lại nhé.',
@@ -60,7 +65,7 @@ function sanitizePublicConfession(value: unknown) {
   return sanitized;
 }
 
-function sanitizeUpstreamPayload(endpoint: keyof typeof endpoints, payload: unknown) {
+function sanitizeUpstreamPayload(endpoint: Endpoint, payload: unknown) {
   if (endpoint === 'create') return sanitizePublicConfession(payload);
   if (endpoint === 'mine' && payload && typeof payload === 'object') {
     const page = payload as Record<string, unknown>;
@@ -75,7 +80,7 @@ function sanitizeUpstreamPayload(endpoint: keyof typeof endpoints, payload: unkn
 /** Only these fixed upstream operations are exposed to the browser. */
 export async function proxyConfessions(
   request: Request,
-  endpoint: keyof typeof endpoints,
+  endpoint: Endpoint,
   clientIp?: string,
   confessionId?: string
 ) {
@@ -89,7 +94,7 @@ export async function proxyConfessions(
   const backend = process.env.BACKEND_API_URL;
   if (!backend) return errorResponse(503);
   let path: string = operation.path;
-  if (endpoint === 'hide') {
+  if (idEndpoints.has(endpoint)) {
     if (!confessionId || !CONFESSION_ID.test(confessionId)) return errorResponse(400);
     path = path.replace(':id', encodeURIComponent(confessionId));
   }
@@ -105,7 +110,7 @@ export async function proxyConfessions(
   const visitorId = readVisitorId(request);
   const missingVisitor = () => errorResponse(isVisitorCookieConfigured() ? 400 : 503);
 
-  if (endpoint === 'mine' || endpoint === 'hide') {
+  if (endpoint === 'mine' || idEndpoints.has(endpoint)) {
     if (!visitorId) return missingVisitor();
     upstream.searchParams.set('visitorId', visitorId);
   }
@@ -146,7 +151,7 @@ export async function proxyConfessions(
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)])
     });
     if (!response.ok) return errorResponse(messages[response.status] ? response.status : 502);
-    if (endpoint === 'hide') return new Response(null, { status: 204, headers: { 'Cache-Control': 'private, no-store' } });
+    if (idEndpoints.has(endpoint)) return new Response(null, { status: 204, headers: { 'Cache-Control': 'private, no-store' } });
     // Re-encode JSON, drop upstream headers and strip any internal/tracking metadata.
     return Response.json(sanitizeUpstreamPayload(endpoint, await response.json()), {
       status: response.status,
