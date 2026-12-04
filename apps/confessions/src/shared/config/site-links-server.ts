@@ -1,6 +1,14 @@
 import '@tanstack/react-start/server-only';
-import { normalizeWorkspaceUrl } from './workspace-url';
+import { normalizeExternalUrl, type SiteLinks } from './site-links';
 
 export function readWorkspaceUrl(): string | null {
-  return normalizeWorkspaceUrl(process.env.WORKSPACE_URL || process.env.VITE_WORKSPACE_URL);
+  return normalizeExternalUrl(process.env.WORKSPACE_URL || process.env.VITE_WORKSPACE_URL);
+}
+
+export function readFanpageUrl(): string | null {
+  return normalizeExternalUrl(process.env.FANPAGE_URL);
+}
+
+export function readSiteLinks(): SiteLinks {
+  return { workspaceUrl: readWorkspaceUrl(), fanpageUrl: readFanpageUrl() };
 }

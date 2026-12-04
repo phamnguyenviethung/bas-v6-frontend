@@ -1,5 +1,7 @@
+export type SiteLinks = { workspaceUrl: string | null; fanpageUrl: string | null };
+
 /** Validate a public external URL so non-HTTP schemes can never enter an anchor href. */
-export function normalizeWorkspaceUrl(raw?: string | null): string | null {
+export function normalizeExternalUrl(raw?: string | null): string | null {
   const value = raw?.trim();
   if (!value) return null;
   try {
@@ -12,5 +14,5 @@ export function normalizeWorkspaceUrl(raw?: string | null): string | null {
 }
 
 export function readClientWorkspaceUrl(): string | null {
-  return normalizeWorkspaceUrl(import.meta.env.VITE_WORKSPACE_URL);
+  return normalizeExternalUrl(import.meta.env.VITE_WORKSPACE_URL);
 }

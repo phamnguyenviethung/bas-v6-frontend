@@ -1,14 +1,16 @@
 import { ThemeDecoration } from '../theme/theme-decoration';
 import { Link } from '@tanstack/react-router';
-import { IconHelpCircle, IconHome, IconMenu2, IconPencil, IconStack2, IconX } from '@tabler/icons-react';
+import { IconBrandFacebook, IconHelpCircle, IconHome, IconMenu2, IconPencil, IconStack2, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
 import { Brand } from './brand';
 import { ThemeSwitcher } from './theme-switcher';
 import { useMobileNavigation } from '../hooks/use-mobile-navigation';
+import { useFanpageUrl } from '../providers/app-providers';
 
 export function SiteHeader() {
   const navigation = useMobileNavigation();
+  const fanpageUrl = useFanpageUrl();
   const links = [
     { to: '/', hash: 'share', label: 'Gửi bài', icon: IconPencil, activeOptions: navigation.shareActiveOptions },
     {
@@ -41,6 +43,19 @@ export function SiteHeader() {
               ))}
             </div>
             <div className='nav-actions'>
+              {fanpageUrl && (
+                <Button asChild variant='outline' size='icon' className='fanpage-link'>
+                  <a
+                    href={fanpageUrl}
+                    target='_blank'
+                    rel='noreferrer noopener'
+                    aria-label='Fanpage Facebook (mở trong tab mới)'
+                    title='Fanpage Facebook'
+                  >
+                    <IconBrandFacebook aria-hidden='true' stroke={1.7} />
+                  </a>
+                </Button>
+              )}
               <ThemeSwitcher />
               <PopoverTrigger asChild>
                 <Button
