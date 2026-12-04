@@ -1,4 +1,9 @@
-import { getApiConfessionsMine, postApiConfessions, postApiConfessionsUploadSignature } from '@bas/api/confessions';
+import {
+  getApiConfessionsMine,
+  postApiConfessions,
+  postApiConfessionsMineByIdHide,
+  postApiConfessionsUploadSignature
+} from '@bas/api/confessions';
 import { getHttpStatus } from '@bas/utils';
 import { MIN_CONTENT_LENGTH, SESSION_VISITOR } from '../constants';
 import type { Attachment, UploadedAsset } from '../types';
@@ -7,6 +12,15 @@ import { uploadMedia } from './upload-media.service';
 
 export function loadMine(cursor: string | undefined, signal: AbortSignal) {
   return getApiConfessionsMine({ cursor, limit: 10 }, signal);
+}
+
+export async function hideMine(id: string) {
+  await postApiConfessionsMineByIdHide(id);
+}
+
+export function hideErrorMessage(error: unknown) {
+  if (getHttpStatus(error) === 404) return 'Không tìm thấy confession này. Có thể nó đã được ẩn trước đó.';
+  return apiErrorMessage(error);
 }
 
 export type SubmitConfessionInput = {

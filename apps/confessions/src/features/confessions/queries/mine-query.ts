@@ -27,3 +27,11 @@ export function cacheSubmittedConfession(client: QueryClient, confession: Confes
   });
   void client.invalidateQueries({ queryKey: mineQueryKey });
 }
+
+export function removeMineConfession(client: QueryClient, id: string) {
+  client.setQueriesData<InfiniteData<ConfessionPage>>({ queryKey: mineQueryKey }, (old) => {
+    if (!old?.pages.length) return old;
+    return { ...old, pages: old.pages.map((page) => ({ ...page, items: page.items.filter((item) => item.id !== id) })) };
+  });
+  void client.invalidateQueries({ queryKey: mineQueryKey });
+}

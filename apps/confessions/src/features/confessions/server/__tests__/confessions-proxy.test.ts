@@ -67,6 +67,34 @@ describe('same-origin Confessions server', () => {
     expect(response.headers.get('X-Upstream')).toBeNull();
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
   });
+  test('hide targets only the validated confession id with the cookie visitor', async () => {
+    const id = '3f2b8c1e-5d4a-4e6b-9c7d-1a2b3c4d5e6f';
+    upstream = () => new Response(null, { status: 204 });
+    const hideRequest = (headers: Record<string, string> = {}) =>
+      new Request(`${origin}/api/confessions/mine/${id}/hide?visitorId=spoofed`, {
+        method: 'POST',
+        headers: { origin, cookie: visitorCookie(), ...headers }
+      });
+    const response = await proxyConfessions(hideRequest(), 'hide', undefined, id);
+    expect(response.status).toBe(204);
+    expect(await response.text()).toBe('');
+    expect(sentOptions?.method).toBe('POST');
+    expect(sentUrl).toBe(`${privateBackend}/api/confessions/mine/${id}/hide?visitorId=visitor-a`);
+
+    sentUrl = '';
+    expect((await proxyConfessions(hideRequest(), 'hide', undefined, '../../admin')).status).toBe(400);
+    expect((await proxyConfessions(hideRequest(), 'hide')).status).toBe(400);
+    expect((await proxyConfessions(hideRequest({ origin: 'https://evil.example' }), 'hide', undefined, id)).status).toBe(
+      403
+    );
+    expect((await proxyConfessions(hideRequest({ cookie: '' }), 'hide', undefined, id)).status).toBe(400);
+    expect(sentUrl).toBe('');
+
+    upstream = () => Response.json({ message: 'Confession not found' }, { status: 404 });
+    const missing = await proxyConfessions(hideRequest(), 'hide', undefined, id);
+    expect(missing.status).toBe(404);
+    expect((await missing.json()).message).toContain('Không tìm thấy');
+  });
   test('mine takes the visitor from the cookie and allows only its documented query parameters', async () => {
     const response = await proxyConfessions(
       new Request(

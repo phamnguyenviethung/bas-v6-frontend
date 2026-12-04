@@ -1,14 +1,17 @@
 import { IconCheck, IconCopy, IconHash, IconSend, IconUser } from '@tabler/icons-react';
 import type { Confession } from '../types';
 import { useConfessionCard } from '../hooks/use-confession-card';
+import { useHideConfession } from '../hooks/use-hide-confession';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
 import { Popover, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
+import { HideConfessionDialog } from './hide-confession-dialog';
 import { MediaGallery } from './media-gallery';
 
 export function ConfessionCard({ confession }: { confession: Confession }) {
   const card = useConfessionCard(confession);
+  const hide = useHideConfession(confession.id);
   return (
     <Card className='mine-card rounded-3xl'>
       <CardHeader>
@@ -44,10 +47,13 @@ export function ConfessionCard({ confession }: { confession: Confession }) {
               {card.copied ? <IconCheck aria-hidden='true' /> : <IconCopy aria-hidden='true' />}
             </Button>
           </div>
-          <Badge variant={card.statusVariant} className='mine-status' data-status={confession.status}>
-            <span className='mine-status-dot' aria-hidden='true' />
-            {card.statusLabel}
-          </Badge>
+          <div className='mine-card-actions'>
+            <Badge variant={card.statusVariant} className='mine-status' data-status={confession.status}>
+              <span className='mine-status-dot' aria-hidden='true' />
+              {card.statusLabel}
+            </Badge>
+            <HideConfessionDialog shortId={card.shortId} model={hide} />
+          </div>
         </div>
         <div className='mine-card-context'>
           <span className='mine-sent-at'>

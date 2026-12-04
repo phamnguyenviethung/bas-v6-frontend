@@ -537,9 +537,31 @@
   font-size: 13px;
   letter-spacing: 0.02em;
 }
-.mine-copy-id[data-slot='button'] {
+.mine-copy-id[data-slot='button'],
+.mine-hide[data-slot='button'] {
   width: 44px;
   height: 44px;
+}
+.mine-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.mine-hide[data-slot='button'] {
+  border-radius: 999px;
+  color: var(--muted-foreground);
+}
+.mine-hide[data-slot='button']:hover {
+  color: var(--foreground);
+}
+.mine-hide svg {
+  width: 17px;
+  height: 17px;
+}
+.mine-hide-error {
+  font-size: 13px;
+  color: var(--destructive);
 }
 .mine-card-identity svg {
   width: 15px;

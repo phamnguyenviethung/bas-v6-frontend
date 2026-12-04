@@ -5,12 +5,16 @@ import { isVisitorCookieConfigured, readVisitorId } from './visitor-cookie';
 const endpoints = {
   create: { method: 'POST', path: '/api/confessions/' },
   signature: { method: 'POST', path: '/api/confessions/upload/signature' },
-  mine: { method: 'GET', path: '/api/confessions/mine' }
+  mine: { method: 'GET', path: '/api/confessions/mine' },
+  hide: { method: 'POST', path: '/api/confessions/mine/:id/hide' }
 } as const;
+
+const CONFESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const messages: Record<number, string> = {
   400: 'Yêu cầu chưa hợp lệ. Bạn thử tải lại trang nhé.',
   403: 'Yêu cầu này không được phép.',
+  404: 'Không tìm thấy confession này. Có thể nó đã được ẩn.',
   413: 'Nội dung gửi lên quá lớn.',
   422: 'Nội dung hoặc tệp đính kèm chưa hợp lệ. Hãy kiểm tra rồi thử lại.',
   429: 'Bạn đã gửi khá nhiều lời nhắn. Hãy đợi một chút rồi thử lại nhé.',
@@ -68,8 +72,13 @@ function sanitizeUpstreamPayload(endpoint: keyof typeof endpoints, payload: unkn
   return payload;
 }
 
-/** Only these three fixed upstream operations are exposed to the browser. */
-export async function proxyConfessions(request: Request, endpoint: keyof typeof endpoints, clientIp?: string) {
+/** Only these fixed upstream operations are exposed to the browser. */
+export async function proxyConfessions(
+  request: Request,
+  endpoint: keyof typeof endpoints,
+  clientIp?: string,
+  confessionId?: string
+) {
   const operation = endpoints[endpoint];
   if (request.method !== operation.method) return new Response(null, { status: 405 });
   const incoming = new URL(request.url);
@@ -79,9 +88,14 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
   // Read runtime configuration per request; it must never enter the client build.
   const backend = process.env.BACKEND_API_URL;
   if (!backend) return errorResponse(503);
+  let path: string = operation.path;
+  if (endpoint === 'hide') {
+    if (!confessionId || !CONFESSION_ID.test(confessionId)) return errorResponse(400);
+    path = path.replace(':id', encodeURIComponent(confessionId));
+  }
   let upstream: URL;
   try {
-    upstream = new URL(operation.path, backend);
+    upstream = new URL(path, backend);
     if (!['http:', 'https:'].includes(upstream.protocol)) return errorResponse(503);
   } catch {
     return errorResponse(503);
@@ -91,9 +105,11 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
   const visitorId = readVisitorId(request);
   const missingVisitor = () => errorResponse(isVisitorCookieConfigured() ? 400 : 503);
 
-  if (endpoint === 'mine') {
+  if (endpoint === 'mine' || endpoint === 'hide') {
     if (!visitorId) return missingVisitor();
     upstream.searchParams.set('visitorId', visitorId);
+  }
+  if (endpoint === 'mine') {
     for (const name of ['cursor', 'limit']) {
       const value = incoming.searchParams.get(name);
       if (value !== null) upstream.searchParams.set(name, value);
@@ -130,6 +146,7 @@ export async function proxyConfessions(request: Request, endpoint: keyof typeof 
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)])
     });
     if (!response.ok) return errorResponse(messages[response.status] ? response.status : 502);
+    if (endpoint === 'hide') return new Response(null, { status: 204, headers: { 'Cache-Control': 'private, no-store' } });
     // Re-encode JSON, drop upstream headers and strip any internal/tracking metadata.
     return Response.json(sanitizeUpstreamPayload(endpoint, await response.json()), {
       status: response.status,

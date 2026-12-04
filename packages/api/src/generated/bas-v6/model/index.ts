@@ -181,6 +181,7 @@ export * from './postApiAdminConfessionsByIdClassificationRetry403RequiredPermis
 export * from './postApiConfessionsBody.ts';
 export * from './postApiConfessionsBodyMediaItem.ts';
 export * from './postApiConfessionsBodyMediaItemType.ts';
+export * from './postApiConfessionsMineByIdHideParams.ts';
 export * from './postApiConfessionsUploadBody.ts';
 export * from './postApiRoles200.ts';
 export * from './postApiRoles200Role.ts';
