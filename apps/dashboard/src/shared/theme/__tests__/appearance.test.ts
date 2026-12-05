@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test';
-import { defaultAppearance, parseAppearance } from '../types';
+import {
+  appearanceRefreshDelay,
+  defaultAppearance,
+  MAX_APPEARANCE_REFRESH_MS,
+  parseActiveUntil,
+  parseAppearance
+} from '../types';
 
 test('parseAppearance accepts valid dashboard appearance payloads', () => {
   expect(parseAppearance(defaultAppearance)).toEqual(defaultAppearance);
@@ -31,4 +37,13 @@ test('parseAppearance rejects invalid presets or effects combinations', () => {
   ]) {
     expect(() => parseAppearance(invalid)).toThrow();
   }
+});
+
+test('dashboard shell refreshes right after the scheduled theme changes, at least hourly', () => {
+  const now = Date.parse('2026-12-25T23:59:00Z');
+  expect(parseActiveUntil({ activeUntil: '2026-12-26T00:00:00Z' })).toBe('2026-12-26T00:00:00.000Z');
+  expect(parseActiveUntil({ activeUntil: 42 })).toBeNull();
+  expect(appearanceRefreshDelay('2026-12-26T00:00:00.000Z', now)).toBe(61_000);
+  expect(appearanceRefreshDelay(null, now)).toBe(MAX_APPEARANCE_REFRESH_MS);
+  expect(appearanceRefreshDelay('2027-03-01T00:00:00.000Z', now)).toBe(MAX_APPEARANCE_REFRESH_MS);
 });

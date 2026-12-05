@@ -30,6 +30,7 @@ export * from './getApiFaqs200ItemsItemAnswer.ts';
 export * from './getApiFaqs200ItemsItemAnswerContentItem.ts';
 export * from './getApiFaqs200ItemsItemAnswerContentItemContentItem.ts';
 export * from './getApiSiteAppearance200.ts';
+export * from './getApiSiteAppearance200Source.ts';
 export * from './getApiSiteAppearance200ThemeId.ts';
 export * from './moderationConfession.ts';
 export * from './moderationConfessionAiHighlight.ts';

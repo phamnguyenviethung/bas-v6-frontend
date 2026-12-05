@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test';
-import { parseAppearance, previewAppearance } from '../types';
+import {
+  appearanceRefreshDelay,
+  MAX_APPEARANCE_REFRESH_MS,
+  parseAppearance,
+  parseResolvedAppearance,
+  previewAppearance
+} from '../types';
 test('only supported public presets and valid effect combinations enter the theme', () => {
   for (const value of [
     null,
@@ -27,4 +33,19 @@ test('preview ignores arbitrary input and cannot enable effects without decorati
     effectsEnabled: false
   });
   expect(previewAppearance({ theme: 'xmas' })).toEqual({ themeId: 'xmas', decorEnabled: true, effectsEnabled: true });
+});
+test('resolved appearance keeps a valid expiry and drops malformed ones', () => {
+  const base = { themeId: 'xmas', decorEnabled: true, effectsEnabled: false };
+  expect(parseResolvedAppearance({ ...base, activeUntil: '2026-12-26T00:00:00Z' }).activeUntil).toBe(
+    '2026-12-26T00:00:00.000Z'
+  );
+  expect(parseResolvedAppearance({ ...base, activeUntil: 'soon' }).activeUntil).toBeNull();
+  expect(parseResolvedAppearance(base)).toEqual({ appearance: base, activeUntil: null });
+});
+test('refresh waits until just after the theme expires, capped at one hour', () => {
+  const now = Date.parse('2026-12-25T23:50:00Z');
+  expect(appearanceRefreshDelay('2026-12-26T00:00:00Z', now)).toBe(10 * 60 * 1000 + 1000);
+  expect(appearanceRefreshDelay('2026-12-25T23:00:00Z', now)).toBe(1000);
+  expect(appearanceRefreshDelay('2027-01-05T00:00:00Z', now)).toBe(MAX_APPEARANCE_REFRESH_MS);
+  expect(appearanceRefreshDelay(null, now)).toBe(MAX_APPEARANCE_REFRESH_MS);
 });

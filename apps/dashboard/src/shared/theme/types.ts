@@ -62,3 +62,17 @@ export function writeCachedAppearance(value: DashboardAppearance): void {
     // Ignore storage quota / private mode failures.
   }
 }
+
+export const MAX_APPEARANCE_REFRESH_MS = 60 * 60 * 1000;
+
+export function parseActiveUntil(input: unknown): string | null {
+  const raw = input && typeof input === 'object' ? (input as Record<string, unknown>).activeUntil : undefined;
+  const time = typeof raw === 'string' ? Date.parse(raw) : Number.NaN;
+  return Number.isFinite(time) ? new Date(time).toISOString() : null;
+}
+
+/** Refetch just after a scheduled theme starts or ends, and at least hourly for new schedules. */
+export function appearanceRefreshDelay(activeUntil: string | null, now = Date.now()) {
+  if (!activeUntil) return MAX_APPEARANCE_REFRESH_MS;
+  return Math.min(Math.max(Date.parse(activeUntil) - now + 1000, 1000), MAX_APPEARANCE_REFRESH_MS);
+}

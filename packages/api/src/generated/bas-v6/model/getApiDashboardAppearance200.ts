@@ -5,10 +5,15 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiDashboardAppearance200Source } from './getApiDashboardAppearance200Source.ts';
 import type { GetApiDashboardAppearance200ThemeId } from './getApiDashboardAppearance200ThemeId.ts';
 
 export type GetApiDashboardAppearance200 = {
   themeId: GetApiDashboardAppearance200ThemeId;
   decorEnabled: boolean;
   effectsEnabled: boolean;
+  source: GetApiDashboardAppearance200Source;
+  label: string | null;
+  /** @nullable */
+  activeUntil: string | null;
 };
