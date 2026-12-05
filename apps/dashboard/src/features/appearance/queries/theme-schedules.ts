@@ -2,14 +2,13 @@ import { queryOptions } from '@tanstack/react-query';
 import { loadResolvedAppearance, loadSchedules } from '../services/theme-schedule.service';
 import type { AppearanceTarget } from '../types';
 
-export const schedulesKey = (userId: string, target: AppearanceTarget) =>
-  ['appearance', target, userId, 'schedules'] as const;
+export const schedulesKey = (userId: string) => ['appearance', 'schedules', userId] as const;
 export const resolvedAppearanceKey = (target: AppearanceTarget) => ['appearance', target, 'resolved'] as const;
 
-export const schedulesOptions = (userId: string, target: AppearanceTarget, includeEnded: boolean) =>
+export const schedulesOptions = (userId: string, includeEnded: boolean) =>
   queryOptions({
-    queryKey: [...schedulesKey(userId, target), includeEnded] as const,
-    queryFn: ({ signal }) => loadSchedules(target, includeEnded, signal),
+    queryKey: [...schedulesKey(userId), includeEnded] as const,
+    queryFn: ({ signal }) => loadSchedules(includeEnded, signal),
     staleTime: 0
   });
 

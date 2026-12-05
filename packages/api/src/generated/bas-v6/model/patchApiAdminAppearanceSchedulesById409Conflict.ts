@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type PostApiAdminAppearanceByTargetSchedules422 = {
-  message: string;
+export type PatchApiAdminAppearanceSchedulesById409Conflict = {
+  id: string;
+  label: string | null;
+  startsAt: string;
+  endsAt: string;
 };

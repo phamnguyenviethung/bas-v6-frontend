@@ -15,7 +15,6 @@ import type { ThemeSchedule } from '../../types';
 
 const schedule = (over: Partial<ThemeSchedule> = {}): ThemeSchedule => ({
   id: 's1',
-  target: 'confessions',
   themeId: 'xmas',
   decorEnabled: true,
   effectsEnabled: true,
@@ -42,7 +41,13 @@ test('status follows the half-open range', () => {
 
 test('cards show the label, Vietnam time range and settings', () => {
   const card = presentSchedule(schedule(), Date.parse('2026-12-21T00:00:00Z'));
-  expect(card).toMatchObject({ title: 'Giáng sinh', status: 'running', statusLabel: 'Đang chạy' });
+  expect(card).toMatchObject({
+    title: 'Giáng sinh',
+    day: '20',
+    month: 'Th12',
+    status: 'running',
+    statusLabel: 'Đang chạy'
+  });
   expect(card.range).toBe('20/12/2026 00:00 → 26/12/2026 00:00');
   expect(card.details).toBe('Trang trí + hiệu ứng');
   expect(presentSchedule(schedule({ label: null, themeId: 'default', effectsEnabled: false })).title).toBe(
@@ -103,7 +108,7 @@ test('banner explains whether a schedule or the default is showing', () => {
       label: 'Giáng sinh',
       activeUntil: '2026-12-25T17:00:00Z'
     })
-  ).toMatchObject({ scheduled: true, title: 'Đang hiển thị: Giáng sinh' });
+  ).toMatchObject({ scheduled: true, title: 'Đang chạy: Giáng sinh' });
   const fallback = describeCurrent({
     themeId: 'default',
     decorEnabled: true,
@@ -112,10 +117,9 @@ test('banner explains whether a schedule or the default is showing', () => {
     label: null,
     activeUntil: null
   });
-  expect(fallback).toMatchObject({ scheduled: false, title: 'Đang dùng theme mặc định: Mặc định' });
+  expect(fallback).toMatchObject({ scheduled: false, title: 'Không có lịch nào đang chạy' });
 });
 
-test('schedule caches are isolated per user and target', () => {
-  expect(schedulesKey('u1', 'confessions')).not.toEqual(schedulesKey('u1', 'dashboard'));
-  expect(schedulesKey('u1', 'confessions')).not.toEqual(schedulesKey('u2', 'confessions'));
+test('schedule caches are isolated per user', () => {
+  expect(schedulesKey('u1')).not.toEqual(schedulesKey('u2'));
 });

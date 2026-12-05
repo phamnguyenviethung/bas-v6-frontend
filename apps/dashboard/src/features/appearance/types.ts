@@ -1,6 +1,6 @@
 import type { CSSProperties, RefObject } from 'react';
 import type {
-  GetApiAdminAppearanceByTargetSchedules200Item,
+  GetApiAdminAppearanceSchedules200Item,
   GetApiAdminSiteAppearance200,
   GetApiSiteAppearance200,
   PutApiAdminSiteAppearanceBody
@@ -41,7 +41,7 @@ export interface AppearanceModel {
 
 export type AppearanceRecord = GetApiAdminSiteAppearance200;
 
-export type ThemeSchedule = GetApiAdminAppearanceByTargetSchedules200Item;
+export type ThemeSchedule = GetApiAdminAppearanceSchedules200Item;
 export type ResolvedAppearance = GetApiSiteAppearance200;
 export type ScheduleStatus = 'running' | 'upcoming' | 'ended';
 
@@ -60,6 +60,9 @@ export interface ScheduleFieldError {
 export interface ScheduleCardModel {
   id: string;
   title: string;
+  /** Start date in Vietnam time, for the calendar tile. */
+  day: string;
+  month: string;
   themeName: string;
   themeId: Appearance['themeId'];
   range: string;
@@ -75,9 +78,6 @@ export interface ScheduleEditorModel {
   saving: boolean;
   error?: string;
   fieldError?: ScheduleFieldError;
-  previewRef: RefObject<HTMLDivElement | null>;
-  previewStyle: CSSProperties;
-  previewUrl?: string;
   setLabel: (label: string) => void;
   setRange: (range: Partial<Pick<ScheduleDraft, 'startsAt' | 'endsAt'>>) => void;
   chooseTheme: (id: Appearance['themeId']) => void;
@@ -88,7 +88,6 @@ export interface ScheduleEditorModel {
 }
 
 export interface ThemeSchedulesModel {
-  target: AppearanceTarget;
   loading: boolean;
   error?: string;
   items: ScheduleCardModel[];

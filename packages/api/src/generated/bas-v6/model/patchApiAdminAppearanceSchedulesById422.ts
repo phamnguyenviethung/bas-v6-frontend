@@ -6,6 +6,6 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type PatchApiAdminAppearanceByTargetSchedulesById422 = {
+export type PatchApiAdminAppearanceSchedulesById422 = {
   message: string;
 };

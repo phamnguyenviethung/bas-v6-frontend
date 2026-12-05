@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { publicConfessionsUrl } from '@/shared/config/public-env';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
 import { useDashboardAppearance } from '@/shared/theme/theme-provider';
 import {
@@ -9,7 +8,6 @@ import {
   schedulesKey,
   schedulesOptions
 } from '../queries/theme-schedules';
-import { previewUrl } from '../services/appearance.service';
 import {
   describeCurrent,
   draftFromSchedule,
@@ -21,43 +19,41 @@ import {
   sortSchedules,
   validateDraft
 } from '../services/theme-schedule.service';
-import type { AppearanceTarget, ScheduleDraft, ScheduleFieldError, ThemeSchedulesModel } from '../types';
-import { usePreviewFrame } from './use-preview-frame';
+import type { ScheduleDraft, ScheduleFieldError, ThemeSchedulesModel } from '../types';
 
-export function useThemeSchedules(userId: string, target: AppearanceTarget): ThemeSchedulesModel {
+export function useThemeSchedules(userId: string): ThemeSchedulesModel {
   const client = useQueryClient();
   const { applyAppearance } = useDashboardAppearance();
   const [showEnded, setShowEnded] = useState(false);
-  const schedules = useQuery(schedulesOptions(userId, target, showEnded));
-  const resolved = useQuery(resolvedAppearanceOptions(target));
+  const schedules = useQuery(schedulesOptions(userId, showEnded));
+  const resolved = useQuery(resolvedAppearanceOptions('dashboard'));
 
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingId, setEditingId] = useState<string>();
   const [draft, setDraft] = useState<ScheduleDraft>(() => emptyDraft());
   const [fieldError, setFieldError] = useState<ScheduleFieldError>();
   const [pendingDeleteId, setPendingDeleteId] = useState<string>();
-  const preview = usePreviewFrame(target, false, editorOpen, 300);
 
   const refresh = async () => {
     await Promise.all([
-      client.invalidateQueries({ queryKey: schedulesKey(userId, target) }),
-      client.invalidateQueries({ queryKey: resolvedAppearanceKey(target) })
+      client.invalidateQueries({ queryKey: schedulesKey(userId) }),
+      client.invalidateQueries({ queryKey: resolvedAppearanceKey('confessions') }),
+      client.invalidateQueries({ queryKey: resolvedAppearanceKey('dashboard') })
     ]);
-    if (target !== 'dashboard') return;
-    const next = client.getQueryData(resolvedAppearanceOptions(target).queryKey);
+    const next = client.getQueryData(resolvedAppearanceOptions('dashboard').queryKey);
     if (next)
       applyAppearance({ themeId: next.themeId, decorEnabled: next.decorEnabled, effectsEnabled: next.effectsEnabled });
   };
 
   const save = useMutation({
-    mutationFn: (values: ScheduleDraft) => saveSchedule(target, values, editingId),
+    mutationFn: (values: ScheduleDraft) => saveSchedule(values, editingId),
     onSuccess: async () => {
       setEditorOpen(false);
       await refresh();
     }
   });
   const remove = useMutation({
-    mutationFn: (id: string) => removeSchedule(target, id),
+    mutationFn: (id: string) => removeSchedule(id),
     onSuccess: async () => {
       setPendingDeleteId(undefined);
       await refresh();
@@ -78,7 +74,6 @@ export function useThemeSchedules(userId: string, target: AppearanceTarget): The
   const titleOf = (id: string) => items.find((item) => item.id === id)?.title ?? 'lịch này';
 
   return {
-    target,
     loading: schedules.isPending,
     error: schedules.isError ? dashboardErrorMessage(schedules.error) : undefined,
     items,
@@ -124,9 +119,6 @@ export function useThemeSchedules(userId: string, target: AppearanceTarget): The
           : dashboardErrorMessage(save.error)
         : undefined,
       fieldError,
-      previewRef: preview.ref,
-      previewStyle: preview.style,
-      previewUrl: target === 'confessions' ? previewUrl(publicConfessionsUrl, draft, 'light') : undefined,
       setLabel: (label) => change({ ...draft, label }),
       setRange: (range) => change({ ...draft, ...range }),
       chooseTheme: (themeId) => change({ ...draft, themeId, decorEnabled: true, effectsEnabled: themeId === 'xmas' }),

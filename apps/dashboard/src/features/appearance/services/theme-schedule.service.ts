@@ -1,10 +1,10 @@
 import {
-  deleteApiAdminAppearanceByTargetSchedulesById,
-  getApiAdminAppearanceByTargetSchedules,
+  deleteApiAdminAppearanceSchedulesById,
+  getApiAdminAppearanceSchedules,
   getApiDashboardAppearance,
   getApiSiteAppearance,
-  patchApiAdminAppearanceByTargetSchedulesById,
-  postApiAdminAppearanceByTargetSchedules
+  patchApiAdminAppearanceSchedulesById,
+  postApiAdminAppearanceSchedules
 } from '@bas/api/dashboard';
 import { formatDateTime } from '@bas/utils';
 import type {
@@ -31,15 +31,15 @@ const statusLabels: Record<ScheduleStatus, string> = {
   ended: 'Đã kết thúc'
 };
 
-export function loadSchedules(target: AppearanceTarget, includeEnded: boolean, signal?: AbortSignal) {
-  return getApiAdminAppearanceByTargetSchedules(target, includeEnded ? { includeEnded } : undefined, signal);
+export function loadSchedules(includeEnded: boolean, signal?: AbortSignal) {
+  return getApiAdminAppearanceSchedules(includeEnded ? { includeEnded } : undefined, signal);
 }
 
 export function loadResolvedAppearance(target: AppearanceTarget, signal?: AbortSignal): Promise<ResolvedAppearance> {
   return target === 'dashboard' ? getApiDashboardAppearance(signal) : getApiSiteAppearance(signal);
 }
 
-export function saveSchedule(target: AppearanceTarget, draft: ScheduleDraft, id?: string) {
+export function saveSchedule(draft: ScheduleDraft, id?: string) {
   const body = {
     themeId: draft.themeId,
     decorEnabled: draft.decorEnabled,
@@ -48,13 +48,11 @@ export function saveSchedule(target: AppearanceTarget, draft: ScheduleDraft, id?
     startsAt: fromVnInput(draft.startsAt),
     endsAt: fromVnInput(draft.endsAt)
   };
-  return id
-    ? patchApiAdminAppearanceByTargetSchedulesById(target, id, body)
-    : postApiAdminAppearanceByTargetSchedules(target, body);
+  return id ? patchApiAdminAppearanceSchedulesById(id, body) : postApiAdminAppearanceSchedules(body);
 }
 
-export function removeSchedule(target: AppearanceTarget, id: string) {
-  return deleteApiAdminAppearanceByTargetSchedulesById(target, id);
+export function removeSchedule(id: string) {
+  return deleteApiAdminAppearanceSchedulesById(id);
 }
 
 export function toVnInput(value: string | Date) {
@@ -131,9 +129,12 @@ export function presentSchedule(schedule: ThemeSchedule, now = Date.now()): Sche
       ? 'Trang trí + hiệu ứng'
       : 'Chỉ trang trí'
     : 'Không trang trí';
+  const [, month, day] = toVnInput(schedule.startsAt).slice(0, 10).split('-');
   return {
     id: schedule.id,
     title: schedule.label || `Theme ${themeName}`,
+    day: day!,
+    month: `Th${Number(month)}`,
     themeName,
     themeId: schedule.themeId,
     range: scheduleRange(schedule),
@@ -159,18 +160,18 @@ export function describeCurrent(resolved: ResolvedAppearance) {
   if (resolved.source === 'schedule') {
     return {
       scheduled: true,
-      title: `Đang hiển thị: ${resolved.label || themeName}`,
+      title: `Đang chạy: ${resolved.label || `Theme ${themeName}`}`,
       detail: resolved.activeUntil
-        ? `Theo lịch, đến ${formatDateTime(resolved.activeUntil)} sẽ quay về theme mặc định hoặc lịch kế tiếp.`
-        : 'Theo lịch.'
+        ? `Confessions và Dashboard dùng theme ${themeName} đến ${formatDateTime(resolved.activeUntil)}.`
+        : `Confessions và Dashboard dùng theme ${themeName}.`
     };
   }
   return {
     scheduled: false,
-    title: `Đang dùng theme mặc định: ${themeName}`,
+    title: 'Không có lịch nào đang chạy',
     detail: resolved.activeUntil
-      ? `Lịch kế tiếp bắt đầu lúc ${formatDateTime(resolved.activeUntil)}.`
-      : 'Chưa có lịch theme nào sắp tới.'
+      ? `Mỗi app dùng theme mặc định riêng. Lịch kế tiếp bắt đầu lúc ${formatDateTime(resolved.activeUntil)}.`
+      : 'Mỗi app dùng theme mặc định riêng.'
   };
 }
 

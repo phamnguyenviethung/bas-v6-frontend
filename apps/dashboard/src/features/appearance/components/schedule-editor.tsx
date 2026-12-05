@@ -3,7 +3,7 @@ import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Switch } from '@bas/ui/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@bas/ui/components/ui/toggle-group';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@bas/ui/components/field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import {
   Dialog,
   DialogContent,
@@ -12,13 +12,11 @@ import {
   DialogHeader,
   DialogTitle
 } from '@bas/ui/components/ui/dialog';
-import type { AppearanceTarget, ScheduleEditorModel } from '../types';
-import { DashboardPreview } from './dashboard-preview';
+import type { ScheduleEditorModel } from '../types';
 
-export function ScheduleEditor({ model, target }: { model: ScheduleEditorModel; target: AppearanceTarget }) {
-  const id = (name: string) => `${target}-schedule-${name}`;
+export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
+  const id = (name: string) => `schedule-${name}`;
   const invalid = (field: 'startsAt' | 'endsAt' | 'label') => model.fieldError?.field === field || undefined;
-  const app = target === 'dashboard' ? 'Dashboard' : 'Confessions';
   return (
     <Dialog
       open={model.open}
@@ -27,7 +25,7 @@ export function ScheduleEditor({ model, target }: { model: ScheduleEditorModel; 
       }}
     >
       <DialogContent
-        className='schedule-editor max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl'
+        className='schedule-editor max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg'
         onInteractOutside={(event) => {
           if (model.saving) event.preventDefault();
         }}
@@ -35,7 +33,7 @@ export function ScheduleEditor({ model, target }: { model: ScheduleEditorModel; 
         <DialogHeader>
           <DialogTitle>{model.editing ? 'Sửa lịch theme' : 'Thêm lịch theme'}</DialogTitle>
           <DialogDescription>
-            Theme này thay theme mặc định của {app} trong khoảng thời gian đã chọn (giờ Việt Nam).
+            Áp dụng cho cả Confessions và Dashboard trong khoảng thời gian đã chọn (giờ Việt Nam).
           </DialogDescription>
         </DialogHeader>
         <form
@@ -131,25 +129,6 @@ export function ScheduleEditor({ model, target }: { model: ScheduleEditorModel; 
                 <FieldLabel htmlFor={id('effects')}>Hiệu ứng</FieldLabel>
               </Field>
             </div>
-            <Field>
-              <FieldLabel>Xem trước</FieldLabel>
-              <div
-                ref={model.previewRef}
-                style={model.previewStyle}
-                className='appearance-preview-viewport schedule-preview'
-              >
-                <div className='appearance-preview-canvas'>
-                  {model.previewUrl ? (
-                    <iframe src={model.previewUrl} title={`Xem trước lịch theme ${app}`} loading='lazy' />
-                  ) : (
-                    <div className='appearance-preview-scaled' role='img' aria-label={`Xem trước lịch theme ${app}`}>
-                      <DashboardPreview values={model.values} mode='light' mobile={false} />
-                    </div>
-                  )}
-                </div>
-              </div>
-              <FieldDescription>Xem nhanh ở chế độ sáng trên máy tính.</FieldDescription>
-            </Field>
           </FieldGroup>
           {model.error && (
             <p className='schedule-error' role='alert'>

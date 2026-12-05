@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type GetApiAdminAppearanceByTargetSchedulesParams = {
-  includeEnded?: boolean;
+export type PostApiAdminAppearanceSchedules409Conflict = {
+  id: string;
+  label: string | null;
+  startsAt: string;
+  endsAt: string;
 };

@@ -6,6 +6,6 @@
  * OpenAPI spec version: 0.0.0
  */
 
-export type PatchApiAdminAppearanceByTargetSchedulesById404 = {
+export type PatchApiAdminAppearanceSchedulesById404 = {
   message: string;
 };

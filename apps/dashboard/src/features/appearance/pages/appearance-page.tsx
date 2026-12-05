@@ -24,7 +24,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@bas/ui/compone
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { DashboardPreview } from '../components/dashboard-preview';
-import { CurrentThemeBanner, ThemeSchedules } from '../components/theme-schedules';
+import { ThemeSchedules } from '../components/theme-schedules';
 import { useAppearanceSettings } from '../hooks/use-appearance-settings';
 import { useThemeSchedules } from '../hooks/use-theme-schedules';
 import type { AppearanceTarget } from '../types';
@@ -72,7 +72,6 @@ const targetCopy: Record<
 
 function TargetWorkspace({ userId, target }: { userId: string; target: AppearanceTarget }) {
   const model = useAppearanceSettings(userId, target);
-  const schedules = useThemeSchedules(userId, target);
   const copy = targetCopy[target];
   const unavailable = model.loading || model.saving;
   const decorId = `${target}-decor`;
@@ -80,7 +79,6 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
 
   return (
     <>
-      <CurrentThemeBanner model={schedules} />
       {model.notice && (
         <Alert className='appearance-notice'>
           <AlertDescription role='status'>{model.notice}</AlertDescription>
@@ -96,10 +94,6 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
           </AlertDescription>
         </Alert>
       )}
-      <div className='appearance-section-heading'>
-        <h2>Theme mặc định</h2>
-        <p>Dùng khi không có lịch theme nào đang chạy.</p>
-      </div>
       {model.loading ? (
         <Skeleton className='h-72 w-full' />
       ) : (
@@ -267,12 +261,12 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
           </Card>
         </div>
       )}
-      <ThemeSchedules model={schedules} />
     </>
   );
 }
 
 function Workspace({ session }: { session: DashboardSession }) {
+  const schedules = useThemeSchedules(session.user.id);
   return (
     <DashboardLayout session={session} section='appearance'>
       <div className='page-heading'>
@@ -280,6 +274,11 @@ function Workspace({ session }: { session: DashboardSession }) {
           <h1>Giao diện</h1>
           <p>Tùy chỉnh theme, trang trí và hiệu ứng cho Confessions và Dashboard.</p>
         </div>
+      </div>
+      <ThemeSchedules model={schedules} />
+      <div className='appearance-section-heading'>
+        <h2>Theme mặc định</h2>
+        <p>Mỗi app có theme mặc định riêng, dùng khi không có lịch nào đang chạy.</p>
       </div>
       <Tabs defaultValue='confessions' className='appearance-tabs'>
         <TabsList aria-label='Ứng dụng cấu hình giao diện'>

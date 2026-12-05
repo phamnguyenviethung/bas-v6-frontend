@@ -1,11 +1,4 @@
-import {
-  IconCalendarEvent,
-  IconCalendarPlus,
-  IconChristmasTree,
-  IconLeaf,
-  IconPencil,
-  IconTrash
-} from '@tabler/icons-react';
+import { IconCalendarEvent, IconCalendarPlus, IconPencil, IconTrash } from '@tabler/icons-react';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
@@ -25,21 +18,7 @@ import {
 import type { ThemeSchedulesModel } from '../types';
 import { ScheduleEditor } from './schedule-editor';
 
-export function CurrentThemeBanner({ model }: { model: ThemeSchedulesModel }) {
-  if (!model.current) return null;
-  return (
-    <div className='current-theme-banner' data-scheduled={model.current.scheduled} role='status'>
-      <IconCalendarEvent aria-hidden='true' />
-      <div>
-        <strong>{model.current.title}</strong>
-        <span>{model.current.detail}</span>
-      </div>
-    </div>
-  );
-}
-
 export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
-  const showEndedId = `${model.target}-schedules-ended`;
   return (
     <Card className='theme-schedules'>
       <CardHeader>
@@ -47,7 +26,7 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
           <div>
             <CardTitle>Lịch theme</CardTitle>
             <CardDescription>
-              Tự đổi theme theo khoảng thời gian. Ngoài các khoảng này, hệ thống dùng theme mặc định.
+              Một lịch áp dụng cho cả Confessions và Dashboard. Ngoài các khoảng này, mỗi app dùng theme mặc định riêng.
             </CardDescription>
           </div>
           <Button onClick={model.create}>
@@ -56,11 +35,16 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
-        <div className='theme-schedules-toolbar'>
-          <Switch id={showEndedId} checked={model.showEnded} onCheckedChange={model.setShowEnded} />
-          <label htmlFor={showEndedId}>Hiện cả lịch đã kết thúc</label>
-        </div>
+      <CardContent className='theme-schedules-content'>
+        {model.current && (
+          <div className='theme-schedules-now' data-scheduled={model.current.scheduled} role='status'>
+            <span className='theme-schedules-now-dot' aria-hidden='true' />
+            <div>
+              <strong>{model.current.title}</strong>
+              <span>{model.current.detail}</span>
+            </div>
+          </div>
+        )}
         {model.error ? (
           <Alert variant='destructive'>
             <AlertDescription role='alert'>
@@ -72,26 +56,26 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
           </Alert>
         ) : model.loading ? (
           <div className='theme-schedule-list'>
-            <Skeleton className='h-20 w-full' />
-            <Skeleton className='h-20 w-full' />
+            <Skeleton className='h-[72px] w-full' />
+            <Skeleton className='h-[72px] w-full' />
           </div>
         ) : model.items.length === 0 ? (
-          <p className='theme-schedules-empty'>
-            {model.showEnded ? 'Chưa có lịch theme nào.' : 'Chưa có lịch nào đang chạy hoặc sắp tới.'}
-          </p>
+          <div className='theme-schedules-empty'>
+            <IconCalendarEvent aria-hidden='true' />
+            <p>{model.showEnded ? 'Chưa có lịch theme nào.' : 'Chưa có lịch nào đang chạy hoặc sắp tới.'}</p>
+          </div>
         ) : (
           <ul className='theme-schedule-list'>
             {model.items.map((item) => (
-              <li key={item.id} className='theme-schedule-card' data-status={item.status}>
-                <span className='theme-schedule-icon' data-theme={item.themeId} aria-hidden='true'>
-                  {item.themeId === 'xmas' ? <IconChristmasTree /> : <IconLeaf />}
+              <li key={item.id} className='theme-schedule-row' data-status={item.status}>
+                <span className='theme-schedule-date' data-theme={item.themeId} aria-hidden='true'>
+                  <span>{item.month}</span>
+                  <strong>{item.day}</strong>
                 </span>
                 <div className='theme-schedule-body'>
                   <div className='theme-schedule-title'>
                     <strong>{item.title}</strong>
-                    <Badge variant={item.status === 'running' ? 'default' : 'outline'} data-status={item.status}>
-                      {item.statusLabel}
-                    </Badge>
+                    <Badge variant={item.status === 'running' ? 'default' : 'outline'}>{item.statusLabel}</Badge>
                   </div>
                   <span className='theme-schedule-range'>{item.range}</span>
                   <span className='theme-schedule-meta'>
@@ -100,7 +84,7 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
                 </div>
                 <div className='theme-schedule-actions'>
                   {item.status !== 'ended' && (
-                    <Button variant='ghost' size='sm' onClick={() => model.edit(item.id)}>
+                    <Button variant='outline' size='sm' onClick={() => model.edit(item.id)}>
                       <IconPencil aria-hidden='true' />
                       Sửa
                     </Button>
@@ -119,8 +103,12 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
             ))}
           </ul>
         )}
+        <div className='theme-schedules-toolbar'>
+          <Switch id='schedules-ended' checked={model.showEnded} onCheckedChange={model.setShowEnded} />
+          <label htmlFor='schedules-ended'>Hiện cả lịch đã kết thúc</label>
+        </div>
       </CardContent>
-      <ScheduleEditor model={model.editor} target={model.target} />
+      <ScheduleEditor model={model.editor} />
       <AlertDialog
         open={Boolean(model.pendingDelete)}
         onOpenChange={(open) => {
@@ -131,7 +119,7 @@ export function ThemeSchedules({ model }: { model: ThemeSchedulesModel }) {
           <AlertDialogHeader>
             <AlertDialogTitle>Xoá lịch “{model.pendingDelete?.title}”?</AlertDialogTitle>
             <AlertDialogDescription>
-              Nếu lịch đang chạy, theme sẽ quay về theme mặc định ngay sau khi xoá.
+              Nếu lịch đang chạy, Confessions và Dashboard sẽ quay về theme mặc định ngay sau khi xoá.
             </AlertDialogDescription>
           </AlertDialogHeader>
           {model.deleteError && (

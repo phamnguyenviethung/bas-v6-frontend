@@ -5,10 +5,10 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
-import type { PostApiAdminAppearanceByTargetSchedulesBodyThemeId } from './postApiAdminAppearanceByTargetSchedulesBodyThemeId.ts';
+import type { PostApiAdminAppearanceSchedulesBodyThemeId } from './postApiAdminAppearanceSchedulesBodyThemeId.ts';
 
-export type PostApiAdminAppearanceByTargetSchedulesBody = {
-  themeId: PostApiAdminAppearanceByTargetSchedulesBodyThemeId;
+export type PostApiAdminAppearanceSchedulesBody = {
+  themeId: PostApiAdminAppearanceSchedulesBodyThemeId;
   decorEnabled: boolean;
   effectsEnabled: boolean;
   label?: string | null;
