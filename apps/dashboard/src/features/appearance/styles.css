@@ -116,30 +116,30 @@
   background: #d5ae62;
 }
 .appearance-swatch-new-year {
-  background: #f5f7fc;
-  color: #253c78;
+  background: #f6f8f6;
+  color: #087d68;
 }
 .appearance-swatch-new-year > span:nth-child(2) {
-  background: #253c78;
+  background: #087d68;
 }
 .appearance-swatch-new-year > span:nth-child(3) {
-  background: #b88c28;
+  background: #c9961f;
 }
 .appearance-swatch-new-year > span:nth-child(4) {
-  background: #5c78c2;
+  background: #3574cc;
 }
 .appearance-swatch-tet {
-  background: #fcf7ee;
-  color: #9e242c;
+  background: #f6f8f6;
+  color: #087d68;
 }
 .appearance-swatch-tet > span:nth-child(2) {
-  background: #9e242c;
+  background: #087d68;
 }
 .appearance-swatch-tet > span:nth-child(3) {
-  background: #e5ad2e;
+  background: #c23542;
 }
 .appearance-swatch-tet > span:nth-child(4) {
-  background: #df7b91;
+  background: #e0a526;
 }
 .appearance-actions,
 .appearance-preview-toolbar {
@@ -308,30 +308,30 @@
 .dashboard-preview-frame[data-dashboard-theme='new-year'][data-dashboard-decor='on'] .dashboard-preview-welcome {
   padding-top: 32px;
   background:
-    linear-gradient(180deg, rgb(228 236 250 / 70%) 0%, transparent 46%),
+    linear-gradient(180deg, rgb(225 241 232 / 75%) 0%, transparent 46%),
     radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
     linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
 }
 .dashboard-preview-frame[data-dashboard-theme='new-year'][data-dashboard-mode='dark'][data-dashboard-decor='on']
   .dashboard-preview-welcome {
   background:
-    linear-gradient(180deg, rgb(26 40 74 / 72%) 0%, transparent 46%),
+    linear-gradient(180deg, rgb(22 44 36 / 74%) 0%, transparent 46%),
     radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
     linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
 }
 .dashboard-preview-frame[data-dashboard-theme='tet'][data-dashboard-decor='on'] .dashboard-preview-welcome {
   padding-top: 32px;
   background:
-    linear-gradient(180deg, rgb(249 232 224 / 72%) 0%, transparent 46%),
+    linear-gradient(180deg, rgb(232 244 234 / 75%) 0%, transparent 46%),
     radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
     linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-apricot) 8%, var(--card)));
 }
 .dashboard-preview-frame[data-dashboard-theme='tet'][data-dashboard-mode='dark'][data-dashboard-decor='on']
   .dashboard-preview-welcome {
   background:
-    linear-gradient(180deg, rgb(58 24 27 / 72%) 0%, transparent 46%),
+    linear-gradient(180deg, rgb(24 46 37 / 74%) 0%, transparent 46%),
     radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
-    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-red) 10%, var(--card)));
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-gold) 8%, var(--card)));
 }
 .dashboard-preview-welcome-copy {
   position: relative;

@@ -245,7 +245,6 @@
 .faq-decoration svg,
 .xmas-faq-bell,
 .xmas-faq-snow,
-.new-year-faq-clock,
 .new-year-faq-sparkle,
 .tet-faq-flower,
 .tet-faq-sparkle {
@@ -262,7 +261,6 @@
   opacity: 0.9;
 }
 :root[data-site-theme='xmas'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .xmas-faq-bell,
-:root[data-site-theme='new-year'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .new-year-faq-clock,
 :root[data-site-theme='tet'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .tet-faq-flower {
   transform: rotate(6deg) scale(1.06);
 }

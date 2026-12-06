@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 import {
   IconChristmasTree,
   IconFlowerFilled,
-  IconMoonStars,
   IconSnowflake,
   IconSparkles,
   IconStarFilled
@@ -44,11 +43,64 @@ const welcomeFlakes: SnowStyle[] = [
   { left: '91%', '--snow-delay': '-7.4s', '--snow-duration': '10.6s', '--snow-size': '9px', '--snow-drift': '-5px' }
 ];
 
-function PetalIcon({ style, variant }: { style: CSSProperties; variant: 'peach' | 'apricot' }) {
+type DashFireworkSpec = {
+  style: CSSProperties & Record<'--fw-delay' | '--fw-duration' | '--fw-size', string>;
+  tone: 'a' | 'b' | 'c';
+};
+
+const topbarFireworks: DashFireworkSpec[] = [
+  { tone: 'a', style: { left: '12%', top: '16%', '--fw-delay': '-0.6s', '--fw-duration': '3.6s', '--fw-size': '18px' } },
+  { tone: 'b', style: { left: '31%', top: '38%', '--fw-delay': '-1.9s', '--fw-duration': '4.2s', '--fw-size': '15px' } },
+  { tone: 'c', style: { left: '52%', top: '18%', '--fw-delay': '-1.1s', '--fw-duration': '3.8s', '--fw-size': '17px' } },
+  { tone: 'a', style: { left: '72%', top: '34%', '--fw-delay': '-2.7s', '--fw-duration': '4.4s', '--fw-size': '19px' } },
+  { tone: 'b', style: { left: '89%', top: '20%', '--fw-delay': '-1.5s', '--fw-duration': '3.5s', '--fw-size': '16px' } }
+];
+
+const sidebarFireworks: DashFireworkSpec[] = [
+  { tone: 'a', style: { left: '18%', top: '18%', '--fw-delay': '-1.2s', '--fw-duration': '4.6s', '--fw-size': '20px' } },
+  { tone: 'b', style: { left: '72%', top: '36%', '--fw-delay': '-2.8s', '--fw-duration': '5.2s', '--fw-size': '17px' } },
+  { tone: 'c', style: { left: '26%', top: '62%', '--fw-delay': '-0.5s', '--fw-duration': '4.8s', '--fw-size': '18px' } },
+  { tone: 'a', style: { left: '78%', top: '80%', '--fw-delay': '-3.4s', '--fw-duration': '5.0s', '--fw-size': '21px' } }
+];
+
+const welcomeFireworks: DashFireworkSpec[] = [
+  { tone: 'a', style: { left: '10%', top: '20%', '--fw-delay': '-0.7s', '--fw-duration': '3.8s', '--fw-size': '20px' } },
+  { tone: 'b', style: { left: '30%', top: '14%', '--fw-delay': '-2.1s', '--fw-duration': '4.3s', '--fw-size': '16px' } },
+  { tone: 'c', style: { left: '56%', top: '22%', '--fw-delay': '-1.3s', '--fw-duration': '4.0s', '--fw-size': '18px' } },
+  { tone: 'a', style: { left: '76%', top: '16%', '--fw-delay': '-2.9s', '--fw-duration': '4.5s', '--fw-size': '21px' } },
+  { tone: 'b', style: { left: '91%', top: '24%', '--fw-delay': '-1.8s', '--fw-duration': '3.7s', '--fw-size': '17px' } }
+];
+
+function FireworkBurstSvg({ style, tone }: DashFireworkSpec) {
   return (
-    <svg viewBox='0 0 16 16' fill='none' style={style} data-petal={variant}>
-      <path d='M8 1.5C11.5 4.2 12 10.6 8 14.5C4 10.6 4.5 4.2 8 1.5Z' fill='currentColor' />
+    <svg viewBox='0 0 40 40' fill='none' style={style} data-fw={tone}>
+      <g stroke='currentColor' strokeLinecap='round'>
+        <path
+          d='M20 4v8M20 28v8M4 20h8M28 20h8M8.7 8.7l5.6 5.6M25.7 25.7l5.6 5.6M31.3 8.7l-5.6 5.6M14.3 25.7l-5.6 5.6'
+          strokeWidth='2'
+        />
+        <path
+          d='M13.9 5.2l2.3 5.5M23.8 29.3l2.3 5.5M5.2 26.1l5.5-2.3M29.3 16.2l5.5-2.3M5.2 13.9l5.5 2.3M29.3 23.8l5.5 2.3M13.9 34.8l2.3-5.5M23.8 10.7l2.3-5.5'
+          strokeWidth='1.4'
+          strokeOpacity='0.7'
+        />
+      </g>
+      <circle cx='20' cy='20' r='2.2' fill='currentColor' />
+      <circle cx='20' cy='2.5' r='1.3' fill='currentColor' />
+      <circle cx='37.5' cy='20' r='1.3' fill='currentColor' />
+      <circle cx='20' cy='37.5' r='1.3' fill='currentColor' />
+      <circle cx='2.5' cy='20' r='1.3' fill='currentColor' />
     </svg>
+  );
+}
+
+function DashFireworks({ items, className }: { items: DashFireworkSpec[]; className: string }) {
+  return (
+    <span className={className}>
+      {items.map((item, index) => (
+        <FireworkBurstSvg key={index} style={item.style} tone={item.tone} />
+      ))}
+    </span>
   );
 }
 
@@ -127,11 +179,7 @@ function WelcomeNewYearCanopy() {
           d='M0 19C120 14 240 22 390 15C540 8 660 20 810 16C960 12 1080 26 1200 18'
         />
       </svg>
-      <span className='dash-new-year-welcome-stars'>
-        {welcomeFlakes.map((style, index) => (
-          <IconSparkles key={index} style={style} stroke={1.3} />
-        ))}
-      </span>
+      <DashFireworks items={welcomeFireworks} className='dash-new-year-welcome-fireworks' />
     </>
   );
 }
@@ -157,11 +205,7 @@ function WelcomeTetCanopy() {
           d='M0 18C50 16 115 22 230 16C345 10 450 21 565 15C680 9 785 20 900 16C1015 12 1105 25 1200 17'
         />
       </svg>
-      <span className='dash-tet-welcome-petals'>
-        {welcomeFlakes.map((style, index) => (
-          <PetalIcon key={index} style={style} variant={index % 2 === 0 ? 'peach' : 'apricot'} />
-        ))}
-      </span>
+      <DashFireworks items={welcomeFireworks} className='dash-tet-welcome-fireworks' />
     </>
   );
 }
@@ -196,26 +240,16 @@ function NewYearDecoration({ slot }: { slot: DashboardDecorationSlot }) {
       {slot === 'brand' && <img className='dash-new-year-brand-crest' src={midnightStarCrestUrl} alt='' />}
       {slot === 'topbar' && (
         <>
-          <span className='dash-new-year-topbar-stars'>
-            {topbarFlakes.map((style, index) => (
-              <IconSparkles key={index} style={style} stroke={1.25} />
-            ))}
-          </span>
+          <DashFireworks items={topbarFireworks} className='dash-new-year-topbar-fireworks' />
           <img className='dash-new-year-topbar-garland' src={starGarlandUrl} alt='' />
           <IconStarFilled className='dash-new-year-topbar-star' />
         </>
       )}
       {slot === 'sidebar-header' && <img className='dash-new-year-sidebar-burst' src={fireworkBurstUrl} alt='' />}
-      {slot === 'sidebar-body' && (
-        <span className='dash-new-year-sidebar-stars'>
-          {sidebarFlakes.map((style, index) => (
-            <IconSparkles key={index} style={style} stroke={1.2} />
-          ))}
-        </span>
-      )}
+      {slot === 'sidebar-body' && <DashFireworks items={sidebarFireworks} className='dash-new-year-sidebar-fireworks' />}
       {slot === 'sidebar-credit' && (
         <span className='dash-new-year-credit-mark'>
-          <IconMoonStars className='dash-new-year-credit-moon' stroke={1.6} />
+          <IconSparkles className='dash-new-year-credit-sparkle' stroke={1.6} />
           <IconStarFilled className='dash-new-year-credit-star' />
         </span>
       )}
@@ -230,23 +264,13 @@ function TetDecoration({ slot }: { slot: DashboardDecorationSlot }) {
       {slot === 'brand' && <img className='dash-tet-brand-non' src={miniNonLaUrl} alt='' />}
       {slot === 'topbar' && (
         <>
-          <span className='dash-tet-topbar-petals'>
-            {topbarFlakes.map((style, index) => (
-              <PetalIcon key={index} style={style} variant={index % 2 === 0 ? 'peach' : 'apricot'} />
-            ))}
-          </span>
+          <DashFireworks items={topbarFireworks} className='dash-tet-topbar-fireworks' />
           <img className='dash-tet-topbar-garland' src={springGarlandUrl} alt='' />
           <IconFlowerFilled className='dash-tet-topbar-flower' />
         </>
       )}
       {slot === 'sidebar-header' && <img className='dash-tet-sidebar-branch' src={blossomBranchUrl} alt='' />}
-      {slot === 'sidebar-body' && (
-        <span className='dash-tet-sidebar-petals'>
-          {sidebarFlakes.map((style, index) => (
-            <PetalIcon key={index} style={style} variant={index % 2 === 0 ? 'peach' : 'apricot'} />
-          ))}
-        </span>
-      )}
+      {slot === 'sidebar-body' && <DashFireworks items={sidebarFireworks} className='dash-tet-sidebar-fireworks' />}
       {slot === 'sidebar-credit' && (
         <span className='dash-tet-credit-mark'>
           <IconFlowerFilled className='dash-tet-credit-peach' />

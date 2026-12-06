@@ -63,21 +63,21 @@ const targetCopy: Record<
     descriptions: {
       default: 'Nhẹ nhàng, xanh mát.',
       xmas: 'Góc thư mùa đông.',
-      'new-year': 'Giao thừa & khởi đầu mới.',
-      tet: 'Xuân ba miền · Đào Mai sum vầy.'
+      'new-year': 'Pháo hoa 1/1 · New Year.',
+      tet: 'Xanh BAS · Đào Mai sum vầy.'
     },
     decorSubtitle: 'Decor nằm quanh nội dung để người đọc dễ tập trung.',
     decorHints: {
       default: 'Sticker sổ tay, hoa và sao nhỏ quanh trang.',
       xmas: 'Mũ Santa, dây đèn, cây thông, hộp thư và kẹo gậy.',
-      'new-year': 'Trăng sao, đồng hồ giao thừa, lọ sao ước, lịch 01/01 và pháo hoa nét mảnh.',
-      tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì.'
+      'new-year': 'Thẻ 1/1 New Year, lịch 01/01, dây sao và cụm pháo hoa trên nền xanh BAS.',
+      tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì trên nền xanh BAS.'
     },
     effectsHints: {
       default: 'Theme Mặc định dùng decor tĩnh.',
       xmas: 'Tuyết nhẹ, đèn ấm. Tự dừng khi nhập bài.',
-      'new-year': 'Sao lấp lánh nhẹ, ánh pháo hoa dịu. Tự dừng khi nhập bài.',
-      tet: 'Cánh hoa đào – mai rơi nhẹ. Tự dừng khi nhập bài.'
+      'new-year': 'Pháo hoa nở sáng dịu hai bên trang. Tự dừng khi nhập bài.',
+      tet: 'Pháo hoa xuân nở rộ hai bên trang. Tự dừng khi nhập bài.'
     },
     previewSubtitle: 'Nội dung mẫu, không gửi bài.',
     previewTitle: 'Xem trước theme Confessions'
@@ -88,21 +88,21 @@ const targetCopy: Record<
     descriptions: {
       default: 'Gọn gàng, xanh dịu.',
       xmas: 'Ấm áp, nhẹ nhàng mùa lễ hội.',
-      'new-year': 'Xanh đêm, ánh vàng tinh tế.',
-      tet: 'Đỏ son, vàng kim ấm áp.'
+      'new-year': 'Xanh BAS · Pháo hoa 1/1.',
+      tet: 'Xanh BAS · Sắc xuân Việt.'
     },
     decorSubtitle: 'Trang trí nhẹ ở header, sidebar, thẻ chào và nút bấm, giữ bảng dữ liệu sạch sẽ.',
     decorHints: {
       default: 'Giao diện phẳng, giữ bảng dữ liệu sạch sẽ.',
       xmas: 'Mũ Santa, nhánh thông, dây đèn, tuyết phủ thẻ chào và điểm nhấn nút bấm.',
-      'new-year': 'Trăng sao, dây sao vàng, pháo hoa mảnh, vòm sao thẻ chào và điểm nhấn nút bấm.',
-      tet: 'Nón lá, dây hoa xuân, cành đào – mai, sóng mây thẻ chào và hoa trên nút bấm.'
+      'new-year': 'Tia pháo hoa, dây sao vàng và điểm nhấn nút bấm trên nền xanh BAS.',
+      tet: 'Nón lá, dây hoa xuân, cành đào – mai và hoa trên nút bấm trên nền xanh BAS.'
     },
     effectsHints: {
       default: 'Theme Mặc định dùng giao diện tĩnh.',
       xmas: 'Tuyết rơi nhẹ, đèn ấm dịu. Tự dừng khi thao tác nhập liệu.',
-      'new-year': 'Sao trôi nhẹ, ánh đèn vàng dịu. Tự dừng khi thao tác nhập liệu.',
-      tet: 'Cánh hoa đào – mai rơi chậm, nhẹ mắt. Tự dừng khi thao tác nhập liệu.'
+      'new-year': 'Pháo hoa nở dịu ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      tet: 'Pháo hoa xuân nở nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.'
     },
     previewSubtitle: 'Mô phỏng header, sidebar và bảng màu Workspace.',
     previewTitle: 'Xem trước theme Dashboard'

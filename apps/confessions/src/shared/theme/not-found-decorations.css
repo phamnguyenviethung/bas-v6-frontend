@@ -166,7 +166,20 @@
   }
 }
 
-.new-year-not-found-clock,
+.new-year-not-found-cluster {
+  width: 112px;
+  height: 100px;
+  left: -4px;
+  top: 28px;
+  transform: rotate(-7deg);
+}
+.new-year-not-found-badge {
+  width: 114px;
+  height: 78px;
+  right: -2px;
+  bottom: 14px;
+  transform: rotate(6deg);
+}
 .tet-not-found-peach {
   width: 106px;
   height: 120px;
@@ -174,7 +187,6 @@
   top: 26px;
   transform: rotate(-7deg);
 }
-.new-year-not-found-letter,
 .tet-not-found-lixi {
   width: 108px;
   height: 90px;
@@ -199,14 +211,24 @@
   color: var(--festive-gold);
 }
 @media (min-width: 480px) and (max-width: 767px) {
-  .new-year-not-found-clock,
+  .new-year-not-found-cluster {
+    left: -8px;
+    top: 36px;
+    width: 74px;
+    height: 68px;
+  }
+  .new-year-not-found-badge {
+    right: -6px;
+    bottom: 16px;
+    width: 76px;
+    height: 54px;
+  }
   .tet-not-found-peach {
     left: -8px;
     top: 34px;
     width: 68px;
     height: 84px;
   }
-  .new-year-not-found-letter,
   .tet-not-found-lixi {
     right: -8px;
     bottom: 14px;
@@ -231,7 +253,21 @@
   :root[data-site-theme='tet'][data-site-decor='on'] .not-found-hero {
     padding-top: 76px;
   }
-  .new-year-not-found-clock,
+  .new-year-not-found-cluster {
+    left: -6px;
+    top: 6px;
+    width: 56px;
+    height: 50px;
+    transform: rotate(-8deg);
+  }
+  .new-year-not-found-badge {
+    right: -4px;
+    top: 8px;
+    bottom: auto;
+    width: 62px;
+    height: 44px;
+    transform: rotate(6deg);
+  }
   .tet-not-found-peach {
     left: -6px;
     top: 4px;
@@ -239,7 +275,6 @@
     height: 58px;
     transform: rotate(-8deg);
   }
-  .new-year-not-found-letter,
   .tet-not-found-lixi {
     right: -4px;
     top: 8px;

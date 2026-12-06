@@ -1,12 +1,10 @@
 import {
   IconBell,
   IconChristmasTreeFilled,
-  IconClock,
   IconFlowerFilled,
   IconGift,
   IconHeartFilled,
   IconMessageQuestion,
-  IconMoonStars,
   IconNotebook,
   IconPaperclip,
   IconPlanet,
@@ -30,10 +28,9 @@ import candy from './assets/candy-cane.svg?url';
 import tree from './assets/cozy-tree.svg?url';
 import mail from './assets/warm-mail.svg?url';
 import cocoa from './assets/cozy-cocoa.svg?url';
-import nyClock from './assets/new-year/midnight-clock.svg?url';
-import nyLetter from './assets/new-year/new-year-letter.svg?url';
+import nyBadge from './assets/new-year/new-year-badge.svg?url';
+import nyCluster from './assets/new-year/firework-cluster.svg?url';
 import nyCalendar from './assets/new-year/desk-calendar.svg?url';
-import nyWishJar from './assets/new-year/wish-jar.svg?url';
 import tetPeach from './assets/tet/peach-branch.svg?url';
 import tetApricot from './assets/tet/apricot-branch.svg?url';
 import tetLixi from './assets/tet/lixi-envelope.svg?url';
@@ -227,37 +224,64 @@ function XmasDecoration({ slot }: { slot: DecorationSlot }) {
     </div>
   );
 }
-type SeasonalNavStyle = CSSProperties &
-  Record<'--particle-delay' | '--particle-duration' | '--particle-size' | '--particle-drift', string>;
-const edgeParticles = Array.from(
-  { length: 18 },
-  (_, i) =>
-    ({
-      left: `${i % 2 ? 88 + ((i * 3) % 11) : (i * 7) % 12}%`,
-      '--particle-delay': `${-i * 1.65}s`,
-      '--particle-duration': `${9.8 + (i % 5) * 0.9}s`,
-      '--particle-size': `${8 + (i % 4) * 2}px`,
-      '--particle-drift': `${i % 2 ? 10 : -10}px`
-    }) as CSSProperties
-);
-const headerParticles: SeasonalNavStyle[] = [
-  { left: '5%', '--particle-delay': '-1.2s', '--particle-duration': '7.6s', '--particle-size': '10px', '--particle-drift': '8px' },
-  { left: '14%', '--particle-delay': '-4.8s', '--particle-duration': '9.2s', '--particle-size': '8px', '--particle-drift': '-6px' },
-  { left: '23%', '--particle-delay': '-2.5s', '--particle-duration': '7.2s', '--particle-size': '11px', '--particle-drift': '9px' },
-  { left: '32%', '--particle-delay': '-6.1s', '--particle-duration': '9.6s', '--particle-size': '9px', '--particle-drift': '-7px' },
-  { left: '41%', '--particle-delay': '-1.9s', '--particle-duration': '8.4s', '--particle-size': '10px', '--particle-drift': '6px' },
-  { left: '50%', '--particle-delay': '-5.3s', '--particle-duration': '7.8s', '--particle-size': '8px', '--particle-drift': '-8px' },
-  { left: '59%', '--particle-delay': '-3.4s', '--particle-duration': '9.0s', '--particle-size': '11px', '--particle-drift': '7px' },
-  { left: '68%', '--particle-delay': '-7.0s', '--particle-duration': '7.4s', '--particle-size': '9px', '--particle-drift': '-5px' },
-  { left: '77%', '--particle-delay': '-2.1s', '--particle-duration': '8.8s', '--particle-size': '10px', '--particle-drift': '8px' },
-  { left: '86%', '--particle-delay': '-5.7s', '--particle-duration': '8.0s', '--particle-size': '8px', '--particle-drift': '-6px' },
-  { left: '94%', '--particle-delay': '-3.9s', '--particle-duration': '9.4s', '--particle-size': '10px', '--particle-drift': '-5px' }
+type FireworkSpec = {
+  style: CSSProperties & Record<'--fw-delay' | '--fw-duration' | '--fw-size', string>;
+  tone: 'a' | 'b' | 'c';
+};
+const heroFireworks: FireworkSpec[] = [
+  { tone: 'a', style: { left: '3%', top: '12%', '--fw-delay': '-0.4s', '--fw-duration': '3.8s', '--fw-size': '34px' } },
+  { tone: 'b', style: { left: '12%', top: '34%', '--fw-delay': '-2.1s', '--fw-duration': '4.4s', '--fw-size': '26px' } },
+  { tone: 'c', style: { left: '5%', top: '62%', '--fw-delay': '-1.3s', '--fw-duration': '4.1s', '--fw-size': '30px' } },
+  { tone: 'a', style: { left: '15%', top: '76%', '--fw-delay': '-3.4s', '--fw-duration': '4.8s', '--fw-size': '24px' } },
+  { tone: 'b', style: { left: '9%', top: '18%', '--fw-delay': '-2.8s', '--fw-duration': '3.6s', '--fw-size': '22px' } },
+  { tone: 'c', style: { left: '84%', top: '14%', '--fw-delay': '-0.9s', '--fw-duration': '4.2s', '--fw-size': '32px' } },
+  { tone: 'a', style: { left: '92%', top: '38%', '--fw-delay': '-2.6s', '--fw-duration': '3.7s', '--fw-size': '38px' } },
+  { tone: 'b', style: { left: '86%', top: '58%', '--fw-delay': '-1.7s', '--fw-duration': '4.9s', '--fw-size': '26px' } },
+  { tone: 'c', style: { left: '94%', top: '74%', '--fw-delay': '-3.9s', '--fw-duration': '4.0s', '--fw-size': '28px' } },
+  { tone: 'a', style: { left: '89%', top: '24%', '--fw-delay': '-3.1s', '--fw-duration': '3.5s', '--fw-size': '22px' } }
 ];
-function PetalIcon({ style, variant }: { style: CSSProperties; variant: 'peach' | 'apricot' }) {
+const headerFireworks: FireworkSpec[] = [
+  { tone: 'a', style: { left: '11%', top: '14%', '--fw-delay': '-0.7s', '--fw-duration': '3.4s', '--fw-size': '20px' } },
+  { tone: 'b', style: { left: '26%', top: '42%', '--fw-delay': '-2.0s', '--fw-duration': '4.1s', '--fw-size': '16px' } },
+  { tone: 'c', style: { left: '43%', top: '20%', '--fw-delay': '-1.2s', '--fw-duration': '3.8s', '--fw-size': '18px' } },
+  { tone: 'a', style: { left: '61%', top: '36%', '--fw-delay': '-2.9s', '--fw-duration': '4.3s', '--fw-size': '21px' } },
+  { tone: 'b', style: { left: '76%', top: '18%', '--fw-delay': '-1.6s', '--fw-duration': '3.6s', '--fw-size': '17px' } },
+  { tone: 'c', style: { left: '88%', top: '38%', '--fw-delay': '-3.3s', '--fw-duration': '4.0s', '--fw-size': '19px' } }
+];
+function FireworkBurstSvg({ style, tone }: FireworkSpec) {
   return (
-    <svg viewBox='0 0 16 16' fill='none' style={style} data-petal={variant}>
-      <path d='M8 1.5C11.5 4.2 12 10.6 8 14.5C4 10.6 4.5 4.2 8 1.5Z' fill='currentColor' />
+    <svg viewBox='0 0 40 40' fill='none' style={style} data-fw={tone}>
+      <g stroke='currentColor' strokeLinecap='round'>
+        <path
+          d='M20 4v8M20 28v8M4 20h8M28 20h8M8.7 8.7l5.6 5.6M25.7 25.7l5.6 5.6M31.3 8.7l-5.6 5.6M14.3 25.7l-5.6 5.6'
+          strokeWidth='2'
+        />
+        <path
+          d='M13.9 5.2l2.3 5.5M23.8 29.3l2.3 5.5M5.2 26.1l5.5-2.3M29.3 16.2l5.5-2.3M5.2 13.9l5.5 2.3M29.3 23.8l5.5 2.3M13.9 34.8l2.3-5.5M23.8 10.7l2.3-5.5'
+          strokeWidth='1.4'
+          strokeOpacity='0.7'
+        />
+      </g>
+      <circle cx='20' cy='20' r='2.2' fill='currentColor' />
+      <circle cx='20' cy='2.5' r='1.3' fill='currentColor' />
+      <circle cx='37.5' cy='20' r='1.3' fill='currentColor' />
+      <circle cx='20' cy='37.5' r='1.3' fill='currentColor' />
+      <circle cx='2.5' cy='20' r='1.3' fill='currentColor' />
+      <circle cx='7.5' cy='7.5' r='1.1' fill='currentColor' />
+      <circle cx='32.5' cy='7.5' r='1.1' fill='currentColor' />
+      <circle cx='32.5' cy='32.5' r='1.1' fill='currentColor' />
+      <circle cx='7.5' cy='32.5' r='1.1' fill='currentColor' />
     </svg>
+  );
+}
+function FireworksLayer({ variant, className }: { variant: 'hero' | 'header'; className: string }) {
+  const items = variant === 'hero' ? heroFireworks : headerFireworks;
+  return (
+    <span className={className}>
+      {items.map((item, i) => (
+        <FireworkBurstSvg key={i} style={item.style} tone={item.tone} />
+      ))}
+    </span>
   );
 }
 function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
@@ -267,33 +291,24 @@ function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
       {slot === 'brand' && <img className='new-year-brand-crest' src={nyCrest} alt='' />}
       {slot === 'header' && (
         <>
-          <span className='new-year-nav-stars'>
-            {headerParticles.map((style, i) => (
-              <IconSparkles key={i} style={style} stroke={1.3} />
-            ))}
-          </span>
+          <FireworksLayer variant='header' className='seasonal-nav-fireworks new-year-nav-fireworks' />
           <img className='new-year-header-garland' src={nyGarland} alt='' />
           <IconStarFilled className='new-year-header-star' />
         </>
       )}
       {slot === 'hero' && (
         <>
-          <img className='new-year-hero-clock' src={nyClock} alt='' />
-          <img className='new-year-hero-letter' src={nyLetter} alt='' />
+          <img className='new-year-hero-cluster' src={nyCluster} alt='' />
+          <img className='new-year-hero-badge' src={nyBadge} alt='' />
           <img className='new-year-hero-burst' src={nyBurst} alt='' />
           <IconSparkles className='new-year-hero-sparkles' stroke={1.4} />
-          <span className='new-year-stars'>
-            {edgeParticles.map((style, i) => (
-              <IconSparkles key={i} style={style} stroke={1.25} />
-            ))}
-          </span>
+          <FireworksLayer variant='hero' className='seasonal-fireworks new-year-fireworks' />
         </>
       )}
       {slot === 'composer' && (
         <>
-          <img className='new-year-composer-jar' src={nyWishJar} alt='' />
+          <img className='new-year-composer-cluster' src={nyCluster} alt='' />
           <img className='new-year-composer-burst' src={nyBurst} alt='' />
-          <IconMoonStars className='new-year-composer-moon' stroke={1.4} />
           <img className='new-year-composer-calendar' src={nyCalendar} alt='' />
           <IconSparkles className='new-year-composer-sparkle' stroke={1.3} />
           <IconStarFilled className='new-year-composer-star' />
@@ -309,7 +324,6 @@ function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
       {slot === 'faq' && (
         <>
           <img className='new-year-faq-burst' src={nyBurst} alt='' />
-          <IconClock className='new-year-faq-clock' stroke={1.5} />
           <IconSparkles className='new-year-faq-sparkle' stroke={1.3} />
         </>
       )}
@@ -321,18 +335,17 @@ function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
       )}
       {slot === 'notFound' && (
         <>
-          <img className='new-year-not-found-clock' src={nyClock} alt='' />
-          <img className='new-year-not-found-letter' src={nyLetter} alt='' />
+          <img className='new-year-not-found-cluster' src={nyCluster} alt='' />
+          <img className='new-year-not-found-badge' src={nyBadge} alt='' />
           <img className='new-year-not-found-burst' src={nyBurst} alt='' />
           <IconSparkles className='new-year-not-found-sparkles' stroke={1.4} />
         </>
       )}
       {slot === 'footer' && (
         <>
-          <img className='new-year-footer-clock' src={nyClock} alt='' />
-          <img className='new-year-footer-letter' src={nyLetter} alt='' />
+          <img className='new-year-footer-cluster' src={nyCluster} alt='' />
+          <img className='new-year-footer-badge' src={nyBadge} alt='' />
           <img className='new-year-footer-burst' src={nyBurst} alt='' />
-          <IconMoonStars className='new-year-footer-moon' stroke={1.4} />
         </>
       )}
     </div>
@@ -345,11 +358,7 @@ function TetDecoration({ slot }: { slot: DecorationSlot }) {
       {slot === 'brand' && <img className='tet-brand-non' src={tetNonLa} alt='' />}
       {slot === 'header' && (
         <>
-          <span className='tet-nav-petals'>
-            {headerParticles.map((style, i) => (
-              <PetalIcon key={i} style={style} variant={i % 2 === 0 ? 'peach' : 'apricot'} />
-            ))}
-          </span>
+          <FireworksLayer variant='header' className='seasonal-nav-fireworks tet-nav-fireworks' />
           <img className='tet-header-garland' src={tetGarland} alt='' />
           <IconFlowerFilled className='tet-header-flower' />
         </>
@@ -360,11 +369,7 @@ function TetDecoration({ slot }: { slot: DecorationSlot }) {
           <img className='tet-hero-lixi' src={tetLixi} alt='' />
           <img className='tet-hero-apricot' src={tetApricot} alt='' />
           <IconSparkles className='tet-hero-sparkles' stroke={1.4} />
-          <span className='tet-petals'>
-            {edgeParticles.map((style, i) => (
-              <PetalIcon key={i} style={style} variant={i % 2 === 0 ? 'peach' : 'apricot'} />
-            ))}
-          </span>
+          <FireworksLayer variant='hero' className='seasonal-fireworks tet-fireworks' />
         </>
       )}
       {slot === 'composer' && (
