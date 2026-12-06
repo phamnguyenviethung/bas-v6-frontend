@@ -1,4 +1,9 @@
-export type ThemeId = 'default' | 'xmas';
+export const THEME_IDS = ['default', 'xmas', 'new-year', 'tet'] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
+
+export function isThemeId(value: unknown): value is ThemeId {
+  return typeof value === 'string' && (THEME_IDS as readonly string[]).includes(value);
+}
 export interface SiteAppearance {
   themeId: ThemeId;
   decorEnabled: boolean;
@@ -17,27 +22,29 @@ export type DecorationSlot =
 export const defaultAppearance: SiteAppearance = { themeId: 'default', decorEnabled: true, effectsEnabled: false };
 export const themePresets = {
   default: { name: 'Mặc định', effects: false },
-  xmas: { name: 'Góc thư mùa đông', effects: true }
-} as const;
+  xmas: { name: 'Góc thư mùa đông', effects: true },
+  'new-year': { name: 'Giao thừa năm mới', effects: true },
+  tet: { name: 'Xuân ba miền', effects: true }
+} as const satisfies Record<ThemeId, { name: string; effects: boolean }>;
 export function parseAppearance(input: unknown): SiteAppearance {
   if (!input || typeof input !== 'object') throw new Error('Invalid appearance');
   const row = input as Record<string, unknown>;
   if (
-    (row.themeId !== 'default' && row.themeId !== 'xmas') ||
+    !isThemeId(row.themeId) ||
     typeof row.decorEnabled !== 'boolean' ||
     typeof row.effectsEnabled !== 'boolean' ||
-    (row.effectsEnabled && (!row.decorEnabled || row.themeId !== 'xmas'))
+    (row.effectsEnabled && (!row.decorEnabled || !themePresets[row.themeId].effects))
   )
     throw new Error('Invalid appearance');
   return { themeId: row.themeId, decorEnabled: row.decorEnabled, effectsEnabled: row.effectsEnabled };
 }
 export function previewAppearance(search: Record<string, unknown>) {
-  const themeId = search.theme === 'xmas' ? 'xmas' : 'default';
+  const themeId: ThemeId = isThemeId(search.theme) ? search.theme : 'default';
   const decorEnabled = search.decor !== 'off';
   return {
     themeId,
     decorEnabled,
-    effectsEnabled: themeId === 'xmas' && decorEnabled && search.effects !== 'off'
+    effectsEnabled: themePresets[themeId].effects && decorEnabled && search.effects !== 'off'
   } satisfies SiteAppearance;
 }
 

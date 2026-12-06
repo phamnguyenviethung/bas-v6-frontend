@@ -24,6 +24,16 @@ test('parseAppearance accepts valid dashboard appearance payloads', () => {
     decorEnabled: false,
     effectsEnabled: false
   });
+  expect(parseAppearance({ themeId: 'new-year', decorEnabled: true, effectsEnabled: true })).toEqual({
+    themeId: 'new-year',
+    decorEnabled: true,
+    effectsEnabled: true
+  });
+  expect(parseAppearance({ themeId: 'tet', decorEnabled: true, effectsEnabled: false })).toEqual({
+    themeId: 'tet',
+    decorEnabled: true,
+    effectsEnabled: false
+  });
 });
 
 test('parseAppearance rejects invalid presets or effects combinations', () => {
@@ -33,6 +43,8 @@ test('parseAppearance rejects invalid presets or effects combinations', () => {
     { themeId: 'custom', decorEnabled: true, effectsEnabled: false },
     { themeId: 'default', decorEnabled: true, effectsEnabled: true },
     { themeId: 'xmas', decorEnabled: false, effectsEnabled: true },
+    { themeId: 'new-year', decorEnabled: false, effectsEnabled: true },
+    { themeId: 'tet', decorEnabled: false, effectsEnabled: true },
     { themeId: 'xmas', decorEnabled: 'yes', effectsEnabled: false }
   ]) {
     expect(() => parseAppearance(invalid)).toThrow();

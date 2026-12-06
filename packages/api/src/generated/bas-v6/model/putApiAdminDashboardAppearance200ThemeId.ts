@@ -11,5 +11,7 @@ export type PutApiAdminDashboardAppearance200ThemeId =
 
 export const PutApiAdminDashboardAppearance200ThemeId = {
   default: 'default',
-  xmas: 'xmas'
+  xmas: 'xmas',
+  'new-year': 'new-year',
+  tet: 'tet'
 } as const;

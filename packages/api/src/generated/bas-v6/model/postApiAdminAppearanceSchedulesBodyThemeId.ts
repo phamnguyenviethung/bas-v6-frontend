@@ -11,5 +11,7 @@ export type PostApiAdminAppearanceSchedulesBodyThemeId =
 
 export const PostApiAdminAppearanceSchedulesBodyThemeId = {
   default: 'default',
-  xmas: 'xmas'
+  xmas: 'xmas',
+  'new-year': 'new-year',
+  tet: 'tet'
 } as const;

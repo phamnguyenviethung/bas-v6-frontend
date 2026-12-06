@@ -11,5 +11,7 @@ export type GetApiAdminAppearanceSchedules200ItemThemeId =
 
 export const GetApiAdminAppearanceSchedules200ItemThemeId = {
   default: 'default',
-  xmas: 'xmas'
+  xmas: 'xmas',
+  'new-year': 'new-year',
+  tet: 'tet'
 } as const;

@@ -53,6 +53,14 @@ test('cards show the label, Vietnam time range and settings', () => {
   expect(presentSchedule(schedule({ label: null, themeId: 'default', effectsEnabled: false })).title).toBe(
     'Theme Mặc định'
   );
+  expect(presentSchedule(schedule({ label: null, themeId: 'new-year', effectsEnabled: true }))).toMatchObject({
+    title: 'Theme Tết Tây',
+    themeName: 'Tết Tây'
+  });
+  expect(presentSchedule(schedule({ label: null, themeId: 'tet', effectsEnabled: true }))).toMatchObject({
+    title: 'Theme Tết cổ truyền',
+    themeName: 'Tết cổ truyền'
+  });
 });
 
 test('running schedules come first, then upcoming by start, then the most recently ended', () => {

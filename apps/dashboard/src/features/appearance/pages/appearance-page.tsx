@@ -4,16 +4,19 @@ import {
   IconChristmasTree,
   IconDeviceDesktop,
   IconDeviceMobile,
+  IconFlower,
   IconLayoutDashboard,
   IconLeaf,
   IconLoader2,
   IconMessageCircle,
   IconMoon,
+  IconSparkles,
   IconSun
 } from '@tabler/icons-react';
 import { formatDateTime } from '@bas/utils';
 import { AuthBoundary } from '@/features/auth';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
+import { isThemeId, type ThemeId } from '@/shared/theme/types';
 import type { DashboardSession } from '@/shared/types';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
@@ -29,17 +32,27 @@ import { useAppearanceSettings } from '../hooks/use-appearance-settings';
 import { useThemeSchedules } from '../hooks/use-theme-schedules';
 import type { AppearanceTarget } from '../types';
 
+const presetMeta: ReadonlyArray<{
+  id: ThemeId;
+  name: string;
+  ariaLabel: string;
+  Icon: typeof IconLeaf;
+}> = [
+  { id: 'default', name: 'Mặc định', ariaLabel: 'Theme Mặc định', Icon: IconLeaf },
+  { id: 'xmas', name: 'Xmas', ariaLabel: 'Theme Xmas', Icon: IconChristmasTree },
+  { id: 'new-year', name: 'Tết Tây', ariaLabel: 'Theme Tết Tây', Icon: IconSparkles },
+  { id: 'tet', name: 'Tết cổ truyền', ariaLabel: 'Theme Tết cổ truyền', Icon: IconFlower }
+];
+
 const targetCopy: Record<
   AppearanceTarget,
   {
     themeSubtitle: string;
     themeAriaLabel: string;
-    defaultDescription: string;
-    xmasDescription: string;
+    descriptions: Record<ThemeId, string>;
     decorSubtitle: string;
-    decorHint: string;
-    effectsXmasHint: string;
-    effectsDefaultHint: string;
+    decorHints: Record<ThemeId, string>;
+    effectsHints: Record<ThemeId, string>;
     previewSubtitle: string;
     previewTitle: string;
   }
@@ -47,24 +60,50 @@ const targetCopy: Record<
   confessions: {
     themeSubtitle: 'Áp dụng cho toàn web; mỗi người vẫn tự chọn sáng hoặc tối.',
     themeAriaLabel: 'Theme Confessions',
-    defaultDescription: 'Nhẹ nhàng, xanh mát.',
-    xmasDescription: 'Góc thư mùa đông.',
+    descriptions: {
+      default: 'Nhẹ nhàng, xanh mát.',
+      xmas: 'Góc thư mùa đông.',
+      'new-year': 'Giao thừa & khởi đầu mới.',
+      tet: 'Xuân ba miền · Đào Mai sum vầy.'
+    },
     decorSubtitle: 'Decor nằm quanh nội dung để người đọc dễ tập trung.',
-    decorHint: 'Sticker và họa tiết của theme.',
-    effectsXmasHint: 'Tuyết nhẹ, đèn ấm. Tự dừng khi nhập bài.',
-    effectsDefaultHint: 'Theme Mặc định dùng decor tĩnh.',
+    decorHints: {
+      default: 'Sticker sổ tay, hoa và sao nhỏ quanh trang.',
+      xmas: 'Mũ Santa, dây đèn, cây thông, hộp thư và kẹo gậy.',
+      'new-year': 'Trăng sao, đồng hồ giao thừa, lọ sao ước, lịch 01/01 và pháo hoa nét mảnh.',
+      tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì.'
+    },
+    effectsHints: {
+      default: 'Theme Mặc định dùng decor tĩnh.',
+      xmas: 'Tuyết nhẹ, đèn ấm. Tự dừng khi nhập bài.',
+      'new-year': 'Sao lấp lánh nhẹ, ánh pháo hoa dịu. Tự dừng khi nhập bài.',
+      tet: 'Cánh hoa đào – mai rơi nhẹ. Tự dừng khi nhập bài.'
+    },
     previewSubtitle: 'Nội dung mẫu, không gửi bài.',
     previewTitle: 'Xem trước theme Confessions'
   },
   dashboard: {
     themeSubtitle: 'Áp dụng cho toàn Workspace; mỗi người vẫn tự chọn sáng hoặc tối.',
     themeAriaLabel: 'Theme Dashboard',
-    defaultDescription: 'Gọn gàng, xanh dịu.',
-    xmasDescription: 'Ấm áp, nhẹ nhàng mùa lễ hội.',
+    descriptions: {
+      default: 'Gọn gàng, xanh dịu.',
+      xmas: 'Ấm áp, nhẹ nhàng mùa lễ hội.',
+      'new-year': 'Xanh đêm, ánh vàng tinh tế.',
+      tet: 'Đỏ son, vàng kim ấm áp.'
+    },
     decorSubtitle: 'Trang trí nhẹ ở header, sidebar, thẻ chào và nút bấm, giữ bảng dữ liệu sạch sẽ.',
-    decorHint: 'Mũ Santa, nhánh thông, dây đèn, tuyết phủ thẻ chào và điểm nhấn nút bấm.',
-    effectsXmasHint: 'Tuyết rơi nhẹ, đèn ấm dịu. Tự dừng khi thao tác nhập liệu.',
-    effectsDefaultHint: 'Theme Mặc định dùng giao diện tĩnh.',
+    decorHints: {
+      default: 'Giao diện phẳng, giữ bảng dữ liệu sạch sẽ.',
+      xmas: 'Mũ Santa, nhánh thông, dây đèn, tuyết phủ thẻ chào và điểm nhấn nút bấm.',
+      'new-year': 'Trăng sao, dây sao vàng, pháo hoa mảnh, vòm sao thẻ chào và điểm nhấn nút bấm.',
+      tet: 'Nón lá, dây hoa xuân, cành đào – mai, sóng mây thẻ chào và hoa trên nút bấm.'
+    },
+    effectsHints: {
+      default: 'Theme Mặc định dùng giao diện tĩnh.',
+      xmas: 'Tuyết rơi nhẹ, đèn ấm dịu. Tự dừng khi thao tác nhập liệu.',
+      'new-year': 'Sao trôi nhẹ, ánh đèn vàng dịu. Tự dừng khi thao tác nhập liệu.',
+      tet: 'Cánh hoa đào – mai rơi chậm, nhẹ mắt. Tự dừng khi thao tác nhập liệu.'
+    },
     previewSubtitle: 'Mô phỏng header, sidebar và bảng màu Workspace.',
     previewTitle: 'Xem trước theme Dashboard'
   }
@@ -109,36 +148,27 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
                   type='single'
                   value={model.values.themeId}
                   onValueChange={(id) => {
-                    if (id === 'default' || id === 'xmas') model.chooseTheme(id);
+                    if (isThemeId(id)) model.chooseTheme(id);
                   }}
                   disabled={unavailable}
                   className='appearance-presets'
                   aria-label={copy.themeAriaLabel}
                 >
-                  <ToggleGroupItem value='default' className='appearance-preset' aria-label='Theme Mặc định'>
-                    <span className='appearance-swatch appearance-swatch-default' aria-hidden='true'>
-                      <IconLeaf />
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                    <span className='appearance-preset-name'>
-                      Mặc định{model.values.themeId === 'default' && <IconCheck aria-hidden='true' />}
-                    </span>
-                    <span className='appearance-preset-description'>{copy.defaultDescription}</span>
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value='xmas' className='appearance-preset' aria-label='Theme Xmas'>
-                    <span className='appearance-swatch appearance-swatch-xmas' aria-hidden='true'>
-                      <IconChristmasTree />
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                    <span className='appearance-preset-name'>
-                      Xmas{model.values.themeId === 'xmas' && <IconCheck aria-hidden='true' />}
-                    </span>
-                    <span className='appearance-preset-description'>{copy.xmasDescription}</span>
-                  </ToggleGroupItem>
+                  {presetMeta.map(({ id, name, ariaLabel, Icon }) => (
+                    <ToggleGroupItem key={id} value={id} className='appearance-preset' aria-label={ariaLabel}>
+                      <span className={`appearance-swatch appearance-swatch-${id}`} aria-hidden='true'>
+                        <Icon />
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span className='appearance-preset-name'>
+                        {name}
+                        {model.values.themeId === id && <IconCheck aria-hidden='true' />}
+                      </span>
+                      <span className='appearance-preset-description'>{copy.descriptions[id]}</span>
+                    </ToggleGroupItem>
+                  ))}
                 </ToggleGroup>
               </CardContent>
             </Card>
@@ -152,7 +182,7 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
                   <Field orientation='horizontal'>
                     <div className='appearance-field-content'>
                       <FieldLabel htmlFor={decorId}>Trang trí</FieldLabel>
-                      <FieldDescription>{copy.decorHint}</FieldDescription>
+                      <FieldDescription>{copy.decorHints[model.values.themeId]}</FieldDescription>
                     </div>
                     <Switch
                       id={decorId}
@@ -164,14 +194,12 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
                   <Field orientation='horizontal'>
                     <div className='appearance-field-content'>
                       <FieldLabel htmlFor={effectsId}>Hiệu ứng</FieldLabel>
-                      <FieldDescription>
-                        {model.values.themeId === 'xmas' ? copy.effectsXmasHint : copy.effectsDefaultHint}
-                      </FieldDescription>
+                      <FieldDescription>{copy.effectsHints[model.values.themeId]}</FieldDescription>
                     </div>
                     <Switch
                       id={effectsId}
                       checked={model.values.effectsEnabled}
-                      disabled={unavailable || !model.values.decorEnabled || model.values.themeId !== 'xmas'}
+                      disabled={unavailable || !model.values.decorEnabled || model.values.themeId === 'default'}
                       onCheckedChange={model.setEffects}
                     />
                   </Field>

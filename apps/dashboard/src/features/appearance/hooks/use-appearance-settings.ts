@@ -71,7 +71,7 @@ export function useAppearanceSettings(userId: string, target: AppearanceTarget):
     previewMode: mode,
     previewMobile: mobile,
     previewUrl: target === 'confessions' ? previewUrl(publicConfessionsUrl, values, mode) : undefined,
-    chooseTheme: (themeId) => change({ themeId, decorEnabled: true, effectsEnabled: themeId === 'xmas' }),
+    chooseTheme: (themeId) => change({ themeId, decorEnabled: true, effectsEnabled: themeId !== 'default' }),
     setDecor: (decorEnabled) =>
       change({ ...values, decorEnabled, effectsEnabled: decorEnabled && values.effectsEnabled }),
     setEffects: (effectsEnabled) => change({ ...values, effectsEnabled }),

@@ -24,7 +24,12 @@ const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 export const SCHEDULE_LABEL_MAX = 80;
 
-export const themeNames: Record<Appearance['themeId'], string> = { default: 'Mặc định', xmas: 'Xmas' };
+export const themeNames: Record<Appearance['themeId'], string> = {
+  default: 'Mặc định',
+  xmas: 'Xmas',
+  'new-year': 'Tết Tây',
+  tet: 'Tết cổ truyền'
+};
 const statusLabels: Record<ScheduleStatus, string> = {
   running: 'Đang chạy',
   upcoming: 'Sắp tới',

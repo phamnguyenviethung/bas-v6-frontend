@@ -1,4 +1,5 @@
-import { IconCheck, IconChristmasTree, IconLeaf, IconLoader2 } from '@tabler/icons-react';
+import { IconCheck, IconChristmasTree, IconFlower, IconLeaf, IconLoader2, IconSparkles } from '@tabler/icons-react';
+import { isThemeId, type ThemeId } from '@/shared/theme/types';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Switch } from '@bas/ui/components/ui/switch';
@@ -13,6 +14,13 @@ import {
   DialogTitle
 } from '@bas/ui/components/ui/dialog';
 import type { ScheduleEditorModel } from '../types';
+
+const scheduleThemes: ReadonlyArray<{ id: ThemeId; name: string; ariaLabel: string; Icon: typeof IconLeaf }> = [
+  { id: 'default', name: 'Mặc định', ariaLabel: 'Theme Mặc định', Icon: IconLeaf },
+  { id: 'xmas', name: 'Xmas', ariaLabel: 'Theme Xmas', Icon: IconChristmasTree },
+  { id: 'new-year', name: 'Tết Tây', ariaLabel: 'Theme Tết Tây', Icon: IconSparkles },
+  { id: 'tet', name: 'Tết cổ truyền', ariaLabel: 'Theme Tết cổ truyền', Icon: IconFlower }
+];
 
 export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
   const id = (name: string) => `schedule-${name}`;
@@ -49,7 +57,7 @@ export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
               <Input
                 id={id('label')}
                 value={model.values.label}
-                placeholder='Ví dụ: Giáng sinh 2026'
+                placeholder='Ví dụ: Tết Nguyên Đán 2027'
                 maxLength={80}
                 disabled={model.saving}
                 aria-invalid={invalid('label')}
@@ -91,22 +99,19 @@ export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
                 type='single'
                 value={model.values.themeId}
                 onValueChange={(value) => {
-                  if (value === 'default' || value === 'xmas') model.chooseTheme(value);
+                  if (isThemeId(value)) model.chooseTheme(value);
                 }}
                 disabled={model.saving}
                 className='schedule-themes'
                 aria-label='Theme của lịch'
               >
-                <ToggleGroupItem value='default' aria-label='Theme Mặc định'>
-                  <IconLeaf aria-hidden='true' />
-                  Mặc định
-                  {model.values.themeId === 'default' && <IconCheck aria-hidden='true' />}
-                </ToggleGroupItem>
-                <ToggleGroupItem value='xmas' aria-label='Theme Xmas'>
-                  <IconChristmasTree aria-hidden='true' />
-                  Xmas
-                  {model.values.themeId === 'xmas' && <IconCheck aria-hidden='true' />}
-                </ToggleGroupItem>
+                {scheduleThemes.map(({ id: themeId, name, ariaLabel, Icon }) => (
+                  <ToggleGroupItem key={themeId} value={themeId} aria-label={ariaLabel}>
+                    <Icon aria-hidden='true' />
+                    {name}
+                    {model.values.themeId === themeId && <IconCheck aria-hidden='true' />}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </Field>
             <div className='schedule-switches'>
@@ -123,7 +128,7 @@ export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
                 <Switch
                   id={id('effects')}
                   checked={model.values.effectsEnabled}
-                  disabled={model.saving || !model.values.decorEnabled || model.values.themeId !== 'xmas'}
+                  disabled={model.saving || !model.values.decorEnabled || model.values.themeId === 'default'}
                   onCheckedChange={model.setEffects}
                 />
                 <FieldLabel htmlFor={id('effects')}>Hiệu ứng</FieldLabel>

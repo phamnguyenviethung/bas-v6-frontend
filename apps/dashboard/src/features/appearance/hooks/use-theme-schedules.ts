@@ -121,7 +121,7 @@ export function useThemeSchedules(userId: string): ThemeSchedulesModel {
       fieldError,
       setLabel: (label) => change({ ...draft, label }),
       setRange: (range) => change({ ...draft, ...range }),
-      chooseTheme: (themeId) => change({ ...draft, themeId, decorEnabled: true, effectsEnabled: themeId === 'xmas' }),
+      chooseTheme: (themeId) => change({ ...draft, themeId, decorEnabled: true, effectsEnabled: themeId !== 'default' }),
       setDecor: (decorEnabled) =>
         change({ ...draft, decorEnabled, effectsEnabled: decorEnabled && draft.effectsEnabled }),
       setEffects: (effectsEnabled) => change({ ...draft, effectsEnabled }),

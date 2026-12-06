@@ -26,7 +26,7 @@ A zero-account, privacy-preserving confession intake portal built for an informa
 
 - Visitors open `/` to read the hero prompt, write a confession, attach photos or videos, and consult the FAQ section; after submitting, they visit `/mine` from the same browser/device to track moderation status and copy confession IDs.
 - Runs as a TanStack Start SSR web app (port `5234`, Netlify adapter) calling same-origin BFF routes (`/api/confessions/`, `/api/confessions/upload/signature`, `/api/confessions/mine`, `/api/faqs`, `/api/site-appearance`).
-- Appearance presets (`default`, `xmas`), decorations, and seasonal effects are configured remotely by admins in Dashboard `/appearance` (`site_appearance`), while visitors control light/dark mode and can opt out of seasonal motion locally.
+- Appearance presets (`default`, `xmas`, `new-year`, `tet`), decorations, and seasonal effects are configured remotely by admins in Dashboard `/appearance` (`site_appearance`), while visitors control light/dark mode and can opt out of seasonal motion locally.
 
 ## Capabilities and Constraints
 

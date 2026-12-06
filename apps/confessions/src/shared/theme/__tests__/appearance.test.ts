@@ -12,13 +12,25 @@ test('only supported public presets and valid effect combinations enter the them
     {},
     { themeId: 'unknown', decorEnabled: true, effectsEnabled: false },
     { themeId: 'default', decorEnabled: true, effectsEnabled: true },
-    { themeId: 'xmas', decorEnabled: false, effectsEnabled: true }
+    { themeId: 'xmas', decorEnabled: false, effectsEnabled: true },
+    { themeId: 'new-year', decorEnabled: false, effectsEnabled: true },
+    { themeId: 'tet', decorEnabled: false, effectsEnabled: true }
   ])
     expect(() => parseAppearance(value)).toThrow();
   expect(parseAppearance({ themeId: 'xmas', decorEnabled: true, effectsEnabled: true, updatedBy: 'private' })).toEqual({
     themeId: 'xmas',
     decorEnabled: true,
     effectsEnabled: true
+  });
+  expect(parseAppearance({ themeId: 'new-year', decorEnabled: true, effectsEnabled: true })).toEqual({
+    themeId: 'new-year',
+    decorEnabled: true,
+    effectsEnabled: true
+  });
+  expect(parseAppearance({ themeId: 'tet', decorEnabled: true, effectsEnabled: false })).toEqual({
+    themeId: 'tet',
+    decorEnabled: true,
+    effectsEnabled: false
   });
 });
 test('preview ignores arbitrary input and cannot enable effects without decorations', () => {
@@ -32,7 +44,18 @@ test('preview ignores arbitrary input and cannot enable effects without decorati
     decorEnabled: false,
     effectsEnabled: false
   });
+  expect(previewAppearance({ theme: 'new-year', decor: 'off', effects: 'on' })).toEqual({
+    themeId: 'new-year',
+    decorEnabled: false,
+    effectsEnabled: false
+  });
   expect(previewAppearance({ theme: 'xmas' })).toEqual({ themeId: 'xmas', decorEnabled: true, effectsEnabled: true });
+  expect(previewAppearance({ theme: 'new-year' })).toEqual({
+    themeId: 'new-year',
+    decorEnabled: true,
+    effectsEnabled: true
+  });
+  expect(previewAppearance({ theme: 'tet' })).toEqual({ themeId: 'tet', decorEnabled: true, effectsEnabled: true });
 });
 test('resolved appearance keeps a valid expiry and drops malformed ones', () => {
   const base = { themeId: 'xmas', decorEnabled: true, effectsEnabled: false };

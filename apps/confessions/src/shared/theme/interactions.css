@@ -68,13 +68,101 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root[data-site-theme='xmas'] [data-slot='button']::before,
-  :root[data-site-theme='xmas'] [data-slot='button'] > svg {
+  :root[data-site-theme='xmas'] [data-slot='button'] > svg,
+  :root[data-site-theme='new-year'] [data-slot='button']::before,
+  :root[data-site-theme='new-year'] [data-slot='button'] > svg,
+  :root[data-site-theme='tet'] [data-slot='button']::before,
+  :root[data-site-theme='tet'] [data-slot='button'] > svg {
     animation: none !important;
   }
 }
 @media (forced-colors: active) {
   :root[data-site-theme='xmas'] [data-slot='button']::before,
-  :root[data-site-theme='xmas'] [data-slot='button']::after {
+  :root[data-site-theme='xmas'] [data-slot='button']::after,
+  :root[data-site-theme='new-year'] [data-slot='button']::before,
+  :root[data-site-theme='new-year'] [data-slot='button']::after,
+  :root[data-site-theme='tet'] [data-slot='button']::before,
+  :root[data-site-theme='tet'] [data-slot='button']::after {
     display: none;
   }
+}
+
+:root:is([data-site-theme='new-year'], [data-site-theme='tet'])[data-site-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon']) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:root[data-site-theme='new-year'][data-site-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  width: 16px;
+  height: 10px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M5 1l1.2 3.2L9.5 5.4 6.2 6.6 5 9.8 3.8 6.6.5 5.4l3.3-1.2L5 1Z' fill='%23f5df9c'/%3E%3Ccircle cx='14' cy='7' r='1.4' fill='%23f5df9c'/%3E%3C/svg%3E");
+  opacity: 0.72;
+}
+:root[data-site-theme='new-year'][data-site-decor='on']
+  [data-slot='button'][data-variant='outline']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 5px;
+  right: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--festive-gold);
+  box-shadow: -6px 3px 0 -1px var(--festive-sparkle);
+  opacity: 0.6;
+}
+:root[data-site-theme='tet'][data-site-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 16px;
+  height: 11px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Ccircle cx='6' cy='3' r='2' fill='%23f9df7b'/%3E%3Ccircle cx='8.2' cy='4.6' r='2' fill='%23f9df7b'/%3E%3Ccircle cx='7.4' cy='7.2' r='2' fill='%23f9df7b'/%3E%3Ccircle cx='4.6' cy='7.2' r='2' fill='%23f9df7b'/%3E%3Ccircle cx='3.8' cy='4.6' r='2' fill='%23f9df7b'/%3E%3Ccircle cx='6' cy='5.3' r='1.1' fill='%23a82830'/%3E%3Ccircle cx='14' cy='8' r='1.6' fill='%23f4b5c4'/%3E%3C/svg%3E");
+  opacity: 0.78;
+}
+:root[data-site-theme='tet'][data-site-decor='on']
+  [data-slot='button'][data-variant='outline']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 5px;
+  right: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--festive-peach);
+  box-shadow: -6px 3px 0 -0.5px var(--festive-apricot);
+  opacity: 0.72;
+}
+:root:is([data-site-theme='new-year'], [data-site-theme='tet'])[data-site-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 28%,
+    color-mix(in srgb, var(--festive-gold) 32%, transparent) 48%,
+    transparent 68%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+}
+:root:is([data-site-theme='new-year'], [data-site-theme='tet'])[data-site-decor='on'][data-seasonal-motion='on']
+  [data-slot='button']:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {
+  animation: seasonal-button-glint 850ms ease-out both;
 }

@@ -115,6 +115,32 @@
 .appearance-swatch-xmas > span:nth-child(4) {
   background: #d5ae62;
 }
+.appearance-swatch-new-year {
+  background: #f5f7fc;
+  color: #253c78;
+}
+.appearance-swatch-new-year > span:nth-child(2) {
+  background: #253c78;
+}
+.appearance-swatch-new-year > span:nth-child(3) {
+  background: #b88c28;
+}
+.appearance-swatch-new-year > span:nth-child(4) {
+  background: #5c78c2;
+}
+.appearance-swatch-tet {
+  background: #fcf7ee;
+  color: #9e242c;
+}
+.appearance-swatch-tet > span:nth-child(2) {
+  background: #9e242c;
+}
+.appearance-swatch-tet > span:nth-child(3) {
+  background: #e5ad2e;
+}
+.appearance-swatch-tet > span:nth-child(4) {
+  background: #df7b91;
+}
 .appearance-actions,
 .appearance-preview-toolbar {
   display: flex;
@@ -197,16 +223,22 @@
   height: 64px;
   min-height: 64px;
 }
-.dashboard-preview-frame[data-mobile='true'] .dash-xmas-topbar-lights {
+.dashboard-preview-frame[data-mobile='true'] .dash-xmas-topbar-lights,
+.dashboard-preview-frame[data-mobile='true'] .dash-new-year-topbar-garland,
+.dashboard-preview-frame[data-mobile='true'] .dash-tet-topbar-garland {
   width: 120px;
   height: 26px;
   top: -7px;
   left: 60%;
 }
-.dashboard-preview-frame[data-mobile='true'] .dash-xmas-topbar-star {
+.dashboard-preview-frame[data-mobile='true'] .dash-xmas-topbar-star,
+.dashboard-preview-frame[data-mobile='true'] .dash-new-year-topbar-star,
+.dashboard-preview-frame[data-mobile='true'] .dash-tet-topbar-flower {
   display: none;
 }
-.dashboard-preview-frame[data-mobile='true'] .dash-xmas-brand-hat {
+.dashboard-preview-frame[data-mobile='true'] .dash-xmas-brand-hat,
+.dashboard-preview-frame[data-mobile='true'] .dash-new-year-brand-crest,
+.dashboard-preview-frame[data-mobile='true'] .dash-tet-brand-non {
   width: 20px;
   height: 16px;
   top: -11px;
@@ -272,6 +304,34 @@
     linear-gradient(180deg, rgb(24 54 44 / 72%) 0%, transparent 48%),
     radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
     linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dashboard-preview-frame[data-dashboard-theme='new-year'][data-dashboard-decor='on'] .dashboard-preview-welcome {
+  padding-top: 32px;
+  background:
+    linear-gradient(180deg, rgb(228 236 250 / 70%) 0%, transparent 46%),
+    radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dashboard-preview-frame[data-dashboard-theme='new-year'][data-dashboard-mode='dark'][data-dashboard-decor='on']
+  .dashboard-preview-welcome {
+  background:
+    linear-gradient(180deg, rgb(26 40 74 / 72%) 0%, transparent 46%),
+    radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+.dashboard-preview-frame[data-dashboard-theme='tet'][data-dashboard-decor='on'] .dashboard-preview-welcome {
+  padding-top: 32px;
+  background:
+    linear-gradient(180deg, rgb(249 232 224 / 72%) 0%, transparent 46%),
+    radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-apricot) 8%, var(--card)));
+}
+.dashboard-preview-frame[data-dashboard-theme='tet'][data-dashboard-mode='dark'][data-dashboard-decor='on']
+  .dashboard-preview-welcome {
+  background:
+    linear-gradient(180deg, rgb(58 24 27 / 72%) 0%, transparent 46%),
+    radial-gradient(ellipse 420px 200px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-red) 10%, var(--card)));
 }
 .dashboard-preview-welcome-copy {
   position: relative;
@@ -559,6 +619,14 @@ div.theme-schedule-list {
   background: #c0392b;
   color: #fff;
 }
+.theme-schedule-date[data-theme='new-year'] span {
+  background: #233b75;
+  color: #fff;
+}
+.theme-schedule-date[data-theme='tet'] span {
+  background: #9b222a;
+  color: #fff;
+}
 .theme-schedule-date strong {
   flex: 1;
   display: grid;
@@ -607,7 +675,9 @@ div.theme-schedule-list {
   gap: 12px;
 }
 .schedule-themes[data-slot='toggle-group'] {
-  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
 }
 .schedule-themes [data-slot='toggle-group-item'] {
   gap: 6px;

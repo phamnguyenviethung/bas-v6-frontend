@@ -889,6 +889,728 @@
     animation: none !important;
   }
 }
+
+/* New Year (Tết Tây) & Tết cổ truyền decorations */
+.new-year-decoration,
+.tet-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.new-year-decoration > svg,
+.new-year-decoration > img,
+.tet-decoration > svg,
+.tet-decoration > img {
+  position: absolute;
+  object-fit: contain;
+}
+.new-year-submit,
+.tet-submit {
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.new-year-submit-stars,
+.tet-submit-flower {
+  right: 10px;
+  bottom: -4px;
+  opacity: 0.2;
+  transform: rotate(-8deg);
+}
+.new-year-submit-star-a,
+.tet-submit-petal-a {
+  left: 14px;
+  top: 6px;
+  opacity: 0.22;
+}
+.new-year-submit-star-b,
+.tet-submit-petal-b {
+  right: 40px;
+  top: 8px;
+  opacity: 0.18;
+}
+.new-year-brand-crest {
+  width: 32px;
+  height: 25px;
+  top: -18px;
+  left: -10px;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 2px 1px #19264a18);
+}
+.tet-brand-non {
+  width: 34px;
+  height: 27px;
+  top: -19px;
+  left: -11px;
+  transform: rotate(-13deg);
+  filter: drop-shadow(0 2px 1px #47271c18);
+}
+.new-year-header,
+.tet-header {
+  overflow: hidden;
+  border-radius: var(--pill-radius);
+  z-index: -1;
+}
+.new-year-header-garland,
+.tet-header-garland {
+  width: 248px;
+  height: 44px;
+  top: -3px;
+  left: 32%;
+  opacity: 0.88;
+}
+.new-year-header-star {
+  color: var(--festive-gold);
+  width: 12px;
+  height: 12px;
+  right: 22%;
+  bottom: 7px;
+  opacity: 0.65;
+}
+.tet-header-flower {
+  color: var(--festive-apricot);
+  width: 14px;
+  height: 14px;
+  right: 22%;
+  bottom: 7px;
+  opacity: 0.7;
+}
+.new-year-hero {
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--festive-gold) 14%, transparent),
+    transparent 69%
+  );
+}
+.tet-hero {
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--festive-apricot) 15%, transparent),
+    transparent 69%
+  );
+}
+.new-year-hero-clock {
+  width: 124px;
+  height: 138px;
+  left: 4px;
+  top: 48px;
+  transform: rotate(-7deg);
+}
+.new-year-hero-letter {
+  width: 130px;
+  height: 108px;
+  right: 0;
+  bottom: 18px;
+  transform: rotate(8deg);
+}
+.new-year-hero-burst {
+  width: 136px;
+  height: 62px;
+  right: 10px;
+  top: 12px;
+  transform: rotate(10deg);
+}
+.new-year-hero-sparkles {
+  width: 24px;
+  height: 24px;
+  left: 122px;
+  top: 48px;
+  color: var(--festive-gold);
+}
+.tet-hero-peach {
+  width: 134px;
+  height: 150px;
+  left: 0;
+  top: 42px;
+  transform: rotate(-5deg);
+}
+.tet-hero-apricot {
+  width: 132px;
+  height: 94px;
+  right: 4px;
+  top: 10px;
+  transform: rotate(6deg);
+}
+.tet-hero-lixi {
+  width: 128px;
+  height: 104px;
+  right: 2px;
+  bottom: 16px;
+  transform: rotate(8deg);
+}
+.tet-hero-sparkles {
+  width: 22px;
+  height: 22px;
+  left: 126px;
+  top: 48px;
+  color: var(--festive-gold);
+}
+.new-year-stars,
+.tet-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.new-year-stars svg {
+  position: absolute;
+  top: 10%;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  color: var(--festive-gold);
+  opacity: 0.32;
+  transform: translateY(30px);
+  animation: seasonal-particle-fall var(--particle-duration) linear var(--particle-delay) infinite;
+  animation-play-state: paused;
+}
+.tet-petals svg {
+  position: absolute;
+  top: 10%;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  color: var(--festive-peach);
+  opacity: 0.42;
+  transform: translateY(30px);
+  animation: seasonal-particle-fall var(--particle-duration) linear var(--particle-delay) infinite;
+  animation-play-state: paused;
+}
+.tet-petals svg[data-petal='apricot'],
+.tet-nav-petals svg[data-petal='apricot'] {
+  color: var(--festive-apricot);
+}
+.new-year-nav-stars,
+.tet-nav-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.new-year-nav-stars svg,
+.tet-nav-petals svg {
+  position: absolute;
+  top: -12px;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  opacity: 0;
+  animation: seasonal-nav-particle-fall var(--particle-duration) linear var(--particle-delay) infinite;
+  animation-play-state: paused;
+}
+.new-year-nav-stars svg {
+  color: var(--festive-gold);
+}
+.tet-nav-petals svg {
+  color: var(--festive-peach);
+}
+.new-year-decoration[data-animate='true'] .new-year-stars svg,
+.new-year-decoration[data-animate='true'] .new-year-nav-stars svg,
+.tet-decoration[data-animate='true'] .tet-petals svg,
+.tet-decoration[data-animate='true'] .tet-nav-petals svg {
+  animation-play-state: running;
+}
+.new-year-decoration[data-animate='true'] .new-year-header-garland,
+.new-year-decoration[data-animate='true'] .new-year-hero-burst {
+  animation: seasonal-lights 7s ease-in-out infinite;
+}
+.tet-decoration[data-animate='true'] .tet-header-garland {
+  animation: seasonal-lights 8s ease-in-out infinite;
+}
+.new-year-composer,
+.tet-composer {
+  z-index: 1;
+}
+.new-year-composer-jar {
+  left: -136px;
+  top: 214px;
+  width: 102px;
+  height: 122px;
+  transform: rotate(-8deg);
+}
+.new-year-composer-burst {
+  right: 4px;
+  top: -28px;
+  width: 124px;
+  height: 56px;
+  transform: rotate(-6deg);
+}
+.new-year-composer-moon {
+  left: -94px;
+  top: 54px;
+  width: 38px;
+  height: 38px;
+  color: var(--festive-indigo);
+  transform: rotate(-10deg);
+  opacity: 0.72;
+}
+.new-year-composer-calendar {
+  right: -120px;
+  top: 86px;
+  width: 82px;
+  height: 94px;
+  transform: rotate(12deg);
+}
+.new-year-composer-sparkle {
+  left: -66px;
+  bottom: 59px;
+  width: 24px;
+  height: 24px;
+  color: var(--festive-sparkle);
+  opacity: 0.65;
+}
+.new-year-composer-star {
+  right: -86px;
+  bottom: 115px;
+  width: 18px;
+  height: 18px;
+  color: var(--festive-gold);
+  opacity: 0.78;
+}
+.tet-composer-banh {
+  left: -142px;
+  top: 212px;
+  width: 112px;
+  height: 112px;
+  transform: rotate(-7deg);
+}
+.tet-composer-branch {
+  right: 4px;
+  top: -28px;
+  width: 122px;
+  height: 56px;
+  transform: rotate(-6deg);
+}
+.tet-composer-flower-peach {
+  left: -92px;
+  top: 56px;
+  width: 34px;
+  height: 34px;
+  color: var(--festive-peach);
+  transform: rotate(10deg);
+  opacity: 0.78;
+}
+.tet-composer-quats {
+  right: -124px;
+  top: 84px;
+  width: 88px;
+  height: 108px;
+  transform: rotate(10deg);
+}
+.tet-composer-flower-apricot {
+  left: -66px;
+  bottom: 59px;
+  width: 24px;
+  height: 24px;
+  color: var(--festive-apricot);
+  opacity: 0.78;
+}
+.tet-composer-sparkle {
+  right: -86px;
+  bottom: 115px;
+  width: 20px;
+  height: 20px;
+  color: var(--festive-gold);
+  opacity: 0.75;
+}
+.new-year-faq-burst,
+.tet-faq-branch {
+  left: -80px;
+  top: -38px;
+  width: 108px;
+  height: 50px;
+  transform: rotate(-24deg);
+}
+.new-year-faq-clock {
+  top: 9px;
+  left: -51px;
+  width: 26px;
+  height: 26px;
+  color: var(--festive-gold);
+  transform: rotate(-12deg);
+}
+.tet-faq-flower {
+  top: 9px;
+  left: -51px;
+  width: 26px;
+  height: 26px;
+  color: var(--festive-peach);
+  transform: rotate(-12deg);
+}
+.new-year-faq-sparkle,
+.tet-faq-sparkle {
+  right: -45px;
+  bottom: 20px;
+  width: 26px;
+  height: 26px;
+  color: var(--festive-gold);
+}
+.new-year-mine-calendar {
+  top: -14px;
+  right: 4px;
+  width: 66px;
+  height: 76px;
+}
+.tet-mine-lixi {
+  top: -14px;
+  right: 0;
+  width: 74px;
+  height: 60px;
+}
+.new-year-mine-star,
+.tet-mine-flower {
+  top: 4px;
+  right: 80px;
+  width: 20px;
+  height: 20px;
+  color: var(--festive-gold);
+}
+:root[data-site-theme='new-year'][data-site-decor='on'] .mine-heading,
+:root[data-site-theme='tet'][data-site-decor='on'] .mine-heading {
+  padding-right: 100px;
+}
+:root[data-site-theme='new-year'][data-site-decor='on'] .site-footer,
+:root[data-site-theme='tet'][data-site-decor='on'] .site-footer {
+  padding-top: 58px;
+}
+.new-year-footer-clock,
+.tet-footer-peach {
+  top: -56px;
+  left: 43%;
+  width: 72px;
+  height: 82px;
+}
+.new-year-footer-letter,
+.tet-footer-lixi {
+  top: -28px;
+  left: calc(43% + 68px);
+  width: 67px;
+  height: 56px;
+  transform: rotate(6deg);
+}
+.new-year-footer-moon {
+  top: -10px;
+  left: calc(43% - 27px);
+  width: 26px;
+  height: 26px;
+  color: var(--festive-gold);
+}
+.new-year-footer-burst,
+.tet-footer-branch {
+  top: -33px;
+  right: 7px;
+  width: 116px;
+  height: 54px;
+  transform: rotate(7deg);
+}
+.tet-footer-quats {
+  top: -54px;
+  left: calc(43% - 54px);
+  width: 54px;
+  height: 66px;
+  transform: rotate(-6deg);
+}
+@keyframes seasonal-particle-fall {
+  from {
+    transform: translate3d(0, -45px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 0.4;
+  }
+  to {
+    transform: translate3d(var(--particle-drift, 12px), 230px, 0) rotate(90deg);
+    opacity: 0;
+  }
+}
+@keyframes seasonal-nav-particle-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(var(--particle-drift, 6px), 88px, 0) rotate(55deg);
+    opacity: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .new-year-hero-clock,
+  .tet-hero-peach {
+    left: 2px;
+    width: 90px;
+    height: 108px;
+    top: 64px;
+  }
+  .new-year-hero-letter,
+  .tet-hero-lixi {
+    right: 0;
+    width: 94px;
+    height: 82px;
+  }
+  .new-year-hero-burst,
+  .tet-hero-apricot {
+    right: 0;
+    width: 92px;
+  }
+  .new-year-hero-sparkles,
+  .tet-hero-sparkles {
+    left: 84px;
+    width: 17px;
+    height: 17px;
+  }
+  .new-year-composer-jar,
+  .tet-composer-banh {
+    left: -76px;
+    width: 64px;
+    height: 76px;
+  }
+  .new-year-composer-moon,
+  .tet-composer-flower-peach {
+    left: -62px;
+    width: 28px;
+    height: 28px;
+  }
+  .new-year-composer-calendar,
+  .tet-composer-quats {
+    right: -72px;
+    width: 56px;
+    height: 68px;
+  }
+  .new-year-composer-sparkle,
+  .tet-composer-flower-apricot {
+    left: -49px;
+  }
+  .new-year-composer-star,
+  .tet-composer-sparkle {
+    right: -45px;
+  }
+}
+@media (max-width: 939px) {
+  .new-year-composer-jar,
+  .new-year-composer-moon,
+  .new-year-composer-calendar,
+  .new-year-composer-sparkle,
+  .new-year-composer-star,
+  .tet-composer-banh,
+  .tet-composer-flower-peach,
+  .tet-composer-quats,
+  .tet-composer-flower-apricot,
+  .tet-composer-sparkle {
+    display: none;
+  }
+  .new-year-composer-burst,
+  .tet-composer-branch {
+    right: 8px;
+    top: -24px;
+    width: 96px;
+    height: 44px;
+  }
+}
+@media (max-width: 850px) {
+  .new-year-header-garland,
+  .tet-header-garland {
+    left: 47%;
+    width: 145px;
+  }
+  .new-year-header-star,
+  .tet-header-flower {
+    display: none;
+  }
+  .new-year-faq-burst,
+  .tet-faq-branch {
+    left: auto;
+    right: 21px;
+    top: -31px;
+    width: 82px;
+    height: 38px;
+    transform: rotate(15deg);
+  }
+  .new-year-faq-clock,
+  .tet-faq-flower {
+    left: auto;
+    right: 2px;
+    top: -25px;
+    width: 22px;
+    height: 22px;
+  }
+  .new-year-faq-sparkle,
+  .tet-faq-sparkle {
+    right: 3px;
+    bottom: -31px;
+    width: 21px;
+    height: 21px;
+  }
+  .new-year-footer-clock,
+  .tet-footer-peach {
+    left: 42%;
+  }
+  .new-year-footer-letter,
+  .tet-footer-lixi {
+    left: calc(42% + 57px);
+  }
+  .new-year-footer-moon {
+    left: calc(42% - 24px);
+  }
+  .tet-footer-quats {
+    left: calc(42% - 46px);
+  }
+  .new-year-footer-burst,
+  .tet-footer-branch {
+    width: 82px;
+    right: 0;
+  }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .new-year-hero-clock,
+  .tet-hero-peach {
+    left: -4px;
+    top: 82px;
+    width: 78px;
+    height: 96px;
+  }
+  .new-year-hero-letter,
+  .tet-hero-lixi {
+    right: -8px;
+    bottom: 20px;
+    width: 80px;
+    height: 74px;
+  }
+  .new-year-hero-burst,
+  .tet-hero-apricot {
+    right: -4px;
+    width: 82px;
+  }
+  .new-year-hero-sparkles,
+  .tet-hero-sparkles {
+    left: 7px;
+    top: 42px;
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 600px) {
+  .new-year-stars svg:nth-child(n + 7),
+  .new-year-nav-stars svg:nth-child(n + 8),
+  .tet-petals svg:nth-child(n + 7),
+  .tet-nav-petals svg:nth-child(n + 8) {
+    display: none;
+  }
+  .new-year-hero .new-year-stars,
+  .tet-hero .tet-petals {
+    height: 55px;
+  }
+  .new-year-mine-calendar,
+  .tet-mine-lixi {
+    width: 50px;
+    height: 54px;
+    right: -2px;
+    top: -6px;
+  }
+  .new-year-mine-star,
+  .tet-mine-flower {
+    display: none;
+  }
+  :root[data-site-theme='new-year'][data-site-decor='on'] .mine-heading,
+  :root[data-site-theme='tet'][data-site-decor='on'] .mine-heading {
+    padding-right: 52px;
+  }
+  .new-year-footer-clock,
+  .tet-footer-peach {
+    left: auto;
+    right: 24px;
+    top: -46px;
+    width: 59px;
+    height: 69px;
+  }
+  .new-year-footer-letter,
+  .tet-footer-lixi {
+    left: auto;
+    right: -2px;
+    top: -5px;
+    width: 46px;
+    height: 36px;
+  }
+  .new-year-footer-moon,
+  .new-year-footer-burst,
+  .tet-footer-quats,
+  .tet-footer-branch {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .new-year-brand-crest {
+    width: 27px;
+    height: 22px;
+    top: -17px;
+    left: -8px;
+  }
+  .tet-brand-non {
+    width: 29px;
+    height: 24px;
+    top: -18px;
+    left: -8px;
+  }
+  .new-year-header-garland,
+  .tet-header-garland {
+    width: 96px;
+    height: 30px;
+    top: -4px;
+    left: 57%;
+    opacity: 0.72;
+  }
+  :root[data-site-theme='new-year'][data-site-decor='on'] .confessions-hero,
+  :root[data-site-theme='tet'][data-site-decor='on'] .confessions-hero {
+    padding-top: 76px;
+  }
+  .new-year-hero-clock,
+  .tet-hero-peach {
+    left: -2px;
+    top: 8px;
+    width: 58px;
+    height: 64px;
+    transform: rotate(-8deg);
+  }
+  .new-year-hero-letter,
+  .tet-hero-lixi {
+    right: -1px;
+    top: 15px;
+    bottom: auto;
+    width: 64px;
+    height: 50px;
+    transform: rotate(7deg);
+  }
+  .new-year-hero-burst,
+  .tet-hero-apricot {
+    top: -6px;
+    right: 43px;
+    width: 68px;
+    height: 34px;
+    transform: rotate(10deg);
+  }
+  .new-year-hero-sparkles,
+  .tet-hero-sparkles {
+    left: 61px;
+    top: 18px;
+    width: 15px;
+    height: 15px;
+  }
+  :root[data-site-theme='new-year'][data-site-decor='on'] .site-footer,
+  :root[data-site-theme='tet'][data-site-decor='on'] .site-footer {
+    padding-top: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-stars svg,
+  .new-year-nav-stars svg,
+  .new-year-header-garland,
+  .new-year-hero-burst,
+  .tet-petals svg,
+  .tet-nav-petals svg,
+  .tet-header-garland {
+    animation: none !important;
+  }
+}
 @media (forced-colors: active) {
   .theme-decoration {
     display: none;

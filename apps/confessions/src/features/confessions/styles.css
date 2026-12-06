@@ -244,7 +244,11 @@
 }
 .faq-decoration svg,
 .xmas-faq-bell,
-.xmas-faq-snow {
+.xmas-faq-snow,
+.new-year-faq-clock,
+.new-year-faq-sparkle,
+.tet-faq-flower,
+.tet-faq-sparkle {
   transition:
     transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
     opacity 300ms ease;
@@ -257,10 +261,14 @@
   transform: rotate(14deg) translateY(2px);
   opacity: 0.9;
 }
-:root[data-site-theme='xmas'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .xmas-faq-bell {
+:root[data-site-theme='xmas'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .xmas-faq-bell,
+:root[data-site-theme='new-year'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .new-year-faq-clock,
+:root[data-site-theme='tet'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .tet-faq-flower {
   transform: rotate(6deg) scale(1.06);
 }
-:root[data-site-theme='xmas'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .xmas-faq-snow {
+:root[data-site-theme='xmas'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .xmas-faq-snow,
+:root[data-site-theme='new-year'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .new-year-faq-sparkle,
+:root[data-site-theme='tet'][data-seasonal-motion='on'] .faq-section[data-has-open='true'] .tet-faq-sparkle {
   transform: rotate(28deg) scale(1.05);
 }
 .faq-section[data-reveal='waiting'] > h2,

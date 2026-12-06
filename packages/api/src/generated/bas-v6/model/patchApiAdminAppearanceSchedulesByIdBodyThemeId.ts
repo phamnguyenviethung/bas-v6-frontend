@@ -11,5 +11,7 @@ export type PatchApiAdminAppearanceSchedulesByIdBodyThemeId =
 
 export const PatchApiAdminAppearanceSchedulesByIdBodyThemeId = {
   default: 'default',
-  xmas: 'xmas'
+  xmas: 'xmas',
+  'new-year': 'new-year',
+  tet: 'tet'
 } as const;

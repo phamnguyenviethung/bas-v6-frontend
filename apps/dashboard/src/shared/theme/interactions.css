@@ -117,14 +117,131 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-dashboard-theme='xmas'] [data-slot='button']::before {
+  [data-dashboard-theme='xmas'] [data-slot='button']::before,
+  [data-dashboard-theme='new-year'] [data-slot='button']::before,
+  [data-dashboard-theme='tet'] [data-slot='button']::before {
     animation: none !important;
   }
 }
 
 @media (forced-colors: active) {
   [data-dashboard-theme='xmas'] [data-slot='button']::before,
-  [data-dashboard-theme='xmas'] [data-slot='button']::after {
+  [data-dashboard-theme='xmas'] [data-slot='button']::after,
+  [data-dashboard-theme='new-year'] [data-slot='button']::before,
+  [data-dashboard-theme='new-year'] [data-slot='button']::after,
+  [data-dashboard-theme='tet'] [data-slot='button']::before,
+  [data-dashboard-theme='tet'] [data-slot='button']::after {
     display: none;
   }
+}
+
+/* New Year & Tết button shoulder accents + subtle golden glint */
+:is([data-dashboard-theme='new-year'], [data-dashboard-theme='tet'])[data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  ) {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-dashboard-theme='new-year'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']) {
+  border-color: color-mix(in srgb, var(--festive-gold) 36%, var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 250 236 / 75%);
+}
+
+[data-dashboard-theme='new-year'][data-dashboard-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon']) {
+  box-shadow: inset 0 1px 0 rgb(245 223 156 / 34%);
+}
+
+[data-dashboard-theme='tet'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']) {
+  border-color: color-mix(in srgb, var(--festive-gold) 38%, var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 247 224 / 75%);
+}
+
+[data-dashboard-theme='tet'][data-dashboard-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon']) {
+  box-shadow: inset 0 1px 0 rgb(252 225 148 / 38%);
+}
+
+.dark[data-dashboard-theme='new-year'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']),
+[data-dashboard-theme='new-year'][data-dashboard-mode='dark'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']),
+.dark[data-dashboard-theme='tet'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']),
+[data-dashboard-theme='tet'][data-dashboard-mode='dark'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']) {
+  box-shadow: inset 0 1px 0 rgb(245 223 156 / 16%);
+}
+
+[data-dashboard-theme='new-year'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M9 1l1.6 3.8L14.5 6.4 10.6 8 9 11.8 7.4 8 3.5 6.4l3.9-1.6L9 1Z' fill='%23f5df9c' stroke='%23b88c28' stroke-width='0.9' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%239fbcf7' stroke='%23233b75' stroke-width='0.7'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(25 38 74 / 22%));
+}
+
+[data-dashboard-theme='tet'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  right: 12px;
+  width: 26px;
+  height: 13px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 13'%3E%3Cg transform='translate(8 6.5)'%3E%3Ccircle cy='-3.2' r='2.3' fill='%23f7cf54'/%3E%3Ccircle cx='3' cy='-1' r='2.3' fill='%23f7cf54'/%3E%3Ccircle cx='1.9' cy='2.5' r='2.3' fill='%23f7cf54'/%3E%3Ccircle cx='-1.9' cy='2.5' r='2.3' fill='%23f7cf54'/%3E%3Ccircle cx='-3' cy='-1' r='2.3' fill='%23f7cf54'/%3E%3Ccircle r='1.3' fill='%23a82830'/%3E%3C/g%3E%3Cg transform='translate(19 7)'%3E%3Ccircle cy='-2.4' r='1.7' fill='%23f4b5c4'/%3E%3Ccircle cx='2.3' cy='-0.8' r='1.7' fill='%23f4b5c4'/%3E%3Ccircle cx='1.4' cy='1.9' r='1.7' fill='%23f4b5c4'/%3E%3Ccircle cx='-1.4' cy='1.9' r='1.7' fill='%23f4b5c4'/%3E%3Ccircle cx='-2.3' cy='-0.8' r='1.7' fill='%23f4b5c4'/%3E%3Ccircle r='1' fill='%23a82830'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(71 39 28 / 22%));
+}
+
+:is([data-dashboard-theme='new-year'], [data-dashboard-theme='tet'])[data-dashboard-decor='on']
+  [data-slot='button']:is([data-size='xs'], [data-size='sm'])::after {
+  top: -3.5px;
+  right: 9px;
+  width: 20px;
+  height: 10px;
+}
+
+:is([data-dashboard-theme='new-year'], [data-dashboard-theme='tet'])[data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--festive-gold) 28%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  opacity: 0;
+}
+
+:root:is([data-dashboard-theme='new-year'], [data-dashboard-theme='tet'])[data-dashboard-decor='on'][data-seasonal-motion='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  ):not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {
+  animation: dashboard-button-glint 820ms ease-out both;
 }
