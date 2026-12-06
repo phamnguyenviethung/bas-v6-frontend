@@ -224,54 +224,300 @@ function XmasDecoration({ slot }: { slot: DecorationSlot }) {
     </div>
   );
 }
+type FireworkZone = 'edge' | 'mid' | 'center';
+type FireworkStyle = CSSProperties &
+  Record<'--fw-delay' | '--fw-duration' | '--fw-size' | '--fw-rise' | '--fw-tilt' | '--fw-tail', string>;
 type FireworkSpec = {
-  style: CSSProperties & Record<'--fw-delay' | '--fw-duration' | '--fw-size', string>;
+  style: FireworkStyle;
   tone: 'a' | 'b' | 'c';
+  zone: FireworkZone;
 };
 const heroFireworks: FireworkSpec[] = [
-  { tone: 'a', style: { left: '3%', top: '12%', '--fw-delay': '-0.4s', '--fw-duration': '3.8s', '--fw-size': '34px' } },
-  { tone: 'b', style: { left: '12%', top: '34%', '--fw-delay': '-2.1s', '--fw-duration': '4.4s', '--fw-size': '26px' } },
-  { tone: 'c', style: { left: '5%', top: '62%', '--fw-delay': '-1.3s', '--fw-duration': '4.1s', '--fw-size': '30px' } },
-  { tone: 'a', style: { left: '15%', top: '76%', '--fw-delay': '-3.4s', '--fw-duration': '4.8s', '--fw-size': '24px' } },
-  { tone: 'b', style: { left: '9%', top: '18%', '--fw-delay': '-2.8s', '--fw-duration': '3.6s', '--fw-size': '22px' } },
-  { tone: 'c', style: { left: '84%', top: '14%', '--fw-delay': '-0.9s', '--fw-duration': '4.2s', '--fw-size': '32px' } },
-  { tone: 'a', style: { left: '92%', top: '38%', '--fw-delay': '-2.6s', '--fw-duration': '3.7s', '--fw-size': '38px' } },
-  { tone: 'b', style: { left: '86%', top: '58%', '--fw-delay': '-1.7s', '--fw-duration': '4.9s', '--fw-size': '26px' } },
-  { tone: 'c', style: { left: '94%', top: '74%', '--fw-delay': '-3.9s', '--fw-duration': '4.0s', '--fw-size': '28px' } },
-  { tone: 'a', style: { left: '89%', top: '24%', '--fw-delay': '-3.1s', '--fw-duration': '3.5s', '--fw-size': '22px' } }
+  {
+    tone: 'a',
+    zone: 'edge',
+    style: {
+      left: '8%',
+      top: '20%',
+      '--fw-size': '66px',
+      '--fw-rise': '230px',
+      '--fw-tilt': '-5deg',
+      '--fw-tail': '48px',
+      '--fw-duration': '4.6s',
+      '--fw-delay': '-0.5s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'edge',
+    style: {
+      left: '91%',
+      top: '24%',
+      '--fw-size': '68px',
+      '--fw-rise': '220px',
+      '--fw-tilt': '5deg',
+      '--fw-tail': '48px',
+      '--fw-duration': '4.9s',
+      '--fw-delay': '-2.4s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'mid',
+    style: {
+      left: '27%',
+      top: '18%',
+      '--fw-size': '56px',
+      '--fw-rise': '235px',
+      '--fw-tilt': '-3deg',
+      '--fw-tail': '44px',
+      '--fw-duration': '5.2s',
+      '--fw-delay': '-1.3s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'mid',
+    style: {
+      left: '73%',
+      top: '16%',
+      '--fw-size': '60px',
+      '--fw-rise': '240px',
+      '--fw-tilt': '4deg',
+      '--fw-tail': '46px',
+      '--fw-duration': '4.4s',
+      '--fw-delay': '-3.2s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'mid',
+    style: {
+      left: '50%',
+      top: '15%',
+      '--fw-size': '54px',
+      '--fw-rise': '245px',
+      '--fw-tilt': '0deg',
+      '--fw-tail': '44px',
+      '--fw-duration': '5.6s',
+      '--fw-delay': '-4.1s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'edge',
+    style: {
+      left: '17%',
+      top: '46%',
+      '--fw-size': '54px',
+      '--fw-rise': '165px',
+      '--fw-tilt': '-4deg',
+      '--fw-tail': '40px',
+      '--fw-duration': '5.0s',
+      '--fw-delay': '-3.7s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'edge',
+    style: {
+      left: '83%',
+      top: '48%',
+      '--fw-size': '58px',
+      '--fw-rise': '160px',
+      '--fw-tilt': '3deg',
+      '--fw-tail': '42px',
+      '--fw-duration': '4.5s',
+      '--fw-delay': '-1.8s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'center',
+    style: {
+      left: '37%',
+      top: '38%',
+      '--fw-size': '52px',
+      '--fw-rise': '185px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '40px',
+      '--fw-duration': '5.4s',
+      '--fw-delay': '-2.9s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'center',
+    style: {
+      left: '63%',
+      top: '40%',
+      '--fw-size': '52px',
+      '--fw-rise': '180px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '40px',
+      '--fw-duration': '4.8s',
+      '--fw-delay': '-0.9s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'center',
+    style: {
+      left: '48%',
+      top: '52%',
+      '--fw-size': '48px',
+      '--fw-rise': '150px',
+      '--fw-tilt': '-1deg',
+      '--fw-tail': '36px',
+      '--fw-duration': '5.8s',
+      '--fw-delay': '-4.8s'
+    }
+  }
 ];
 const headerFireworks: FireworkSpec[] = [
-  { tone: 'a', style: { left: '11%', top: '14%', '--fw-delay': '-0.7s', '--fw-duration': '3.4s', '--fw-size': '20px' } },
-  { tone: 'b', style: { left: '26%', top: '42%', '--fw-delay': '-2.0s', '--fw-duration': '4.1s', '--fw-size': '16px' } },
-  { tone: 'c', style: { left: '43%', top: '20%', '--fw-delay': '-1.2s', '--fw-duration': '3.8s', '--fw-size': '18px' } },
-  { tone: 'a', style: { left: '61%', top: '36%', '--fw-delay': '-2.9s', '--fw-duration': '4.3s', '--fw-size': '21px' } },
-  { tone: 'b', style: { left: '76%', top: '18%', '--fw-delay': '-1.6s', '--fw-duration': '3.6s', '--fw-size': '17px' } },
-  { tone: 'c', style: { left: '88%', top: '38%', '--fw-delay': '-3.3s', '--fw-duration': '4.0s', '--fw-size': '19px' } }
+  {
+    tone: 'a',
+    zone: 'mid',
+    style: {
+      left: '11%',
+      top: '24%',
+      '--fw-size': '28px',
+      '--fw-rise': '48px',
+      '--fw-tilt': '-3deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '3.8s',
+      '--fw-delay': '-0.7s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'mid',
+    style: {
+      left: '26%',
+      top: '36%',
+      '--fw-size': '24px',
+      '--fw-rise': '44px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '4.3s',
+      '--fw-delay': '-2.0s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'mid',
+    style: {
+      left: '43%',
+      top: '22%',
+      '--fw-size': '26px',
+      '--fw-rise': '52px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '4.0s',
+      '--fw-delay': '-1.2s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'mid',
+    style: {
+      left: '61%',
+      top: '34%',
+      '--fw-size': '30px',
+      '--fw-rise': '46px',
+      '--fw-tilt': '3deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '4.5s',
+      '--fw-delay': '-2.9s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'mid',
+    style: {
+      left: '76%',
+      top: '22%',
+      '--fw-size': '25px',
+      '--fw-rise': '50px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '3.6s',
+      '--fw-delay': '-1.6s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'mid',
+    style: {
+      left: '88%',
+      top: '38%',
+      '--fw-size': '27px',
+      '--fw-rise': '44px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '18px',
+      '--fw-duration': '4.1s',
+      '--fw-delay': '-3.3s'
+    }
+  }
 ];
-function FireworkBurstSvg({ style, tone }: FireworkSpec) {
+const outerSparkPoints: Array<[number, number]> = [
+  [32, 3],
+  [46.5, 6.9],
+  [57.1, 17.5],
+  [61, 32],
+  [57.1, 46.5],
+  [46.5, 57.1],
+  [32, 61],
+  [17.5, 57.1],
+  [6.9, 46.5],
+  [3, 32],
+  [6.9, 17.5],
+  [17.5, 6.9]
+];
+const midSparkPoints: Array<[number, number]> = [
+  [37.8, 10.3],
+  [47.9, 16.1],
+  [53.7, 26.2],
+  [53.7, 37.8],
+  [47.9, 47.9],
+  [37.8, 53.7],
+  [26.2, 53.7],
+  [16.1, 47.9],
+  [10.3, 37.8],
+  [10.3, 26.2],
+  [16.1, 16.1],
+  [26.2, 10.3]
+];
+function FireworkShell({ style, tone, zone }: FireworkSpec) {
   return (
-    <svg viewBox='0 0 40 40' fill='none' style={style} data-fw={tone}>
-      <g stroke='currentColor' strokeLinecap='round'>
+    <span className='fw-shell' data-fw={tone} data-zone={zone} style={style}>
+      <span className='fw-rocket' />
+      <span className='fw-flash' />
+      <svg className='fw-burst' viewBox='0 0 64 64' fill='none'>
         <path
-          d='M20 4v8M20 28v8M4 20h8M28 20h8M8.7 8.7l5.6 5.6M25.7 25.7l5.6 5.6M31.3 8.7l-5.6 5.6M14.3 25.7l-5.6 5.6'
-          strokeWidth='2'
+          d='M32 23V7M36.5 24.2L44.5 10.3M39.8 27.5L53.7 19.5M41 32H57M39.8 36.5L53.7 44.5M36.5 39.8L44.5 53.7M32 41V57M27.5 39.8L19.5 53.7M24.2 36.5L10.3 44.5M23 32H7M24.2 27.5L10.3 19.5M27.5 24.2L19.5 10.3'
+          stroke='currentColor'
+          strokeWidth='2.1'
+          strokeLinecap='round'
         />
         <path
-          d='M13.9 5.2l2.3 5.5M23.8 29.3l2.3 5.5M5.2 26.1l5.5-2.3M29.3 16.2l5.5-2.3M5.2 13.9l5.5 2.3M29.3 23.8l5.5 2.3M13.9 34.8l2.3-5.5M23.8 10.7l2.3-5.5'
-          strokeWidth='1.4'
-          strokeOpacity='0.7'
+          d='M33.6 26.2L36.4 15.6M36.2 27.8L44 20M37.8 30.4L48.4 27.6M37.8 33.6L48.4 36.4M36.2 36.2L44 44M33.6 37.8L36.4 48.4M30.4 37.8L27.6 48.4M27.8 36.2L20 44M26.2 33.6L15.6 36.4M26.2 30.4L15.6 27.6M27.8 27.8L20 20M30.4 26.2L27.6 15.6'
+          stroke='currentColor'
+          strokeWidth='1.45'
+          strokeOpacity='0.78'
+          strokeLinecap='round'
         />
-      </g>
-      <circle cx='20' cy='20' r='2.2' fill='currentColor' />
-      <circle cx='20' cy='2.5' r='1.3' fill='currentColor' />
-      <circle cx='37.5' cy='20' r='1.3' fill='currentColor' />
-      <circle cx='20' cy='37.5' r='1.3' fill='currentColor' />
-      <circle cx='2.5' cy='20' r='1.3' fill='currentColor' />
-      <circle cx='7.5' cy='7.5' r='1.1' fill='currentColor' />
-      <circle cx='32.5' cy='7.5' r='1.1' fill='currentColor' />
-      <circle cx='32.5' cy='32.5' r='1.1' fill='currentColor' />
-      <circle cx='7.5' cy='32.5' r='1.1' fill='currentColor' />
-    </svg>
+        <circle cx='32' cy='32' r='2.3' fill='currentColor' />
+      </svg>
+      <svg className='fw-sparks' viewBox='0 0 64 64' fill='none'>
+        {outerSparkPoints.map(([cx, cy], i) => (
+          <circle key={`o-${i}`} cx={cx} cy={cy} r='1.65' fill='currentColor' />
+        ))}
+        {midSparkPoints.map(([cx, cy], i) => (
+          <circle key={`m-${i}`} cx={cx} cy={cy} r='1.15' fill='currentColor' fillOpacity='0.82' />
+        ))}
+      </svg>
+    </span>
   );
 }
 function FireworksLayer({ variant, className }: { variant: 'hero' | 'header'; className: string }) {
@@ -279,7 +525,7 @@ function FireworksLayer({ variant, className }: { variant: 'hero' | 'header'; cl
   return (
     <span className={className}>
       {items.map((item, i) => (
-        <FireworkBurstSvg key={i} style={item.style} tone={item.tone} />
+        <FireworkShell key={i} style={item.style} tone={item.tone} zone={item.zone} />
       ))}
     </span>
   );
@@ -298,11 +544,11 @@ function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
       )}
       {slot === 'hero' && (
         <>
+          <FireworksLayer variant='hero' className='seasonal-fireworks new-year-fireworks' />
           <img className='new-year-hero-cluster' src={nyCluster} alt='' />
           <img className='new-year-hero-badge' src={nyBadge} alt='' />
           <img className='new-year-hero-burst' src={nyBurst} alt='' />
           <IconSparkles className='new-year-hero-sparkles' stroke={1.4} />
-          <FireworksLayer variant='hero' className='seasonal-fireworks new-year-fireworks' />
         </>
       )}
       {slot === 'composer' && (
@@ -365,11 +611,11 @@ function TetDecoration({ slot }: { slot: DecorationSlot }) {
       )}
       {slot === 'hero' && (
         <>
+          <FireworksLayer variant='hero' className='seasonal-fireworks tet-fireworks' />
           <img className='tet-hero-peach' src={tetPeach} alt='' />
           <img className='tet-hero-lixi' src={tetLixi} alt='' />
           <img className='tet-hero-apricot' src={tetApricot} alt='' />
           <IconSparkles className='tet-hero-sparkles' stroke={1.4} />
-          <FireworksLayer variant='hero' className='seasonal-fireworks tet-fireworks' />
         </>
       )}
       {slot === 'composer' && (

@@ -43,54 +43,296 @@ const welcomeFlakes: SnowStyle[] = [
   { left: '91%', '--snow-delay': '-7.4s', '--snow-duration': '10.6s', '--snow-size': '9px', '--snow-drift': '-5px' }
 ];
 
+type DashFireworkZone = 'open' | 'copy' | 'bar' | 'side';
+
+type DashFireworkStyle = CSSProperties &
+  Record<'--fw-delay' | '--fw-duration' | '--fw-size' | '--fw-rise' | '--fw-tilt' | '--fw-tail', string>;
+
 type DashFireworkSpec = {
-  style: CSSProperties & Record<'--fw-delay' | '--fw-duration' | '--fw-size', string>;
+  style: DashFireworkStyle;
   tone: 'a' | 'b' | 'c';
+  zone: DashFireworkZone;
 };
 
 const topbarFireworks: DashFireworkSpec[] = [
-  { tone: 'a', style: { left: '12%', top: '16%', '--fw-delay': '-0.6s', '--fw-duration': '3.6s', '--fw-size': '18px' } },
-  { tone: 'b', style: { left: '31%', top: '38%', '--fw-delay': '-1.9s', '--fw-duration': '4.2s', '--fw-size': '15px' } },
-  { tone: 'c', style: { left: '52%', top: '18%', '--fw-delay': '-1.1s', '--fw-duration': '3.8s', '--fw-size': '17px' } },
-  { tone: 'a', style: { left: '72%', top: '34%', '--fw-delay': '-2.7s', '--fw-duration': '4.4s', '--fw-size': '19px' } },
-  { tone: 'b', style: { left: '89%', top: '20%', '--fw-delay': '-1.5s', '--fw-duration': '3.5s', '--fw-size': '16px' } }
+  {
+    tone: 'a',
+    zone: 'bar',
+    style: {
+      left: '16%',
+      top: '24%',
+      '--fw-size': '24px',
+      '--fw-rise': '48px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '16px',
+      '--fw-duration': '3.8s',
+      '--fw-delay': '-0.6s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'bar',
+    style: {
+      left: '52%',
+      top: '22%',
+      '--fw-size': '22px',
+      '--fw-rise': '52px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '16px',
+      '--fw-duration': '4.1s',
+      '--fw-delay': '-2.1s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'bar',
+    style: {
+      left: '84%',
+      top: '28%',
+      '--fw-size': '26px',
+      '--fw-rise': '44px',
+      '--fw-tilt': '-3deg',
+      '--fw-tail': '16px',
+      '--fw-duration': '4.4s',
+      '--fw-delay': '-1.3s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'bar',
+    style: {
+      left: '34%',
+      top: '36%',
+      '--fw-size': '20px',
+      '--fw-rise': '46px',
+      '--fw-tilt': '3deg',
+      '--fw-tail': '16px',
+      '--fw-duration': '4.6s',
+      '--fw-delay': '-3.0s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'bar',
+    style: {
+      left: '70%',
+      top: '34%',
+      '--fw-size': '23px',
+      '--fw-rise': '48px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '16px',
+      '--fw-duration': '3.9s',
+      '--fw-delay': '-1.8s'
+    }
+  }
 ];
 
 const sidebarFireworks: DashFireworkSpec[] = [
-  { tone: 'a', style: { left: '18%', top: '18%', '--fw-delay': '-1.2s', '--fw-duration': '4.6s', '--fw-size': '20px' } },
-  { tone: 'b', style: { left: '72%', top: '36%', '--fw-delay': '-2.8s', '--fw-duration': '5.2s', '--fw-size': '17px' } },
-  { tone: 'c', style: { left: '26%', top: '62%', '--fw-delay': '-0.5s', '--fw-duration': '4.8s', '--fw-size': '18px' } },
-  { tone: 'a', style: { left: '78%', top: '80%', '--fw-delay': '-3.4s', '--fw-duration': '5.0s', '--fw-size': '21px' } }
+  {
+    tone: 'a',
+    zone: 'side',
+    style: {
+      left: '22%',
+      top: '20%',
+      '--fw-size': '28px',
+      '--fw-rise': '95px',
+      '--fw-tilt': '-3deg',
+      '--fw-tail': '24px',
+      '--fw-duration': '4.8s',
+      '--fw-delay': '-1.2s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'side',
+    style: {
+      left: '74%',
+      top: '38%',
+      '--fw-size': '26px',
+      '--fw-rise': '110px',
+      '--fw-tilt': '3deg',
+      '--fw-tail': '24px',
+      '--fw-duration': '5.3s',
+      '--fw-delay': '-2.8s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'side',
+    style: {
+      left: '28%',
+      top: '62%',
+      '--fw-size': '30px',
+      '--fw-rise': '100px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '24px',
+      '--fw-duration': '5.0s',
+      '--fw-delay': '-0.5s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'side',
+    style: {
+      left: '76%',
+      top: '80%',
+      '--fw-size': '32px',
+      '--fw-rise': '115px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '24px',
+      '--fw-duration': '5.4s',
+      '--fw-delay': '-3.5s'
+    }
+  }
 ];
 
 const welcomeFireworks: DashFireworkSpec[] = [
-  { tone: 'a', style: { left: '10%', top: '20%', '--fw-delay': '-0.7s', '--fw-duration': '3.8s', '--fw-size': '20px' } },
-  { tone: 'b', style: { left: '30%', top: '14%', '--fw-delay': '-2.1s', '--fw-duration': '4.3s', '--fw-size': '16px' } },
-  { tone: 'c', style: { left: '56%', top: '22%', '--fw-delay': '-1.3s', '--fw-duration': '4.0s', '--fw-size': '18px' } },
-  { tone: 'a', style: { left: '76%', top: '16%', '--fw-delay': '-2.9s', '--fw-duration': '4.5s', '--fw-size': '21px' } },
-  { tone: 'b', style: { left: '91%', top: '24%', '--fw-delay': '-1.8s', '--fw-duration': '3.7s', '--fw-size': '17px' } }
+  {
+    tone: 'a',
+    zone: 'open',
+    style: {
+      left: '72%',
+      top: '26%',
+      '--fw-size': '42px',
+      '--fw-rise': '120px',
+      '--fw-tilt': '3deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '4.4s',
+      '--fw-delay': '-0.8s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'open',
+    style: {
+      left: '90%',
+      top: '34%',
+      '--fw-size': '34px',
+      '--fw-rise': '110px',
+      '--fw-tilt': '-4deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '4.9s',
+      '--fw-delay': '-2.6s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'copy',
+    style: {
+      left: '22%',
+      top: '24%',
+      '--fw-size': '32px',
+      '--fw-rise': '115px',
+      '--fw-tilt': '-2deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '5.3s',
+      '--fw-delay': '-1.5s'
+    }
+  },
+  {
+    tone: 'c',
+    zone: 'open',
+    style: {
+      left: '58%',
+      top: '22%',
+      '--fw-size': '38px',
+      '--fw-rise': '130px',
+      '--fw-tilt': '-3deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '4.7s',
+      '--fw-delay': '-3.4s'
+    }
+  },
+  {
+    tone: 'a',
+    zone: 'open',
+    style: {
+      left: '82%',
+      top: '52%',
+      '--fw-size': '36px',
+      '--fw-rise': '95px',
+      '--fw-tilt': '4deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '5.1s',
+      '--fw-delay': '-4.0s'
+    }
+  },
+  {
+    tone: 'b',
+    zone: 'copy',
+    style: {
+      left: '39%',
+      top: '32%',
+      '--fw-size': '30px',
+      '--fw-rise': '105px',
+      '--fw-tilt': '2deg',
+      '--fw-tail': '26px',
+      '--fw-duration': '5.6s',
+      '--fw-delay': '-2.1s'
+    }
+  }
 ];
 
-function FireworkBurstSvg({ style, tone }: DashFireworkSpec) {
+const outerSparkPoints: Array<[number, number]> = [
+  [32, 3],
+  [46.5, 6.9],
+  [57.1, 17.5],
+  [61, 32],
+  [57.1, 46.5],
+  [46.5, 57.1],
+  [32, 61],
+  [17.5, 57.1],
+  [6.9, 46.5],
+  [3, 32],
+  [6.9, 17.5],
+  [17.5, 6.9]
+];
+
+const midSparkPoints: Array<[number, number]> = [
+  [37.8, 10.3],
+  [47.9, 16.1],
+  [53.7, 26.2],
+  [53.7, 37.8],
+  [47.9, 47.9],
+  [37.8, 53.7],
+  [26.2, 53.7],
+  [16.1, 47.9],
+  [10.3, 37.8],
+  [10.3, 26.2],
+  [16.1, 16.1],
+  [26.2, 10.3]
+];
+
+function DashFireworkShell({ style, tone, zone }: DashFireworkSpec) {
   return (
-    <svg viewBox='0 0 40 40' fill='none' style={style} data-fw={tone}>
-      <g stroke='currentColor' strokeLinecap='round'>
+    <span className='dash-fw-shell' data-fw={tone} data-zone={zone} style={style}>
+      <span className='dash-fw-rocket' />
+      <span className='dash-fw-flash' />
+      <svg className='dash-fw-burst' viewBox='0 0 64 64' fill='none'>
         <path
-          d='M20 4v8M20 28v8M4 20h8M28 20h8M8.7 8.7l5.6 5.6M25.7 25.7l5.6 5.6M31.3 8.7l-5.6 5.6M14.3 25.7l-5.6 5.6'
-          strokeWidth='2'
+          d='M32 23V7M36.5 24.2L44.5 10.3M39.8 27.5L53.7 19.5M41 32H57M39.8 36.5L53.7 44.5M36.5 39.8L44.5 53.7M32 41V57M27.5 39.8L19.5 53.7M24.2 36.5L10.3 44.5M23 32H7M24.2 27.5L10.3 19.5M27.5 24.2L19.5 10.3'
+          stroke='currentColor'
+          strokeWidth='2.1'
+          strokeLinecap='round'
         />
         <path
-          d='M13.9 5.2l2.3 5.5M23.8 29.3l2.3 5.5M5.2 26.1l5.5-2.3M29.3 16.2l5.5-2.3M5.2 13.9l5.5 2.3M29.3 23.8l5.5 2.3M13.9 34.8l2.3-5.5M23.8 10.7l2.3-5.5'
-          strokeWidth='1.4'
-          strokeOpacity='0.7'
+          d='M33.6 26.2L36.4 15.6M36.2 27.8L44 20M37.8 30.4L48.4 27.6M37.8 33.6L48.4 36.4M36.2 36.2L44 44M33.6 37.8L36.4 48.4M30.4 37.8L27.6 48.4M27.8 36.2L20 44M26.2 33.6L15.6 36.4M26.2 30.4L15.6 27.6M27.8 27.8L20 20M30.4 26.2L27.6 15.6'
+          stroke='currentColor'
+          strokeWidth='1.45'
+          strokeOpacity='0.78'
+          strokeLinecap='round'
         />
-      </g>
-      <circle cx='20' cy='20' r='2.2' fill='currentColor' />
-      <circle cx='20' cy='2.5' r='1.3' fill='currentColor' />
-      <circle cx='37.5' cy='20' r='1.3' fill='currentColor' />
-      <circle cx='20' cy='37.5' r='1.3' fill='currentColor' />
-      <circle cx='2.5' cy='20' r='1.3' fill='currentColor' />
-    </svg>
+        <circle cx='32' cy='32' r='2.3' fill='currentColor' />
+      </svg>
+      <svg className='dash-fw-sparks' viewBox='0 0 64 64' fill='none'>
+        {outerSparkPoints.map(([cx, cy], i) => (
+          <circle key={`o-${i}`} cx={cx} cy={cy} r='1.65' fill='currentColor' />
+        ))}
+        {midSparkPoints.map(([cx, cy], i) => (
+          <circle key={`m-${i}`} cx={cx} cy={cy} r='1.15' fill='currentColor' fillOpacity='0.82' />
+        ))}
+      </svg>
+    </span>
   );
 }
 
@@ -98,7 +340,7 @@ function DashFireworks({ items, className }: { items: DashFireworkSpec[]; classN
   return (
     <span className={className}>
       {items.map((item, index) => (
-        <FireworkBurstSvg key={index} style={item.style} tone={item.tone} />
+        <DashFireworkShell key={index} style={item.style} tone={item.tone} zone={item.zone} />
       ))}
     </span>
   );

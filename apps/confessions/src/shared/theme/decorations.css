@@ -976,6 +976,7 @@
   opacity: 0.7;
 }
 .new-year-hero {
+  z-index: 0;
   background: radial-gradient(
     ellipse at 50% 12%,
     color-mix(in srgb, var(--festive-gold) 14%, transparent),
@@ -983,11 +984,18 @@
   );
 }
 .tet-hero {
+  z-index: 0;
   background: radial-gradient(
     ellipse at 50% 12%,
     color-mix(in srgb, var(--festive-apricot) 15%, transparent),
     transparent 69%
   );
+}
+:root[data-site-theme='new-year'][data-site-decor='on'] .hero-copy,
+:root[data-site-theme='tet'][data-site-decor='on'] .hero-copy {
+  text-shadow:
+    0 0 14px var(--background),
+    0 0 6px var(--background);
 }
 .new-year-hero-cluster {
   width: 132px;
@@ -1050,49 +1058,169 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 280ms ease;
 }
 .seasonal-nav-fireworks {
   border-radius: inherit;
 }
-.seasonal-fireworks svg,
-.seasonal-nav-fireworks svg {
+.fw-shell {
   position: absolute;
-  width: var(--fw-size);
-  height: var(--fw-size);
-  opacity: 0.25;
-  transform: scale(0.75);
-  transform-origin: center;
-  animation: seasonal-firework-bloom var(--fw-duration) ease-out var(--fw-delay) infinite;
-  animation-play-state: paused;
+  width: 0;
+  height: 0;
+  --fw-scale: 1;
 }
-.new-year-fireworks svg[data-fw='a'],
-.new-year-nav-fireworks svg[data-fw='a'] {
+.fw-shell[data-zone='edge'] {
+  --fw-peak: 0.78;
+  --fw-launch-peak: 0.74;
+}
+.fw-shell[data-zone='mid'] {
+  --fw-peak: 0.46;
+  --fw-launch-peak: 0.44;
+}
+.fw-shell[data-zone='center'] {
+  --fw-peak: 0.30;
+  --fw-launch-peak: 0.30;
+}
+.seasonal-nav-fireworks .fw-shell {
+  --fw-peak: 0.50;
+  --fw-launch-peak: 0.44;
+}
+.dark .fw-shell[data-zone='edge'] {
+  --fw-peak: 0.88;
+  --fw-launch-peak: 0.85;
+}
+.dark .fw-shell[data-zone='mid'] {
+  --fw-peak: 0.56;
+  --fw-launch-peak: 0.52;
+}
+.dark .fw-shell[data-zone='center'] {
+  --fw-peak: 0.38;
+  --fw-launch-peak: 0.36;
+}
+.dark .seasonal-nav-fireworks .fw-shell {
+  --fw-peak: 0.62;
+  --fw-launch-peak: 0.54;
+}
+.new-year-fireworks .fw-shell[data-fw='a'],
+.new-year-nav-fireworks .fw-shell[data-fw='a'] {
   color: var(--festive-gold);
 }
-.new-year-fireworks svg[data-fw='b'],
-.new-year-nav-fireworks svg[data-fw='b'] {
+.new-year-fireworks .fw-shell[data-fw='b'],
+.new-year-nav-fireworks .fw-shell[data-fw='b'] {
   color: var(--festive-blue);
 }
-.new-year-fireworks svg[data-fw='c'],
-.new-year-nav-fireworks svg[data-fw='c'] {
+.new-year-fireworks .fw-shell[data-fw='c'],
+.new-year-nav-fireworks .fw-shell[data-fw='c'] {
   color: var(--festive-emerald);
 }
-.tet-fireworks svg[data-fw='a'],
-.tet-nav-fireworks svg[data-fw='a'] {
+.tet-fireworks .fw-shell[data-fw='a'],
+.tet-nav-fireworks .fw-shell[data-fw='a'] {
   color: var(--festive-red);
 }
-.tet-fireworks svg[data-fw='b'],
-.tet-nav-fireworks svg[data-fw='b'] {
+.tet-fireworks .fw-shell[data-fw='b'],
+.tet-nav-fireworks .fw-shell[data-fw='b'] {
   color: var(--festive-apricot);
 }
-.tet-fireworks svg[data-fw='c'],
-.tet-nav-fireworks svg[data-fw='c'] {
+.tet-fireworks .fw-shell[data-fw='c'],
+.tet-nav-fireworks .fw-shell[data-fw='c'] {
   color: var(--festive-peach);
 }
-.new-year-decoration[data-animate='true'] .seasonal-fireworks svg,
-.new-year-decoration[data-animate='true'] .seasonal-nav-fireworks svg,
-.tet-decoration[data-animate='true'] .seasonal-fireworks svg,
-.tet-decoration[data-animate='true'] .seasonal-nav-fireworks svg {
+.fw-rocket {
+  position: absolute;
+  left: -1.5px;
+  top: 0;
+  width: 3px;
+  height: var(--fw-tail, 44px);
+  border-radius: 999px;
+  transform-origin: 50% 0;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    currentColor 0%,
+    color-mix(in srgb, currentColor 70%, transparent) 32%,
+    transparent 100%
+  );
+  animation: seasonal-fw-launch var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.fw-rocket::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px color-mix(in srgb, currentColor 60%, transparent);
+}
+.dark .fw-rocket::before {
+  background: color-mix(in srgb, currentColor 40%, #ffffff);
+  box-shadow: 0 0 8px 1px currentColor;
+}
+.seasonal-nav-fireworks .fw-rocket {
+  width: 2px;
+  left: -1px;
+}
+.seasonal-nav-fireworks .fw-rocket::before {
+  width: 3.5px;
+  height: 3.5px;
+  left: -0.75px;
+  top: -1.5px;
+}
+.fw-flash {
+  position: absolute;
+  width: calc(var(--fw-size) * var(--fw-scale) * 0.9);
+  height: calc(var(--fw-size) * var(--fw-scale) * 0.9);
+  left: calc(var(--fw-size) * var(--fw-scale) * -0.45);
+  top: calc(var(--fw-size) * var(--fw-scale) * -0.45);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    currentColor 0%,
+    color-mix(in srgb, currentColor 42%, transparent) 44%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: seasonal-fw-flash var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.fw-burst,
+.fw-sparks {
+  position: absolute;
+  width: calc(var(--fw-size) * var(--fw-scale));
+  height: calc(var(--fw-size) * var(--fw-scale));
+  left: calc(var(--fw-size) * var(--fw-scale) * -0.5);
+  top: calc(var(--fw-size) * var(--fw-scale) * -0.5);
+  overflow: visible;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation-play-state: paused;
+}
+.fw-burst {
+  animation: seasonal-fw-burst var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.fw-sparks {
+  animation: seasonal-fw-sparks var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.new-year-decoration[data-animate='true'] .seasonal-fireworks,
+.new-year-decoration[data-animate='true'] .seasonal-nav-fireworks,
+.tet-decoration[data-animate='true'] .seasonal-fireworks,
+.tet-decoration[data-animate='true'] .seasonal-nav-fireworks {
+  opacity: 1;
+}
+.new-year-decoration[data-animate='true'] .fw-rocket,
+.new-year-decoration[data-animate='true'] .fw-flash,
+.new-year-decoration[data-animate='true'] .fw-burst,
+.new-year-decoration[data-animate='true'] .fw-sparks,
+.tet-decoration[data-animate='true'] .fw-rocket,
+.tet-decoration[data-animate='true'] .fw-flash,
+.tet-decoration[data-animate='true'] .fw-burst,
+.tet-decoration[data-animate='true'] .fw-sparks {
   animation-play-state: running;
 }
 .new-year-decoration[data-animate='true'] .new-year-header-garland,
@@ -1282,21 +1410,95 @@
   height: 66px;
   transform: rotate(-6deg);
 }
-@keyframes seasonal-firework-bloom {
+@keyframes seasonal-fw-launch {
   0% {
-    transform: scale(0.2) rotate(-8deg);
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, var(--fw-rise, 200px), 0) scaleY(0.45);
     opacity: 0;
   }
-  26% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.58;
+  5% {
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, calc(var(--fw-rise, 200px) * 0.84), 0) scaleY(1.1);
+    opacity: var(--fw-launch-peak, 0.7);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.36, 1);
   }
-  65% {
-    transform: scale(1.18) rotate(8deg);
-    opacity: 0.34;
+  27% {
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, calc(var(--fw-rise, 200px) * 0.06), 0) scaleY(0.6);
+    opacity: calc(var(--fw-launch-peak, 0.7) * 0.75);
+  }
+  32% {
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, 0, 0) scaleY(0.15);
+    opacity: 0;
   }
   100% {
-    transform: scale(1.3) rotate(14deg);
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, 0, 0) scaleY(0.15);
+    opacity: 0;
+  }
+}
+@keyframes seasonal-fw-flash {
+  0%,
+  30% {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+  34% {
+    transform: scale(0.68);
+    opacity: calc(var(--fw-peak, 0.7) * 0.42);
+  }
+  48%,
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes seasonal-fw-burst {
+  0%,
+  30% {
+    transform: translate3d(0, 0, 0) scale(0.08) rotate(0deg);
+    opacity: 0;
+  }
+  34% {
+    transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg);
+    opacity: calc(var(--fw-peak, 0.7) * 0.92);
+    animation-timing-function: cubic-bezier(0.12, 0.88, 0.26, 1);
+  }
+  52% {
+    transform: translate3d(0, 3px, 0) scale(1) rotate(2deg);
+    opacity: var(--fw-peak, 0.7);
+  }
+  74% {
+    transform: translate3d(0, 10px, 0) scale(1.13) rotate(4deg);
+    opacity: calc(var(--fw-peak, 0.7) * 0.45);
+  }
+  88%,
+  100% {
+    transform: translate3d(0, 16px, 0) scale(1.18) rotate(5deg);
+    opacity: 0;
+  }
+}
+@keyframes seasonal-fw-sparks {
+  0%,
+  34% {
+    transform: translate3d(0, 0, 0) scale(0.32);
+    opacity: 0;
+  }
+  44% {
+    transform: translate3d(0, 2px, 0) scale(0.96);
+    opacity: var(--fw-peak, 0.7);
+    animation-timing-function: cubic-bezier(0.18, 0.82, 0.35, 1);
+  }
+  62% {
+    transform: translate3d(0, 8px, 0) scale(1.14);
+    opacity: calc(var(--fw-peak, 0.7) * 0.86);
+  }
+  72% {
+    opacity: calc(var(--fw-peak, 0.7) * 0.48);
+  }
+  80% {
+    transform: translate3d(0, 17px, 0) scale(1.24);
+    opacity: calc(var(--fw-peak, 0.7) * 0.65);
+  }
+  94%,
+  100% {
+    transform: translate3d(0, 23px, 0) scale(1.28);
     opacity: 0;
   }
 }
@@ -1473,13 +1675,20 @@
   }
 }
 @media (max-width: 600px) {
-  .seasonal-fireworks svg:nth-child(n + 5),
-  .seasonal-nav-fireworks svg:nth-child(n + 5) {
+  .seasonal-fireworks .fw-shell:nth-child(n + 7),
+  .seasonal-nav-fireworks .fw-shell:nth-child(n + 5) {
     display: none;
   }
-  .new-year-hero .seasonal-fireworks,
-  .tet-hero .seasonal-fireworks {
-    height: 64px;
+  .seasonal-fireworks .fw-shell {
+    --fw-scale: 0.78;
+  }
+  .seasonal-fireworks .fw-shell[data-zone='mid'] {
+    --fw-peak: 0.36;
+    --fw-launch-peak: 0.36;
+  }
+  .dark .seasonal-fireworks .fw-shell[data-zone='mid'] {
+    --fw-peak: 0.46;
+    --fw-launch-peak: 0.44;
   }
   .new-year-mine-calendar,
   .tet-mine-lixi {
@@ -1594,8 +1803,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .seasonal-fireworks svg,
-  .seasonal-nav-fireworks svg,
+  .seasonal-fireworks,
+  .seasonal-nav-fireworks {
+    display: none;
+  }
   .new-year-header-garland,
   .new-year-hero-burst,
   .tet-header-garland {

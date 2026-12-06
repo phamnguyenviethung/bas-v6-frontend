@@ -468,44 +468,140 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-}
-.dash-new-year-welcome-fireworks,
-.dash-tet-welcome-fireworks {
-  inset: 0 0 auto 0;
-  height: 112px;
-}
-.dash-new-year-sidebar-fireworks svg,
-.dash-tet-sidebar-fireworks svg,
-.dash-new-year-topbar-fireworks svg,
-.dash-tet-topbar-fireworks svg,
-.dash-new-year-welcome-fireworks svg,
-.dash-tet-welcome-fireworks svg {
-  position: absolute;
-  width: var(--fw-size);
-  height: var(--fw-size);
   opacity: 0;
-  transform: scale(0.25);
-  transform-origin: center;
-  animation: dashboard-firework-bloom var(--fw-duration) ease-out var(--fw-delay) infinite;
-  animation-play-state: paused;
+  transition: opacity 260ms ease;
 }
-.dash-new-year-decoration svg[data-fw='a'] {
+.dash-fw-shell {
+  position: absolute;
+  width: 0;
+  height: 0;
+  --fw-scale: 1;
+}
+.dash-fw-shell[data-zone='open'] {
+  --fw-peak: 0.56;
+  --fw-launch-peak: 0.52;
+}
+.dash-fw-shell[data-zone='copy'] {
+  --fw-peak: 0.28;
+  --fw-launch-peak: 0.26;
+}
+.dash-fw-shell[data-zone='bar'] {
+  --fw-peak: 0.42;
+  --fw-launch-peak: 0.38;
+}
+.dash-fw-shell[data-zone='side'] {
+  --fw-peak: 0.32;
+  --fw-launch-peak: 0.28;
+}
+.dark .dash-fw-shell[data-zone='open'],
+[data-dashboard-mode='dark'] .dash-fw-shell[data-zone='open'] {
+  --fw-peak: 0.68;
+  --fw-launch-peak: 0.62;
+}
+.dark .dash-fw-shell[data-zone='copy'],
+[data-dashboard-mode='dark'] .dash-fw-shell[data-zone='copy'] {
+  --fw-peak: 0.38;
+  --fw-launch-peak: 0.34;
+}
+.dark .dash-fw-shell[data-zone='bar'],
+[data-dashboard-mode='dark'] .dash-fw-shell[data-zone='bar'] {
+  --fw-peak: 0.54;
+  --fw-launch-peak: 0.48;
+}
+.dark .dash-fw-shell[data-zone='side'],
+[data-dashboard-mode='dark'] .dash-fw-shell[data-zone='side'] {
+  --fw-peak: 0.42;
+  --fw-launch-peak: 0.38;
+}
+.dash-new-year-decoration .dash-fw-shell[data-fw='a'] {
   color: var(--festive-gold);
 }
-.dash-new-year-decoration svg[data-fw='b'] {
+.dash-new-year-decoration .dash-fw-shell[data-fw='b'] {
   color: var(--festive-blue);
 }
-.dash-new-year-decoration svg[data-fw='c'] {
+.dash-new-year-decoration .dash-fw-shell[data-fw='c'] {
   color: var(--festive-emerald);
 }
-.dash-tet-decoration svg[data-fw='a'] {
+.dash-tet-decoration .dash-fw-shell[data-fw='a'] {
   color: var(--festive-red);
 }
-.dash-tet-decoration svg[data-fw='b'] {
+.dash-tet-decoration .dash-fw-shell[data-fw='b'] {
   color: var(--festive-apricot);
 }
-.dash-tet-decoration svg[data-fw='c'] {
+.dash-tet-decoration .dash-fw-shell[data-fw='c'] {
   color: var(--festive-peach);
+}
+.dash-fw-rocket {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: var(--fw-tail, 24px);
+  border-radius: 999px;
+  transform-origin: 50% 0;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    currentColor 0%,
+    color-mix(in srgb, currentColor 70%, transparent) 34%,
+    transparent 100%
+  );
+  animation: dashboard-fw-launch var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.dash-fw-rocket::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1.5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 5px color-mix(in srgb, currentColor 58%, transparent);
+}
+.dark .dash-fw-rocket::before,
+[data-dashboard-mode='dark'] .dash-fw-rocket::before {
+  background: color-mix(in srgb, currentColor 42%, #ffffff);
+  box-shadow: 0 0 7px 1px currentColor;
+}
+.dash-fw-flash {
+  position: absolute;
+  width: calc(var(--fw-size) * var(--fw-scale) * 0.88);
+  height: calc(var(--fw-size) * var(--fw-scale) * 0.88);
+  left: calc(var(--fw-size) * var(--fw-scale) * -0.44);
+  top: calc(var(--fw-size) * var(--fw-scale) * -0.44);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    currentColor 0%,
+    color-mix(in srgb, currentColor 40%, transparent) 44%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: dashboard-fw-flash var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.dash-fw-burst,
+.dash-fw-sparks {
+  position: absolute;
+  width: calc(var(--fw-size) * var(--fw-scale));
+  height: calc(var(--fw-size) * var(--fw-scale));
+  left: calc(var(--fw-size) * var(--fw-scale) * -0.5);
+  top: calc(var(--fw-size) * var(--fw-scale) * -0.5);
+  overflow: visible;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation-play-state: paused;
+}
+.dash-fw-burst {
+  animation: dashboard-fw-burst var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
+}
+.dash-fw-sparks {
+  animation: dashboard-fw-sparks var(--fw-duration) linear var(--fw-delay) infinite;
+  animation-play-state: paused;
 }
 
 .dash-new-year-sidebar-credit,
@@ -583,12 +679,22 @@
   opacity: 0.65;
 }
 
-.dash-new-year-decoration[data-animate='true'] .dash-new-year-topbar-fireworks svg,
-.dash-new-year-decoration[data-animate='true'] .dash-new-year-sidebar-fireworks svg,
-.dash-new-year-decoration[data-animate='true'] .dash-new-year-welcome-fireworks svg,
-.dash-tet-decoration[data-animate='true'] .dash-tet-topbar-fireworks svg,
-.dash-tet-decoration[data-animate='true'] .dash-tet-sidebar-fireworks svg,
-.dash-tet-decoration[data-animate='true'] .dash-tet-welcome-fireworks svg {
+.dash-new-year-decoration[data-animate='true'] .dash-new-year-topbar-fireworks,
+.dash-new-year-decoration[data-animate='true'] .dash-new-year-sidebar-fireworks,
+.dash-new-year-decoration[data-animate='true'] .dash-new-year-welcome-fireworks,
+.dash-tet-decoration[data-animate='true'] .dash-tet-topbar-fireworks,
+.dash-tet-decoration[data-animate='true'] .dash-tet-sidebar-fireworks,
+.dash-tet-decoration[data-animate='true'] .dash-tet-welcome-fireworks {
+  opacity: 1;
+}
+.dash-new-year-decoration[data-animate='true'] .dash-fw-rocket,
+.dash-new-year-decoration[data-animate='true'] .dash-fw-flash,
+.dash-new-year-decoration[data-animate='true'] .dash-fw-burst,
+.dash-new-year-decoration[data-animate='true'] .dash-fw-sparks,
+.dash-tet-decoration[data-animate='true'] .dash-fw-rocket,
+.dash-tet-decoration[data-animate='true'] .dash-fw-flash,
+.dash-tet-decoration[data-animate='true'] .dash-fw-burst,
+.dash-tet-decoration[data-animate='true'] .dash-fw-sparks {
   animation-play-state: running;
 }
 .dash-new-year-decoration[data-animate='true'] .dash-new-year-topbar-garland,
@@ -711,21 +817,95 @@
   stroke-opacity: 0.48;
 }
 
-@keyframes dashboard-firework-bloom {
+@keyframes dashboard-fw-launch {
   0% {
-    transform: scale(0.2) rotate(-8deg);
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, var(--fw-rise, 110px), 0) scaleY(0.45);
     opacity: 0;
   }
-  26% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.62;
+  5% {
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, calc(var(--fw-rise, 110px) * 0.84), 0) scaleY(1.08);
+    opacity: var(--fw-launch-peak, 0.5);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.36, 1);
   }
-  65% {
-    transform: scale(1.18) rotate(8deg);
-    opacity: 0.34;
+  27% {
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, calc(var(--fw-rise, 110px) * 0.06), 0) scaleY(0.6);
+    opacity: calc(var(--fw-launch-peak, 0.5) * 0.72);
   }
+  32%,
   100% {
-    transform: scale(1.3) rotate(14deg);
+    transform: rotate(var(--fw-tilt, 0deg)) translate3d(0, 0, 0) scaleY(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-fw-flash {
+  0%,
+  30% {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+  34% {
+    transform: scale(0.66);
+    opacity: calc(var(--fw-peak, 0.5) * 0.4);
+  }
+  48%,
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-fw-burst {
+  0%,
+  30% {
+    transform: translate3d(0, 0, 0) scale(0.1) rotate(0deg);
+    opacity: 0;
+  }
+  34% {
+    transform: translate3d(0, 0, 0) scale(0.46) rotate(0deg);
+    opacity: calc(var(--fw-peak, 0.5) * 0.92);
+    animation-timing-function: cubic-bezier(0.12, 0.88, 0.26, 1);
+  }
+  52% {
+    transform: translate3d(0, 2px, 0) scale(1) rotate(2deg);
+    opacity: var(--fw-peak, 0.5);
+  }
+  74% {
+    transform: translate3d(0, 8px, 0) scale(1.12) rotate(4deg);
+    opacity: calc(var(--fw-peak, 0.5) * 0.44);
+  }
+  88%,
+  100% {
+    transform: translate3d(0, 12px, 0) scale(1.16) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-fw-sparks {
+  0%,
+  34% {
+    transform: translate3d(0, 0, 0) scale(0.32);
+    opacity: 0;
+  }
+  44% {
+    transform: translate3d(0, 2px, 0) scale(0.95);
+    opacity: var(--fw-peak, 0.5);
+    animation-timing-function: cubic-bezier(0.18, 0.82, 0.35, 1);
+  }
+  62% {
+    transform: translate3d(0, 6px, 0) scale(1.12);
+    opacity: calc(var(--fw-peak, 0.5) * 0.84);
+  }
+  72% {
+    opacity: calc(var(--fw-peak, 0.5) * 0.46);
+  }
+  80% {
+    transform: translate3d(0, 13px, 0) scale(1.2);
+    opacity: calc(var(--fw-peak, 0.5) * 0.6);
+  }
+  94%,
+  100% {
+    transform: translate3d(0, 17px, 0) scale(1.24);
     opacity: 0;
   }
 }
@@ -761,9 +941,13 @@
   .dash-tet-welcome-canopy {
     height: 18px;
   }
-  .dash-new-year-welcome-fireworks svg:nth-child(n + 4),
-  .dash-tet-welcome-fireworks svg:nth-child(n + 4) {
+  .dash-new-year-welcome-fireworks .dash-fw-shell:nth-child(n + 4),
+  .dash-tet-welcome-fireworks .dash-fw-shell:nth-child(n + 4) {
     display: none;
+  }
+  .dash-new-year-welcome-fireworks .dash-fw-shell,
+  .dash-tet-welcome-fireworks .dash-fw-shell {
+    --fw-scale: 0.82;
   }
   .dash-new-year-brand-crest,
   .dash-tet-brand-non {
@@ -779,22 +963,24 @@
     top: -7px;
     left: 60%;
   }
-  .dash-new-year-topbar-fireworks svg:nth-child(n + 4),
-  .dash-tet-topbar-fireworks svg:nth-child(n + 4) {
+  .dash-new-year-topbar-fireworks .dash-fw-shell:nth-child(n + 4),
+  .dash-tet-topbar-fireworks .dash-fw-shell:nth-child(n + 4) {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dash-new-year-topbar-fireworks svg,
-  .dash-new-year-sidebar-fireworks svg,
-  .dash-new-year-welcome-fireworks svg,
+  .dash-new-year-topbar-fireworks,
+  .dash-new-year-sidebar-fireworks,
+  .dash-new-year-welcome-fireworks,
+  .dash-tet-topbar-fireworks,
+  .dash-tet-sidebar-fireworks,
+  .dash-tet-welcome-fireworks {
+    display: none;
+  }
   .dash-new-year-topbar-garland,
   .dash-new-year-topbar-star,
   .dash-new-year-credit-star,
-  .dash-tet-topbar-fireworks svg,
-  .dash-tet-sidebar-fireworks svg,
-  .dash-tet-welcome-fireworks svg,
   .dash-tet-topbar-garland,
   .dash-tet-topbar-flower,
   .dash-tet-credit-apricot {

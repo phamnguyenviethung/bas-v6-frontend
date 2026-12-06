@@ -164,6 +164,7 @@
 }
 .hero-copy {
   position: relative;
+  z-index: 1;
   max-width: 620px;
   margin-inline: auto;
 }
