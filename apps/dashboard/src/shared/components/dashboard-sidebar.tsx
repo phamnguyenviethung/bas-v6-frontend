@@ -129,7 +129,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
         )}
       </nav>
       <div className='sidebar-credit'>
-        <span>Developed by BAS</span>
+        <span title='Phiên bản'>{__APP_VERSION__}</span>
         <DashboardDecoration slot='sidebar-credit' />
       </div>
     </div>
