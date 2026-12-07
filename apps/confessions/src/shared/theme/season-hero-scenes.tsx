@@ -143,7 +143,7 @@ function WomensDayScene() {
             Hoa tươi
           </text>
           <text className='scene-board' x={802} y={271} textAnchor='middle'>
-            8·3
+            8/3
           </text>
         </g>
         {[

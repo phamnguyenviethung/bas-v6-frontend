@@ -60,7 +60,7 @@ const targetCopy: Record<
       xmas: 'Mũ Santa, dây đèn, cây thông, hộp thư và kẹo gậy.',
       'new-year': 'Thẻ 1/1 New Year, lịch 01/01, dây sao và cụm pháo hoa trên nền xanh BAS.',
       tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì trên nền xanh BAS.',
-      'womens-day': 'Bó hoa giấy kraft, nơ hồng, thiệp 8·3, hộp quà và bình tulip trên nền xanh BAS.',
+      'womens-day': 'Bó hoa giấy kraft, nơ hồng, thiệp 8/3, hộp quà và bình tulip trên nền xanh BAS.',
       graduation: 'Cành phượng, con ve, cuốn lưu bút, áo trắng ký tên và mũ tốt nghiệp trên nền xanh BAS.',
       summer: 'Que kem, mặt trời, dưa hấu, ly trà đá, diều và dù bãi biển trên nền xanh BAS.',
       exam: 'Chồng sách, máy bay giấy, bài điểm 10, hộp xôi đỗ, bút chì 2B và máy tính trên nền xanh BAS.'

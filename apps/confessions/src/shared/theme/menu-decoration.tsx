@@ -165,7 +165,7 @@ function WomensDayMenu() {
       <g transform='rotate(-8 124 58)'>
         <rect className='f-paper s-ink' x={100} y={42} width={48} height={32} rx={4} />
         <text className='menu-tag' x={124} y={64} textAnchor='middle'>
-          8·3
+          8/3
         </text>
       </g>
       <path className='f-b-soft' d={heart(176, 36, 0.8)} />
