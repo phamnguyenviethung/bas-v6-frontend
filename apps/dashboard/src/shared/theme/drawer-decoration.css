@@ -1,0 +1,206 @@
+/* Scene at the foot of the mobile navigation drawer (drawer-decoration.tsx). */
+.drawer-decoration {
+  position: absolute;
+  inset: auto 0 calc(48px + env(safe-area-inset-bottom)) 0;
+  height: 190px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.dashboard-navigation-drawer .sidebar-content {
+  z-index: 1;
+}
+.drawer-scene {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+
+  /* Default preset accents; the presets below swap them. */
+  --dd-a: #e4877a;
+  --dd-b: #7f95d6;
+  --dd-c: #e3ad3f;
+  --dd-mix: var(--sidebar);
+  --dd-ink: color-mix(in srgb, var(--primary) 34%, var(--dd-mix));
+  --dd-faint: color-mix(in srgb, var(--primary) 14%, var(--dd-mix));
+  --dd-paper: color-mix(in srgb, var(--card) 90%, var(--dd-c));
+  --dd-leaf: color-mix(in srgb, var(--primary) 42%, var(--dd-mix));
+}
+.dark .drawer-scene,
+[data-dashboard-mode='dark'] .drawer-scene {
+  --dd-a: #f0a092;
+  --dd-b: #a3b4ec;
+  --dd-c: #f2c56a;
+  --dd-ink: color-mix(in srgb, var(--primary) 40%, var(--dd-mix));
+  --dd-faint: color-mix(in srgb, var(--primary) 20%, var(--dd-mix));
+  --dd-paper: color-mix(in srgb, var(--card) 94%, var(--dd-c));
+}
+[data-dashboard-theme='xmas'] .drawer-scene {
+  --dd-a: var(--festive-red);
+  --dd-b: var(--festive-snow);
+  --dd-c: var(--festive-gold);
+}
+[data-dashboard-theme='new-year'] .drawer-scene {
+  --dd-a: var(--festive-gold);
+  --dd-b: var(--festive-blue);
+  --dd-c: var(--festive-emerald);
+}
+[data-dashboard-theme='tet'] .drawer-scene {
+  --dd-a: var(--festive-red);
+  --dd-b: var(--festive-peach);
+  --dd-c: var(--festive-apricot);
+}
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )
+  .drawer-scene {
+  --dd-a: var(--festive-a);
+  --dd-b: var(--festive-b);
+  --dd-c: var(--festive-c);
+}
+
+.drawer-scene :is([class^='s-'], [class*=' s-']) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.drawer-scene .s-ink {
+  stroke: var(--dd-ink);
+}
+.drawer-scene .s-faint {
+  stroke: var(--dd-faint);
+  stroke-width: 1.5;
+}
+.drawer-scene .s-leaf {
+  stroke: var(--dd-leaf);
+}
+.drawer-scene .s-a {
+  stroke: color-mix(in srgb, var(--dd-a) 66%, var(--dd-mix));
+}
+.drawer-scene .s-b {
+  stroke: color-mix(in srgb, var(--dd-b) 64%, var(--dd-mix));
+}
+.drawer-scene .s-c {
+  stroke: color-mix(in srgb, var(--dd-c) 66%, var(--dd-mix));
+}
+.drawer-scene .s-paper {
+  stroke: var(--dd-paper);
+  stroke-width: 1.8;
+}
+.drawer-scene .s-trail {
+  stroke: color-mix(in srgb, var(--dd-b) 50%, var(--dd-mix));
+  stroke-width: 1.6;
+  stroke-dasharray: 2 7;
+}
+.drawer-scene .s-flake {
+  stroke: color-mix(in srgb, var(--dd-b) 70%, var(--dd-mix));
+  stroke-width: 1.6;
+}
+.drawer-scene .s-branch {
+  stroke: color-mix(in srgb, var(--primary) 26%, var(--dd-ink));
+  stroke-width: 3.5;
+}
+.drawer-scene .s-wave {
+  stroke: color-mix(in srgb, var(--dd-c) 40%, var(--dd-mix));
+}
+.drawer-scene .s-palm {
+  stroke: color-mix(in srgb, var(--dd-b) 34%, var(--dd-ink));
+  stroke-width: 8;
+}
+.drawer-scene .s-grid {
+  stroke: color-mix(in srgb, var(--dd-b) 18%, var(--dd-paper));
+  stroke-width: 1;
+}
+.drawer-scene .s-check {
+  stroke: var(--dd-leaf);
+  stroke-width: 3;
+}
+
+.drawer-scene .f-a {
+  fill: color-mix(in srgb, var(--dd-a) 66%, var(--dd-mix));
+}
+.drawer-scene .f-b {
+  fill: color-mix(in srgb, var(--dd-b) 62%, var(--dd-mix));
+}
+.drawer-scene .f-c {
+  fill: color-mix(in srgb, var(--dd-c) 64%, var(--dd-mix));
+}
+.drawer-scene .f-a-soft {
+  fill: color-mix(in srgb, var(--dd-a) 30%, var(--dd-mix));
+}
+.drawer-scene .f-b-soft {
+  fill: color-mix(in srgb, var(--dd-b) 30%, var(--dd-mix));
+}
+.drawer-scene .f-core {
+  fill: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
+}
+.drawer-scene .f-paper {
+  fill: var(--dd-paper);
+}
+.drawer-scene .f-ink {
+  fill: var(--dd-ink);
+}
+.drawer-scene .f-leaf {
+  fill: var(--dd-leaf);
+}
+.drawer-scene .f-leaf-soft {
+  fill: color-mix(in srgb, var(--primary) 20%, var(--dd-mix));
+}
+.drawer-scene .f-ground {
+  fill: color-mix(in srgb, var(--primary) 8%, var(--dd-mix));
+}
+.drawer-scene .f-window {
+  fill: color-mix(in srgb, var(--dd-c) 30%, var(--dd-mix));
+}
+.drawer-scene .f-snow {
+  fill: var(--card);
+}
+.drawer-scene .f-trunk {
+  fill: color-mix(in srgb, var(--dd-c) 30%, var(--dd-ink));
+}
+.drawer-scene .f-glow {
+  fill: color-mix(in srgb, var(--dd-c) 14%, transparent);
+}
+.drawer-scene .f-sea {
+  fill: color-mix(in srgb, var(--dd-c) 18%, var(--dd-mix));
+}
+.drawer-scene .f-sand {
+  fill: color-mix(in srgb, var(--dd-b) 18%, var(--dd-mix));
+}
+.drawer-scene .f-sand-deep {
+  fill: color-mix(in srgb, var(--dd-b) 34%, var(--dd-mix));
+}
+.drawer-scene .f-coconut {
+  fill: color-mix(in srgb, var(--dd-b) 40%, var(--dd-ink));
+}
+.drawer-scene .drawer-score {
+  fill: color-mix(in srgb, var(--dd-a) 70%, var(--dd-mix));
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+@media (forced-colors: active) {
+  .drawer-decoration {
+    display: none;
+  }
+}
+
+/* The sidebar is near-black in dark mode, so accents need more of their own colour to read. */
+:is(.dark, [data-dashboard-mode='dark']) .drawer-scene .f-a {
+  fill: color-mix(in srgb, var(--dd-a) 80%, var(--dd-mix));
+}
+:is(.dark, [data-dashboard-mode='dark']) .drawer-scene .f-b {
+  fill: color-mix(in srgb, var(--dd-b) 78%, var(--dd-mix));
+}
+:is(.dark, [data-dashboard-mode='dark']) .drawer-scene .f-c {
+  fill: color-mix(in srgb, var(--dd-c) 80%, var(--dd-mix));
+}
+:is(.dark, [data-dashboard-mode='dark']) .drawer-scene .s-grid {
+  stroke: color-mix(in srgb, var(--dd-b) 10%, var(--dd-paper));
+}

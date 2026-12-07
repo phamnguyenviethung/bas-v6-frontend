@@ -14,6 +14,7 @@ import { DashboardBrand } from '../components/dashboard-brand';
 import { HeaderAccount } from '../components/header-account';
 import { DashboardSidebar, type DashboardSection } from '../components/dashboard-sidebar';
 import { DashboardDecoration } from '../theme/theme-decoration';
+import { DrawerDecoration } from '../theme/drawer-decoration';
 import type { DashboardSession } from '../types';
 import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
@@ -62,6 +63,7 @@ export function DashboardLayout({ session, section, children }: Props) {
                     <IconX aria-hidden='true' />
                   </Button>
                 </DrawerClose>
+                <DrawerDecoration />
                 <DashboardSidebar session={session} section={section} onNavigate={navigation.close} />
               </DrawerContent>
             </Drawer>
