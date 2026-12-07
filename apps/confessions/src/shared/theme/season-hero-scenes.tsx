@@ -27,7 +27,7 @@ function Scene({ id, children }: { id: SeasonId; children: ReactNode }) {
   );
 }
 
-function Bloom({ x, y, r, tone }: { x: number; y: number; r: number; tone: 'a' | 'b' | 'c' | 'paper' }) {
+export function Bloom({ x, y, r, tone }: { x: number; y: number; r: number; tone: 'a' | 'b' | 'c' | 'paper' }) {
   const petals = [0, 72, 144, 216, 288];
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -45,7 +45,7 @@ function Bloom({ x, y, r, tone }: { x: number; y: number; r: number; tone: 'a' |
   );
 }
 
-function Tulip({ x, y, h, tone, lean = 0 }: { x: number; y: number; h: number; tone: 'a' | 'b' | 'c'; lean?: number }) {
+export function Tulip({ x, y, h, tone, lean = 0 }: { x: number; y: number; h: number; tone: 'a' | 'b' | 'c'; lean?: number }) {
   const tx = x + lean;
   return (
     <g>
