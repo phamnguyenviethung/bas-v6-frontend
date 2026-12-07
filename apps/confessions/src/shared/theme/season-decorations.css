@@ -577,9 +577,9 @@
       [data-site-theme='vietnam']
     )[data-site-decor='on']
     .confessions-hero {
-    /* The scene sits under the copy here instead of behind it: it is about as tall as it is wide × 0.31. */
+    /* The scene sits under the copy here instead of behind it (see season-hero-scenes.css). */
     padding-top: 44px;
-    padding-bottom: calc((100vw + 16px) * 0.29);
+    padding-bottom: calc((100vw + 16px) * 0.3);
   }
   .season-drift-hero {
     --drift-travel: 120px;

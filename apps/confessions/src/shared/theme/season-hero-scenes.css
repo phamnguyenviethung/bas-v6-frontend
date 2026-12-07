@@ -405,16 +405,48 @@
   }
 }
 
-/* Signs inside the scene sit beside the copy only when the hero is wide enough. */
-@media (max-width: 1099px) {
-  .season-scene .scene-label {
-    display: none;
+/* Below 1100px the copy is too wide for the scene to sit beside it, so the scene becomes a band
+   under the copy (hero padding = scene height × 0.97); nothing in it ever lies under the text. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .season-decoration > svg.season-hero-scene {
+    left: 50%;
+    width: min(calc(100% + 96px), 760px);
+    translate: -50% 0;
+  }
+  :root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+    .confessions-hero {
+    padding-bottom: calc(min(100vw + 32px, 760px) * 0.3);
   }
 }
 @media (max-width: 767px) {
   .season-decoration > svg.season-hero-scene {
     left: -24px;
     width: calc(100% + 48px);
+  }
+  .season-scene .scene-label {
+    display: none;
+  }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  :root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+    .confessions-hero {
+    padding-bottom: calc((100vw - 16px) * 0.3);
   }
 }
 @media (forced-colors: active) {

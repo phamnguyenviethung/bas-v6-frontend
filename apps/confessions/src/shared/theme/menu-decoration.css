@@ -7,21 +7,23 @@
   position: relative;
   z-index: 1;
 }
+/* Drawn above the item backgrounds (a highlighted row would otherwise cut through the art);
+   it starts after the widest label, so no text is ever under it. */
 .menu-decoration {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
 }
 .menu-scene {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 8px;
+  right: 6px;
   /* Starts after the widest label ("Trang chủ" ≈ 128px), so it never sits under text. */
-  width: min(60%, calc(100% - 136px));
-  height: 100%;
+  width: min(60%, calc(100% - 142px));
+  height: calc(100% - 16px);
   --scene-mix: var(--popover);
   mask-image: linear-gradient(to right, transparent 0, #000 34%);
 }
