@@ -74,7 +74,8 @@ function backendService(publicConfessions = false): Options {
               '/api/confessions/upload/signature': { post: paths['/api/confessions/upload/signature']?.post },
               '/api/confessions/mine': { get: paths['/api/confessions/mine']?.get },
               '/api/confessions/mine/{id}/hide': { post: paths['/api/confessions/mine/{id}/hide']?.post },
-              '/api/confessions/mine/{id}/cancel': { post: paths['/api/confessions/mine/{id}/cancel']?.post }
+              '/api/confessions/mine/{id}/cancel': { post: paths['/api/confessions/mine/{id}/cancel']?.post },
+              '/api/feedback': { post: paths['/api/feedback']?.post }
             };
           }
           return normalized;

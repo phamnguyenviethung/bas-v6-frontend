@@ -7,7 +7,8 @@ const endpoints = {
   signature: { method: 'POST', path: '/api/confessions/upload/signature' },
   mine: { method: 'GET', path: '/api/confessions/mine' },
   hide: { method: 'POST', path: '/api/confessions/mine/:id/hide' },
-  cancel: { method: 'POST', path: '/api/confessions/mine/:id/cancel' }
+  cancel: { method: 'POST', path: '/api/confessions/mine/:id/cancel' },
+  feedback: { method: 'POST', path: '/api/feedback' }
 } as const;
 
 type Endpoint = keyof typeof endpoints;
@@ -29,9 +30,16 @@ const messages: Record<number, string> = {
   504: 'Dịch vụ phản hồi chậm. Bạn thử lại sau một chút nhé.'
 };
 
-function errorResponse(status: number) {
+const feedbackMessages: Partial<Record<number, string>> = {
+  422: 'Đánh giá hoặc lời nhắn chưa hợp lệ. Hãy kiểm tra rồi thử lại nhé.',
+  429: 'Bạn đã gửi góp ý hơi nhiều lần. Hãy đợi một chút rồi thử lại nhé.',
+  500: 'Chưa lưu được góp ý lúc này. Bạn thử gửi lại nhé.'
+};
+
+function errorResponse(status: number, endpoint?: Endpoint) {
+  const message = (endpoint === 'feedback' ? feedbackMessages[status] : undefined) ?? messages[status] ?? messages[502];
   return Response.json(
-    { message: messages[status] ?? messages[502] },
+    { message },
     {
       status,
       headers: { 'Cache-Control': 'private, no-store' }
@@ -41,6 +49,7 @@ function errorResponse(status: number) {
 
 const PUBLIC_CONFESSION_KEYS = ['id', 'content', 'status', 'statusAppliedAt', 'statusAppliedBy', 'createdAt'] as const;
 const PUBLIC_MEDIA_KEYS = ['id', 'type', 'url', 'bytes', 'position'] as const;
+const PUBLIC_FEEDBACK_KEYS = ['id', 'rating', 'message', 'createdAt'] as const;
 
 function pickPresent(source: Record<string, unknown>, keys: readonly string[]) {
   const result: Record<string, unknown> = {};
@@ -67,6 +76,9 @@ function sanitizePublicConfession(value: unknown) {
 
 function sanitizeUpstreamPayload(endpoint: Endpoint, payload: unknown) {
   if (endpoint === 'create') return sanitizePublicConfession(payload);
+  if (endpoint === 'feedback' && payload && typeof payload === 'object') {
+    return pickPresent(payload as Record<string, unknown>, PUBLIC_FEEDBACK_KEYS);
+  }
   if (endpoint === 'mine' && payload && typeof payload === 'object') {
     const page = payload as Record<string, unknown>;
     return {
@@ -78,12 +90,7 @@ function sanitizeUpstreamPayload(endpoint: Endpoint, payload: unknown) {
 }
 
 /** Only these fixed upstream operations are exposed to the browser. */
-export async function proxyConfessions(
-  request: Request,
-  endpoint: Endpoint,
-  clientIp?: string,
-  confessionId?: string
-) {
+export async function proxyConfessions(request: Request, endpoint: Endpoint, clientIp?: string, confessionId?: string) {
   const operation = endpoints[endpoint];
   if (request.method !== operation.method) return new Response(null, { status: 405 });
   const incoming = new URL(request.url);
@@ -127,18 +134,22 @@ export async function proxyConfessions(
   if (clientIp) headers.set('x-forwarded-for', clientIp);
   // Do not forward browser-supplied forwarding headers, cookies or credentials.
   let body: string | undefined;
-  if (endpoint === 'create') {
-    if (!request.headers.get('content-type')?.includes('application/json')) return errorResponse(400);
+  if (endpoint === 'create' || endpoint === 'feedback') {
+    if (!request.headers.get('content-type')?.includes('application/json')) return errorResponse(400, endpoint);
     let payload: unknown;
     try {
       payload = await request.json();
     } catch {
-      return errorResponse(400);
+      return errorResponse(400, endpoint);
     }
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return errorResponse(400);
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return errorResponse(400, endpoint);
     const { visitorId: marker, ...rest } = payload as Record<string, unknown>;
-    if (marker === SESSION_VISITOR && !visitorId) return missingVisitor();
-    body = JSON.stringify(marker === SESSION_VISITOR ? { ...rest, visitorId } : rest);
+    if (endpoint === 'create') {
+      if (marker === SESSION_VISITOR && !visitorId) return missingVisitor();
+      body = JSON.stringify(marker === SESSION_VISITOR ? { ...rest, visitorId } : rest);
+    } else {
+      body = JSON.stringify(visitorId ? { ...rest, visitorId } : rest);
+    }
     headers.set('Content-Type', 'application/json');
   }
 
@@ -150,14 +161,15 @@ export async function proxyConfessions(
       redirect: 'manual',
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)])
     });
-    if (!response.ok) return errorResponse(messages[response.status] ? response.status : 502);
-    if (idEndpoints.has(endpoint)) return new Response(null, { status: 204, headers: { 'Cache-Control': 'private, no-store' } });
+    if (!response.ok) return errorResponse(messages[response.status] ? response.status : 502, endpoint);
+    if (idEndpoints.has(endpoint))
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'private, no-store' } });
     // Re-encode JSON, drop upstream headers and strip any internal/tracking metadata.
     return Response.json(sanitizeUpstreamPayload(endpoint, await response.json()), {
       status: response.status,
       headers: { 'Cache-Control': 'private, no-store' }
     });
   } catch (error) {
-    return errorResponse(error instanceof Error && error.name === 'TimeoutError' ? 504 : 502);
+    return errorResponse(error instanceof Error && error.name === 'TimeoutError' ? 504 : 502, endpoint);
   }
 }

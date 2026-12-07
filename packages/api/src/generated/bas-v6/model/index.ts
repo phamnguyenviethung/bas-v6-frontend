@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+export * from './adminFeedbackItem.ts';
+export * from './adminFeedbackPage.ts';
+export * from './adminFeedbackPageItemsItem.ts';
 export * from './confession.ts';
 export * from './confessionHistory.ts';
 export * from './confessionHistoryActor.ts';
@@ -26,6 +29,8 @@ export * from './confessionStatusAppliedByKind.ts';
 export * from './deleteApiAdminConfessionCategoriesById200.ts';
 export * from './deleteApiRolesById200.ts';
 export * from './deleteApiStaffById200.ts';
+export * from './feedbackSummary.ts';
+export * from './feedbackSummaryDistributionItem.ts';
 export * from './getApiAdminAppearanceSchedules200Item.ts';
 export * from './getApiAdminAppearanceSchedules200ItemThemeId.ts';
 export * from './getApiAdminAppearanceSchedulesParams.ts';
@@ -63,6 +68,11 @@ export * from './getApiAdminFaqs200ItemsItem.ts';
 export * from './getApiAdminFaqs200ItemsItemAnswer.ts';
 export * from './getApiAdminFaqs200ItemsItemAnswerContentItem.ts';
 export * from './getApiAdminFaqs200ItemsItemAnswerContentItemContentItem.ts';
+export * from './getApiAdminFeedback403.ts';
+export * from './getApiAdminFeedback403RequiredPermissionsItem.ts';
+export * from './getApiAdminFeedbackParams.ts';
+export * from './getApiAdminFeedbackSummary403.ts';
+export * from './getApiAdminFeedbackSummary403RequiredPermissionsItem.ts';
 export * from './getApiAdminSiteAppearance200.ts';
 export * from './getApiAdminSiteAppearance200ThemeId.ts';
 export * from './getApiConfessionsMineParams.ts';
@@ -207,6 +217,7 @@ export * from './postApiConfessionsBodyMediaItemType.ts';
 export * from './postApiConfessionsMineByIdCancelParams.ts';
 export * from './postApiConfessionsMineByIdHideParams.ts';
 export * from './postApiConfessionsUploadBody.ts';
+export * from './postApiFeedbackBody.ts';
 export * from './postApiRoles200.ts';
 export * from './postApiRoles200Role.ts';
 export * from './postApiRoles200RolePermissionsItem.ts';
@@ -242,6 +253,7 @@ export * from './postApiStaffMeOnboarding200UserRolesItem.ts';
 export * from './postApiStaffMeOnboarding200UserRolesItemPermissionsItem.ts';
 export * from './postApiStaffMeOnboardingBody.ts';
 export * from './postApiStaffMeOnboardingBodyAvatar.ts';
+export * from './publicFeedback.ts';
 export * from './putApiAdminConfessionsByIdCategories200.ts';
 export * from './putApiAdminConfessionsByIdCategories403.ts';
 export * from './putApiAdminConfessionsByIdCategories403RequiredPermissionsItem.ts';

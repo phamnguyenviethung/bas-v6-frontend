@@ -12,5 +12,6 @@ export type PatchApiRolesById200RolePermissionsItem =
 export const PatchApiRolesById200RolePermissionsItem = {
   'confessions:read': 'confessions:read',
   'confessions:manage': 'confessions:manage',
-  'content:manage': 'content:manage'
+  'content:manage': 'content:manage',
+  'feedback:read': 'feedback:read'
 } as const;

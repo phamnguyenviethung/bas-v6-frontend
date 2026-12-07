@@ -10,6 +10,7 @@ export type AccessRequirement = {
 export const pageAccess = {
   confessions: { permissions: [Permission['confessions:read']] },
   moderation: { permissions: [Permission['confessions:read']] },
+  feedback: { permissions: [Permission['feedback:read']] },
   faqs: { permissions: [Permission['content:manage']] },
   staff: { superAdminOnly: true },
   roles: { superAdminOnly: true },
@@ -38,7 +39,7 @@ export function allows(user: DashboardUser, requirement: AccessRequirement): boo
 }
 const navigationLayout = {
   main: ['confessions', 'profile'],
-  content: ['moderation', 'faqs', 'categories'],
+  content: ['moderation', 'feedback', 'faqs', 'categories'],
   account: ['staff', 'roles'],
   system: ['appearance']
 } as const satisfies Record<string, readonly AccessSection[]>;
@@ -55,9 +56,11 @@ export function navigationGroups(user: DashboardUser) {
 export function landingPage(user: DashboardUser) {
   return can(user, Permission['confessions:read'])
     ? '/'
-    : can(user, Permission['content:manage'])
-      ? '/faqs'
-      : '/profile';
+    : can(user, Permission['feedback:read'])
+      ? '/feedback'
+      : can(user, Permission['content:manage'])
+        ? '/faqs'
+        : '/profile';
 }
 export function accessFingerprint(user: DashboardUser | null | undefined): string {
   return user

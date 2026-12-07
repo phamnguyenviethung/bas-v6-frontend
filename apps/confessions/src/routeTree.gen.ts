@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MineRouteImport } from './routes/mine'
 import { Route as ThemePreviewRouteImport } from './routes/theme-preview'
 import { Route as ApiFaqsRouteImport } from './routes/api.faqs'
+import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
 import { Route as ApiSiteAppearanceRouteImport } from './routes/api.site-appearance'
 import { Route as ApiConfessionsIndexRouteImport } from './routes/api.confessions.index'
 import { Route as ApiConfessionsIdentityRouteImport } from './routes/api.confessions.identity'
@@ -39,6 +40,11 @@ const ThemePreviewRoute = ThemePreviewRouteImport.update({
 const ApiFaqsRoute = ApiFaqsRouteImport.update({
   id: '/api/faqs',
   path: '/api/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFeedbackRoute = ApiFeedbackRouteImport.update({
+  id: '/api/feedback',
+  path: '/api/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSiteAppearanceRoute = ApiSiteAppearanceRouteImport.update({
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
   '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
     | '/api/confessions/identity'
     | '/api/confessions/mine'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
     | '/api/confessions/identity'
     | '/api/confessions/mine'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
     | '/api/confessions/identity'
     | '/api/confessions/mine'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   MineRoute: typeof MineRoute
   ThemePreviewRoute: typeof ThemePreviewRoute
   ApiFaqsRoute: typeof ApiFaqsRoute
+  ApiFeedbackRoute: typeof ApiFeedbackRoute
   ApiSiteAppearanceRoute: typeof ApiSiteAppearanceRoute
   ApiConfessionsIdentityRoute: typeof ApiConfessionsIdentityRoute
   ApiConfessionsMineRoute: typeof ApiConfessionsMineRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       path: '/api/faqs'
       fullPath: '/api/faqs'
       preLoaderRoute: typeof ApiFaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback': {
+      id: '/api/feedback'
+      path: '/api/feedback'
+      fullPath: '/api/feedback'
+      preLoaderRoute: typeof ApiFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/site-appearance': {
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   MineRoute: MineRoute,
   ThemePreviewRoute: ThemePreviewRoute,
   ApiFaqsRoute: ApiFaqsRoute,
+  ApiFeedbackRoute: ApiFeedbackRoute,
   ApiSiteAppearanceRoute: ApiSiteAppearanceRoute,
   ApiConfessionsIdentityRoute: ApiConfessionsIdentityRoute,
   ApiConfessionsMineRoute: ApiConfessionsMineRoute,

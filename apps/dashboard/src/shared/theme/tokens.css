@@ -49,6 +49,8 @@
   --panel-radius: 20px;
   --control-radius: 12px;
   --panel-shadow: 0 2px 12px #18342605;
+  --rating-star: #b8720a;
+  --rating-star-soft: #faf2e1;
 }
 
 .dark,
@@ -99,6 +101,8 @@
   --status-submitted-soft: #263947;
   --status-rejected-soft: #402d29;
   --panel-shadow: 0 3px 16px #00000033;
+  --rating-star: #f0bc52;
+  --rating-star-soft: #362e1d;
 }
 
 /* Dashboard seasonal preset and light/dark mode stay independent. Keep semantic status colors intact. */

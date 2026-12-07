@@ -6,6 +6,7 @@ import { apiErrorMessage } from '../services/api-error.service';
 import { submitConfession, type SubmitConfessionInput } from '../services/confessions.service';
 import { cacheSubmittedConfession } from '../queries/mine-query';
 import { useAttachments } from './use-attachments';
+import { useConfessionFeedback } from './use-confession-feedback';
 import { useVisitorIdentity } from './use-visitor-identity';
 
 export function useConfessionForm(): ConfessionFormViewModel {
@@ -20,6 +21,7 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const submitting = useRef(false);
   const identity = useVisitorIdentity(saveToMine);
   const attachments = useAttachments();
+  const feedbackController = useConfessionFeedback();
   const queryClient = useQueryClient();
 
   useEffect(() => () => controller.current?.abort(), []);
@@ -37,6 +39,7 @@ export function useConfessionForm(): ConfessionFormViewModel {
       setContent('');
       setTouched(false);
       attachments.clear();
+      feedbackController.reset();
       setSent(true);
     },
     onSettled: () => {
@@ -77,10 +80,13 @@ export function useConfessionForm(): ConfessionFormViewModel {
   }
 
   function writeAnother() {
+    feedbackController.reset();
     setSent(false);
     submission.reset();
     requestAnimationFrame(() => contentInput.current?.focus());
   }
+
+  const { reset: _resetFeedback, ...feedback } = feedbackController;
 
   return {
     content,
@@ -98,6 +104,7 @@ export function useConfessionForm(): ConfessionFormViewModel {
     successHeading,
     identity,
     attachments,
+    feedback,
     changeContent,
     changeSaveToMine,
     blurContent: () => setTouched(true),

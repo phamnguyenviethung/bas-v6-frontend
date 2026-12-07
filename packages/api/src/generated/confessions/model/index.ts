@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+export * from './adminFeedbackItem.ts';
+export * from './adminFeedbackPage.ts';
+export * from './adminFeedbackPageItemsItem.ts';
 export * from './confession.ts';
 export * from './confessionHistory.ts';
 export * from './confessionHistoryActor.ts';
@@ -23,6 +26,8 @@ export * from './confessionPageItemsItemStatusAppliedByKind.ts';
 export * from './confessionStatus.ts';
 export * from './confessionStatusAppliedBy.ts';
 export * from './confessionStatusAppliedByKind.ts';
+export * from './feedbackSummary.ts';
+export * from './feedbackSummaryDistributionItem.ts';
 export * from './getApiConfessionsMineParams.ts';
 export * from './getApiFaqs200.ts';
 export * from './getApiFaqs200ItemsItem.ts';
@@ -64,6 +69,8 @@ export * from './postApiConfessionsBodyMediaItem.ts';
 export * from './postApiConfessionsBodyMediaItemType.ts';
 export * from './postApiConfessionsMineByIdCancelParams.ts';
 export * from './postApiConfessionsMineByIdHideParams.ts';
+export * from './postApiFeedbackBody.ts';
+export * from './publicFeedback.ts';
 export * from './staffProfile.ts';
 export * from './staffProfileWorkingStatus.ts';
 export * from './staffRole.ts';

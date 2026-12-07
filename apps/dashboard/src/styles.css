@@ -26,6 +26,7 @@
 @import './features/appearance/styles.css';
 @import './features/profile/styles.css';
 @import './features/faqs/styles.css';
+@import './features/feedback/styles.css';
 @theme inline {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 }

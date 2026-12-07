@@ -12,5 +12,6 @@ export type GetApiPermissions200PermissionsItemIncludesItem =
 export const GetApiPermissions200PermissionsItemIncludesItem = {
   'confessions:read': 'confessions:read',
   'confessions:manage': 'confessions:manage',
-  'content:manage': 'content:manage'
+  'content:manage': 'content:manage',
+  'feedback:read': 'feedback:read'
 } as const;

@@ -84,9 +84,9 @@ describe('same-origin Confessions server', () => {
     sentUrl = '';
     expect((await proxyConfessions(hideRequest(), 'hide', undefined, '../../admin')).status).toBe(400);
     expect((await proxyConfessions(hideRequest(), 'hide')).status).toBe(400);
-    expect((await proxyConfessions(hideRequest({ origin: 'https://evil.example' }), 'hide', undefined, id)).status).toBe(
-      403
-    );
+    expect(
+      (await proxyConfessions(hideRequest({ origin: 'https://evil.example' }), 'hide', undefined, id)).status
+    ).toBe(403);
     expect((await proxyConfessions(hideRequest({ cookie: '' }), 'hide', undefined, id)).status).toBe(400);
     expect(sentUrl).toBe('');
 
@@ -267,5 +267,68 @@ describe('same-origin Confessions server', () => {
       throw new DOMException('timed out', 'TimeoutError');
     };
     expect((await proxyConfessions(createRequest(), 'create')).status).toBe(504);
+  });
+
+  test('feedback forwards with optional cookie visitor, drops spoofed visitorId, and sanitizes response', async () => {
+    const feedbackReq = (body: unknown, extra: Record<string, string> = {}) =>
+      new Request(`${origin}/api/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', origin, cookie: visitorCookie(), ...extra },
+        body: typeof body === 'string' ? body : JSON.stringify(body)
+      });
+
+    upstream = () =>
+      Response.json(
+        {
+          id: 'fb-1',
+          rating: 5,
+          message: 'Mượt',
+          createdAt: '2026-12-07T10:00:00.000Z',
+          visitorId: 'visitor-secret',
+          ipHash: 'ip-secret',
+          userAgent: 'ua-secret'
+        },
+        { status: 201 }
+      );
+
+    const withCookie = await proxyConfessions(
+      feedbackReq({ rating: 5, message: 'Mượt', visitorId: 'spoofed' }),
+      'feedback',
+      '127.0.0.9'
+    );
+    expect(withCookie.status).toBe(201);
+    expect(sentUrl).toBe(`${privateBackend}/api/feedback`);
+    expect(JSON.parse(String(sentOptions?.body))).toEqual({
+      rating: 5,
+      message: 'Mượt',
+      visitorId: 'visitor-a'
+    });
+    expect(await withCookie.json()).toEqual({
+      id: 'fb-1',
+      rating: 5,
+      message: 'Mượt',
+      createdAt: '2026-12-07T10:00:00.000Z'
+    });
+
+    const withoutCookie = await proxyConfessions(
+      feedbackReq({ rating: 4, visitorId: 'spoofed' }, { cookie: '' }),
+      'feedback',
+      '127.0.0.9'
+    );
+    expect(withoutCookie.status).toBe(201);
+    expect(JSON.parse(String(sentOptions?.body))).toEqual({ rating: 4 });
+
+    expect(
+      (await proxyConfessions(feedbackReq({ rating: 5 }, { origin: 'https://evil.example' }), 'feedback')).status
+    ).toBe(403);
+    expect((await proxyConfessions(feedbackReq('x=y', { 'Content-Type': 'text/plain' }), 'feedback')).status).toBe(400);
+    expect((await proxyConfessions(new Request(`${origin}/api/feedback`, { method: 'GET' }), 'feedback')).status).toBe(
+      405
+    );
+
+    upstream = () => Response.json({ message: 'Too many' }, { status: 429 });
+    const rateLimited = await proxyConfessions(feedbackReq({ rating: 5 }), 'feedback');
+    expect(rateLimited.status).toBe(429);
+    expect((await rateLimited.json()).message).toContain('góp ý');
   });
 });

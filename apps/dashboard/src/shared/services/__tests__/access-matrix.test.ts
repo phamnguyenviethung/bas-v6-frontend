@@ -26,6 +26,7 @@ const personas = {
   'cfs read': person({ permissions: ['confessions:read'] }),
   'cfs manage': person({ permissions: ['confessions:manage'] }),
   'content manage': person({ permissions: ['content:manage'] }),
+  'feedback read': person({ permissions: ['feedback:read'] }),
   'read + content': person({ permissions: ['confessions:read', 'content:manage'] }),
   'manage + content': person({ permissions: ['confessions:manage', 'content:manage'] }),
   'super admin without roles': person({ isSuperAdmin: true })
@@ -38,11 +39,13 @@ const expected: Record<keyof typeof personas, AccessSection[]> = {
   'cfs read': ['confessions', 'moderation', 'profile'],
   'cfs manage': ['confessions', 'moderation', 'profile'],
   'content manage': ['faqs', 'profile'],
+  'feedback read': ['feedback', 'profile'],
   'read + content': ['confessions', 'moderation', 'faqs', 'profile'],
   'manage + content': ['confessions', 'moderation', 'faqs', 'profile'],
   'super admin without roles': [
     'confessions',
     'moderation',
+    'feedback',
     'faqs',
     'staff',
     'roles',
@@ -75,21 +78,18 @@ describe('navigation groups', () => {
       system: []
     });
     expect(navigationGroups(personas['content manage']).content).toEqual(['faqs']);
+    expect(navigationGroups(personas['feedback read']).content).toEqual(['feedback']);
     expect(navigationGroups(personas['cfs read']).content).toEqual(['moderation']);
     expect(navigationGroups(personas['admin role without flag']).account).toEqual([]);
     expect(navigationGroups(personas['admin role without flag']).system).toEqual([]);
     expect(navigationGroups(personas['super admin without roles']).content).toEqual([
       'moderation',
+      'feedback',
       'faqs',
       'categories'
     ]);
-    expect(navigationGroups(personas['super admin without roles']).account).toEqual([
-      'staff',
-      'roles'
-    ]);
-    expect(navigationGroups(personas['super admin without roles']).system).toEqual([
-      'appearance'
-    ]);
+    expect(navigationGroups(personas['super admin without roles']).account).toEqual(['staff', 'roles']);
+    expect(navigationGroups(personas['super admin without roles']).system).toEqual(['appearance']);
   });
 });
 
@@ -97,6 +97,7 @@ describe('landing page', () => {
   test('sends each user to the first area they can use', () => {
     expect(landingPage(personas['no permission'])).toBe('/profile');
     expect(landingPage(personas['content manage'])).toBe('/faqs');
+    expect(landingPage(personas['feedback read'])).toBe('/feedback');
     expect(landingPage(personas['cfs read'])).toBe('/');
     expect(landingPage(personas['super admin without roles'])).toBe('/');
   });

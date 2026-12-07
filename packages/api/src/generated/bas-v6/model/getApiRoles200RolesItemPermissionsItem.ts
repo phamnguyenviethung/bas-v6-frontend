@@ -12,5 +12,6 @@ export type GetApiRoles200RolesItemPermissionsItem =
 export const GetApiRoles200RolesItemPermissionsItem = {
   'confessions:read': 'confessions:read',
   'confessions:manage': 'confessions:manage',
-  'content:manage': 'content:manage'
+  'content:manage': 'content:manage',
+  'feedback:read': 'feedback:read'
 } as const;
