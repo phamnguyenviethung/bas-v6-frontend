@@ -102,7 +102,7 @@ export function DashboardPreview({ values, mode, mobile }: Props) {
               </div>
             </div>
             <div className='sidebar-credit'>
-              <span>Developed by BAS</span>
+              <span>{__APP_VERSION__}</span>
               <DashboardDecoration slot='sidebar-credit' override={decorationOverride} />
             </div>
           </div>

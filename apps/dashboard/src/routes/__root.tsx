@@ -4,7 +4,7 @@ import { DashboardTheme } from '@/shared/providers/dashboard-theme';
 import { APPEARANCE_STORAGE_KEY } from '@/shared/theme/types';
 import appCss from '../styles.css?url';
 
-const appearanceBootScript = `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)})||'null');if(d&&(d.themeId==='default'||d.themeId==='xmas')){document.documentElement.dataset.dashboardTheme=d.themeId;document.documentElement.dataset.dashboardDecor=d.decorEnabled===false?'off':'on';}}catch{}`;
+const appearanceBootScript = `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)})||'null');if(d&&['default','xmas','new-year','tet'].indexOf(d.themeId)!==-1){document.documentElement.dataset.dashboardTheme=d.themeId;document.documentElement.dataset.dashboardDecor=d.decorEnabled===false?'off':'on';}}catch{}`;
 
 export interface RouterAppContext {
   queryClient: QueryClient;

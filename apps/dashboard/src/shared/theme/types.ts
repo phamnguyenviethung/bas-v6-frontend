@@ -1,4 +1,9 @@
-export type ThemeId = 'default' | 'xmas';
+export const THEME_IDS = ['default', 'xmas', 'new-year', 'tet'] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
+
+export function isThemeId(value: unknown): value is ThemeId {
+  return typeof value === 'string' && (THEME_IDS as readonly string[]).includes(value);
+}
 
 export interface DashboardAppearance {
   themeId: ThemeId;
@@ -24,17 +29,19 @@ export const defaultAppearance: DashboardAppearance = {
 
 export const themePresets = {
   default: { name: 'Mặc định', effects: false },
-  xmas: { name: 'Xmas', effects: true }
-} as const;
+  xmas: { name: 'Xmas', effects: true },
+  'new-year': { name: 'Tết Tây', effects: true },
+  tet: { name: 'Tết cổ truyền', effects: true }
+} as const satisfies Record<ThemeId, { name: string; effects: boolean }>;
 
 export function parseAppearance(input: unknown): DashboardAppearance {
   if (!input || typeof input !== 'object') throw new Error('Invalid dashboard appearance');
   const row = input as Record<string, unknown>;
   if (
-    (row.themeId !== 'default' && row.themeId !== 'xmas') ||
+    !isThemeId(row.themeId) ||
     typeof row.decorEnabled !== 'boolean' ||
     typeof row.effectsEnabled !== 'boolean' ||
-    (row.effectsEnabled && (!row.decorEnabled || row.themeId !== 'xmas'))
+    (row.effectsEnabled && (!row.decorEnabled || !themePresets[row.themeId].effects))
   ) {
     throw new Error('Invalid dashboard appearance');
   }
@@ -61,4 +68,18 @@ export function writeCachedAppearance(value: DashboardAppearance): void {
   } catch {
     // Ignore storage quota / private mode failures.
   }
+}
+
+export const MAX_APPEARANCE_REFRESH_MS = 60 * 60 * 1000;
+
+export function parseActiveUntil(input: unknown): string | null {
+  const raw = input && typeof input === 'object' ? (input as Record<string, unknown>).activeUntil : undefined;
+  const time = typeof raw === 'string' ? Date.parse(raw) : Number.NaN;
+  return Number.isFinite(time) ? new Date(time).toISOString() : null;
+}
+
+/** Refetch just after a scheduled theme starts or ends, and at least hourly for new schedules. */
+export function appearanceRefreshDelay(activeUntil: string | null, now = Date.now()) {
+  if (!activeUntil) return MAX_APPEARANCE_REFRESH_MS;
+  return Math.min(Math.max(Date.parse(activeUntil) - now + 1000, 1000), MAX_APPEARANCE_REFRESH_MS);
 }

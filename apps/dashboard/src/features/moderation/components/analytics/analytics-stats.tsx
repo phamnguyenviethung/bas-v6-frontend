@@ -11,12 +11,17 @@ export function AnalyticsStats({
   days: number;
   loading: boolean;
 }) {
+  const periodNote = analyticsPeriodLabel(days);
+  const submittedNote =
+    data && data.totals.withMedia > 0
+      ? `${periodNote} · ${analyticsNumber(data.totals.withMedia)} có ảnh/video`
+      : periodNote;
   const stats = [
     { label: 'Đang chờ', value: data?.snapshot.pending, note: 'Hiện tại', Icon: IconClock, tone: 'pending' },
     {
       label: 'Bài mới',
       value: data?.totals.submitted,
-      note: analyticsPeriodLabel(days),
+      note: submittedNote,
       Icon: IconInbox,
       tone: 'submitted'
     },

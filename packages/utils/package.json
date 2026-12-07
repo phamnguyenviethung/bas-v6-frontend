@@ -1,6 +1,6 @@
 {
   "name": "@bas/utils",
-  "version": "26.0.2",
+  "version": "26.1.0",
   "private": true,
   "type": "module",
   "sideEffects": false,

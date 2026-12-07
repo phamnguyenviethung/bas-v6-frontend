@@ -11,9 +11,9 @@ function contrast(a: string, b: string) {
   const [lo, hi] = [luminance(a), luminance(b)].sort((a, b) => a - b);
   return (hi! + 0.05) / (lo! + 0.05);
 }
-test('both site presets preserve readable text and visible focus in light and dark', () => {
+test('all site presets preserve readable text and visible focus in light and dark', () => {
   const palettes = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-  expect(palettes).toHaveLength(4);
+  expect(palettes).toHaveLength(8);
   for (const [, selector, block] of palettes) {
     const tokens = Object.fromEntries(
       [...block!.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\b/g)].map((m) => [m[1], m[2]])

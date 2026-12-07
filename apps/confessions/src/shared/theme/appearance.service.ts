@@ -1,5 +1,5 @@
 import { getApiSiteAppearance } from '@bas/api/confessions';
-import { parseAppearance } from './types';
+import { parseResolvedAppearance } from './types';
 export async function loadPublicAppearance(signal?: AbortSignal) {
-  return parseAppearance(await getApiSiteAppearance(signal));
+  return parseResolvedAppearance(await getApiSiteAppearance(signal));
 }

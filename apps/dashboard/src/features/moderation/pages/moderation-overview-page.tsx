@@ -16,7 +16,7 @@ const AnalyticsCharts = lazy(() => import('../components/analytics/analytics-cha
 function ChartSkeletons() {
   return (
     <div className='analytics-charts' aria-label='Đang tải biểu đồ' aria-busy='true'>
-      {Array.from({ length: 4 }, (_, index) => (
+      {Array.from({ length: 6 }, (_, index) => (
         <Skeleton className='analytics-panel-skeleton' key={index} />
       ))}
     </div>

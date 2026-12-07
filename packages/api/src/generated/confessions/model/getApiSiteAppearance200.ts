@@ -5,10 +5,15 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiSiteAppearance200Source } from './getApiSiteAppearance200Source.ts';
 import type { GetApiSiteAppearance200ThemeId } from './getApiSiteAppearance200ThemeId.ts';
 
 export type GetApiSiteAppearance200 = {
   themeId: GetApiSiteAppearance200ThemeId;
   decorEnabled: boolean;
   effectsEnabled: boolean;
+  source: GetApiSiteAppearance200Source;
+  label: string | null;
+  /** @nullable */
+  activeUntil: string | null;
 };

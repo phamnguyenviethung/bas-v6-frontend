@@ -11,5 +11,6 @@ export type StaffRolePermissionsItem = (typeof StaffRolePermissionsItem)[keyof t
 export const StaffRolePermissionsItem = {
   'confessions:read': 'confessions:read',
   'confessions:manage': 'confessions:manage',
-  'content:manage': 'content:manage'
+  'content:manage': 'content:manage',
+  'feedback:read': 'feedback:read'
 } as const;

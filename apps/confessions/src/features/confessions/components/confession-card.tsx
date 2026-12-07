@@ -1,14 +1,18 @@
-import { IconCheck, IconCopy, IconHash, IconSend, IconUser } from '@tabler/icons-react';
+import { IconCheck, IconCopy, IconEyeOff, IconHash, IconSend, IconUser, IconX } from '@tabler/icons-react';
 import type { Confession } from '../types';
 import { useConfessionCard } from '../hooks/use-confession-card';
+import { useMineConfessionAction } from '../hooks/use-mine-confession-action';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
 import { Popover, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
+import { MineActionDialog, type MineActionCopy } from './mine-action-dialog';
 import { MediaGallery } from './media-gallery';
 
 export function ConfessionCard({ confession }: { confession: Confession }) {
   const card = useConfessionCard(confession);
+  const hide = useMineConfessionAction(confession.id, 'hide');
+  const cancel = useMineConfessionAction(confession.id, 'cancel');
   return (
     <Card className='mine-card rounded-3xl'>
       <CardHeader>
@@ -100,6 +104,36 @@ export function ConfessionCard({ confession }: { confession: Confession }) {
         )}
         {card.media.length > 0 && <MediaGallery items={card.media} />}
       </CardContent>
+      <CardContent className='mine-card-actions'>
+        {confession.status === 'pending' && <MineActionDialog copy={cancelCopy(card.shortId)} model={cancel} />}
+        <MineActionDialog copy={hideCopy(card.shortId)} model={hide} />
+      </CardContent>
     </Card>
   );
+}
+
+function cancelCopy(shortId: string): MineActionCopy {
+  return {
+    icon: IconX,
+    triggerLabel: 'Huỷ gửi',
+    title: 'Huỷ gửi confession này?',
+    description: `Confession #${shortId} sẽ không được duyệt và biến mất khỏi trang của bạn. Không thể hoàn tác.`,
+    confirmLabel: 'Huỷ gửi',
+    pendingLabel: 'Đang huỷ…',
+    dismissLabel: 'Giữ lại',
+    tone: 'danger'
+  };
+}
+
+function hideCopy(shortId: string): MineActionCopy {
+  return {
+    icon: IconEyeOff,
+    triggerLabel: 'Ẩn khỏi trang',
+    title: 'Ẩn confession này?',
+    description: `Confession #${shortId} sẽ không còn hiển thị trong trang của bạn và không thể hoàn tác. Trạng thái duyệt không thay đổi.`,
+    confirmLabel: 'Ẩn confession',
+    pendingLabel: 'Đang ẩn…',
+    dismissLabel: 'Huỷ',
+    tone: 'neutral'
+  };
 }

@@ -14,8 +14,11 @@ test('custom roles and multiple grants drive policy without implicit admin privi
   expect(can(admin, 'confessions:read')).toBe(false);
   const user = { ...base, permissions: ['confessions:manage', 'content:manage'] } as DashboardUser;
   expect(can(user, 'confessions:read')).toBe(true);
+  expect(can(user, 'feedback:read')).toBe(false);
   expect(allows(user, pageAccess.faqs)).toBe(true);
+  expect(allows(user, pageAccess.feedback)).toBe(false);
   expect(allows(user, pageAccess.categories)).toBe(false);
+  expect(allows({ ...base, permissions: ['feedback:read'] } as DashboardUser, pageAccess.feedback)).toBe(true);
   expect(
     allows({ ...base, isSuperAdmin: true }, { roles: ['any'], superAdminOnly: true, permissions: ['content:manage'] })
   ).toBe(true);
@@ -24,8 +27,10 @@ test('custom roles and multiple grants drive policy without implicit admin privi
 test('landing and fingerprints cover empty access, FAQ-only and live permission changes', () => {
   expect(landingPage(base)).toBe('/profile');
   expect(landingPage({ ...base, permissions: ['content:manage'] })).toBe('/faqs');
+  expect(landingPage({ ...base, permissions: ['feedback:read'] })).toBe('/feedback');
   expect(landingPage({ ...base, permissions: ['confessions:manage'] })).toBe('/');
   expect(accessFingerprint(base)).not.toBe(accessFingerprint({ ...base, isSuperAdmin: true }));
   expect(accessFingerprint(base)).not.toBe(accessFingerprint({ ...base, permissions: ['content:manage'] }));
+  expect(accessFingerprint(base)).not.toBe(accessFingerprint({ ...base, permissions: ['feedback:read'] }));
   expect(accessFingerprint(null)).toBe('');
 });

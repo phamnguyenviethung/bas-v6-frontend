@@ -20,6 +20,7 @@ type Props = { session: DashboardSession; section: DashboardSection; children: R
 const titles = {
   confessions: 'Trang chủ',
   moderation: 'Duyệt bài',
+  feedback: 'Góp ý',
   staff: 'Nhân sự',
   roles: 'Vai trò',
   categories: 'Danh mục',

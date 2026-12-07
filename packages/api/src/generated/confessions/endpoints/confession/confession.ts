@@ -26,6 +26,8 @@ import type {
   ConfessionPage,
   GetApiConfessionsMineParams,
   PostApiConfessionsBody,
+  PostApiConfessionsMineByIdCancelParams,
+  PostApiConfessionsMineByIdHideParams,
   UploadSignature
 } from '../../model';
 
@@ -254,3 +256,156 @@ export function useGetApiConfessionsMine<TData = Awaited<ReturnType<typeof getAp
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+/**
+ * @summary Hide one of the current visitor's confessions from their list
+ */
+export const postApiConfessionsMineByIdHide = (
+  id: string,
+  params?: PostApiConfessionsMineByIdHideParams,
+  signal?: AbortSignal
+) => {
+  return customInstance<unknown>({ url: `/api/confessions/mine/${id}/hide`, method: 'POST', params, signal });
+};
+
+export const getPostApiConfessionsMineByIdHideMutationKey = () => ['postApiConfessionsMineByIdHide'] as const;
+
+export const getPostApiConfessionsMineByIdHideMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>,
+    TError,
+    PostApiConfessionsMineByIdHideMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>,
+  TError,
+  PostApiConfessionsMineByIdHideMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiConfessionsMineByIdHideMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>,
+    PostApiConfessionsMineByIdHideMutationVariables
+  > = (props) => {
+    const { id, params } = props ?? {};
+
+    return postApiConfessionsMineByIdHide(id, params);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiConfessionsMineByIdHideMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>
+>;
+
+export type PostApiConfessionsMineByIdHideMutationError = unknown;
+export type PostApiConfessionsMineByIdHideMutationVariables = {
+  id: string;
+  params?: PostApiConfessionsMineByIdHideParams;
+};
+
+/**
+ * @summary Hide one of the current visitor's confessions from their list
+ */
+export const usePostApiConfessionsMineByIdHide = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>,
+      TError,
+      PostApiConfessionsMineByIdHideMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdHide>>,
+  TError,
+  PostApiConfessionsMineByIdHideMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiConfessionsMineByIdHideMutationOptions(options), queryClient);
+};
+/**
+ * @summary Withdraw one of the current visitor's pending confessions
+ */
+export const postApiConfessionsMineByIdCancel = (
+  id: string,
+  params?: PostApiConfessionsMineByIdCancelParams,
+  signal?: AbortSignal
+) => {
+  return customInstance<unknown>({ url: `/api/confessions/mine/${id}/cancel`, method: 'POST', params, signal });
+};
+
+export const getPostApiConfessionsMineByIdCancelMutationKey = () => ['postApiConfessionsMineByIdCancel'] as const;
+
+export const getPostApiConfessionsMineByIdCancelMutationOptions = <TError = unknown, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+    TError,
+    PostApiConfessionsMineByIdCancelMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+  TError,
+  PostApiConfessionsMineByIdCancelMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiConfessionsMineByIdCancelMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+    PostApiConfessionsMineByIdCancelMutationVariables
+  > = (props) => {
+    const { id, params } = props ?? {};
+
+    return postApiConfessionsMineByIdCancel(id, params);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiConfessionsMineByIdCancelMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>
+>;
+
+export type PostApiConfessionsMineByIdCancelMutationError = unknown;
+export type PostApiConfessionsMineByIdCancelMutationVariables = {
+  id: string;
+  params?: PostApiConfessionsMineByIdCancelParams;
+};
+
+/**
+ * @summary Withdraw one of the current visitor's pending confessions
+ */
+export const usePostApiConfessionsMineByIdCancel = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+      TError,
+      PostApiConfessionsMineByIdCancelMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiConfessionsMineByIdCancel>>,
+  TError,
+  PostApiConfessionsMineByIdCancelMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiConfessionsMineByIdCancelMutationOptions(options), queryClient);
+};

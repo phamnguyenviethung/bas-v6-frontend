@@ -45,7 +45,7 @@ Both apps consume a single shared OpenAPI-derived SDK (`@bas/api`), design-syste
 ### Public Confessions Portal (`apps/confessions`)
 
 - **Anonymous Submission & Signed Media**: Validates 100+ character submissions and uploads up to 10 media attachments directly to Cloudinary using SSR-brokered upload signatures.
-- **Visitor Archive (`/mine`)**: Computes a visitor fingerprint strictly after client hydration and displays a visitor's submitted confessions with live status progression and published DTO details.
+- **Visitor Archive (`/mine`)**: Claims an encrypted HttpOnly visitor cookie from a fingerprint strictly after client hydration (once per browser) and displays a visitor's submitted confessions with live status progression and published DTO details.
 - **FAQs & Remote Seasonal Themes**: Renders structured published FAQs (`/faq`) and applies remote seasonal theme presets (`default` and `xmas` with independent `decorEnabled` and `effectsEnabled` toggles) alongside an interactive `/theme-preview` route—automatically pausing motion while typing, opening overlays, or when `prefers-reduced-motion` is enabled.
 
 ### Internal BAS Workspace (`apps/dashboard`)
@@ -108,7 +108,7 @@ Verified automatically in CI and locally by [`scripts/check-architecture.mjs`](.
 3. **BFF vs Direct SPA Isolation**:
    - `apps/confessions` proxies public API requests through same-origin Nitro SSR handlers reading server-only `BACKEND_API_URL`, preventing backend credentials from ever reaching public browser bundles.
    - `apps/dashboard` communicates directly with the BAS v6 API using Better Auth 8-hour HttpOnly cookies and JWTs.
-4. **Post-Hydration Fingerprinting**: Visitor fingerprinting executes only after client hydration inside `apps/confessions` so SSR markup remains deterministic and privacy-safe.
+4. **Post-Hydration Fingerprinting**: Visitor fingerprinting executes only after client hydration inside `apps/confessions`, once per browser, to claim an encrypted HttpOnly cookie; later requests never carry the visitor ID.
 
 ---
 

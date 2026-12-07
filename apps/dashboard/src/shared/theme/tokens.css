@@ -49,6 +49,8 @@
   --panel-radius: 20px;
   --control-radius: 12px;
   --panel-shadow: 0 2px 12px #18342605;
+  --rating-star: #b8720a;
+  --rating-star-soft: #faf2e1;
 }
 
 .dark,
@@ -99,6 +101,8 @@
   --status-submitted-soft: #263947;
   --status-rejected-soft: #402d29;
   --panel-shadow: 0 3px 16px #00000033;
+  --rating-star: #f0bc52;
+  --rating-star-soft: #362e1d;
 }
 
 /* Dashboard seasonal preset and light/dark mode stay independent. Keep semantic status colors intact. */
@@ -182,4 +186,168 @@
   --festive-pine: #8fc8a0;
   --festive-snow: #d8eef7;
   --panel-shadow: 0 3px 16px #0000003d;
+}
+
+:root[data-dashboard-theme='new-year'],
+[data-dashboard-theme='new-year'][data-dashboard-mode='light'] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #24332c;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #fdfefd;
+  --page-gradient:
+    radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 9%), transparent 75%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(201 150 31 / 5%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 6%) 0%, rgb(201 150 31 / 4%) 65%, transparent 100%);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #18734f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3f0;
+  --secondary-foreground: #3f5549;
+  --muted: #f0f4f1;
+  --muted-foreground: #5f7066;
+  --accent: #eaf0ec;
+  --accent-foreground: #243b2e;
+  --border: #dfe7e2;
+  --input: #84948a;
+  --ring: #238153;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e4f2e9;
+  --sidebar-accent-foreground: #18673f;
+  --sidebar-selected-hover: #d9ecdf;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-gold: #c9961f;
+  --festive-blue: #3574cc;
+  --festive-emerald: #18734f;
+  --panel-shadow: 0 2px 12px #18342605;
+}
+
+:root[data-dashboard-theme='new-year'].dark,
+[data-dashboard-theme='new-year'][data-dashboard-mode='dark'] {
+  color-scheme: dark;
+  --background: #0b0d0c;
+  --foreground: #edf0ee;
+  --card: #171a18;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #111412;
+  --page-gradient:
+    radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 7%), transparent 75%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(240 205 104 / 5%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 5%) 0%, rgb(240 205 104 / 4%) 65%, transparent 100%);
+  --popover: #1d211f;
+  --popover-foreground: var(--foreground);
+  --primary: #83d4a5;
+  --primary-foreground: #102c1c;
+  --secondary: #202522;
+  --secondary-foreground: #dce2de;
+  --muted: #1e2320;
+  --muted-foreground: #adb5b0;
+  --accent: #252a27;
+  --accent-foreground: #edf0ee;
+  --border: #343b36;
+  --input: #748078;
+  --ring: #83d4a5;
+  --sidebar: #101311;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1c3024;
+  --sidebar-accent-foreground: #a0e4ba;
+  --sidebar-selected-hover: #233c2c;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-gold: #f0cd68;
+  --festive-blue: #7cb4ff;
+  --festive-emerald: #83d4a5;
+  --panel-shadow: 0 3px 16px #00000033;
+}
+
+:root[data-dashboard-theme='tet'],
+[data-dashboard-theme='tet'][data-dashboard-mode='light'] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #24332c;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #fdfefd;
+  --page-gradient:
+    radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 9%), transparent 75%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(224 165 38 / 5%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 6%) 0%, rgb(224 165 38 / 4%) 65%, transparent 100%);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #18734f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3f0;
+  --secondary-foreground: #3f5549;
+  --muted: #f0f4f1;
+  --muted-foreground: #5f7066;
+  --accent: #eaf0ec;
+  --accent-foreground: #243b2e;
+  --border: #dfe7e2;
+  --input: #84948a;
+  --ring: #238153;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e4f2e9;
+  --sidebar-accent-foreground: #18673f;
+  --sidebar-selected-hover: #d9ecdf;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-red: #c23542;
+  --festive-gold: #c99220;
+  --festive-peach: #d96b85;
+  --festive-apricot: #e0a526;
+  --festive-leaf: #2f6b4a;
+  --panel-shadow: 0 2px 12px #18342605;
+}
+
+:root[data-dashboard-theme='tet'].dark,
+[data-dashboard-theme='tet'][data-dashboard-mode='dark'] {
+  color-scheme: dark;
+  --background: #0b0d0c;
+  --foreground: #edf0ee;
+  --card: #171a18;
+  --card-foreground: var(--foreground);
+  --surface-subtle: #111412;
+  --page-gradient:
+    radial-gradient(ellipse 900px 600px at 100% 0%, rgb(74 175 112 / 7%), transparent 75%),
+    radial-gradient(ellipse 680px 460px at 0% 100%, rgb(242 200 91 / 5%), transparent 70%);
+  --chrome-gradient: linear-gradient(135deg, rgb(74 175 112 / 5%) 0%, rgb(242 200 91 / 4%) 65%, transparent 100%);
+  --popover: #1d211f;
+  --popover-foreground: var(--foreground);
+  --primary: #83d4a5;
+  --primary-foreground: #102c1c;
+  --secondary: #202522;
+  --secondary-foreground: #dce2de;
+  --muted: #1e2320;
+  --muted-foreground: #adb5b0;
+  --accent: #252a27;
+  --accent-foreground: #edf0ee;
+  --border: #343b36;
+  --input: #748078;
+  --ring: #83d4a5;
+  --sidebar: #101311;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1c3024;
+  --sidebar-accent-foreground: #a0e4ba;
+  --sidebar-selected-hover: #233c2c;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --festive-red: #ee7a84;
+  --festive-gold: #f2c85b;
+  --festive-peach: #f2a2b4;
+  --festive-apricot: #f5cd5c;
+  --festive-leaf: #75b38c;
+  --panel-shadow: 0 3px 16px #00000033;
 }

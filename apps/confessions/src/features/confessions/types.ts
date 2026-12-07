@@ -15,8 +15,7 @@ export type Attachment = {
 };
 
 export type VisitorIdentity = {
-  visitorId?: string;
-  status: 'pending' | 'ready' | 'error';
+  status: 'idle' | 'pending' | 'ready' | 'error';
   retry: () => void;
 };
 
@@ -66,6 +65,22 @@ export interface NotFoundViewModel {
   pokeEmblem: () => void;
 }
 
+export interface ConfessionFeedbackViewModel {
+  rating: number | null;
+  hoveredRating: number | null;
+  message: string;
+  maxLength: number;
+  submitted: boolean;
+  submittedRating: number | null;
+  isPending: boolean;
+  errorMessage?: string;
+  canSubmit: boolean;
+  selectRating: (rating: number) => void;
+  hoverRating: (rating: number | null) => void;
+  changeMessage: (value: string) => void;
+  submit: () => void;
+}
+
 export interface ConfessionFormViewModel {
   content: string;
   length: number;
@@ -82,6 +97,7 @@ export interface ConfessionFormViewModel {
   successHeading: RefObject<HTMLHeadingElement | null>;
   identity: VisitorIdentity;
   attachments: AttachmentsViewModel;
+  feedback: ConfessionFeedbackViewModel;
   changeContent: (value: string) => void;
   changeSaveToMine: (value: boolean) => void;
   blurContent: () => void;

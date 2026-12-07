@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RolesIndexRouteImport } from './routes/roles.index'
@@ -42,6 +43,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModerationRoute = ModerationRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/faqs': typeof FaqsRoute
+  '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/faqs': typeof FaqsRoute
+  '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/appearance': typeof AppearanceRoute
   '/categories': typeof CategoriesRoute
   '/faqs': typeof FaqsRoute
+  '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/appearance'
     | '/categories'
     | '/faqs'
+    | '/feedback'
     | '/moderation'
     | '/profile'
     | '/roles/$roleId'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/appearance'
     | '/categories'
     | '/faqs'
+    | '/feedback'
     | '/moderation'
     | '/profile'
     | '/roles/$roleId'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/appearance'
     | '/categories'
     | '/faqs'
+    | '/feedback'
     | '/moderation'
     | '/profile'
     | '/roles/$roleId'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   AppearanceRoute: typeof AppearanceRoute
   CategoriesRoute: typeof CategoriesRoute
   FaqsRoute: typeof FaqsRoute
+  FeedbackRoute: typeof FeedbackRoute
   ModerationRoute: typeof ModerationRoute
   ProfileRoute: typeof ProfileRoute
   RolesRoleIdRoute: typeof RolesRoleIdRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/faqs'
       fullPath: '/faqs'
       preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/moderation': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppearanceRoute: AppearanceRoute,
   CategoriesRoute: CategoriesRoute,
   FaqsRoute: FaqsRoute,
+  FeedbackRoute: FeedbackRoute,
   ModerationRoute: ModerationRoute,
   ProfileRoute: ProfileRoute,
   RolesRoleIdRoute: RolesRoleIdRoute,

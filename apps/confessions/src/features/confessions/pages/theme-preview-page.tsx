@@ -31,6 +31,20 @@ const form: ConfessionFormViewModel = {
     add: async () => {},
     remove: noop
   },
+  feedback: {
+    rating: null,
+    hoveredRating: null,
+    message: '',
+    maxLength: 1000,
+    submitted: false,
+    submittedRating: null,
+    isPending: false,
+    canSubmit: false,
+    selectRating: noop,
+    hoverRating: noop,
+    changeMessage: noop,
+    submit: noop
+  },
   changeContent: noop,
   changeSaveToMine: noop,
   blurContent: noop,

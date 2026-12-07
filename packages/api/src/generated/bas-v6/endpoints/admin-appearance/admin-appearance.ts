@@ -22,8 +22,19 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  GetApiAdminAppearanceSchedules200Item,
+  GetApiAdminAppearanceSchedulesParams,
   GetApiAdminDashboardAppearance200,
   GetApiAdminSiteAppearance200,
+  PatchApiAdminAppearanceSchedulesById200,
+  PatchApiAdminAppearanceSchedulesById404,
+  PatchApiAdminAppearanceSchedulesById409,
+  PatchApiAdminAppearanceSchedulesById422,
+  PatchApiAdminAppearanceSchedulesByIdBody,
+  PostApiAdminAppearanceSchedules201,
+  PostApiAdminAppearanceSchedules409,
+  PostApiAdminAppearanceSchedules422,
+  PostApiAdminAppearanceSchedulesBody,
   PutApiAdminDashboardAppearance200,
   PutApiAdminDashboardAppearance422,
   PutApiAdminDashboardAppearanceBody,
@@ -410,4 +421,374 @@ export const usePutApiAdminDashboardAppearance = <TError = PutApiAdminDashboardA
   TContext
 > => {
   return useMutation(getPutApiAdminDashboardAppearanceMutationOptions(options), queryClient);
+};
+/**
+ * @summary List theme schedules (running and upcoming by default)
+ */
+export const getApiAdminAppearanceSchedules = (params?: GetApiAdminAppearanceSchedulesParams, signal?: AbortSignal) => {
+  return customInstance<GetApiAdminAppearanceSchedules200Item[]>({
+    url: `/api/admin/appearance/schedules`,
+    method: 'GET',
+    params,
+    signal
+  });
+};
+
+export const getGetApiAdminAppearanceSchedulesQueryKey = (params?: GetApiAdminAppearanceSchedulesParams) => {
+  return [`/api/admin/appearance/schedules`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetApiAdminAppearanceSchedulesQueryOptions = <
+  TData = Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+  TError = unknown
+>(
+  params?: GetApiAdminAppearanceSchedulesParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>, TError, TData>>;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetApiAdminAppearanceSchedulesQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>> = ({ signal }) =>
+    getApiAdminAppearanceSchedules(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetApiAdminAppearanceSchedulesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>
+>;
+export type GetApiAdminAppearanceSchedulesQueryError = unknown;
+
+export function useGetApiAdminAppearanceSchedules<
+  TData = Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+  TError = unknown
+>(
+  params: undefined | GetApiAdminAppearanceSchedulesParams,
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminAppearanceSchedules<
+  TData = Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+  TError = unknown
+>(
+  params?: GetApiAdminAppearanceSchedulesParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetApiAdminAppearanceSchedules<
+  TData = Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+  TError = unknown
+>(
+  params?: GetApiAdminAppearanceSchedulesParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary List theme schedules (running and upcoming by default)
+ */
+
+export function useGetApiAdminAppearanceSchedules<
+  TData = Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>,
+  TError = unknown
+>(
+  params?: GetApiAdminAppearanceSchedulesParams,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdminAppearanceSchedules>>, TError, TData>>;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getGetApiAdminAppearanceSchedulesQueryOptions(params, options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * @summary Schedule a theme for both apps over a time range
+ */
+export const postApiAdminAppearanceSchedules = (
+  postApiAdminAppearanceSchedulesBody: PostApiAdminAppearanceSchedulesBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PostApiAdminAppearanceSchedules201>({
+    url: `/api/admin/appearance/schedules`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: postApiAdminAppearanceSchedulesBody,
+    signal
+  });
+};
+
+export const getPostApiAdminAppearanceSchedulesMutationKey = () => ['postApiAdminAppearanceSchedules'] as const;
+
+export const getPostApiAdminAppearanceSchedulesMutationOptions = <
+  TError = PostApiAdminAppearanceSchedules409 | PostApiAdminAppearanceSchedules422,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>,
+    TError,
+    PostApiAdminAppearanceSchedulesMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>,
+  TError,
+  PostApiAdminAppearanceSchedulesMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminAppearanceSchedulesMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>,
+    PostApiAdminAppearanceSchedulesMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return postApiAdminAppearanceSchedules(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminAppearanceSchedulesMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>
+>;
+export type PostApiAdminAppearanceSchedulesMutationBody = PostApiAdminAppearanceSchedulesBody;
+export type PostApiAdminAppearanceSchedulesMutationError =
+  | PostApiAdminAppearanceSchedules409
+  | PostApiAdminAppearanceSchedules422;
+export type PostApiAdminAppearanceSchedulesMutationVariables = { data: PostApiAdminAppearanceSchedulesBody };
+
+/**
+ * @summary Schedule a theme for both apps over a time range
+ */
+export const usePostApiAdminAppearanceSchedules = <
+  TError = PostApiAdminAppearanceSchedules409 | PostApiAdminAppearanceSchedules422,
+  TContext = unknown
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>,
+      TError,
+      PostApiAdminAppearanceSchedulesMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminAppearanceSchedules>>,
+  TError,
+  PostApiAdminAppearanceSchedulesMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminAppearanceSchedulesMutationOptions(options), queryClient);
+};
+/**
+ * @summary Update a theme schedule
+ */
+export const patchApiAdminAppearanceSchedulesById = (
+  id: string,
+  patchApiAdminAppearanceSchedulesByIdBody: PatchApiAdminAppearanceSchedulesByIdBody,
+  signal?: AbortSignal
+) => {
+  return customInstance<PatchApiAdminAppearanceSchedulesById200>({
+    url: `/api/admin/appearance/schedules/${id}`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: patchApiAdminAppearanceSchedulesByIdBody,
+    signal
+  });
+};
+
+export const getPatchApiAdminAppearanceSchedulesByIdMutationKey = () =>
+  ['patchApiAdminAppearanceSchedulesById'] as const;
+
+export const getPatchApiAdminAppearanceSchedulesByIdMutationOptions = <
+  TError =
+    | PatchApiAdminAppearanceSchedulesById404
+    | PatchApiAdminAppearanceSchedulesById409
+    | PatchApiAdminAppearanceSchedulesById422,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>,
+    TError,
+    PatchApiAdminAppearanceSchedulesByIdMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>,
+  TError,
+  PatchApiAdminAppearanceSchedulesByIdMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPatchApiAdminAppearanceSchedulesByIdMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>,
+    PatchApiAdminAppearanceSchedulesByIdMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return patchApiAdminAppearanceSchedulesById(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PatchApiAdminAppearanceSchedulesByIdMutationResult = NonNullable<
+  Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>
+>;
+export type PatchApiAdminAppearanceSchedulesByIdMutationBody = PatchApiAdminAppearanceSchedulesByIdBody;
+export type PatchApiAdminAppearanceSchedulesByIdMutationError =
+  | PatchApiAdminAppearanceSchedulesById404
+  | PatchApiAdminAppearanceSchedulesById409
+  | PatchApiAdminAppearanceSchedulesById422;
+export type PatchApiAdminAppearanceSchedulesByIdMutationVariables = {
+  id: string;
+  data: PatchApiAdminAppearanceSchedulesByIdBody;
+};
+
+/**
+ * @summary Update a theme schedule
+ */
+export const usePatchApiAdminAppearanceSchedulesById = <
+  TError =
+    | PatchApiAdminAppearanceSchedulesById404
+    | PatchApiAdminAppearanceSchedulesById409
+    | PatchApiAdminAppearanceSchedulesById422,
+  TContext = unknown
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>,
+      TError,
+      PatchApiAdminAppearanceSchedulesByIdMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof patchApiAdminAppearanceSchedulesById>>,
+  TError,
+  PatchApiAdminAppearanceSchedulesByIdMutationVariables,
+  TContext
+> => {
+  return useMutation(getPatchApiAdminAppearanceSchedulesByIdMutationOptions(options), queryClient);
+};
+/**
+ * @summary Delete a theme schedule
+ */
+export const deleteApiAdminAppearanceSchedulesById = (id: string, signal?: AbortSignal) => {
+  return customInstance<unknown>({ url: `/api/admin/appearance/schedules/${id}`, method: 'DELETE', signal });
+};
+
+export const getDeleteApiAdminAppearanceSchedulesByIdMutationKey = () =>
+  ['deleteApiAdminAppearanceSchedulesById'] as const;
+
+export const getDeleteApiAdminAppearanceSchedulesByIdMutationOptions = <
+  TError = unknown,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>,
+    TError,
+    DeleteApiAdminAppearanceSchedulesByIdMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>,
+  TError,
+  DeleteApiAdminAppearanceSchedulesByIdMutationVariables,
+  TContext
+> => {
+  const mutationKey = getDeleteApiAdminAppearanceSchedulesByIdMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>,
+    DeleteApiAdminAppearanceSchedulesByIdMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteApiAdminAppearanceSchedulesById(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteApiAdminAppearanceSchedulesByIdMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>
+>;
+
+export type DeleteApiAdminAppearanceSchedulesByIdMutationError = unknown;
+export type DeleteApiAdminAppearanceSchedulesByIdMutationVariables = { id: string };
+
+/**
+ * @summary Delete a theme schedule
+ */
+export const useDeleteApiAdminAppearanceSchedulesById = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>,
+      TError,
+      DeleteApiAdminAppearanceSchedulesByIdMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof deleteApiAdminAppearanceSchedulesById>>,
+  TError,
+  DeleteApiAdminAppearanceSchedulesByIdMutationVariables,
+  TContext
+> => {
+  return useMutation(getDeleteApiAdminAppearanceSchedulesByIdMutationOptions(options), queryClient);
 };

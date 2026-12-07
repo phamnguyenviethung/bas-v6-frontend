@@ -13,10 +13,21 @@ test('preview uses the public Confessions origin and only appearance parameters'
   expect(url.origin).toBe('https://confessions.example.test');
   expect(url.pathname).toBe('/theme-preview');
   expect(Object.fromEntries(url.searchParams)).toEqual({ theme: 'xmas', decor: 'off', effects: 'off', mode: 'dark' });
+
+  const tetUrl = new URL(
+    previewUrl(
+      'https://confessions.example.test/',
+      { themeId: 'tet', decorEnabled: true, effectsEnabled: true },
+      'light'
+    )
+  );
+  expect(Object.fromEntries(tetUrl.searchParams)).toEqual({ theme: 'tet', decor: 'on', effects: 'on', mode: 'light' });
 });
 test('dirty comparison ignores admin metadata but detects each public setting', () => {
   expect(appearanceEqual(defaultAppearance, { ...defaultAppearance })).toBe(true);
   expect(appearanceEqual(defaultAppearance, { ...defaultAppearance, themeId: 'xmas' })).toBe(false);
+  expect(appearanceEqual(defaultAppearance, { ...defaultAppearance, themeId: 'new-year' })).toBe(false);
+  expect(appearanceEqual(defaultAppearance, { ...defaultAppearance, themeId: 'tet' })).toBe(false);
   expect(appearanceEqual(defaultAppearance, { ...defaultAppearance, decorEnabled: false })).toBe(false);
   expect(appearanceEqual(defaultAppearance, { ...defaultAppearance, effectsEnabled: true })).toBe(false);
 });

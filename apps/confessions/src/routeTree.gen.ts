@@ -13,10 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MineRouteImport } from './routes/mine'
 import { Route as ThemePreviewRouteImport } from './routes/theme-preview'
 import { Route as ApiFaqsRouteImport } from './routes/api.faqs'
+import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
 import { Route as ApiSiteAppearanceRouteImport } from './routes/api.site-appearance'
 import { Route as ApiConfessionsIndexRouteImport } from './routes/api.confessions.index'
+import { Route as ApiConfessionsIdentityRouteImport } from './routes/api.confessions.identity'
 import { Route as ApiConfessionsMineRouteImport } from './routes/api.confessions.mine'
 import { Route as ApiConfessionsUploadSignatureRouteImport } from './routes/api.confessions.upload.signature'
+import { Route as ApiConfessionsMineIdCancelRouteImport } from './routes/api.confessions.mine_.$id.cancel'
+import { Route as ApiConfessionsMineIdHideRouteImport } from './routes/api.confessions.mine_.$id.hide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +42,11 @@ const ApiFaqsRoute = ApiFaqsRouteImport.update({
   path: '/api/faqs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFeedbackRoute = ApiFeedbackRouteImport.update({
+  id: '/api/feedback',
+  path: '/api/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSiteAppearanceRoute = ApiSiteAppearanceRouteImport.update({
   id: '/api/site-appearance',
   path: '/api/site-appearance',
@@ -46,6 +55,11 @@ const ApiSiteAppearanceRoute = ApiSiteAppearanceRouteImport.update({
 const ApiConfessionsIndexRoute = ApiConfessionsIndexRouteImport.update({
   id: '/api/confessions/',
   path: '/api/confessions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConfessionsIdentityRoute = ApiConfessionsIdentityRouteImport.update({
+  id: '/api/confessions/identity',
+  path: '/api/confessions/identity',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConfessionsMineRoute = ApiConfessionsMineRouteImport.update({
@@ -59,26 +73,46 @@ const ApiConfessionsUploadSignatureRoute =
     path: '/api/confessions/upload/signature',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiConfessionsMineIdCancelRoute =
+  ApiConfessionsMineIdCancelRouteImport.update({
+    id: '/api/confessions/mine_/$id/cancel',
+    path: '/api/confessions/mine/$id/cancel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiConfessionsMineIdHideRoute =
+  ApiConfessionsMineIdHideRouteImport.update({
+    id: '/api/confessions/mine_/$id/hide',
+    path: '/api/confessions/mine/$id/hide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
+  '/api/confessions/mine/$id/cancel': typeof ApiConfessionsMineIdCancelRoute
+  '/api/confessions/mine/$id/hide': typeof ApiConfessionsMineIdHideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
+  '/api/confessions/mine/$id/cancel': typeof ApiConfessionsMineIdCancelRoute
+  '/api/confessions/mine/$id/hide': typeof ApiConfessionsMineIdHideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,10 +120,14 @@ export interface FileRoutesById {
   '/mine': typeof MineRoute
   '/theme-preview': typeof ThemePreviewRoute
   '/api/faqs': typeof ApiFaqsRoute
+  '/api/feedback': typeof ApiFeedbackRoute
   '/api/site-appearance': typeof ApiSiteAppearanceRoute
+  '/api/confessions/identity': typeof ApiConfessionsIdentityRoute
   '/api/confessions/mine': typeof ApiConfessionsMineRoute
   '/api/confessions/': typeof ApiConfessionsIndexRoute
   '/api/confessions/upload/signature': typeof ApiConfessionsUploadSignatureRoute
+  '/api/confessions/mine_/$id/cancel': typeof ApiConfessionsMineIdCancelRoute
+  '/api/confessions/mine_/$id/hide': typeof ApiConfessionsMineIdHideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,30 +136,42 @@ export interface FileRouteTypes {
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
+    | '/api/confessions/mine/$id/cancel'
+    | '/api/confessions/mine/$id/hide'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions'
     | '/api/confessions/upload/signature'
+    | '/api/confessions/mine/$id/cancel'
+    | '/api/confessions/mine/$id/hide'
   id:
     | '__root__'
     | '/'
     | '/mine'
     | '/theme-preview'
     | '/api/faqs'
+    | '/api/feedback'
     | '/api/site-appearance'
+    | '/api/confessions/identity'
     | '/api/confessions/mine'
     | '/api/confessions/'
     | '/api/confessions/upload/signature'
+    | '/api/confessions/mine_/$id/cancel'
+    | '/api/confessions/mine_/$id/hide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -129,10 +179,14 @@ export interface RootRouteChildren {
   MineRoute: typeof MineRoute
   ThemePreviewRoute: typeof ThemePreviewRoute
   ApiFaqsRoute: typeof ApiFaqsRoute
+  ApiFeedbackRoute: typeof ApiFeedbackRoute
   ApiSiteAppearanceRoute: typeof ApiSiteAppearanceRoute
+  ApiConfessionsIdentityRoute: typeof ApiConfessionsIdentityRoute
   ApiConfessionsMineRoute: typeof ApiConfessionsMineRoute
   ApiConfessionsIndexRoute: typeof ApiConfessionsIndexRoute
   ApiConfessionsUploadSignatureRoute: typeof ApiConfessionsUploadSignatureRoute
+  ApiConfessionsMineIdCancelRoute: typeof ApiConfessionsMineIdCancelRoute
+  ApiConfessionsMineIdHideRoute: typeof ApiConfessionsMineIdHideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFaqsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/feedback': {
+      id: '/api/feedback'
+      path: '/api/feedback'
+      fullPath: '/api/feedback'
+      preLoaderRoute: typeof ApiFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/site-appearance': {
       id: '/api/site-appearance'
       path: '/api/site-appearance'
@@ -177,6 +238,13 @@ declare module '@tanstack/react-router' {
       path: '/api/confessions'
       fullPath: '/api/confessions/'
       preLoaderRoute: typeof ApiConfessionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/confessions/identity': {
+      id: '/api/confessions/identity'
+      path: '/api/confessions/identity'
+      fullPath: '/api/confessions/identity'
+      preLoaderRoute: typeof ApiConfessionsIdentityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/confessions/mine': {
@@ -193,6 +261,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiConfessionsUploadSignatureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/confessions/mine_/$id/cancel': {
+      id: '/api/confessions/mine_/$id/cancel'
+      path: '/api/confessions/mine/$id/cancel'
+      fullPath: '/api/confessions/mine/$id/cancel'
+      preLoaderRoute: typeof ApiConfessionsMineIdCancelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/confessions/mine_/$id/hide': {
+      id: '/api/confessions/mine_/$id/hide'
+      path: '/api/confessions/mine/$id/hide'
+      fullPath: '/api/confessions/mine/$id/hide'
+      preLoaderRoute: typeof ApiConfessionsMineIdHideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -201,10 +283,14 @@ const rootRouteChildren: RootRouteChildren = {
   MineRoute: MineRoute,
   ThemePreviewRoute: ThemePreviewRoute,
   ApiFaqsRoute: ApiFaqsRoute,
+  ApiFeedbackRoute: ApiFeedbackRoute,
   ApiSiteAppearanceRoute: ApiSiteAppearanceRoute,
+  ApiConfessionsIdentityRoute: ApiConfessionsIdentityRoute,
   ApiConfessionsMineRoute: ApiConfessionsMineRoute,
   ApiConfessionsIndexRoute: ApiConfessionsIndexRoute,
   ApiConfessionsUploadSignatureRoute: ApiConfessionsUploadSignatureRoute,
+  ApiConfessionsMineIdCancelRoute: ApiConfessionsMineIdCancelRoute,
+  ApiConfessionsMineIdHideRoute: ApiConfessionsMineIdHideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

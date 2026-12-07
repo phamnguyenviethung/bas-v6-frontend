@@ -16,11 +16,24 @@ test('BFF exposes only validated public configuration, without browser credentia
   globalThis.fetch = mock(async (url: unknown, options?: RequestInit) => {
     expect(String(url)).toBe('https://private.example.test/api/site-appearance');
     seen = options;
-    return Response.json({ themeId: 'xmas', decorEnabled: true, effectsEnabled: true, updatedBy: 'private-actor' });
+    return Response.json({
+      themeId: 'xmas',
+      decorEnabled: true,
+      effectsEnabled: true,
+      source: 'schedule',
+      label: 'internal note',
+      activeUntil: '2026-12-26T00:00:00.000Z',
+      updatedBy: 'private-actor'
+    });
   }) as unknown as typeof fetch;
   const response = await appearanceResponse();
   expect(response.headers.get('cache-control')).toBe('no-store');
-  expect(await response.json()).toEqual({ themeId: 'xmas', decorEnabled: true, effectsEnabled: true });
+  expect(await response.json()).toEqual({
+    themeId: 'xmas',
+    decorEnabled: true,
+    effectsEnabled: true,
+    activeUntil: '2026-12-26T00:00:00.000Z'
+  });
   expect(seen?.redirect).toBe('error');
   expect(seen?.cache).toBe('no-store');
   expect(seen?.headers).toEqual({ Accept: 'application/json' });

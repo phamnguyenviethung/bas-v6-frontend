@@ -3,7 +3,7 @@ import { createServerFn } from '@tanstack/react-start';
 export const loadInitialAppearance = createServerFn({ method: 'GET' }).handler(async () => {
   const { readUpstreamAppearance } = await import('./appearance-server');
   try {
-    return await readUpstreamAppearance();
+    return (await readUpstreamAppearance()).appearance;
   } catch {
     return null;
   }

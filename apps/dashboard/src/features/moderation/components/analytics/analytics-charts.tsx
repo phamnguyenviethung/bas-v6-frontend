@@ -13,6 +13,8 @@ import {
   type ModerationAnalytics
 } from '../../analytics';
 import { statusLabels } from '../../types';
+import { CategoryBreakdownCard } from './category-breakdown-card';
+import { HourlySubmissionsCard } from './hourly-submissions-card';
 const config = {
   submitted: { label: 'Bài gửi', color: 'var(--status-submitted)' },
   processed: { label: 'Đã xử lý', color: 'var(--status-published)' },
@@ -35,35 +37,6 @@ function Legend({ names }: { names: (keyof typeof config)[] }) {
 }
 function NoData() {
   return <EmptyState className='analytics-empty'>Chưa có dữ liệu</EmptyState>;
-}
-function DailyNumbers({ data }: { data: ModerationAnalytics }) {
-  const unit = data.period.days === 1 ? 'giờ' : 'ngày';
-  return (
-    <details className='analytics-data-details'>
-      <summary>Xem số liệu theo {unit}</summary>
-      <div className='analytics-data-scroll'>
-        <table>
-          <caption className='sr-only'>Bài gửi và đã xử lý theo {unit}</caption>
-          <thead>
-            <tr>
-              <th scope='col'>{data.period.days === 1 ? 'Giờ' : 'Ngày'}</th>
-              <th scope='col'>Bài gửi</th>
-              <th scope='col'>Đã xử lý</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.daily.map((day) => (
-              <tr key={day.date}>
-                <th scope='row'>{analyticsTimestamp(day.date)}</th>
-                <td>{analyticsNumber(day.submitted)}</td>
-                <td>{analyticsNumber(day.processed)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </details>
-  );
 }
 export default function AnalyticsCharts({ data }: { data: ModerationAnalytics }) {
   const statuses = analyticsStatusData(data);
@@ -131,7 +104,6 @@ export default function AnalyticsCharts({ data }: { data: ModerationAnalytics })
           ) : (
             <NoData />
           )}
-          <DailyNumbers data={data} />
         </CardContent>
       </Card>
       <Card className='analytics-panel analytics-status'>
@@ -187,6 +159,65 @@ export default function AnalyticsCharts({ data }: { data: ModerationAnalytics })
           </ul>
         </CardContent>
       </Card>
+      <HourlySubmissionsCard data={data} />
+      <CategoryBreakdownCard data={data} />
+      <Card className='analytics-panel analytics-personal'>
+        <CardHeader>
+          <CardTitle>
+            <h2>Bạn đã xử lý</h2>
+          </CardTitle>
+          <CardAction>
+            <Badge variant='secondary'>{analyticsPeriodLabel(data.period.days)}</Badge>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <div className='analytics-personal-total'>
+            <strong>{analyticsNumber(data.personal.processed)}</strong>
+            <span>bài trong kỳ</span>
+          </div>
+          <Legend names={['published', 'hidden', 'rejected']} />
+          {data.personal.processed ? (
+            <ChartContainer
+              config={config}
+              className='analytics-personal-chart'
+              aria-label={`Số bài bạn đã xử lý theo ${data.period.days === 1 ? 'giờ' : 'ngày'}`}
+            >
+              <BarChart
+                accessibilityLayer
+                data={data.daily}
+                margin={{ left: -20, right: 4, top: 8, bottom: 0 }}
+                maxBarSize={12}
+              >
+                <CartesianGrid vertical={false} stroke='var(--border)' strokeDasharray='3 5' />
+                <XAxis
+                  dataKey='date'
+                  tickFormatter={analyticsDay}
+                  tickLine={false}
+                  axisLine={false}
+                  minTickGap={30}
+                  tickMargin={10}
+                />
+                <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+                <ChartTooltip
+                  content={<ChartTooltipContent labelFormatter={(value) => analyticsTimestamp(String(value))} />}
+                />
+                {(['published', 'hidden', 'rejected'] as const).map((key) => (
+                  <Bar dataKey={key} key={key} stackId='mine' fill={config[key].color} isAnimationActive={false} />
+                ))}
+              </BarChart>
+            </ChartContainer>
+          ) : (
+            <div className='analytics-personal-empty'>Chưa có bài xử lý trong kỳ này.</div>
+          )}
+          <div className='analytics-personal-breakdown'>
+            {(['published', 'hidden', 'rejected'] as const).map((key) => (
+              <span key={key}>
+                {statusLabels[key]} <strong>{analyticsNumber(data.personal[key])}</strong>
+              </span>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
       <Card className='analytics-panel analytics-age'>
         <CardHeader>
           <CardTitle>
@@ -218,63 +249,6 @@ export default function AnalyticsCharts({ data }: { data: ModerationAnalytics })
             ))}
           </div>
           <p className='analytics-footnote'>Tính từ lúc gửi bài</p>
-        </CardContent>
-      </Card>
-      <Card className='analytics-panel analytics-personal'>
-        <CardHeader>
-          <CardTitle>
-            <h2>Bạn đã xử lý</h2>
-          </CardTitle>
-          <CardAction>
-            <Badge variant='secondary'>{analyticsPeriodLabel(data.period.days)}</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <div className='analytics-personal-total'>
-            <strong>{analyticsNumber(data.personal.processed)}</strong>
-            <span>bài trong kỳ</span>
-          </div>
-          <Legend names={['published', 'hidden', 'rejected']} />
-          {data.personal.processed ? (
-            <ChartContainer
-              config={config}
-              className='analytics-personal-chart'
-              aria-label={`Số bài bạn đã xử lý theo ${data.period.days === 1 ? 'giờ' : 'ngày'}`}
-            >
-              <BarChart
-                accessibilityLayer
-                data={data.daily}
-                margin={{ left: -20, right: 4, top: 8, bottom: 0 }}
-                barSize={12}
-              >
-                <CartesianGrid vertical={false} stroke='var(--border)' strokeDasharray='3 5' />
-                <XAxis
-                  dataKey='date'
-                  tickFormatter={analyticsDay}
-                  tickLine={false}
-                  axisLine={false}
-                  minTickGap={30}
-                  tickMargin={10}
-                />
-                <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-                <ChartTooltip
-                  content={<ChartTooltipContent labelFormatter={(value) => analyticsTimestamp(String(value))} />}
-                />
-                {(['published', 'hidden', 'rejected'] as const).map((key) => (
-                  <Bar dataKey={key} key={key} stackId='mine' fill={config[key].color} isAnimationActive={false} />
-                ))}
-              </BarChart>
-            </ChartContainer>
-          ) : (
-            <div className='analytics-personal-empty'>Chưa có bài xử lý trong kỳ này.</div>
-          )}
-          <div className='analytics-personal-breakdown'>
-            {(['published', 'hidden', 'rejected'] as const).map((key) => (
-              <span key={key}>
-                {statusLabels[key]} <strong>{analyticsNumber(data.personal[key])}</strong>
-              </span>
-            ))}
-          </div>
         </CardContent>
       </Card>
     </div>

@@ -204,6 +204,7 @@
 .sidebar-credit > span {
   position: relative;
   z-index: 1;
+  font-variant-numeric: tabular-nums;
 }
 .dashboard-body {
   margin-left: var(--dashboard-sidebar-width);

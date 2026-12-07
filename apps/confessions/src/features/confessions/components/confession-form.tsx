@@ -1,13 +1,13 @@
 import type { ConfessionFormViewModel } from '../types';
-import { Link } from '@tanstack/react-router';
 import { useConfessionForm } from '../hooks/use-confession-form';
-import { IconCheck, IconLoader2, IconPencil, IconSend } from '@tabler/icons-react';
+import { IconLoader2, IconSend } from '@tabler/icons-react';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Button } from '@bas/ui/components/ui/button';
 import { Switch } from '@bas/ui/components/ui/switch';
 import { Textarea } from '@bas/ui/components/ui/textarea';
 import { AttachmentPicker } from './attachment-picker';
+import { ConfessionSentState } from './confession-sent-state';
 import { IdentityNotice } from './identity-notice';
 import { TrackingHelpPopover } from './tracking-help-popover';
 import { ThemeDecoration } from '@/shared/theme/theme-decoration';
@@ -21,34 +21,7 @@ export function ConfessionFormView({ form, preview = false }: { form: Confession
   return (
     <div className='confession-card'>
       {form.sent ? (
-        <div className='success-state'>
-          <span className='success-icon'>
-            <IconCheck size={28} stroke={1.8} aria-hidden='true' />
-          </span>
-          <h2 ref={form.successHeading} tabIndex={-1}>
-            Đã gửi confession.
-          </h2>
-          <p>
-            {form.savedToMine
-              ? 'Bài sẽ được đăng sau khi được duyệt.'
-              : 'Bài sẽ được đăng sau khi được duyệt (không lưu trong “Của tôi”).'}
-          </p>
-          <div className='success-actions'>
-            {form.savedToMine && (
-              <Button asChild className='h-12 rounded-full px-6'>
-                <Link to='/mine'>Xem confession của tôi</Link>
-              </Button>
-            )}
-            <Button
-              variant={form.savedToMine ? 'outline' : 'default'}
-              onClick={form.writeAnother}
-              className='h-12 rounded-full px-6'
-            >
-              Viết bài khác
-              <IconPencil data-icon='inline-end' aria-hidden='true' />
-            </Button>
-          </div>
-        </div>
+        <ConfessionSentState form={form} preview={preview} />
       ) : (
         <form
           onSubmit={(event) => {

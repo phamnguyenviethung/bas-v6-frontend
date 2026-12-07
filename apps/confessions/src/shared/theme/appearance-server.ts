@@ -1,5 +1,5 @@
 import '@tanstack/react-start/server-only';
-import { parseAppearance } from './types';
+import { parseResolvedAppearance } from './types';
 export async function readUpstreamAppearance() {
   const backend = process.env.BACKEND_API_URL;
   if (!backend) throw new Error('Appearance unavailable');
@@ -12,11 +12,12 @@ export async function readUpstreamAppearance() {
     signal: AbortSignal.timeout(1000)
   });
   if (!response.ok) throw new Error('Appearance unavailable');
-  return parseAppearance(await response.json());
+  return parseResolvedAppearance(await response.json());
 }
 export async function appearanceResponse() {
   try {
-    return Response.json(await readUpstreamAppearance(), { headers: { 'Cache-Control': 'no-store' } });
+    const { appearance, activeUntil } = await readUpstreamAppearance();
+    return Response.json({ ...appearance, activeUntil }, { headers: { 'Cache-Control': 'no-store' } });
   } catch {
     return Response.json(
       { message: 'Chưa tải được giao diện.' },

@@ -11,5 +11,7 @@ export type PutApiAdminSiteAppearanceBodyThemeId =
 
 export const PutApiAdminSiteAppearanceBodyThemeId = {
   default: 'default',
-  xmas: 'xmas'
+  xmas: 'xmas',
+  'new-year': 'new-year',
+  tet: 'tet'
 } as const;

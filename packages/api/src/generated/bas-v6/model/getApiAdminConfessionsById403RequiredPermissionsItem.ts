@@ -12,5 +12,6 @@ export type GetApiAdminConfessionsById403RequiredPermissionsItem =
 export const GetApiAdminConfessionsById403RequiredPermissionsItem = {
   'confessions:read': 'confessions:read',
   'confessions:manage': 'confessions:manage',
-  'content:manage': 'content:manage'
+  'content:manage': 'content:manage',
+  'feedback:read': 'feedback:read'
 } as const;

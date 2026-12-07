@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { loadDashboardAppearance } from './appearance.service';
 import {
+  appearanceRefreshDelay,
   APPEARANCE_STORAGE_KEY,
   defaultAppearance,
   parseAppearance,
@@ -23,20 +24,26 @@ export function useDashboardAppearanceState() {
 
     const controller = new AbortController();
     let refreshing = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = (activeUntil: string | null) => {
+      clearTimeout(timer);
+      timer = setTimeout(refresh, appearanceRefreshDelay(activeUntil));
+    };
 
-    const refresh = () => {
+    function refresh() {
       if (document.hidden || refreshing) return;
       refreshing = true;
       void loadDashboardAppearance(controller.signal)
-        .then((next) => {
-          setCurrent(next);
-          writeCachedAppearance(next);
+        .then(({ appearance, activeUntil }) => {
+          setCurrent(appearance);
+          writeCachedAppearance(appearance);
+          schedule(activeUntil);
         })
-        .catch(() => {})
+        .catch(() => schedule(null))
         .finally(() => {
           refreshing = false;
         });
-    };
+    }
 
     const syncStorage = (event: StorageEvent) => {
       if (event.key !== APPEARANCE_STORAGE_KEY || !event.newValue) return;
@@ -54,6 +61,7 @@ export function useDashboardAppearanceState() {
 
     return () => {
       controller.abort();
+      clearTimeout(timer);
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('storage', syncStorage);

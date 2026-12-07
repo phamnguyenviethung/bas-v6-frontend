@@ -1,3 +1,5 @@
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import netlify from '@netlify/vite-plugin-tanstack-start';
 import { nitro } from 'nitro/vite';
@@ -15,10 +17,27 @@ function splitVendorChunk(id: string) {
   return undefined;
 }
 
+// Shallow CI clones may have no tags; fall back to the package version.
+function resolveAppVersion() {
+  try {
+    return execSync('git describe --tags --abbrev=0', {
+      cwd: import.meta.dirname,
+      stdio: ['ignore', 'pipe', 'ignore']
+    })
+      .toString()
+      .trim();
+  } catch {
+    const pkg = JSON.parse(readFileSync(path.resolve(import.meta.dirname, 'package.json'), 'utf8')) as {
+      version: string;
+    };
+    return `v${pkg.version}`;
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const envDir = path.resolve(import.meta.dirname, '../../');
   const env = loadEnv(mode, envDir, '');
-  for (const key of ['BACKEND_API_URL', 'TRUST_PROXY', 'WORKSPACE_URL']) {
+  for (const key of ['BACKEND_API_URL', 'TRUST_PROXY', 'WORKSPACE_URL', 'FANPAGE_URL']) {
     if (process.env[key] === undefined && env[key]) process.env[key] = env[key];
   }
   const isVercel = process.env.DEPLOY_TARGET === 'vercel' || process.env.VERCEL === '1';
@@ -31,6 +50,7 @@ export default defineConfig(({ mode }) => {
       viteReact()
     ],
     envDir,
+    define: { __APP_VERSION__: JSON.stringify(resolveAppVersion()) },
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, './src')
