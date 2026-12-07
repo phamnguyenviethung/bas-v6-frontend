@@ -63,8 +63,12 @@ export function DashboardLayout({ session, section, children }: Props) {
                     <IconX aria-hidden='true' />
                   </Button>
                 </DrawerClose>
-                <DrawerDecoration />
-                <DashboardSidebar session={session} section={section} onNavigate={navigation.close} />
+                <DashboardSidebar
+                  session={session}
+                  section={section}
+                  onNavigate={navigation.close}
+                  footer={<DrawerDecoration />}
+                />
               </DrawerContent>
             </Drawer>
             <div className='dashboard-breadcrumb' aria-label='Vị trí hiện tại'>

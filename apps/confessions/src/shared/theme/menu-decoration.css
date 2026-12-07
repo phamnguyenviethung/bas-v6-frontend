@@ -19,7 +19,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 60%;
+  /* Starts after the widest label ("Trang chủ" ≈ 128px), so it never sits under text. */
+  width: min(60%, calc(100% - 136px));
   height: 100%;
   --scene-mix: var(--popover);
   mask-image: linear-gradient(to right, transparent 0, #000 34%);

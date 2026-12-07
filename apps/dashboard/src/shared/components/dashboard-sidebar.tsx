@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { navigationGroups } from '../hooks/use-access';
 import { DashboardBrand } from './dashboard-brand';
 import { DashboardDecoration } from '../theme/theme-decoration';
@@ -46,7 +47,11 @@ type NavigationProps = {
   onNavigate?: () => void;
 };
 
-type Props = Omit<NavigationProps, 'user'> & { session: DashboardSession };
+type Props = Omit<NavigationProps, 'user'> & {
+  session: DashboardSession;
+  /** Decoration for the space left between the links and the version row (mobile drawer). */
+  footer?: ReactNode;
+};
 
 function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: DashboardSection }) {
   const { to, label, icon: Icon } = sidebarPages[page];
@@ -97,7 +102,7 @@ function SidebarItems({ items, ...navigation }: NavigationProps & { items: reado
   );
 }
 
-export function DashboardSidebar({ session, section, onNavigate }: Props) {
+export function DashboardSidebar({ session, section, onNavigate, footer }: Props) {
   const groups = navigationGroups(session.user);
 
   return (
@@ -130,6 +135,7 @@ export function DashboardSidebar({ session, section, onNavigate }: Props) {
           </div>
         )}
       </nav>
+      {footer}
       <div className='sidebar-credit'>
         <span title='Phiên bản'>{__APP_VERSION__}</span>
         <DashboardDecoration slot='sidebar-credit' />
