@@ -17,6 +17,7 @@ import type { CSSProperties } from 'react';
 import type { DecorationSlot, ThemeId } from './types';
 import { useSiteTheme } from './theme-provider';
 import { SeasonDecoration, type SeasonId } from './season-decoration';
+import { NewYearGreeting, TetGreeting, XmasGreeting } from './hero-greetings';
 import { christmasLightsUrl as lights, pineSprigUrl as sprig, santaHatUrl as hat } from '@bas/ui/xmas-assets';
 import {
   fireworkBurstUrl as nyBurst,
@@ -177,6 +178,7 @@ function XmasDecoration({ slot }: { slot: DecorationSlot }) {
           <img className='xmas-hero-sprig' src={sprig} alt='' />
           <img className='xmas-hero-ornament' src={ornament} alt='' />
           <IconSparkles className='xmas-hero-sparkles' stroke={1.4} />
+          <XmasGreeting />
           <Snow />
         </>
       )}
@@ -554,6 +556,7 @@ function NewYearDecoration({ slot }: { slot: DecorationSlot }) {
           <img className='new-year-hero-badge' src={nyBadge} alt='' />
           <img className='new-year-hero-burst' src={nyBurst} alt='' />
           <IconSparkles className='new-year-hero-sparkles' stroke={1.4} />
+          <NewYearGreeting />
         </>
       )}
       {slot === 'composer' && (
@@ -621,6 +624,7 @@ function TetDecoration({ slot }: { slot: DecorationSlot }) {
           <img className='tet-hero-lixi' src={tetLixi} alt='' />
           <img className='tet-hero-apricot' src={tetApricot} alt='' />
           <IconSparkles className='tet-hero-sparkles' stroke={1.4} />
+          <TetGreeting />
         </>
       )}
       {slot === 'composer' && (

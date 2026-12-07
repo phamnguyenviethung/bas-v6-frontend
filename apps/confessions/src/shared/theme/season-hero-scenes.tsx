@@ -134,10 +134,18 @@ function WomensDayScene() {
         <Tulip x={236} y={178} h={22} tone='a' lean={9} />
       </g>
 
-      {/* Flower buckets and a nón lá on the pavement */}
+      {/* Flower buckets and the stall's chalkboard */}
       <g className='scene-stall'>
-        <path className='f-nonla' d='M770 296l26-26 26 26Z' />
-        <ellipse className='f-nonla-rim' cx={796} cy={296} rx={30} ry={4} />
+        <g className='scene-label'>
+          <path className='s-ink' d='M776 298l9-58M828 298l-9-58' />
+          <rect className='f-board s-ink' x={766} y={230} width={72} height={50} rx={5} />
+          <text className='scene-board-small' x={802} y={249} textAnchor='middle'>
+            Hoa tươi
+          </text>
+          <text className='scene-board' x={802} y={271} textAnchor='middle'>
+            8·3
+          </text>
+        </g>
         {[
           [858, 56, 'a', 'b'],
           [914, 70, 'c', 'a'],
@@ -231,11 +239,9 @@ function GraduationScene() {
       <rect className='f-ground' x={0} y={GROUND} width={W} height={H - GROUND} />
       <path className='s-faint' d={`M0 ${GROUND}H${W}`} />
 
-      {/* Gate: two pillars, an arched band and a name plate left blank */}
-      <path className='f-arch' d='M128 120Q520 -58 912 120L912 136Q520 -42 128 136Z' />
-      <path className='s-ink' d='M128 120Q520 -58 912 120M128 136Q520 -42 912 136' />
-      <rect className='f-plate s-ink' x={466} y={8} width={108} height={26} rx={5} />
-      <path className='f-c' d='M520 14l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z' />
+      {/* Gate: two pillars and an arched band; the slogan plate is HTML (season-decoration.tsx) so it never meets the heading */}
+      <path className='f-arch' d='M128 120Q520 28 912 120L912 136Q520 44 128 136Z' />
+      <path className='s-ink' d='M128 120Q520 28 912 120M128 136Q520 44 912 136' />
       {[108, 892].map((x) => (
         <g key={x}>
           <rect className='f-paper s-ink' x={x} y={130} width={40} height={168} rx={2} />
@@ -327,7 +333,14 @@ function SummerScene() {
       })}
       <path className='s-ink' d='M842 182Q912 82 986 166' />
       <path className='f-b-soft s-ink' d='M946 300l14-30h52l-10 10h-40l-10 20M1000 280l12 20' />
-      <path className='f-sand-deep s-ink' d='M798 300v-14h8v-6h8v-8h8v8h8v6h8v14Z' />
+      <path className='f-sand-deep s-ink' d='M846 300v-14h8v-6h8v-8h8v8h8v6h8v14Z' />
+      <g className='scene-label' transform='rotate(-5 800 246)'>
+        <path className='s-post' d='M792 300V246' />
+        <path className='f-plank s-ink' d='M748 230h92l12 14-12 14h-92Z' />
+        <text className='scene-sign' x={796} y={250} textAnchor='middle'>
+          Chào hè!
+        </text>
+      </g>
       <path className='f-a' d='M604 300l3-7 3 7 7 1-5 4 2 7-7-4-7 4 2-7-5-4Z' />
     </Scene>
   );

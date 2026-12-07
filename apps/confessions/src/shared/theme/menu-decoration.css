@@ -98,6 +98,19 @@
   font-size: 18px;
 }
 
+.menu-scene :is(.menu-tag, .menu-loc) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.menu-scene .menu-tag {
+  fill: var(--scene-a);
+  font-size: 17px;
+}
+.menu-scene .menu-loc {
+  fill: color-mix(in srgb, var(--festive-a) 80%, #3a1418);
+  font-size: 10px;
+}
+
 @media (forced-colors: active) {
   .menu-decoration {
     display: none;

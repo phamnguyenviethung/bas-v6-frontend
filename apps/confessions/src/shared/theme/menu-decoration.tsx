@@ -141,7 +141,10 @@ function TetMenu() {
       <g transform='rotate(8 160 150)'>
         <rect className='f-a s-ink' x={136} y={118} width={48} height={66} rx={5} />
         <path className='s-paper' d='M136 132l24 14 24-14' />
-        <circle className='f-c' cx={160} cy={160} r={9} />
+        <circle className='f-c' cx={160} cy={160} r={12} />
+        <text className='menu-loc' x={160} y={164} textAnchor='middle'>
+          Lộc
+        </text>
       </g>
       <ellipse className='f-b' cx={112} cy={130} rx={4} ry={2.6} transform='rotate(30 112 130)' />
       <ellipse className='f-c' cx={196} cy={110} rx={4} ry={2.6} transform='rotate(-20 196 110)' />
@@ -159,7 +162,12 @@ function WomensDayMenu() {
       <Tulip x={192} y={196} h={60} tone='b' lean={14} />
       <path className='f-leaf' d='M150 196c-14-14-16-30-12-44 8 14 14 28 12 44ZM170 196c12-14 16-28 14-42-10 12-16 26-14 42Z' />
       <Bloom x={128} y={150} r={10} tone='paper' />
-      <path className='f-a-soft' d={heart(120, 60, 1.1)} />
+      <g transform='rotate(-8 124 58)'>
+        <rect className='f-paper s-ink' x={100} y={42} width={48} height={32} rx={4} />
+        <text className='menu-tag' x={124} y={64} textAnchor='middle'>
+          8·3
+        </text>
+      </g>
       <path className='f-b-soft' d={heart(176, 36, 0.8)} />
     </Vignette>
   );
