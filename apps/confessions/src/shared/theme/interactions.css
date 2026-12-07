@@ -80,7 +80,13 @@
   :root[data-site-theme='summer'] [data-slot='button']::before,
   :root[data-site-theme='summer'] [data-slot='button'] > svg,
   :root[data-site-theme='exam'] [data-slot='button']::before,
-  :root[data-site-theme='exam'] [data-slot='button'] > svg {
+  :root[data-site-theme='exam'] [data-slot='button'] > svg,
+  :root[data-site-theme='back-to-school'] [data-slot='button']::before,
+  :root[data-site-theme='back-to-school'] [data-slot='button'] > svg,
+  :root[data-site-theme='teachers-day'] [data-slot='button']::before,
+  :root[data-site-theme='teachers-day'] [data-slot='button'] > svg,
+  :root[data-site-theme='vietnam'] [data-slot='button']::before,
+  :root[data-site-theme='vietnam'] [data-slot='button'] > svg {
     animation: none !important;
   }
 }
@@ -98,7 +104,13 @@
   :root[data-site-theme='summer'] [data-slot='button']::before,
   :root[data-site-theme='summer'] [data-slot='button']::after,
   :root[data-site-theme='exam'] [data-slot='button']::before,
-  :root[data-site-theme='exam'] [data-slot='button']::after {
+  :root[data-site-theme='exam'] [data-slot='button']::after,
+  :root[data-site-theme='back-to-school'] [data-slot='button']::before,
+  :root[data-site-theme='back-to-school'] [data-slot='button']::after,
+  :root[data-site-theme='teachers-day'] [data-slot='button']::before,
+  :root[data-site-theme='teachers-day'] [data-slot='button']::after,
+  :root[data-site-theme='vietnam'] [data-slot='button']::before,
+  :root[data-site-theme='vietnam'] [data-slot='button']::after {
     display: none;
   }
 }
@@ -109,7 +121,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon']) {
   position: relative;
@@ -177,7 +192,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline']):not([data-size^='icon'])::before {
   content: '';
@@ -199,7 +217,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on'][data-seasonal-motion='on']
   [data-slot='button']:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {
   animation: seasonal-button-glint 850ms ease-out both;
@@ -262,11 +283,56 @@
   filter: drop-shadow(0 0 1px rgb(20 45 35 / 35%));
   opacity: 0.88;
 }
+:root[data-site-theme='back-to-school'][data-site-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 16px;
+  height: 11px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M6 8.6c.2 1.2-.6 2-1.2 2.8' stroke='%239a8a78' stroke-width='0.7' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='6' cy='4.6' rx='3.4' ry='4' fill='%236aa6e6' stroke='%232f5f9e' stroke-width='0.8'/%3E%3Ccircle cx='14.5' cy='8' r='1.5' fill='%23ef6b5a'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 1px rgb(20 45 35 / 35%));
+  opacity: 0.88;
+}
+:root[data-site-theme='teachers-day'][data-site-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 16px;
+  height: 11px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M6 1.2l1.2 1.4 1.8-.4-.2 1.8 1.6 1-1.6 1 .2 1.8-1.8-.4L6 8.8 4.8 7.4 3 7.8l.2-1.8L1.6 5l1.6-1L3 2.2l1.8.4Z' fill='%23f6a3b8' stroke='%23c43d5a' stroke-width='0.7' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='5' r='1.3' fill='%23c43d5a'/%3E%3Ccircle cx='14.5' cy='8' r='1.5' fill='%23f6c76a'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 1px rgb(20 45 35 / 35%));
+  opacity: 0.88;
+}
+:root[data-site-theme='vietnam'][data-site-decor='on']
+  [data-slot='button'][data-variant='default']:not([data-size^='icon'])::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 16px;
+  height: 11px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M6 10.6C3.6 9 3.4 5.6 6 2.6c2.6 3 2.4 6.4 0 8Z' fill='%23f29ab2' stroke='%23c0506e' stroke-width='0.7'/%3E%3Cpath d='M6 10.6C3.4 10.6 1.4 8.6 1.2 5.8c2.4.2 4 1.8 4.8 4.8Zm0 0c2.6 0 4.6-2 4.8-4.8-2.4.2-4 1.8-4.8 4.8Z' fill='%23f6bccb' stroke='%23c0506e' stroke-width='0.7'/%3E%3Ccircle cx='14.5' cy='8' r='1.5' fill='%23ffd23f'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 1px rgb(20 45 35 / 35%));
+  opacity: 0.88;
+}
 :root:is(
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   [data-slot='button'][data-variant='outline']:not([data-size^='icon'])::after {
   content: '';

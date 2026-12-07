@@ -358,7 +358,10 @@
       [data-site-theme='womens-day'],
       [data-site-theme='graduation'],
       [data-site-theme='summer'],
-      [data-site-theme='exam']
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
     )[data-site-decor='on']
     .not-found-hero {
     padding-top: 76px;

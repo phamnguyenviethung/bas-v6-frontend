@@ -123,7 +123,10 @@
   [data-dashboard-theme='womens-day'] [data-slot='button']::before,
   [data-dashboard-theme='graduation'] [data-slot='button']::before,
   [data-dashboard-theme='summer'] [data-slot='button']::before,
-  [data-dashboard-theme='exam'] [data-slot='button']::before {
+  [data-dashboard-theme='exam'] [data-slot='button']::before,
+  [data-dashboard-theme='back-to-school'] [data-slot='button']::before,
+  [data-dashboard-theme='teachers-day'] [data-slot='button']::before,
+  [data-dashboard-theme='vietnam'] [data-slot='button']::before {
     animation: none !important;
   }
 }
@@ -142,7 +145,13 @@
   [data-dashboard-theme='summer'] [data-slot='button']::before,
   [data-dashboard-theme='summer'] [data-slot='button']::after,
   [data-dashboard-theme='exam'] [data-slot='button']::before,
-  [data-dashboard-theme='exam'] [data-slot='button']::after {
+  [data-dashboard-theme='exam'] [data-slot='button']::after,
+  [data-dashboard-theme='back-to-school'] [data-slot='button']::before,
+  [data-dashboard-theme='back-to-school'] [data-slot='button']::after,
+  [data-dashboard-theme='teachers-day'] [data-slot='button']::before,
+  [data-dashboard-theme='teachers-day'] [data-slot='button']::after,
+  [data-dashboard-theme='vietnam'] [data-slot='button']::before,
+  [data-dashboard-theme='vietnam'] [data-slot='button']::after {
     display: none;
   }
 }
@@ -266,7 +275,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
     [data-size^='icon']
@@ -278,7 +290,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']) {
   border-color: color-mix(in srgb, var(--festive-a) 28%, var(--border));
@@ -347,11 +362,62 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M8 .8l1.5 3.2 3.4.4-2.5 2.3.7 3.4L8 8.4 4.9 10.1l.7-3.4L3.1 4.4l3.4-.4L8 .8Z' fill='%23f9df7b' stroke='%23c98a1c' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23f0806e' stroke='%23b23a2a' stroke-width='0.6'/%3E%3C/svg%3E");
   filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
 }
+[data-dashboard-theme='back-to-school'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M6 8.6c.2 1.2-.6 2-1.2 2.8' stroke='%239a8a78' stroke-width='0.7' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='6' cy='4.6' rx='3.4' ry='4' fill='%236aa6e6' stroke='%232f5f9e' stroke-width='0.8'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23ef6b5a'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+[data-dashboard-theme='teachers-day'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M6 1.2l1.2 1.4 1.8-.4-.2 1.8 1.6 1-1.6 1 .2 1.8-1.8-.4L6 8.8 4.8 7.4 3 7.8l.2-1.8L1.6 5l1.6-1L3 2.2l1.8.4Z' fill='%23f6a3b8' stroke='%23c43d5a' stroke-width='0.7' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='5' r='1.3' fill='%23c43d5a'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23f6c76a'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+[data-dashboard-theme='vietnam'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M6 10.6C3.6 9 3.4 5.6 6 2.6c2.6 3 2.4 6.4 0 8Z' fill='%23f29ab2' stroke='%23c0506e' stroke-width='0.7'/%3E%3Cpath d='M6 10.6C3.4 10.6 1.4 8.6 1.2 5.8c2.4.2 4 1.8 4.8 4.8Zm0 0c2.6 0 4.6-2 4.8-4.8-2.4.2-4 1.8-4.8 4.8Z' fill='%23f6bccb' stroke='%23c0506e' stroke-width='0.7'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23ffd23f'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
 :is(
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   [data-slot='button']:is([data-size='xs'], [data-size='sm'])::after {
   top: -3.5px;
@@ -363,7 +429,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
     [data-size^='icon']
@@ -387,7 +456,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on'][data-seasonal-motion='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
     [data-size^='icon']

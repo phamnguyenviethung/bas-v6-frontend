@@ -56,7 +56,7 @@ test('preview ignores arbitrary input and cannot enable effects without decorati
     effectsEnabled: true
   });
   expect(previewAppearance({ theme: 'tet' })).toEqual({ themeId: 'tet', decorEnabled: true, effectsEnabled: true });
-  for (const theme of ['womens-day', 'graduation', 'summer', 'exam'] as const) {
+  for (const theme of ['womens-day', 'graduation', 'summer', 'exam', 'back-to-school', 'teachers-day', 'vietnam'] as const) {
     expect(previewAppearance({ theme })).toEqual({ themeId: theme, decorEnabled: true, effectsEnabled: true });
     expect(previewAppearance({ theme, effects: 'off' })).toEqual({
       themeId: theme,

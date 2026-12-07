@@ -1,4 +1,16 @@
-export const THEME_IDS = ['default', 'xmas', 'new-year', 'tet', 'womens-day', 'graduation', 'summer', 'exam'] as const;
+export const THEME_IDS = [
+  'default',
+  'xmas',
+  'new-year',
+  'tet',
+  'womens-day',
+  'graduation',
+  'summer',
+  'exam',
+  'back-to-school',
+  'teachers-day',
+  'vietnam'
+] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export function isThemeId(value: unknown): value is ThemeId {
@@ -28,7 +40,10 @@ export const themePresets = {
   'womens-day': { name: 'Hoa tặng 8/3', effects: true },
   graduation: { name: 'Mùa phượng chia tay', effects: true },
   summer: { name: 'Hè rực nắng', effects: true },
-  exam: { name: 'Cố lên sĩ tử', effects: true }
+  exam: { name: 'Cố lên sĩ tử', effects: true },
+  'back-to-school': { name: 'Ngày tựu trường', effects: true },
+  'teachers-day': { name: 'Tri ân thầy cô', effects: true },
+  vietnam: { name: 'Tự hào Việt Nam', effects: true }
 } as const satisfies Record<ThemeId, { name: string; effects: boolean }>;
 export function parseAppearance(input: unknown): SiteAppearance {
   if (!input || typeof input !== 'object') throw new Error('Invalid appearance');

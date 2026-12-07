@@ -259,6 +259,109 @@
   font-size: 12px;
   font-weight: 600;
 }
+.season-scene :is(.s-string, .s-wood, .s-chalk, .s-bamboo, .s-pole, .s-burst-a, .s-burst-b) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.season-scene .s-string {
+  stroke: var(--scene-faint);
+  stroke-width: 1.3;
+}
+.season-scene .s-wood {
+  stroke: color-mix(in srgb, #8a5a3a 55%, var(--scene-mix));
+  stroke-width: 5;
+}
+.season-scene .f-wood {
+  fill: color-mix(in srgb, #b07a4f 50%, var(--scene-mix));
+}
+.season-scene .f-wood-soft {
+  fill: color-mix(in srgb, #b07a4f 26%, var(--scene-mix));
+}
+.season-scene .f-drum {
+  fill: color-mix(in srgb, var(--festive-a) 70%, var(--scene-mix));
+}
+.season-scene .f-drum-dark {
+  fill: color-mix(in srgb, var(--festive-a) 60%, var(--scene-ink));
+}
+.season-scene .f-shine {
+  fill: var(--card);
+  opacity: 0.5;
+}
+.season-scene .f-banner {
+  fill: color-mix(in srgb, var(--festive-a) 82%, var(--scene-mix));
+}
+.season-scene :is(.scene-banner, .scene-banner-gold, .scene-chalk, .scene-chalk-small) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.season-scene .scene-banner {
+  fill: #fff8ec;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+.season-scene .scene-chalk {
+  fill: #f4f1e6;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+.season-scene .scene-chalk-small {
+  fill: color-mix(in srgb, var(--festive-b) 45%, #f4f1e6);
+  font-size: 14px;
+}
+.season-scene .s-chalk {
+  stroke: #f4f1e6;
+  stroke-width: 1.6;
+  opacity: 0.7;
+}
+.season-scene .f-vase {
+  fill: color-mix(in srgb, #9fd0d8 55%, var(--scene-mix));
+}
+.season-scene .f-c-soft-petal {
+  fill: color-mix(in srgb, var(--festive-c) 38%, var(--scene-mix));
+}
+.season-scene .f-core-gold {
+  fill: color-mix(in srgb, var(--festive-b) 75%, var(--scene-mix));
+}
+.season-scene .s-bamboo {
+  stroke: color-mix(in srgb, #8fb56a 70%, var(--scene-mix));
+  stroke-width: 7;
+}
+.season-scene .s-pole {
+  stroke: color-mix(in srgb, #8a6d55 60%, var(--scene-mix));
+  stroke-width: 3.5;
+}
+.season-scene .f-pond {
+  fill: color-mix(in srgb, #6fb3c4 22%, var(--scene-mix));
+}
+.season-scene .s-pond {
+  fill: none;
+  stroke: color-mix(in srgb, #6fb3c4 45%, var(--scene-mix));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* The national flag keeps its true colours in every mode; it is never tinted with theme tokens. */
+.season-scene .f-quoc-ky {
+  fill: #da251d;
+}
+.season-scene .f-quoc-ky-star {
+  fill: #ffde00;
+}
+.season-scene .f-banner-red {
+  fill: color-mix(in srgb, var(--festive-a) 90%, var(--scene-mix));
+}
+.season-scene .scene-banner-gold {
+  fill: #ffe08a;
+  font-size: 14px;
+}
+.season-scene .s-burst-a {
+  stroke: var(--scene-a);
+  stroke-width: 2.4;
+}
+.season-scene .s-burst-b {
+  stroke: color-mix(in srgb, var(--festive-b) 70%, var(--scene-mix));
+  stroke-width: 2.4;
+}
 .season-scene .scene-note {
   fill: color-mix(in srgb, var(--primary) 70%, var(--scene-mix));
   font: 700 18px/1 var(--font-sans, inherit);

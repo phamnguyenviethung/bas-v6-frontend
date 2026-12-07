@@ -688,7 +688,10 @@ const decorationPresets: Record<ThemeId, typeof DefaultDecoration> = {
   'womens-day': season('womens-day'),
   graduation: season('graduation'),
   summer: season('summer'),
-  exam: season('exam')
+  exam: season('exam'),
+  'back-to-school': season('back-to-school'),
+  'teachers-day': season('teachers-day'),
+  vietnam: season('vietnam')
 };
 
 export function ThemeDecoration({ slot }: { slot: DecorationSlot }) {

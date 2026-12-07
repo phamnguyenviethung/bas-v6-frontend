@@ -27,6 +27,16 @@ function Scene({ id, children }: { id: SeasonId; children: ReactNode }) {
   );
 }
 
+/** Five-pointed star, point up, for the national flag: r is the circumscribed radius (1/5 of the flag's length). */
+export function flagStar(cx: number, cy: number, r: number) {
+  const points = Array.from({ length: 10 }, (_, i) => {
+    const radius = i % 2 ? r * 0.382 : r;
+    const a = ((-90 + i * 36) * Math.PI) / 180;
+    return `${(cx + radius * Math.cos(a)).toFixed(1)} ${(cy + radius * Math.sin(a)).toFixed(1)}`;
+  });
+  return `M${points.join('L')}Z`;
+}
+
 export function Bloom({ x, y, r, tone }: { x: number; y: number; r: number; tone: 'a' | 'b' | 'c' | 'paper' }) {
   const petals = [0, 72, 144, 216, 288];
   return (
@@ -426,6 +436,230 @@ function ExamScene() {
   );
 }
 
+/* ── Tựu trường: the school drum, balloons let go, a banner on the school wall ───────── */
+function Balloon({ x, y, r, tone, to }: { x: number; y: number; r: number; tone: 'a' | 'b' | 'c'; to: [number, number] }) {
+  return (
+    <g>
+      <path className='s-string' d={`M${x} ${y + r * 1.15}C${x - 6} ${(y + to[1]) / 2} ${to[0] + 6} ${(y + to[1]) / 2} ${to[0]} ${to[1]}`} />
+      <ellipse className={`f-${tone}`} cx={x} cy={y} rx={r * 0.86} ry={r} />
+      <path className={`f-${tone}`} d={`M${x - 3} ${y + r * 1.16}l3-4 3 4Z`} />
+      <ellipse className='f-shine' cx={x - r * 0.32} cy={y - r * 0.38} rx={r * 0.16} ry={r * 0.28} />
+    </g>
+  );
+}
+
+function BackToSchoolScene() {
+  const windows = [];
+  for (let x = 178; x < 900; x += 44) {
+    if (x > 470 && x < 570) continue;
+    windows.push(x);
+  }
+  return (
+    <Scene id='back-to-school'>
+      {/* School block, low so the copy stays clear */}
+      <rect className='f-house' x={150} y={214} width={760} height={84} />
+      <rect className='f-house-2' x={140} y={206} width={780} height={10} rx={2} />
+      <path className='f-window' d='M498 298v-40a22 22 0 0144 0v40Z' />
+      {windows.map((x) => (
+        <g key={x}>
+          <rect className='f-window' x={x} y={230} width={20} height={20} rx={2} />
+          <rect className='f-window' x={x} y={262} width={20} height={20} rx={2} />
+        </g>
+      ))}
+      <rect className='f-ground' x={0} y={GROUND} width={W} height={H - GROUND} />
+      <path className='s-faint' d={`M0 ${GROUND}H${W}`} />
+
+      {/* The school drum on its stand, drumsticks resting on top */}
+      <path className='s-wood' d='M74 298l20-48M158 298l-20-48M116 298v-44' />
+      <ellipse className='f-drum-dark' cx={116} cy={250} rx={58} ry={14} />
+      <path className='f-drum' d='M58 216v34c0 8 26 14 58 14s58-6 58-14v-34Z' />
+      <ellipse className='f-paper s-ink' cx={116} cy={216} rx={58} ry={15} />
+      <ellipse className='s-faint' cx={116} cy={216} rx={34} ry={8} />
+      {[66, 80, 94, 108, 122, 136, 150, 164].map((x, i) => (
+        <circle key={x} className='f-c' cx={x} cy={228 + (i % 2) * 2 + Math.abs(i - 3.5) * 1.2} r={2.2} />
+      ))}
+      <path className='s-wood' d='M150 204l40-22M162 210l44-12' />
+      <circle className='f-a' cx={150} cy={204} r={5} />
+      <circle className='f-a' cx={162} cy={210} r={5} />
+
+      {/* Balloons let go over the left of the yard */}
+      <Balloon x={70} y={70} r={22} tone='b' to={[100, 196]} />
+      <Balloon x={112} y={54} r={24} tone='a' to={[100, 196]} />
+      <Balloon x={150} y={84} r={20} tone='c' to={[100, 196]} />
+      <Balloon x={90} y={116} r={18} tone='a' to={[100, 196]} />
+      <Balloon x={226} y={40} r={14} tone='b' to={[236, 92]} />
+
+      {/* Banner on the school wall, as schools hang for the opening day */}
+      <g className='scene-label'>
+        <path className='s-ink' d='M768 216v12M902 216v12' />
+        <rect className='f-banner' x={760} y={224} width={150} height={26} rx={3} />
+        <text className='scene-banner' x={835} y={242} textAnchor='middle'>
+          Chào năm học mới
+        </text>
+      </g>
+
+      {/* Backpack and new books on the yard */}
+      <g>
+        <path className='s-ink' d='M934 252c0-14 30-14 30 0' />
+        <rect className='f-b s-ink' x={920} y={250} width={58} height={48} rx={12} />
+        <rect className='f-b-soft s-ink' x={930} y={268} width={38} height={22} rx={6} />
+        <rect className='f-c s-ink' x={850} y={284} width={52} height={14} rx={2} />
+        <rect className='f-a-soft s-ink' x={856} y={272} width={44} height={12} rx={2} />
+      </g>
+    </Scene>
+  );
+}
+
+/* ── 20/11: the teacher's desk, flowers on it, and the chalkboard ────────────────────── */
+function TeachersDayScene() {
+  const cards: [number, number, number][] = [
+    [40, 42, -6],
+    [104, 54, 5],
+    [168, 56, -4],
+    [232, 46, 6]
+  ];
+  return (
+    <Scene id='teachers-day'>
+      <rect className='f-house' x={0} y={286} width={W} height={12} />
+      <rect className='f-ground' x={0} y={GROUND} width={W} height={H - GROUND} />
+      <path className='s-faint' d={`M0 ${GROUND}H${W}M0 286H${W}`} />
+
+      {/* String of cards from the class */}
+      <path className='s-string' d='M0 30Q130 70 270 36' />
+      {cards.map(([x, y, r]) => (
+        <g key={x} transform={`rotate(${r} ${x} ${y + 12})`}>
+          <path className='s-string' d={`M${x} ${y - 4}v6`} />
+          <rect className='f-paper s-ink' x={x - 13} y={y + 2} width={26} height={20} rx={2} />
+          <path className='f-a' d={`M${x} ${y + 18}c-4-3-8-6-8-9 0-2 2-3 4-3 1.6 0 3 1 4 2 1-1 2.4-2 4-2 2 0 4 1 4 3 0 3-4 6-8 9Z`} />
+        </g>
+      ))}
+
+      {/* Teacher's desk with a vase of carnations and books */}
+      <rect className='f-wood s-ink' x={36} y={232} width={206} height={12} rx={3} />
+      <path className='f-wood-soft s-ink' d='M50 244h178v54H50Z' />
+      <path className='s-faint' d='M64 262h150' />
+      <path className='s-leaf' d='M92 196l-8-44M98 196l4-52M104 196l14-40M96 196l-20-28' />
+      {[
+        [84, 150, 'a'],
+        [102, 140, 'b'],
+        [118, 154, 'a'],
+        [76, 168, 'b']
+      ].map(([x, y, t]) => (
+        <Bloom key={`${x}-${y}`} x={x as number} y={y as number} r={10} tone={t as 'a'} />
+      ))}
+      <path className='f-vase s-ink' d='M84 196h26c3 8 6 18 6 26 0 7-6 10-19 10s-19-3-19-10c0-8 3-18 6-26Z' />
+      <rect className='f-b-soft s-ink' x={150} y={218} width={72} height={14} rx={2} />
+      <rect className='f-c s-ink' x={156} y={204} width={62} height={14} rx={2} />
+      <circle className='s-ink' cx={176} cy={196} r={7} />
+      <circle className='s-ink' cx={200} cy={196} r={7} />
+      <path className='s-ink' d='M183 196h10' />
+
+      {/* Chalkboard with the day written in chalk */}
+      <g className='scene-label'>
+        <rect className='f-wood s-ink' x={806} y={112} width={210} height={128} rx={6} />
+        <rect className='f-board' x={816} y={122} width={190} height={108} rx={3} />
+        <text className='scene-chalk' x={911} y={170} textAnchor='middle'>
+          20/11
+        </text>
+        <text className='scene-chalk-small' x={911} y={198} textAnchor='middle'>
+          Tri ân thầy cô
+        </text>
+        <path className='s-chalk' d='M866 210c30-4 60-4 90 0' />
+        <rect className='f-wood s-ink' x={812} y={240} width={198} height={7} rx={2} />
+        <rect className='f-paper' x={840} y={234} width={18} height={6} rx={2} />
+        <path className='f-paper s-ink' d='M954 240l8-12h28l8 12Z' />
+        <path className='f-paper s-ink' d='M976 228l-8-14-8 14Z' />
+      </g>
+    </Scene>
+  );
+}
+
+/* ── Việt Nam: a lotus pond, the flag on its pole, a banner between bamboo poles ────── */
+function Lotus({ x, y, s }: { x: number; y: number; s: number }) {
+  const petal = 'M0 0C-9-10-9-28 0-38 9-28 9-10 0 0Z';
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {[-62, 62, -34, 34].map((a) => (
+        <path key={a} className='f-c-soft-petal' d={petal} transform={`rotate(${a})`} />
+      ))}
+      <path className='f-c' d={petal} transform='scale(1.05)' />
+      {[-16, 16].map((a) => (
+        <path key={a} className='f-c' d={petal} transform={`rotate(${a}) scale(.86)`} />
+      ))}
+      <ellipse className='f-core-gold' cx={0} cy={-3} rx={9} ry={4} />
+    </g>
+  );
+}
+
+function VietnamScene() {
+  const pads: [number, number, number][] = [
+    [40, 286, 30],
+    [118, 292, 34],
+    [214, 290, 26],
+    [330, 294, 24],
+    [470, 292, 22],
+    [610, 294, 24],
+    [740, 290, 28],
+    [846, 292, 32],
+    [960, 288, 30],
+    [1020, 294, 22]
+  ];
+  return (
+    <Scene id='vietnam'>
+      <rect className='f-pond' x={0} y={262} width={W} height={H - 262} />
+      <path className='s-pond' d='M20 272h40M260 270h50M420 276h46M560 270h40M700 276h44M900 272h40' />
+      {pads.map(([x, y, r]) => (
+        <ellipse key={x} className='f-leaf-soft' cx={x} cy={y} rx={r} ry={r * 0.32} />
+      ))}
+
+      {/* Lotus on the left bank and on the right */}
+      <path className='s-leaf' d='M150 286V226M120 288c0-22-6-36-16-48M920 288v-58M960 288c2-20 8-32 16-40' />
+      <Lotus x={150} y={228} s={1.05} />
+      <Lotus x={920} y={232} s={0.9} />
+      <path className='f-c' d='M104 242C96 234 96 220 104 212 112 220 112 234 104 242Z' />
+      <path className='f-c' d='M976 250C970 244 970 232 976 226 982 232 982 244 976 250Z' />
+
+      {/* Banner strung between two bamboo poles */}
+      <g className='scene-label'>
+        <path className='s-bamboo' d='M34 296V150M214 296V150' />
+        <path className='s-faint' d='M30 176h8M30 210h8M30 244h8M210 176h8M210 210h8M210 244h8' />
+        <path className='f-leaf' d='M34 150c-14-10-30-8-40 2 14-2 28 0 40-2ZM214 150c14-12 32-10 40 0-14-2-28 2-40 0Z' />
+        <path className='s-string' d='M34 160L46 172M214 160L202 172' />
+        <rect className='f-banner-red' x={44} y={170} width={160} height={30} rx={2} />
+        <text className='scene-banner-gold' x={124} y={190} textAnchor='middle'>
+          Tự hào Việt Nam
+        </text>
+      </g>
+
+      {/* The national flag on its pole: 2:3, star centred and upright, radius 1/5 of the length */}
+      <path className='f-ground' d='M812 298c8-16 28-24 50-24s42 8 50 24Z' />
+      <rect className='f-house-2 s-ink' x={850} y={282} width={24} height={14} rx={2} />
+      <path className='s-pole' d='M862 284V58' />
+      <circle className='f-core-gold' cx={862} cy={54} r={4} />
+      <path className='f-quoc-ky' d='M862 62c28-6 56 6 84 0v56c-28 6-56-6-84 0Z' />
+      <path className='f-quoc-ky-star' d={flagStar(904, 90, 16.8)} />
+
+      {/* Fireworks for the holiday night, kept above the copy */}
+      {[
+        [96, 54, 26, 'b'],
+        [770, 46, 20, 'a']
+      ].map(([cx, cy, r, t]) => (
+        <g key={cx} className={`s-burst-${t}`}>
+          {Array.from({ length: 10 }, (_, i) => {
+            const a = (i * Math.PI) / 5;
+            return (
+              <path
+                key={i}
+                d={`M${(cx as number) + Math.cos(a) * (r as number) * 0.35} ${(cy as number) + Math.sin(a) * (r as number) * 0.35}L${(cx as number) + Math.cos(a) * (r as number)} ${(cy as number) + Math.sin(a) * (r as number)}`}
+              />
+            );
+          })}
+        </g>
+      ))}
+    </Scene>
+  );
+}
+
 export function SeasonHeroScene({ season }: { season: SeasonId }) {
   switch (season) {
     case 'womens-day':
@@ -436,5 +670,11 @@ export function SeasonHeroScene({ season }: { season: SeasonId }) {
       return <SummerScene />;
     case 'exam':
       return <ExamScene />;
+    case 'back-to-school':
+      return <BackToSchoolScene />;
+    case 'teachers-day':
+      return <TeachersDayScene />;
+    case 'vietnam':
+      return <VietnamScene />;
   }
 }

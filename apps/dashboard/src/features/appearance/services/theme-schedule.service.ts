@@ -32,7 +32,10 @@ export const themeNames: Record<Appearance['themeId'], string> = {
   'womens-day': '8/3',
   graduation: 'Tổng kết cấp 3',
   summer: 'Mùa hè',
-  exam: 'Thi đại học'
+  exam: 'Thi đại học',
+  'back-to-school': 'Tựu trường',
+  'teachers-day': '20/11',
+  vietnam: 'Việt Nam'
 };
 const statusLabels: Record<ScheduleStatus, string> = {
   running: 'Đang chạy',

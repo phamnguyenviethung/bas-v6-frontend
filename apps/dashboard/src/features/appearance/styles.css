@@ -157,6 +157,45 @@
 .appearance-swatch-exam > span:nth-child(4) {
   background: #3f68b0;
 }
+.appearance-swatch-back-to-school {
+  background: #f6f8f6;
+  color: #087d68;
+}
+.appearance-swatch-back-to-school > span:nth-child(2) {
+  background: #087d68;
+}
+.appearance-swatch-back-to-school > span:nth-child(3) {
+  background: #ef6b5a;
+}
+.appearance-swatch-back-to-school > span:nth-child(4) {
+  background: #4a90d9;
+}
+.appearance-swatch-teachers-day {
+  background: #f6f8f6;
+  color: #087d68;
+}
+.appearance-swatch-teachers-day > span:nth-child(2) {
+  background: #087d68;
+}
+.appearance-swatch-teachers-day > span:nth-child(3) {
+  background: #d9577a;
+}
+.appearance-swatch-teachers-day > span:nth-child(4) {
+  background: #d9a23a;
+}
+.appearance-swatch-vietnam {
+  background: #f6f8f6;
+  color: #087d68;
+}
+.appearance-swatch-vietnam > span:nth-child(2) {
+  background: #087d68;
+}
+.appearance-swatch-vietnam > span:nth-child(3) {
+  background: #da3b2e;
+}
+.appearance-swatch-vietnam > span:nth-child(4) {
+  background: #e8a91c;
+}
 .appearance-actions,
 .appearance-preview-toolbar {
   display: flex;
@@ -356,7 +395,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   .dashboard-preview-welcome {
   padding-top: 32px;
@@ -672,6 +714,18 @@ div.theme-schedule-list {
 }
 .theme-schedule-date[data-theme='exam'] span {
   background: #2f4f8a;
+  color: #fff;
+}
+.theme-schedule-date[data-theme='back-to-school'] span {
+  background: #2f6fb5;
+  color: #fff;
+}
+.theme-schedule-date[data-theme='teachers-day'] span {
+  background: #b23a5e;
+  color: #fff;
+}
+.theme-schedule-date[data-theme='vietnam'] span {
+  background: #c0302a;
   color: #fff;
 }
 .theme-schedule-date strong {

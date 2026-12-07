@@ -17,5 +17,8 @@ export const PatchApiAdminAppearanceSchedulesByIdBodyThemeId = {
   'womens-day': 'womens-day',
   graduation: 'graduation',
   summer: 'summer',
-  exam: 'exam'
+  exam: 'exam',
+  'back-to-school': 'back-to-school',
+  'teachers-day': 'teachers-day',
+  vietnam: 'vietnam'
 } as const;

@@ -1,4 +1,4 @@
-/* 8/3 · Tổng kết cấp 3 · Mùa hè · Thi đại học: same restrained footprint as Tết. */
+/* 8/3 · Tổng kết cấp 3 · Mùa hè · Thi đại học · Tựu trường · 20/11 · Việt Nam: same restrained footprint as Tết. */
 .dash-season-decoration {
   position: absolute;
   inset: 0;
@@ -13,7 +13,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )
   .workspace-brand-dot {
   color: var(--festive-a);
@@ -110,7 +113,10 @@
     [data-dashboard-theme='womens-day'],
     [data-dashboard-theme='graduation'],
     [data-dashboard-theme='summer'],
-    [data-dashboard-theme='exam']
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
   )[data-dashboard-decor='on']
   .welcome-banner {
   padding-top: 36px;
@@ -207,6 +213,29 @@
 .dash-season-drift[data-drift='plane'] .dash-season-drift-item[data-tone='b'] {
   color: var(--festive-a);
 }
+.dash-season-drift[data-drift='balloon'] .dash-season-drift-item {
+  top: auto;
+  bottom: 0;
+  height: calc(var(--drift-size) * 1.5);
+  animation-name: dashboard-season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.dash-season-drift[data-drift='leaf'] .dash-season-drift-item {
+  color: var(--festive-c);
+}
+.dash-season-drift[data-drift='leaf'] .dash-season-drift-item[data-tone='c'] {
+  color: var(--festive-a);
+}
+.dash-season-drift[data-drift='star'] .dash-season-drift-item {
+  top: auto;
+  bottom: 0;
+  animation-name: dashboard-season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  color: var(--festive-b);
+}
+.dash-season-drift[data-drift='star'] .dash-season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
 @keyframes dashboard-season-fall {
   0% {
     transform: translate3d(0, -14px, 0) rotate(0deg);
@@ -243,6 +272,25 @@
   80% {
     transform: translate3d(calc(var(--drift-sway) * 0.6), -10px, 0) scale(0.85) rotate(70deg);
     opacity: 0.6;
+  }
+}
+@keyframes dashboard-season-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * -0.5), 0) rotate(5deg);
+  }
+  84% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, calc(var(--drift-travel) * -1), 0) rotate(-3deg);
+    opacity: 0;
   }
 }
 @keyframes dashboard-season-glide {
@@ -285,7 +333,10 @@
       [data-dashboard-theme='womens-day'],
       [data-dashboard-theme='graduation'],
       [data-dashboard-theme='summer'],
-      [data-dashboard-theme='exam']
+      [data-dashboard-theme='exam'],
+      [data-dashboard-theme='back-to-school'],
+      [data-dashboard-theme='teachers-day'],
+      [data-dashboard-theme='vietnam']
     )[data-dashboard-decor='on']
     .welcome-banner {
     padding-top: 26px;

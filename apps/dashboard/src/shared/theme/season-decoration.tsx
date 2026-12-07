@@ -1,16 +1,28 @@
-import { IconFlowerFilled, IconHeartFilled, IconStarFilled, IconSunFilled, type Icon } from '@tabler/icons-react';
+import {
+  IconBalloonFilled,
+  IconFlagFilled,
+  IconFlowerFilled,
+  IconHeartFilled,
+  IconLeafFilled,
+  IconStarFilled,
+  IconSunFilled,
+  type Icon
+} from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
 import { seasonAssets, type SeasonAssetTheme } from '@bas/ui/season-assets';
 import type { DashboardDecorationSlot, ThemeId } from './types';
 
 export type SeasonId = SeasonAssetTheme;
-type DriftKind = 'petal' | 'phuong' | 'glint' | 'plane';
+type DriftKind = 'petal' | 'phuong' | 'glint' | 'plane' | 'balloon' | 'leaf' | 'star';
 
 const seasonMeta: Record<SeasonId, { accent: Icon; secondary: Icon; drift: DriftKind }> = {
   'womens-day': { accent: IconHeartFilled, secondary: IconFlowerFilled, drift: 'petal' },
   graduation: { accent: IconFlowerFilled, secondary: IconHeartFilled, drift: 'phuong' },
   summer: { accent: IconSunFilled, secondary: IconStarFilled, drift: 'glint' },
-  exam: { accent: IconStarFilled, secondary: IconHeartFilled, drift: 'plane' }
+  exam: { accent: IconStarFilled, secondary: IconHeartFilled, drift: 'plane' },
+  'back-to-school': { accent: IconBalloonFilled, secondary: IconStarFilled, drift: 'balloon' },
+  'teachers-day': { accent: IconFlowerFilled, secondary: IconLeafFilled, drift: 'leaf' },
+  vietnam: { accent: IconStarFilled, secondary: IconFlagFilled, drift: 'star' }
 };
 
 export function isSeasonTheme(id: ThemeId): id is SeasonId {
@@ -48,6 +60,26 @@ function DriftShape({ kind }: { kind: DriftKind }) {
             strokeLinejoin='round'
             strokeLinecap='round'
           />
+        </svg>
+      );
+    case 'balloon':
+      return (
+        <svg viewBox='0 0 14 21' fill='currentColor'>
+          <ellipse cx='7' cy='7' rx='6' ry='7' />
+          <path d='M5.6 14.6h2.8L7 13Z' />
+          <path d='M7 14.6c-1.2 2-0.2 3.6-1 5.6' stroke='currentColor' strokeWidth='0.8' fill='none' strokeLinecap='round' />
+        </svg>
+      );
+    case 'leaf':
+      return (
+        <svg viewBox='0 0 16 18' fill='currentColor'>
+          <path d='M8 1c4 3 6.6 7 5.4 11.4C12.3 16 9 17 8 17s-4.3-1-5.4-4.6C1.4 8 4 4 8 1Z' />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg viewBox='0 0 16 16' fill='currentColor'>
+          <path d='M8 0.8l2 4.4 4.8.5-3.6 3.2 1 4.7L8 11.2l-4.2 2.4 1-4.7L1.2 5.7 6 5.2Z' />
         </svg>
       );
   }

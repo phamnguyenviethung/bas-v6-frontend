@@ -54,7 +54,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   .hero-copy {
   text-shadow:
@@ -178,7 +181,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   .mine-heading {
   padding-right: 100px;
@@ -189,7 +195,10 @@
     [data-site-theme='womens-day'],
     [data-site-theme='graduation'],
     [data-site-theme='summer'],
-    [data-site-theme='exam']
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
   )[data-site-decor='on']
   .site-footer {
   padding-top: 58px;
@@ -222,7 +231,8 @@
   transform: rotate(-6deg);
 }
 
-/* Drift: petals (8/3), phượng petals (graduation), sun glints (summer), paper planes (exam).
+/* Drift: petals (8/3), phượng petals (graduation), sun glints (summer), paper planes (exam),
+   balloons rising (back to school), autumn leaves (20/11), small stars floating up (Việt Nam).
    Hidden while paused (typing, dialogs, hidden tab, reduced motion) so the page settles. */
 .season-drift {
   position: absolute;
@@ -284,6 +294,26 @@
   color: var(--festive-b);
 }
 .season-drift[data-drift='plane'] .season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
+.season-drift[data-drift='balloon'] .season-drift-item {
+  height: calc(var(--drift-size) * 1.5);
+  animation-name: season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.season-drift[data-drift='leaf'] .season-drift-item {
+  animation-name: season-flutter;
+  color: var(--festive-c);
+}
+.season-drift[data-drift='leaf'] .season-drift-item[data-tone='c'] {
+  color: var(--festive-a);
+}
+.season-drift[data-drift='star'] .season-drift-item {
+  animation-name: season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  color: var(--festive-b);
+}
+.season-drift[data-drift='star'] .season-drift-item[data-tone='b'] {
   color: var(--festive-a);
 }
 .season-decoration[data-animate='true'] .season-header-garland {
@@ -372,6 +402,26 @@
   }
   100% {
     transform: translate3d(54px, -12px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes season-rise {
+  0% {
+    transform: translate3d(0, calc(var(--drift-travel) * 0.9), 0) rotate(-4deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * 0.42), 0) rotate(5deg);
+  }
+  86% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-sway) * -0.4), -36px, 0) rotate(-3deg);
     opacity: 0;
   }
 }
@@ -476,7 +526,10 @@
       [data-site-theme='womens-day'],
       [data-site-theme='graduation'],
       [data-site-theme='summer'],
-      [data-site-theme='exam']
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
     )[data-site-decor='on']
     .mine-heading {
     padding-right: 52px;
@@ -518,7 +571,10 @@
       [data-site-theme='womens-day'],
       [data-site-theme='graduation'],
       [data-site-theme='summer'],
-      [data-site-theme='exam']
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
     )[data-site-decor='on']
     .confessions-hero {
     /* The scene sits under the copy here instead of behind it: it is about as tall as it is wide × 0.31. */
@@ -532,7 +588,10 @@
       [data-site-theme='womens-day'],
       [data-site-theme='graduation'],
       [data-site-theme='summer'],
-      [data-site-theme='exam']
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
     )[data-site-decor='on']
     .site-footer {
     padding-top: 34px;

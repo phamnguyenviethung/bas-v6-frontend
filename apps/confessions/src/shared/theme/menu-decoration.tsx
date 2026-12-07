@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ThemeId } from './types';
 import { useSiteTheme } from './theme-provider';
-import { Bloom, Tulip } from './season-hero-scenes';
+import { Bloom, Tulip, flagStar } from './season-hero-scenes';
 
 /*
  * A small vignette in the empty right half of the mobile menu, one per preset.
@@ -247,6 +247,68 @@ function ExamMenu() {
   );
 }
 
+function BackToSchoolMenu() {
+  return (
+    <Vignette>
+      {[
+        [150, 40, 18, 'b'],
+        [178, 54, 16, 'a'],
+        [128, 66, 15, 'c'],
+        [164, 84, 14, 'a']
+      ].map(([x, y, r, t]) => (
+        <g key={x}>
+          <path className='s-string' d={`M${x} ${(y as number) + (r as number)}L160 150`} />
+          <ellipse className={`f-${t}`} cx={x as number} cy={y as number} rx={(r as number) * 0.86} ry={r as number} />
+          <ellipse className='f-shine' cx={(x as number) - 4} cy={(y as number) - 5} rx={2.4} ry={4} />
+        </g>
+      ))}
+      <path className='s-ink' d='M146 150c0-14 28-14 28 0' />
+      <rect className='f-b s-ink' x={132} y={148} width={56} height={48} rx={12} />
+      <rect className='f-b-soft s-ink' x={142} y={166} width={36} height={22} rx={6} />
+      <path className='f-a' d='M160 158c-6-6-14-6-16-2 4 4 10 4 16 2Zm0 0c6-6 14-6 16-2-4 4-10 4-16 2Z' />
+      <path className='f-c' d='M112 120l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z' />
+    </Vignette>
+  );
+}
+
+function TeachersDayMenu() {
+  return (
+    <Vignette>
+      <rect className='f-wood s-ink' x={104} y={30} width={100} height={70} rx={5} />
+      <rect className='f-board' x={110} y={36} width={88} height={58} rx={2} />
+      <text className='menu-chalk' x={154} y={72} textAnchor='middle'>
+        20/11
+      </text>
+      <path className='s-leaf' d='M150 196l-10-50M158 196l4-58M166 196l14-44' />
+      <Bloom x={140} y={146} r={11} tone='a' />
+      <Bloom x={162} y={138} r={12} tone='b' />
+      <Bloom x={180} y={152} r={10} tone='a' />
+      <path className='f-vase s-ink' d='M144 166h30c3 8 5 16 5 22 0 6-6 8-20 8s-20-2-20-8c0-6 2-14 5-22Z' />
+      <path className='f-c' d='M116 128c6-4 12-2 14 4-6 4-12 2-14-4Z' />
+    </Vignette>
+  );
+}
+
+function VietnamMenu() {
+  return (
+    <Vignette>
+      <path className='s-pole' d='M134 196V26' />
+      <circle className='f-core-gold' cx={134} cy={22} r={4} />
+      <path className='f-quoc-ky' d='M134 30c22-5 44 5 66 0v44c-22 5-44-5-66 0Z' />
+      <path className='f-quoc-ky-star' d={flagStar(167, 52, 13.2)} />
+      <path className='f-pond' d='M60 176c30-6 60 4 90-2s40-4 54 0V200H60Z' />
+      <ellipse className='f-leaf-soft' cx={170} cy={180} rx={26} ry={8} />
+      <path className='s-leaf' d='M178 178v-34' />
+      <g transform='translate(178 146) scale(.62)'>
+        {[-40, 40, -18, 18, 0].map((a) => (
+          <path key={a} className={a === 0 ? 'f-c' : 'f-c-soft-petal'} d='M0 0C-9-10-9-28 0-38 9-28 9-10 0 0Z' transform={`rotate(${a})`} />
+        ))}
+      </g>
+      <path className='f-c' d='M112 120l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z' />
+    </Vignette>
+  );
+}
+
 const menuPresets: Record<ThemeId, () => ReactNode> = {
   default: DefaultMenu,
   xmas: XmasMenu,
@@ -255,7 +317,10 @@ const menuPresets: Record<ThemeId, () => ReactNode> = {
   'womens-day': WomensDayMenu,
   graduation: GraduationMenu,
   summer: SummerMenu,
-  exam: ExamMenu
+  exam: ExamMenu,
+  'back-to-school': BackToSchoolMenu,
+  'teachers-day': TeachersDayMenu,
+  vietnam: VietnamMenu
 };
 
 export function ThemeMenuDecoration() {

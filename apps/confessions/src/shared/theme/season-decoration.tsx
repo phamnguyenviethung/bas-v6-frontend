@@ -1,5 +1,9 @@
 import {
   IconAwardFilled,
+  IconBalloonFilled,
+  IconBookFilled,
+  IconFlagFilled,
+  IconLeafFilled,
   IconFlowerFilled,
   IconHeartFilled,
   IconSchoolFilled,
@@ -33,9 +37,24 @@ import examPlane from './assets/exam/paper-plane.svg?url';
 import examPaper from './assets/exam/diem-10.svg?url';
 import examXoi from './assets/exam/xoi-do.svg?url';
 import examCalc from './assets/exam/calculator.svg?url';
+import btsBalloons from './assets/back-to-school/balloon-bunch.svg?url';
+import btsDrum from './assets/back-to-school/school-drum.svg?url';
+import btsBooks from './assets/back-to-school/new-books.svg?url';
+import btsBackpack from './assets/back-to-school/backpack.svg?url';
+import btsPencils from './assets/back-to-school/pencil-cup.svg?url';
+import tdBouquet from './assets/teachers-day/carnation-bouquet.svg?url';
+import tdBoard from './assets/teachers-day/chalkboard.svg?url';
+import tdBoat from './assets/teachers-day/paper-boat.svg?url';
+import tdBooks from './assets/teachers-day/books-glasses.svg?url';
+import tdVase from './assets/teachers-day/desk-vase.svg?url';
+import vnLotus from './assets/vietnam/lotus-bloom.svg?url';
+import vnFlag from './assets/vietnam/waving-flag.svg?url';
+import vnNonLa from './assets/vietnam/non-la.svg?url';
+import vnBamboo from './assets/vietnam/bamboo.svg?url';
+import vnFireworks from './assets/vietnam/fireworks.svg?url';
 
 export type SeasonId = SeasonAssetTheme;
-type DriftKind = 'petal' | 'phuong' | 'glint' | 'plane';
+type DriftKind = 'petal' | 'phuong' | 'glint' | 'plane' | 'balloon' | 'leaf' | 'star';
 
 interface SeasonArt {
   /** Tall piece for the 404 and footer (≈180×200); the hero uses SeasonHeroScene. */
@@ -96,6 +115,39 @@ const seasonArt: Record<SeasonId, SeasonArt> = {
     secondary: IconHeartFilled,
     submit: IconAwardFilled,
     drift: 'plane'
+  },
+  'back-to-school': {
+    heroLeft: btsBalloons,
+    heroTop: btsDrum,
+    heroCard: btsBooks,
+    composerLeft: btsBackpack,
+    composerRight: btsPencils,
+    accent: IconBalloonFilled,
+    secondary: IconStarFilled,
+    submit: IconSchoolFilled,
+    drift: 'balloon'
+  },
+  'teachers-day': {
+    heroLeft: tdBouquet,
+    heroTop: tdBoard,
+    heroCard: tdBoat,
+    composerLeft: tdBooks,
+    composerRight: tdVase,
+    accent: IconFlowerFilled,
+    secondary: IconLeafFilled,
+    submit: IconBookFilled,
+    drift: 'leaf'
+  },
+  vietnam: {
+    heroLeft: vnLotus,
+    heroTop: vnFlag,
+    heroCard: vnNonLa,
+    composerLeft: vnBamboo,
+    composerRight: vnFireworks,
+    accent: IconStarFilled,
+    secondary: IconFlowerFilled,
+    submit: IconFlagFilled,
+    drift: 'star'
   }
 };
 
@@ -138,6 +190,28 @@ function DriftShape({ kind }: { kind: DriftKind }) {
             strokeLinejoin='round'
             strokeLinecap='round'
           />
+        </svg>
+      );
+    case 'balloon':
+      return (
+        <svg viewBox='0 0 14 21' fill='currentColor'>
+          <ellipse cx='7' cy='7' rx='6' ry='7' />
+          <path d='M5.6 14.6h2.8L7 13Z' />
+          <path d='M7 14.6c-1.2 2-0.2 3.6-1 5.6' stroke='currentColor' strokeWidth='0.8' fill='none' strokeLinecap='round' />
+          <ellipse cx='4.8' cy='4.4' rx='1.1' ry='1.9' fill='#fff' fillOpacity='0.4' />
+        </svg>
+      );
+    case 'leaf':
+      return (
+        <svg viewBox='0 0 16 18' fill='currentColor'>
+          <path d='M8 1c4 3 6.6 7 5.4 11.4C12.3 16 9 17 8 17s-4.3-1-5.4-4.6C1.4 8 4 4 8 1Z' />
+          <path d='M8 4v13M8 9l2.6-2M8 12l-2.6-2.2' stroke='#fff' strokeOpacity='0.4' strokeWidth='0.9' strokeLinecap='round' />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg viewBox='0 0 16 16' fill='currentColor'>
+          <path d='M8 0.8l2 4.4 4.8.5-3.6 3.2 1 4.7L8 11.2l-4.2 2.4 1-4.7L1.2 5.7 6 5.2Z' />
         </svg>
       );
   }

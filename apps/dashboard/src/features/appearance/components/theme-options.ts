@@ -1,5 +1,7 @@
 import {
+  IconBalloon,
   IconChristmasTree,
+  IconFlag,
   IconFlower,
   IconHeart,
   IconLeaf,
@@ -7,6 +9,7 @@ import {
   IconSchool,
   IconSparkles,
   IconSun,
+  IconBook,
   type Icon
 } from '@tabler/icons-react';
 import { THEME_IDS, themePresets, type ThemeId } from '@/shared/theme/types';
@@ -19,7 +22,10 @@ const themeIcons: Record<ThemeId, Icon> = {
   'womens-day': IconHeart,
   graduation: IconSchool,
   summer: IconSun,
-  exam: IconPencil
+  exam: IconPencil,
+  'back-to-school': IconBalloon,
+  'teachers-day': IconBook,
+  vietnam: IconFlag
 };
 
 export interface ThemeOption {
@@ -44,7 +50,10 @@ const groupOf: Record<ThemeId, 'base' | 'holiday' | 'school'> = {
   'womens-day': 'holiday',
   graduation: 'school',
   summer: 'school',
-  exam: 'school'
+  exam: 'school',
+  'back-to-school': 'school',
+  'teachers-day': 'school',
+  vietnam: 'holiday'
 };
 const groupLabels = { base: 'Cơ bản', holiday: 'Lễ hội', school: 'Năm học' } as const;
 
