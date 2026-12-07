@@ -216,7 +216,7 @@
   font: 700 26px/1 var(--font-sans, inherit);
   letter-spacing: -1px;
 }
-.season-scene :is(.scene-board, .scene-board-small, .scene-sign) {
+.season-scene :is(.scene-board, .scene-board-small, .scene-sign, .scene-easel, .scene-easel-small) {
   font-family: inherit;
   font-weight: 700;
 }
@@ -246,6 +246,18 @@
 .season-scene .scene-sign {
   fill: color-mix(in srgb, var(--primary) 78%, var(--scene-mix));
   font-size: 15px;
+}
+.season-scene .f-easel-board {
+  fill: color-mix(in srgb, var(--festive-a) 14%, var(--scene-paper));
+}
+.season-scene .scene-easel {
+  fill: color-mix(in srgb, var(--festive-a) 80%, var(--foreground));
+  font-size: 15px;
+}
+.season-scene .scene-easel-small {
+  fill: color-mix(in srgb, var(--primary) 70%, var(--scene-mix));
+  font-size: 12px;
+  font-weight: 600;
 }
 .season-scene .scene-note {
   fill: color-mix(in srgb, var(--primary) 70%, var(--scene-mix));
@@ -290,54 +302,10 @@
   }
 }
 
-/* Graduation plate, in the free band above the heading. Drawn like the scene: ink outline, tinted fill. */
-.season-hero-plate {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  z-index: 1;
-  translate: -50% 0;
-  padding: 3px 14px 4px;
-  border: 1.5px solid color-mix(in srgb, var(--primary) 34%, var(--background));
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--festive-a) 16%, var(--card));
-  color: color-mix(in srgb, var(--festive-a) 78%, var(--foreground));
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-}
-.season-hero-plate::before,
-.season-hero-plate::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  width: 1.5px;
-  height: 9px;
-  background: color-mix(in srgb, var(--primary) 34%, var(--background));
-}
-.season-hero-plate::before {
-  left: 18%;
-}
-.season-hero-plate::after {
-  right: 18%;
-}
 /* Signs inside the scene sit beside the copy only when the hero is wide enough. */
 @media (max-width: 1099px) {
   .season-scene .scene-label {
     display: none;
-  }
-}
-@media (max-width: 479px) {
-  .season-hero-plate {
-    top: 8px;
-    font-size: 11.5px;
-  }
-}
-@media (forced-colors: active) {
-  .season-hero-plate {
-    border: 1px solid CanvasText;
   }
 }
 @media (max-width: 767px) {

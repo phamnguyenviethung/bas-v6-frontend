@@ -194,7 +194,6 @@ export function SeasonDecoration({ season, slot }: { season: SeasonId; slot: Dec
       {slot === 'hero' && (
         <>
           <SeasonHeroScene season={season} />
-          {season === 'graduation' && <span className='season-hero-plate'>Tổng kết năm học</span>}
           <DriftLayer kind={art.drift} variant='hero' />
         </>
       )}

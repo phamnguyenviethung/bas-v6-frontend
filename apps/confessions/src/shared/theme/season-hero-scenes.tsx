@@ -239,7 +239,7 @@ function GraduationScene() {
       <rect className='f-ground' x={0} y={GROUND} width={W} height={H - GROUND} />
       <path className='s-faint' d={`M0 ${GROUND}H${W}`} />
 
-      {/* Gate: two pillars and an arched band; the slogan plate is HTML (season-decoration.tsx) so it never meets the heading */}
+      {/* Gate: two pillars and an arched band */}
       <path className='f-arch' d='M128 120Q520 28 912 120L912 136Q520 44 128 136Z' />
       <path className='s-ink' d='M128 120Q520 28 912 120M128 136Q520 44 912 136' />
       {[108, 892].map((x) => (
@@ -254,6 +254,21 @@ function GraduationScene() {
 
       <PhuongCanopy side='left' />
       <PhuongCanopy side='right' />
+
+      {/* Welcome board on an easel by the gate, as schools set out for the year-end ceremony */}
+      <g className='scene-label'>
+        <path className='s-ink' d='M232 298l10-30M292 298l-10-30M262 298v-30' />
+        <rect className='f-easel-board s-ink' x={218} y={220} width={88} height={50} rx={4} />
+        <path className='s-faint' d='M226 228h72' />
+        <circle className='f-a' cx={226} cy={262} r={4} />
+        <circle className='f-b' cx={232} cy={265} r={3} />
+        <text className='scene-easel' x={262} y={244} textAnchor='middle'>
+          Tổng kết
+        </text>
+        <text className='scene-easel-small' x={262} y={261} textAnchor='middle'>
+          năm học
+        </text>
+      </g>
 
       {/* Stone bench under the right tree, petals on the yard */}
       <path className='f-house-2 s-ink' d='M812 276h66v7h-66ZM820 283v15M870 283v15' />
