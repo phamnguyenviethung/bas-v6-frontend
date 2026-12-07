@@ -56,6 +56,20 @@ test('preview ignores arbitrary input and cannot enable effects without decorati
     effectsEnabled: true
   });
   expect(previewAppearance({ theme: 'tet' })).toEqual({ themeId: 'tet', decorEnabled: true, effectsEnabled: true });
+  for (const theme of ['womens-day', 'graduation', 'summer', 'exam'] as const) {
+    expect(previewAppearance({ theme })).toEqual({ themeId: theme, decorEnabled: true, effectsEnabled: true });
+    expect(previewAppearance({ theme, effects: 'off' })).toEqual({
+      themeId: theme,
+      decorEnabled: true,
+      effectsEnabled: false
+    });
+    expect(parseAppearance({ themeId: theme, decorEnabled: true, effectsEnabled: true })).toEqual({
+      themeId: theme,
+      decorEnabled: true,
+      effectsEnabled: true
+    });
+    expect(() => parseAppearance({ themeId: theme, decorEnabled: false, effectsEnabled: true })).toThrow();
+  }
 });
 test('resolved appearance keeps a valid expiry and drops malformed ones', () => {
   const base = { themeId: 'xmas', decorEnabled: true, effectsEnabled: false };

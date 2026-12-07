@@ -119,7 +119,11 @@
 @media (prefers-reduced-motion: reduce) {
   [data-dashboard-theme='xmas'] [data-slot='button']::before,
   [data-dashboard-theme='new-year'] [data-slot='button']::before,
-  [data-dashboard-theme='tet'] [data-slot='button']::before {
+  [data-dashboard-theme='tet'] [data-slot='button']::before,
+  [data-dashboard-theme='womens-day'] [data-slot='button']::before,
+  [data-dashboard-theme='graduation'] [data-slot='button']::before,
+  [data-dashboard-theme='summer'] [data-slot='button']::before,
+  [data-dashboard-theme='exam'] [data-slot='button']::before {
     animation: none !important;
   }
 }
@@ -130,7 +134,15 @@
   [data-dashboard-theme='new-year'] [data-slot='button']::before,
   [data-dashboard-theme='new-year'] [data-slot='button']::after,
   [data-dashboard-theme='tet'] [data-slot='button']::before,
-  [data-dashboard-theme='tet'] [data-slot='button']::after {
+  [data-dashboard-theme='tet'] [data-slot='button']::after,
+  [data-dashboard-theme='womens-day'] [data-slot='button']::before,
+  [data-dashboard-theme='womens-day'] [data-slot='button']::after,
+  [data-dashboard-theme='graduation'] [data-slot='button']::before,
+  [data-dashboard-theme='graduation'] [data-slot='button']::after,
+  [data-dashboard-theme='summer'] [data-slot='button']::before,
+  [data-dashboard-theme='summer'] [data-slot='button']::after,
+  [data-dashboard-theme='exam'] [data-slot='button']::before,
+  [data-dashboard-theme='exam'] [data-slot='button']::after {
     display: none;
   }
 }
@@ -239,7 +251,144 @@
   opacity: 0;
 }
 
-:root:is([data-dashboard-theme='new-year'], [data-dashboard-theme='tet'])[data-dashboard-decor='on'][data-seasonal-motion='on']
+:root:is(
+    [data-dashboard-theme='new-year'],
+    [data-dashboard-theme='tet']
+  )[data-dashboard-decor='on'][data-seasonal-motion='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  ):not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {
+  animation: dashboard-button-glint 820ms ease-out both;
+}
+
+/* 8/3 · tổng kết · mùa hè · thi đại học: same shoulder accent + glint, in each preset's colours. */
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )[data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  ) {
+  position: relative;
+  isolation: isolate;
+}
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )[data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not([data-size^='icon']) {
+  border-color: color-mix(in srgb, var(--festive-a) 28%, var(--border));
+}
+[data-dashboard-theme='womens-day'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M8 11C3.8 7.8 2 6 2 3.8 2 2.2 3.2 1 4.8 1 6 1 7.2 1.7 8 2.8 8.8 1.7 10 1 11.2 1 12.8 1 14 2.2 14 3.8 14 6 12.2 7.8 8 11Z' fill='%23f6bccb' stroke='%23b23a58' stroke-width='0.9'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23f6c76a' stroke='%23b23a58' stroke-width='0.6'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+[data-dashboard-theme='graduation'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cg transform='translate(8 6)'%3E%3Cg fill='%23f07a3c'%3E%3Cellipse cy='-3' rx='1.9' ry='2.6'/%3E%3Cellipse cy='-3' rx='1.9' ry='2.6' transform='rotate(72)'/%3E%3Cellipse cy='-3' rx='1.9' ry='2.6' transform='rotate(144)'/%3E%3Cellipse cy='-3' rx='1.9' ry='2.6' transform='rotate(216)'/%3E%3C/g%3E%3Cellipse cy='-3' rx='1.9' ry='2.6' transform='rotate(288)' fill='%23f7d98a'/%3E%3Ccircle r='1.2' fill='%23b8321f'/%3E%3C/g%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23e04a32'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+[data-dashboard-theme='summer'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cg stroke='%23e0a526' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M8 .6v1.4M8 10v1.4M2.6 6H4M12 6h1.4M4.2 2.2l1 1M10.8 8.8l1 1M4.2 9.8l1-1M10.8 3.2l1-1'/%3E%3C/g%3E%3Ccircle cx='8' cy='6' r='2.8' fill='%23f9d46a' stroke='%23e0a526' stroke-width='0.8'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%237cc3de' stroke='%2318734f' stroke-width='0.6'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+[data-dashboard-theme='exam'][data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M8 .8l1.5 3.2 3.4.4-2.5 2.3.7 3.4L8 8.4 4.9 10.1l.7-3.4L3.1 4.4l3.4-.4L8 .8Z' fill='%23f9df7b' stroke='%23c98a1c' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='6.5' r='2' fill='%23f0806e' stroke='%23b23a2a' stroke-width='0.6'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgb(24 52 38 / 22%));
+}
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )[data-dashboard-decor='on']
+  [data-slot='button']:is([data-size='xs'], [data-size='sm'])::after {
+  top: -3.5px;
+  right: 9px;
+  width: 20px;
+  height: 10px;
+}
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )[data-dashboard-decor='on']
+  [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
+    [data-size^='icon']
+  )::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--festive-spark) 26%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  opacity: 0;
+}
+:root:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam']
+  )[data-dashboard-decor='on'][data-seasonal-motion='on']
   [data-slot='button']:is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):not(
     [data-size^='icon']
   ):not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible, :active)::before {

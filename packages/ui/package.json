@@ -20,7 +20,8 @@
     "./basic-rich-text.css": "./src/basic-rich-text.css",
     "./xmas-assets": "./src/xmas-assets.ts",
     "./new-year-assets": "./src/new-year-assets.ts",
-    "./tet-assets": "./src/tet-assets.ts"
+    "./tet-assets": "./src/tet-assets.ts",
+    "./season-assets": "./src/season-assets.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

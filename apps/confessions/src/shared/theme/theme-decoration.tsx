@@ -16,13 +16,18 @@ import {
 import type { CSSProperties } from 'react';
 import type { DecorationSlot, ThemeId } from './types';
 import { useSiteTheme } from './theme-provider';
+import { SeasonDecoration, type SeasonId } from './season-decoration';
 import { christmasLightsUrl as lights, pineSprigUrl as sprig, santaHatUrl as hat } from '@bas/ui/xmas-assets';
 import {
   fireworkBurstUrl as nyBurst,
   midnightStarCrestUrl as nyCrest,
   starGarlandUrl as nyGarland
 } from '@bas/ui/new-year-assets';
-import { blossomBranchUrl as tetBranch, miniNonLaUrl as tetNonLa, springGarlandUrl as tetGarland } from '@bas/ui/tet-assets';
+import {
+  blossomBranchUrl as tetBranch,
+  miniNonLaUrl as tetNonLa,
+  springGarlandUrl as tetGarland
+} from '@bas/ui/tet-assets';
 import ornament from './assets/christmas-ornament.svg?url';
 import candy from './assets/candy-cane.svg?url';
 import tree from './assets/cozy-tree.svg?url';
@@ -667,11 +672,19 @@ function TetDecoration({ slot }: { slot: DecorationSlot }) {
     </div>
   );
 }
+const season = (id: SeasonId) =>
+  function Season({ slot }: { slot: DecorationSlot }) {
+    return <SeasonDecoration season={id} slot={slot} />;
+  };
 const decorationPresets: Record<ThemeId, typeof DefaultDecoration> = {
   default: DefaultDecoration,
   xmas: XmasDecoration,
   'new-year': NewYearDecoration,
-  tet: TetDecoration
+  tet: TetDecoration,
+  'womens-day': season('womens-day'),
+  graduation: season('graduation'),
+  summer: season('summer'),
+  exam: season('exam')
 };
 
 export function ThemeDecoration({ slot }: { slot: DecorationSlot }) {

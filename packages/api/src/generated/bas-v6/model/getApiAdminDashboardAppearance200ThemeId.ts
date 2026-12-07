@@ -13,5 +13,9 @@ export const GetApiAdminDashboardAppearance200ThemeId = {
   default: 'default',
   xmas: 'xmas',
   'new-year': 'new-year',
-  tet: 'tet'
+  tet: 'tet',
+  'womens-day': 'womens-day',
+  graduation: 'graduation',
+  summer: 'summer',
+  exam: 'exam'
 } as const;

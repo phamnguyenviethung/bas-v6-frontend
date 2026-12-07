@@ -299,3 +299,96 @@
     height: 14px;
   }
 }
+
+/* 8/3 · tổng kết · mùa hè · thi đại học: same footprint as Tết. */
+.season-not-found-left {
+  width: 106px;
+  height: 120px;
+  left: -4px;
+  top: 26px;
+  transform: rotate(-7deg);
+}
+.season-not-found-card {
+  width: 108px;
+  height: 90px;
+  right: -4px;
+  bottom: 12px;
+  transform: rotate(8deg);
+}
+.season-not-found-top {
+  width: 104px;
+  height: 72px;
+  right: 8px;
+  top: 10px;
+  transform: rotate(10deg);
+}
+.season-not-found-sparkles {
+  width: 22px;
+  height: 22px;
+  left: 96px;
+  top: 32px;
+  color: var(--festive-spark);
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .season-not-found-left {
+    left: -8px;
+    top: 34px;
+    width: 68px;
+    height: 84px;
+  }
+  .season-not-found-card {
+    right: -8px;
+    bottom: 14px;
+    width: 72px;
+    height: 62px;
+  }
+  .season-not-found-top {
+    right: -4px;
+    width: 74px;
+  }
+  .season-not-found-sparkles {
+    left: 4px;
+    top: 18px;
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 479px) {
+  :root:is(
+      [data-site-theme='womens-day'],
+      [data-site-theme='graduation'],
+      [data-site-theme='summer'],
+      [data-site-theme='exam']
+    )[data-site-decor='on']
+    .not-found-hero {
+    padding-top: 76px;
+  }
+  .season-not-found-left {
+    left: -6px;
+    top: 4px;
+    width: 52px;
+    height: 58px;
+    transform: rotate(-8deg);
+  }
+  .season-not-found-card {
+    right: -4px;
+    top: 8px;
+    bottom: auto;
+    width: 58px;
+    height: 46px;
+    transform: rotate(7deg);
+  }
+  .season-not-found-top {
+    top: -6px;
+    right: 36px;
+    width: 62px;
+    height: 40px;
+    transform: rotate(10deg);
+  }
+  .season-not-found-sparkles {
+    left: 52px;
+    top: 12px;
+    width: 14px;
+    height: 14px;
+  }
+}

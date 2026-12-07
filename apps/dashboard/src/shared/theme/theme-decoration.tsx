@@ -1,16 +1,11 @@
 import type { CSSProperties } from 'react';
-import {
-  IconChristmasTree,
-  IconFlowerFilled,
-  IconSnowflake,
-  IconSparkles,
-  IconStarFilled
-} from '@tabler/icons-react';
+import { IconChristmasTree, IconFlowerFilled, IconSnowflake, IconSparkles, IconStarFilled } from '@tabler/icons-react';
 import { christmasLightsUrl, pineSprigUrl, santaHatUrl } from '@bas/ui/xmas-assets';
 import { fireworkBurstUrl, midnightStarCrestUrl, starGarlandUrl } from '@bas/ui/new-year-assets';
 import { blossomBranchUrl, miniNonLaUrl, springGarlandUrl } from '@bas/ui/tet-assets';
-import type { DashboardAppearance, DashboardDecorationSlot, ThemeId } from './types';
+import type { DashboardAppearance, DashboardDecorationSlot } from './types';
 import { useDashboardAppearance } from './theme-provider';
+import { isSeasonTheme, SeasonDecoration } from './season-decoration';
 
 type SnowStyle = CSSProperties & Record<'--snow-delay' | '--snow-duration' | '--snow-size' | '--snow-drift', string>;
 
@@ -488,7 +483,9 @@ function NewYearDecoration({ slot }: { slot: DashboardDecorationSlot }) {
         </>
       )}
       {slot === 'sidebar-header' && <img className='dash-new-year-sidebar-burst' src={fireworkBurstUrl} alt='' />}
-      {slot === 'sidebar-body' && <DashFireworks items={sidebarFireworks} className='dash-new-year-sidebar-fireworks' />}
+      {slot === 'sidebar-body' && (
+        <DashFireworks items={sidebarFireworks} className='dash-new-year-sidebar-fireworks' />
+      )}
       {slot === 'sidebar-credit' && (
         <span className='dash-new-year-credit-mark'>
           <IconSparkles className='dash-new-year-credit-sparkle' stroke={1.6} />
@@ -524,7 +521,7 @@ function TetDecoration({ slot }: { slot: DashboardDecorationSlot }) {
   );
 }
 
-const seasonalDecorations: Record<Exclude<ThemeId, 'default'>, typeof XmasDecoration> = {
+const seasonalDecorations: Record<'xmas' | 'new-year' | 'tet', typeof XmasDecoration> = {
   xmas: XmasDecoration,
   'new-year': NewYearDecoration,
   tet: TetDecoration
@@ -549,6 +546,15 @@ export function DashboardDecoration({
   if (!appearance.decorEnabled || appearance.themeId === 'default') return null;
 
   const theme = appearance.themeId;
+  if (isSeasonTheme(theme)) {
+    return (
+      <div className='dash-theme-decoration' aria-hidden='true'>
+        <div className={`dash-season-decoration dash-season-${slot}`} data-season={theme} data-animate={animate}>
+          <SeasonDecoration season={theme} slot={slot} />
+        </div>
+      </div>
+    );
+  }
   const Decoration = seasonalDecorations[theme];
   return (
     <div className='dash-theme-decoration' aria-hidden='true'>

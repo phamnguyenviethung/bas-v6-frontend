@@ -1,9 +1,7 @@
-import { IconCheck, IconChristmasTree, IconFlower, IconLeaf, IconLoader2, IconSparkles } from '@tabler/icons-react';
-import { isThemeId, type ThemeId } from '@/shared/theme/types';
+import { IconLoader2 } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import { Input } from '@bas/ui/components/ui/input';
 import { Switch } from '@bas/ui/components/ui/switch';
-import { ToggleGroup, ToggleGroupItem } from '@bas/ui/components/ui/toggle-group';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import {
   Dialog,
@@ -14,13 +12,7 @@ import {
   DialogTitle
 } from '@bas/ui/components/ui/dialog';
 import type { ScheduleEditorModel } from '../types';
-
-const scheduleThemes: ReadonlyArray<{ id: ThemeId; name: string; ariaLabel: string; Icon: typeof IconLeaf }> = [
-  { id: 'default', name: 'Mặc định', ariaLabel: 'Theme Mặc định', Icon: IconLeaf },
-  { id: 'xmas', name: 'Xmas', ariaLabel: 'Theme Xmas', Icon: IconChristmasTree },
-  { id: 'new-year', name: 'Tết Tây', ariaLabel: 'Theme Tết Tây', Icon: IconSparkles },
-  { id: 'tet', name: 'Tết cổ truyền', ariaLabel: 'Theme Tết cổ truyền', Icon: IconFlower }
-];
+import { ThemeSelect } from './theme-select';
 
 export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
   const id = (name: string) => `schedule-${name}`;
@@ -94,25 +86,14 @@ export function ScheduleEditor({ model }: { model: ScheduleEditorModel }) {
               </Field>
             </div>
             <Field>
-              <FieldLabel>Theme</FieldLabel>
-              <ToggleGroup
-                type='single'
+              <FieldLabel htmlFor={id('theme')}>Theme</FieldLabel>
+              <ThemeSelect
+                id={id('theme')}
                 value={model.values.themeId}
-                onValueChange={(value) => {
-                  if (isThemeId(value)) model.chooseTheme(value);
-                }}
+                onChange={model.chooseTheme}
                 disabled={model.saving}
-                className='schedule-themes'
-                aria-label='Theme của lịch'
-              >
-                {scheduleThemes.map(({ id: themeId, name, ariaLabel, Icon }) => (
-                  <ToggleGroupItem key={themeId} value={themeId} aria-label={ariaLabel}>
-                    <Icon aria-hidden='true' />
-                    {name}
-                    {model.values.themeId === themeId && <IconCheck aria-hidden='true' />}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+                ariaLabel='Theme của lịch'
+              />
             </Field>
             <div className='schedule-switches'>
               <Field orientation='horizontal'>

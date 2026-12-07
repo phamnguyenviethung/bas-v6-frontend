@@ -1,10 +1,10 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import { DashboardTheme } from '@/shared/providers/dashboard-theme';
-import { APPEARANCE_STORAGE_KEY } from '@/shared/theme/types';
+import { APPEARANCE_STORAGE_KEY, THEME_IDS } from '@/shared/theme/types';
 import appCss from '../styles.css?url';
 
-const appearanceBootScript = `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)})||'null');if(d&&['default','xmas','new-year','tet'].indexOf(d.themeId)!==-1){document.documentElement.dataset.dashboardTheme=d.themeId;document.documentElement.dataset.dashboardDecor=d.decorEnabled===false?'off':'on';}}catch{}`;
+const appearanceBootScript = `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)})||'null');if(d&&${JSON.stringify(THEME_IDS)}.indexOf(d.themeId)!==-1){document.documentElement.dataset.dashboardTheme=d.themeId;document.documentElement.dataset.dashboardDecor=d.decorEnabled===false?'off':'on';}}catch{}`;
 
 export interface RouterAppContext {
   queryClient: QueryClient;
