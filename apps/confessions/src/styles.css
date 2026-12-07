@@ -15,6 +15,7 @@
 @import './shared/theme/tokens.css';
 @import './shared/theme/decorations.css';
 @import './shared/theme/season-decorations.css';
+@import './shared/theme/season-hero-scenes.css';
 @import './shared/theme/not-found-decorations.css';
 @import './shared/theme/interactions.css';
 @import './shared/styles/site.css';

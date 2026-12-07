@@ -61,34 +61,6 @@
     0 0 14px var(--background),
     0 0 6px var(--background);
 }
-.season-hero-left {
-  width: 134px;
-  height: 150px;
-  left: 0;
-  top: 42px;
-  transform: rotate(-5deg);
-}
-.season-hero-top {
-  width: 132px;
-  height: 94px;
-  right: 4px;
-  top: 10px;
-  transform: rotate(6deg);
-}
-.season-hero-card {
-  width: 128px;
-  height: 104px;
-  right: 2px;
-  bottom: 16px;
-  transform: rotate(8deg);
-}
-.season-hero-sparkles {
-  width: 22px;
-  height: 22px;
-  left: 126px;
-  top: 48px;
-  color: var(--festive-spark);
-}
 
 /* Composer */
 .season-composer {
@@ -406,26 +378,6 @@
 
 /* Responsive placement mirrors the Tết preset. */
 @media (min-width: 768px) and (max-width: 1099px) {
-  .season-hero-left {
-    left: 2px;
-    width: 90px;
-    height: 108px;
-    top: 64px;
-  }
-  .season-hero-card {
-    right: 0;
-    width: 94px;
-    height: 82px;
-  }
-  .season-hero-top {
-    right: 0;
-    width: 92px;
-  }
-  .season-hero-sparkles {
-    left: 84px;
-    width: 17px;
-    height: 17px;
-  }
   .season-composer-left {
     left: -76px;
     width: 64px;
@@ -506,30 +458,6 @@
     right: 0;
   }
 }
-@media (min-width: 480px) and (max-width: 767px) {
-  .season-hero-left {
-    left: -4px;
-    top: 82px;
-    width: 78px;
-    height: 96px;
-  }
-  .season-hero-card {
-    right: -8px;
-    bottom: 20px;
-    width: 80px;
-    height: 74px;
-  }
-  .season-hero-top {
-    right: -4px;
-    width: 82px;
-  }
-  .season-hero-sparkles {
-    left: 7px;
-    top: 42px;
-    width: 19px;
-    height: 19px;
-  }
-}
 @media (max-width: 600px) {
   .season-drift-hero .season-drift-item:nth-child(n + 9),
   .season-drift-header .season-drift-item:nth-child(n + 6) {
@@ -593,35 +521,9 @@
       [data-site-theme='exam']
     )[data-site-decor='on']
     .confessions-hero {
-    padding-top: 76px;
-  }
-  .season-hero-left {
-    left: -2px;
-    top: 8px;
-    width: 58px;
-    height: 64px;
-    transform: rotate(-8deg);
-  }
-  .season-hero-card {
-    right: -1px;
-    top: 15px;
-    bottom: auto;
-    width: 64px;
-    height: 50px;
-    transform: rotate(7deg);
-  }
-  .season-hero-top {
-    top: -6px;
-    right: 43px;
-    width: 68px;
-    height: 34px;
-    transform: rotate(10deg);
-  }
-  .season-hero-sparkles {
-    left: 61px;
-    top: 18px;
-    width: 15px;
-    height: 15px;
+    /* The scene sits under the copy here instead of behind it: it is about as tall as it is wide × 0.31. */
+    padding-top: 44px;
+    padding-bottom: calc((100vw + 16px) * 0.29);
   }
   .season-drift-hero {
     --drift-travel: 120px;

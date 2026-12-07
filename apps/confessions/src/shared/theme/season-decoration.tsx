@@ -12,6 +12,7 @@ import type { CSSProperties } from 'react';
 import { seasonAssets, type SeasonAssetTheme } from '@bas/ui/season-assets';
 import type { DecorationSlot } from './types';
 import { useSiteTheme } from './theme-provider';
+import { SeasonHeroScene } from './season-hero-scenes';
 import wdBouquet from './assets/womens-day/bouquet.svg?url';
 import wdBow from './assets/womens-day/ribbon-bow.svg?url';
 import wdCard from './assets/womens-day/greeting-card.svg?url';
@@ -37,11 +38,11 @@ export type SeasonId = SeasonAssetTheme;
 type DriftKind = 'petal' | 'phuong' | 'glint' | 'plane';
 
 interface SeasonArt {
-  /** Tall piece left of the hero (≈180×200). */
+  /** Tall piece for the 404 and footer (≈180×200); the hero uses SeasonHeroScene. */
   heroLeft: string;
-  /** Wide piece top-right of the hero (≈180×130). */
+  /** Wide piece for the 404 (≈180×130). */
   heroTop: string;
-  /** Card-like piece bottom-right of the hero, reused on /mine (≈180×145). */
+  /** Card-like piece for /mine, the 404 and footer (≈180×145). */
   heroCard: string;
   composerLeft: string;
   composerRight: string;
@@ -192,11 +193,8 @@ export function SeasonDecoration({ season, slot }: { season: SeasonId; slot: Dec
       )}
       {slot === 'hero' && (
         <>
+          <SeasonHeroScene season={season} />
           <DriftLayer kind={art.drift} variant='hero' />
-          <img className='season-hero-left' src={art.heroLeft} alt='' />
-          <img className='season-hero-card' src={art.heroCard} alt='' />
-          <img className='season-hero-top' src={art.heroTop} alt='' />
-          <IconSparkles className='season-hero-sparkles' stroke={1.4} />
         </>
       )}
       {slot === 'composer' && (
