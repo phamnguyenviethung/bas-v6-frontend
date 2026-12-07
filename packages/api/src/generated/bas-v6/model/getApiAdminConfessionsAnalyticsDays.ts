@@ -13,5 +13,6 @@ export const GetApiAdminConfessionsAnalyticsDays = {
   NUMBER_1: '1',
   NUMBER_7: '7',
   NUMBER_15: '15',
-  NUMBER_30: '30'
+  NUMBER_30: '30',
+  NUMBER_90: '90'
 } as const;

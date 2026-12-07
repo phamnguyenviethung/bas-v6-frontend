@@ -5,7 +5,9 @@
  * Development documentation
  * OpenAPI spec version: 0.0.0
  */
+import type { GetApiAdminConfessionsAnalytics200Categories } from './getApiAdminConfessionsAnalytics200Categories.ts';
 import type { GetApiAdminConfessionsAnalytics200DailyItem } from './getApiAdminConfessionsAnalytics200DailyItem.ts';
+import type { GetApiAdminConfessionsAnalytics200HourlySubmissionsItem } from './getApiAdminConfessionsAnalytics200HourlySubmissionsItem.ts';
 import type { GetApiAdminConfessionsAnalytics200PendingAgeItem } from './getApiAdminConfessionsAnalytics200PendingAgeItem.ts';
 import type { GetApiAdminConfessionsAnalytics200Period } from './getApiAdminConfessionsAnalytics200Period.ts';
 import type { GetApiAdminConfessionsAnalytics200Personal } from './getApiAdminConfessionsAnalytics200Personal.ts';
@@ -20,4 +22,6 @@ export type GetApiAdminConfessionsAnalytics200 = {
   pendingAge: GetApiAdminConfessionsAnalytics200PendingAgeItem[];
   personal: GetApiAdminConfessionsAnalytics200Personal;
   daily: GetApiAdminConfessionsAnalytics200DailyItem[];
+  hourlySubmissions: GetApiAdminConfessionsAnalytics200HourlySubmissionsItem[];
+  categories: GetApiAdminConfessionsAnalytics200Categories;
 };

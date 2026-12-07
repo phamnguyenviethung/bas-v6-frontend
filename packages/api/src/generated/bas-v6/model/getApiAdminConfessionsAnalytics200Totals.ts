@@ -9,4 +9,5 @@
 export type GetApiAdminConfessionsAnalytics200Totals = {
   submitted: number;
   processed: number;
+  withMedia: number;
 };
