@@ -61,6 +61,18 @@ test('cards show the label, Vietnam time range and settings', () => {
     title: 'Theme Tết cổ truyền',
     themeName: 'Tết cổ truyền'
   });
+  expect(presentSchedule(schedule({ label: null, themeId: 'exam', effectsEnabled: true }))).toMatchObject({
+    title: 'Theme Thi đại học',
+    themeName: 'Thi đại học'
+  });
+  expect(presentSchedule(schedule({ label: null, themeId: 'teachers-day', effectsEnabled: true }))).toMatchObject({
+    title: 'Theme 20/11',
+    themeName: '20/11'
+  });
+  expect(presentSchedule(schedule({ label: null, themeId: 'vietnam', effectsEnabled: true }))).toMatchObject({
+    title: 'Theme Việt Nam',
+    themeName: 'Việt Nam'
+  });
 });
 
 test('running schedules come first, then upcoming by start, then the most recently ended', () => {

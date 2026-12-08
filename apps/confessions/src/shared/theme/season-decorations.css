@@ -1,0 +1,607 @@
+/* 8/3 · Tổng kết cấp 3 · Mùa hè · Thi đại học.
+   One shared composition (same slots and footprint as Tết); each preset swaps its art, accents and drift. */
+.season-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.season-decoration > svg,
+.season-decoration > img {
+  position: absolute;
+  object-fit: contain;
+}
+
+/* Brand & header */
+.season-brand-accent {
+  width: 34px;
+  height: 26px;
+  top: -18px;
+  left: -11px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 2px 1px #2b2a2018);
+}
+.season-header {
+  overflow: hidden;
+  border-radius: var(--pill-radius);
+  z-index: -1;
+}
+.season-header-garland {
+  width: 248px;
+  height: 44px;
+  top: -3px;
+  left: 32%;
+  opacity: 0.88;
+}
+.season-header-accent {
+  color: var(--festive-a);
+  width: 14px;
+  height: 14px;
+  right: 22%;
+  bottom: 7px;
+  opacity: 0.7;
+}
+
+/* Hero */
+.season-hero {
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--festive-glow) 14%, transparent),
+    transparent 69%
+  );
+}
+:root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+  .hero-copy {
+  text-shadow:
+    0 0 14px var(--background),
+    0 0 6px var(--background);
+}
+
+/* Composer */
+.season-composer {
+  z-index: 1;
+}
+.season-composer-left {
+  left: -142px;
+  top: 212px;
+  width: 112px;
+  height: 112px;
+  transform: rotate(-7deg);
+}
+.season-composer-branch {
+  right: 4px;
+  top: -28px;
+  width: 122px;
+  height: 56px;
+  transform: rotate(-6deg);
+}
+.season-composer-accent-a {
+  left: -92px;
+  top: 56px;
+  width: 30px;
+  height: 30px;
+  color: var(--festive-a);
+  transform: rotate(10deg);
+  opacity: 0.78;
+}
+.season-composer-right {
+  right: -124px;
+  top: 84px;
+  width: 88px;
+  height: 108px;
+  transform: rotate(8deg);
+}
+.season-composer-accent-b {
+  left: -66px;
+  bottom: 59px;
+  width: 22px;
+  height: 22px;
+  color: var(--festive-b);
+  opacity: 0.78;
+}
+.season-composer-sparkle {
+  right: -86px;
+  bottom: 115px;
+  width: 20px;
+  height: 20px;
+  color: var(--festive-spark);
+  opacity: 0.75;
+}
+
+/* Submit button wash */
+.season-submit {
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.season-submit-icon {
+  right: 10px;
+  bottom: -4px;
+  opacity: 0.2;
+  transform: rotate(-8deg);
+}
+.season-submit-a {
+  left: 14px;
+  top: 6px;
+  opacity: 0.22;
+}
+.season-submit-b {
+  right: 40px;
+  top: 8px;
+  opacity: 0.18;
+}
+
+/* FAQ */
+.season-faq-branch {
+  left: -80px;
+  top: -38px;
+  width: 108px;
+  height: 50px;
+  transform: rotate(-24deg);
+}
+.season-faq-accent {
+  top: 9px;
+  left: -51px;
+  width: 24px;
+  height: 24px;
+  color: var(--festive-a);
+  transform: rotate(-12deg);
+}
+.season-faq-sparkle {
+  right: -45px;
+  bottom: 20px;
+  width: 26px;
+  height: 26px;
+  color: var(--festive-spark);
+}
+
+/* /mine */
+.season-mine-card {
+  top: -14px;
+  right: 0;
+  width: 74px;
+  height: 60px;
+}
+.season-mine-accent {
+  top: 4px;
+  right: 80px;
+  width: 18px;
+  height: 18px;
+  color: var(--festive-a);
+}
+:root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+  .mine-heading {
+  padding-right: 100px;
+}
+
+/* Footer */
+:root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+  .site-footer {
+  padding-top: 58px;
+}
+.season-footer-left {
+  top: -56px;
+  left: 43%;
+  width: 72px;
+  height: 82px;
+}
+.season-footer-card {
+  top: -28px;
+  left: calc(43% + 68px);
+  width: 67px;
+  height: 56px;
+  transform: rotate(6deg);
+}
+.season-footer-branch {
+  top: -33px;
+  right: 7px;
+  width: 116px;
+  height: 54px;
+  transform: rotate(7deg);
+}
+.season-footer-right {
+  top: -54px;
+  left: calc(43% - 54px);
+  width: 54px;
+  height: 66px;
+  transform: rotate(-6deg);
+}
+
+/* Drift: petals (8/3), phượng petals (graduation), sun glints (summer), paper planes (exam),
+   balloons rising (back to school), autumn leaves (20/11), small stars floating up (Việt Nam).
+   Hidden while paused (typing, dialogs, hidden tab, reduced motion) so the page settles. */
+.season-drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  --drift-travel: 230px;
+}
+.season-drift-header {
+  --drift-travel: 72px;
+}
+.season-decoration[data-animate='true'] .season-drift {
+  opacity: 1;
+}
+.season-drift-item {
+  position: absolute;
+  width: var(--drift-size);
+  height: var(--drift-size);
+  color: var(--festive-a);
+  opacity: 0;
+  animation: season-fall var(--drift-duration) linear var(--drift-delay) infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+.season-drift-item[data-tone='b'] {
+  color: var(--festive-b);
+}
+.season-drift-item[data-tone='c'] {
+  color: var(--festive-c);
+}
+.season-drift-item > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.season-decoration[data-animate='true'] .season-drift-item {
+  animation-play-state: running;
+}
+.season-drift[data-drift='phuong'] .season-drift-item {
+  animation-name: season-flutter;
+}
+.season-drift[data-drift='phuong'] .season-drift-item[data-tone='c'] {
+  color: var(--festive-a);
+}
+.season-drift[data-drift='glint'] .season-drift-item {
+  animation-name: season-twinkle;
+  animation-timing-function: ease-in-out;
+  color: var(--festive-spark);
+}
+.season-drift[data-drift='glint'] .season-drift-item[data-tone='b'] {
+  color: var(--festive-c);
+}
+.season-drift[data-drift='plane'] .season-drift-item {
+  width: calc(var(--drift-size) * 1.5);
+  height: calc(var(--drift-size) * 1.35);
+  animation-name: season-glide;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  color: var(--festive-b);
+}
+.season-drift[data-drift='plane'] .season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
+.season-drift[data-drift='balloon'] .season-drift-item {
+  height: calc(var(--drift-size) * 1.5);
+  animation-name: season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.season-drift[data-drift='leaf'] .season-drift-item {
+  animation-name: season-flutter;
+  color: var(--festive-c);
+}
+.season-drift[data-drift='leaf'] .season-drift-item[data-tone='c'] {
+  color: var(--festive-a);
+}
+.season-drift[data-drift='star'] .season-drift-item {
+  animation-name: season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  color: var(--festive-b);
+}
+.season-drift[data-drift='star'] .season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
+.season-decoration[data-animate='true'] .season-header-garland {
+  animation: seasonal-lights 8s ease-in-out infinite;
+}
+
+@keyframes season-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * 0.48), 0) rotate(150deg);
+  }
+  86% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(0, var(--drift-travel), 0) rotate(310deg);
+    opacity: 0;
+  }
+}
+@keyframes season-flutter {
+  0% {
+    transform: translate3d(calc(var(--drift-sway) * -1), -30px, 0) rotate3d(1, 0.35, 0, 0deg) rotate(-20deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  35% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * 0.3), 0) rotate3d(1, 0.35, 0, 160deg)
+      rotate(40deg);
+  }
+  70% {
+    transform: translate3d(calc(var(--drift-sway) * 2), calc(var(--drift-travel) * 0.68), 0)
+      rotate3d(1, 0.35, 0, 320deg) rotate(110deg);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-sway) * 3), var(--drift-travel), 0) rotate3d(1, 0.35, 0, 420deg)
+      rotate(170deg);
+    opacity: 0;
+  }
+}
+@keyframes season-twinkle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  28% {
+    transform: translate3d(0, calc(var(--drift-travel) * -0.04), 0) scale(1) rotate(25deg);
+    opacity: 0.82;
+  }
+  52% {
+    transform: translate3d(calc(var(--drift-sway) * 0.4), calc(var(--drift-travel) * -0.1), 0) scale(0.45) rotate(45deg);
+    opacity: 0.3;
+  }
+  74% {
+    transform: translate3d(calc(var(--drift-sway) * 0.7), calc(var(--drift-travel) * -0.16), 0) scale(0.9) rotate(70deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * -0.24), 0) scale(0.2) rotate(90deg);
+    opacity: 0;
+  }
+}
+@keyframes season-glide {
+  0% {
+    transform: translate3d(-12px, calc(var(--drift-travel) * 0.55), 0) rotate(-6deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.68;
+  }
+  55% {
+    transform: translate3d(22px, calc(var(--drift-travel) * 0.22), 0) rotate(4deg);
+  }
+  84% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(54px, -12px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes season-rise {
+  0% {
+    transform: translate3d(0, calc(var(--drift-travel) * 0.9), 0) rotate(-4deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * 0.42), 0) rotate(5deg);
+  }
+  86% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-sway) * -0.4), -36px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive placement mirrors the Tết preset. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .season-composer-left {
+    left: -76px;
+    width: 64px;
+    height: 76px;
+  }
+  .season-composer-accent-a {
+    left: -62px;
+    width: 26px;
+    height: 26px;
+  }
+  .season-composer-right {
+    right: -72px;
+    width: 56px;
+    height: 68px;
+  }
+  .season-composer-accent-b {
+    left: -49px;
+  }
+  .season-composer-sparkle {
+    right: -45px;
+  }
+}
+@media (max-width: 939px) {
+  .season-composer-left,
+  .season-composer-accent-a,
+  .season-composer-right,
+  .season-composer-accent-b,
+  .season-composer-sparkle {
+    display: none;
+  }
+  .season-composer-branch {
+    right: 8px;
+    top: -24px;
+    width: 96px;
+    height: 44px;
+  }
+}
+@media (max-width: 850px) {
+  .season-header-garland {
+    left: 47%;
+    width: 145px;
+  }
+  .season-header-accent {
+    display: none;
+  }
+  .season-faq-branch {
+    left: auto;
+    right: 21px;
+    top: -31px;
+    width: 82px;
+    height: 38px;
+    transform: rotate(15deg);
+  }
+  .season-faq-accent {
+    left: auto;
+    right: 2px;
+    top: -25px;
+    width: 20px;
+    height: 20px;
+  }
+  .season-faq-sparkle {
+    right: 3px;
+    bottom: -31px;
+    width: 21px;
+    height: 21px;
+  }
+  .season-footer-left {
+    left: 42%;
+  }
+  .season-footer-card {
+    left: calc(42% + 57px);
+  }
+  .season-footer-right {
+    left: calc(42% - 46px);
+  }
+  .season-footer-branch {
+    width: 82px;
+    right: 0;
+  }
+}
+@media (max-width: 600px) {
+  .season-drift-hero .season-drift-item:nth-child(n + 9),
+  .season-drift-header .season-drift-item:nth-child(n + 6) {
+    display: none;
+  }
+  .season-mine-card {
+    width: 50px;
+    height: 54px;
+    right: -2px;
+    top: -6px;
+  }
+  .season-mine-accent {
+    display: none;
+  }
+  :root:is(
+      [data-site-theme='womens-day'],
+      [data-site-theme='graduation'],
+      [data-site-theme='summer'],
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
+    )[data-site-decor='on']
+    .mine-heading {
+    padding-right: 52px;
+  }
+  .season-footer-left {
+    left: auto;
+    right: 34px;
+    top: -42px;
+    width: 56px;
+    height: 50px;
+  }
+  .season-footer-card {
+    left: auto;
+    right: -2px;
+    top: -8px;
+    width: 52px;
+    height: 36px;
+  }
+  .season-footer-branch,
+  .season-footer-right {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .season-brand-accent {
+    width: 29px;
+    height: 22px;
+    top: -17px;
+    left: -8px;
+  }
+  .season-header-garland {
+    width: 96px;
+    height: 30px;
+    top: -4px;
+    left: 57%;
+    opacity: 0.72;
+  }
+  :root:is(
+      [data-site-theme='womens-day'],
+      [data-site-theme='graduation'],
+      [data-site-theme='summer'],
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
+    )[data-site-decor='on']
+    .confessions-hero {
+    /* The scene sits under the copy here instead of behind it (see season-hero-scenes.css). */
+    padding-top: 44px;
+    padding-bottom: calc((100vw + 16px) * 0.3);
+  }
+  .season-drift-hero {
+    --drift-travel: 120px;
+  }
+  :root:is(
+      [data-site-theme='womens-day'],
+      [data-site-theme='graduation'],
+      [data-site-theme='summer'],
+      [data-site-theme='exam'],
+      [data-site-theme='back-to-school'],
+      [data-site-theme='teachers-day'],
+      [data-site-theme='vietnam']
+    )[data-site-decor='on']
+    .site-footer {
+    padding-top: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-drift {
+    display: none;
+  }
+  .season-header-garland {
+    animation: none !important;
+  }
+}

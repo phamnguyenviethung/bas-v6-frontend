@@ -1,4 +1,16 @@
-export const THEME_IDS = ['default', 'xmas', 'new-year', 'tet'] as const;
+export const THEME_IDS = [
+  'default',
+  'xmas',
+  'new-year',
+  'tet',
+  'womens-day',
+  'graduation',
+  'summer',
+  'exam',
+  'back-to-school',
+  'teachers-day',
+  'vietnam'
+] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export function isThemeId(value: unknown): value is ThemeId {
@@ -31,7 +43,14 @@ export const themePresets = {
   default: { name: 'Mặc định', effects: false },
   xmas: { name: 'Xmas', effects: true },
   'new-year': { name: 'Tết Tây', effects: true },
-  tet: { name: 'Tết cổ truyền', effects: true }
+  tet: { name: 'Tết cổ truyền', effects: true },
+  'womens-day': { name: '8/3', effects: true },
+  graduation: { name: 'Tổng kết cấp 3', effects: true },
+  summer: { name: 'Mùa hè', effects: true },
+  exam: { name: 'Thi đại học', effects: true },
+  'back-to-school': { name: 'Tựu trường', effects: true },
+  'teachers-day': { name: '20/11', effects: true },
+  vietnam: { name: 'Việt Nam', effects: true }
 } as const satisfies Record<ThemeId, { name: string; effects: boolean }>;
 
 export function parseAppearance(input: unknown): DashboardAppearance {

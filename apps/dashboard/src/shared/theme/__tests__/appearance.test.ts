@@ -34,6 +34,13 @@ test('parseAppearance accepts valid dashboard appearance payloads', () => {
     decorEnabled: true,
     effectsEnabled: false
   });
+  for (const themeId of ['womens-day', 'graduation', 'summer', 'exam', 'back-to-school', 'teachers-day', 'vietnam'] as const) {
+    expect(parseAppearance({ themeId, decorEnabled: true, effectsEnabled: true })).toEqual({
+      themeId,
+      decorEnabled: true,
+      effectsEnabled: true
+    });
+  }
 });
 
 test('parseAppearance rejects invalid presets or effects combinations', () => {

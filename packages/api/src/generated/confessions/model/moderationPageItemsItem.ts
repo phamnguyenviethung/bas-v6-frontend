@@ -20,6 +20,7 @@ export type ModerationPageItemsItem = {
   /** @nullable */
   statusAppliedAt: string | null;
   statusAppliedBy: ModerationPageItemsItemStatusAppliedBy;
+  statusReason: string | null;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;

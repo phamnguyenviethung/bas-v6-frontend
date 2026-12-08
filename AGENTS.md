@@ -49,4 +49,10 @@ pnpm build
 
 Run checks appropriate to the change; run all four for a cross-app/package refactor. Check SSR HTML, hydration and private URL isolation when runtime boundaries change. Say which checks were mocked or needed real services.
 
-Use `pnpm dev` for Confessions on 5234, `pnpm dev:dashboard` for dashboard on 5235, and `pnpm gen:api` when the backend/OpenAPI is available. Update `ARCHITECTURE.md` when the structure or dependency rules change.
+Use `pnpm dev` for Confessions on 5234, `pnpm dev:dashboard` for dashboard on 5235, and `pnpm gen:api` when the backend/OpenAPI is available.
+
+### Local dashboard login
+
+To check Dashboard screens locally, sign in with the local-only Super Admin. Its credentials live in `../bas-v6-backend/.env.local` (gitignored) as `LOCAL_ADMIN_EMAIL` / `LOCAL_ADMIN_PASSWORD`; read them from there and never paste them into chat, commits or logs. Use them only against `localhost` with the local `DATABASE_URL`.
+
+If the account is missing (fresh database), recreate it from `../bas-v6-backend` with `bun run staff:create-admin`, entering those same values. The script needs an interactive terminal (TTY); an agent without one can drive it through a pseudo-terminal (for example Python's `pty` module). Never point this at a production database. Update `ARCHITECTURE.md` when the structure or dependency rules change.

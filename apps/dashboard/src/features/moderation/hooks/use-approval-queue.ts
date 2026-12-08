@@ -2,10 +2,26 @@ import { useWorkspaceAccess } from '@/shared/providers/workspace-access';
 import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
-import { approveSelectedConfessions, changeConfessionStatus, groupConfessionsByDay } from '../services/moderation.service';
+import {
+  approveSelectedConfessions,
+  changeConfessionStatus,
+  groupConfessionsByDay
+} from '../services/moderation.service';
 import { moderationKey } from '../queries/keys';
-import { BULK_APPROVAL_LIMIT, type ApprovalDialogModel, type ModerationConfession, type RejectDialogModel } from '../types';
-import { buildApprovalTemplate, selectedPendingConfessions } from '../services/approval-template.service';
+import {
+  BULK_APPROVAL_LIMIT,
+  type ApprovalDialogModel,
+  type ApprovalSortMode,
+  type ModerationConfession,
+  type RejectDialogModel
+} from '../types';
+import {
+  approvalCopyState,
+  buildApprovalTemplate,
+  moveApprovalItem,
+  selectedPendingConfessions,
+  sortApprovalItems
+} from '../services/approval-template.service';
 import { useCopyText } from '@bas/ui/hooks/use-copy-text';
 import { useModeration } from './use-moderation';
 
@@ -18,9 +34,13 @@ export function useApprovalQueue(userId: string) {
   const [rejectReason, setRejectReason] = useState('');
   const [rejectedShortId, setRejectedShortId] = useState<string>();
   const [startNumber, setStartNumber] = useState('1');
+  const [sortMode, setSortMode] = useState<ApprovalSortMode>('oldest');
+  const [copiedText, setCopiedText] = useState<string | null>(null);
+  const [copyReminder, setCopyReminder] = useState(false);
   const submitting = useRef(false);
   const template = buildApprovalTemplate(reviewItems ?? [], startNumber);
   const clipboard = useCopyText(template.text);
+  const copyState = approvalCopyState(copiedText, template.text);
   const [selection, setSelection] = useState<Set<string>>(() => new Set());
   const eligible = model.listReady
     ? model.items.filter((item) => item.status === 'pending').map((item) => item.id)
@@ -28,8 +48,7 @@ export function useApprovalQueue(userId: string) {
   const selectedIds = new Set(eligible.filter((id) => selection.has(id)));
   const refresh = () => client.invalidateQueries({ queryKey: moderationKey(userId) });
   const revertMutation = useMutation({
-    mutationFn: (id: string) =>
-      changeConfessionStatus({ id, status: 'pending', reason: 'Chuyển về chờ duyệt' }),
+    mutationFn: (id: string) => changeConfessionStatus({ id, status: 'pending', reason: 'Chuyển về chờ duyệt' }),
     onSuccess: async () => {
       await refresh();
     }
@@ -118,26 +137,70 @@ export function useApprovalQueue(userId: string) {
     }
   };
 
+  function canConfirm() {
+    return Boolean(
+      canManageCfs && reviewItems?.length && !template.error && !approval.isPending && !submitting.current
+    );
+  }
+  function submitApproval() {
+    if (!canConfirm() || !reviewItems) return;
+    submitting.current = true;
+    setCopyReminder(false);
+    approval.mutate(reviewItems.map((item) => item.id));
+  }
+  async function copyTemplate() {
+    if (template.error || !reviewItems?.length) return false;
+    const text = template.text;
+    const copied = await clipboard.copy();
+    if (copied) setCopiedText(text);
+    return copied;
+  }
+
   const dialog: ApprovalDialogModel = {
     open: reviewItems !== null,
     count: reviewItems?.length ?? 0,
     startNumber,
     setStartNumber,
+    sortMode,
+    setSortMode: (mode) => {
+      if (approval.isPending || submitting.current) return;
+      setSortMode(mode);
+      setReviewItems((items) => (items ? sortApprovalItems(items, mode) : items));
+    },
+    move: (id, toIndex) => {
+      if (!reviewItems || approval.isPending || submitting.current) return;
+      const next = moveApprovalItem(reviewItems, id, toIndex);
+      if (next === reviewItems) return;
+      setReviewItems(next);
+      setSortMode('custom');
+    },
     entries: template.entries,
     validationError: template.error,
     copied: clipboard.copied,
     copyError: clipboard.copyError,
+    copyState,
     copy: () => {
-      if (!template.error && reviewItems?.length) void clipboard.copy();
+      void copyTemplate();
     },
     close: () => {
       if (!approval.isPending && !submitting.current) setReviewItems(null);
     },
     confirm: () => {
-      if (!canManageCfs || !reviewItems?.length || template.error || approval.isPending || submitting.current) return;
-      submitting.current = true;
-      approval.mutate(reviewItems.map((item) => item.id));
+      if (!canConfirm()) return;
+      if (copyState !== 'current') {
+        setCopyReminder(true);
+        return;
+      }
+      submitApproval();
     },
+    copyReminder: copyReminder && copyState !== 'current',
+    dismissCopyReminder: () => setCopyReminder(false),
+    copyAndConfirm: () => {
+      void copyTemplate().then((copied) => {
+        if (copied) submitApproval();
+      });
+    },
+    confirmWithoutCopy: submitApproval,
     approving: approval.isPending,
     error:
       approval.isError && dashboardErrorStatus(approval.error) !== 409
@@ -194,7 +257,10 @@ export function useApprovalQueue(userId: string) {
       setRejectedShortId(undefined);
       approval.reset();
       setStartNumber('1');
-      setReviewItems(selectedPendingConfessions(model.items, selectedIds));
+      setSortMode('oldest');
+      setCopiedText(null);
+      setCopyReminder(false);
+      setReviewItems(sortApprovalItems(selectedPendingConfessions(model.items, selectedIds), 'oldest'));
     },
     approvedCount: approval.isSuccess ? approval.data.approvedIds.length : 0,
     approvalError: approval.isError

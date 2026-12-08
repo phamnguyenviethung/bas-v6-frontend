@@ -1,0 +1,126 @@
+/* Mobile menu vignette (menu-decoration.tsx). Shares .season-scene fills; each preset maps its accents here. */
+.mobile-nav-menu {
+  position: relative;
+  isolation: isolate;
+}
+.mobile-nav-menu nav {
+  position: relative;
+  z-index: 1;
+}
+/* Drawn above the item backgrounds (a highlighted row would otherwise cut through the art);
+   it starts after the widest label, so no text is ever under it. */
+.menu-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.menu-scene {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  /* Starts after the widest label ("Trang chủ" ≈ 128px), so it never sits under text. */
+  width: min(60%, calc(100% - 142px));
+  height: calc(100% - 16px);
+  --scene-mix: var(--popover);
+  mask-image: linear-gradient(to right, transparent 0, #000 34%);
+}
+
+:root[data-site-theme='default'] .menu-scene {
+  --festive-a: var(--sticker-flower);
+  --festive-b: var(--doodle-periwinkle);
+  --festive-c: var(--sticker-star);
+  --festive-glow: var(--sticker-star);
+}
+:root[data-site-theme='xmas'] .menu-scene {
+  --festive-a: var(--festive-red);
+  --festive-b: var(--festive-snow);
+  --festive-c: var(--festive-gold);
+  --festive-glow: var(--festive-snow);
+}
+:root[data-site-theme='new-year'] .menu-scene {
+  --festive-a: var(--festive-gold);
+  --festive-b: var(--festive-blue);
+  --festive-c: var(--festive-emerald);
+  --festive-glow: var(--festive-gold);
+}
+:root[data-site-theme='tet'] .menu-scene {
+  --festive-a: var(--festive-red);
+  --festive-b: var(--festive-peach);
+  --festive-c: var(--festive-apricot);
+  --festive-glow: var(--festive-apricot);
+}
+
+.menu-scene :is(.s-flake, .s-burst-a, .s-burst-b, .s-burst-c, .s-trail, .s-trunk-thin, .s-needle, .s-paper, .s-branch, .s-tassel) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu-scene .s-flake {
+  stroke: color-mix(in srgb, var(--festive-b) 70%, var(--scene-mix));
+  stroke-width: 1.6;
+}
+.menu-scene .s-burst-a {
+  stroke: var(--scene-a);
+  stroke-width: 2.2;
+}
+.menu-scene .s-burst-b {
+  stroke: var(--scene-b);
+  stroke-width: 2;
+}
+.menu-scene .s-burst-c {
+  stroke: var(--scene-c);
+  stroke-width: 2;
+}
+.menu-scene .s-trail {
+  stroke: var(--scene-faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+.menu-scene .s-trunk-thin,
+.menu-scene .s-branch {
+  stroke: color-mix(in srgb, var(--primary) 26%, var(--scene-ink));
+  stroke-width: 3.5;
+}
+.menu-scene .s-needle {
+  stroke: var(--scene-leaf);
+  stroke-width: 2.4;
+}
+.menu-scene .s-paper {
+  stroke: var(--scene-paper);
+  stroke-width: 1.8;
+}
+.menu-scene .s-tassel {
+  stroke: var(--scene-c);
+  stroke-width: 1.6;
+}
+.menu-scene .menu-score {
+  font-size: 18px;
+}
+
+.menu-scene .menu-chalk {
+  fill: #f4f1e6;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+}
+.menu-scene :is(.menu-tag, .menu-loc) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.menu-scene .menu-tag {
+  fill: var(--scene-a);
+  font-size: 17px;
+}
+.menu-scene .menu-loc {
+  fill: color-mix(in srgb, var(--festive-a) 80%, #3a1418);
+  font-size: 10px;
+}
+
+@media (forced-colors: active) {
+  .menu-decoration {
+    display: none;
+  }
+}

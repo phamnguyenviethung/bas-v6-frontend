@@ -17,7 +17,7 @@ function contrast(a: string, b: string) {
 
 test('all dashboard presets preserve readable text and visible focus in light and dark', () => {
   const palettes = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-  expect(palettes).toHaveLength(8);
+  expect(palettes).toHaveLength(22);
   for (const [, selector, block] of palettes) {
     const tokens = Object.fromEntries(
       [...block!.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\b/g)].map((m) => [m[1], m[2]])

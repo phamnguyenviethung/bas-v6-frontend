@@ -19,13 +19,16 @@ export function useCopyText(text: string) {
   return {
     copied: status === 'copied',
     copyError: status === 'error' ? 'Chưa sao chép được. Bạn có thể chọn và sao chép nội dung trực tiếp.' : undefined,
-    copy: async () => {
+    /** Resolves true when the clipboard write succeeded. */
+    copy: async (): Promise<boolean> => {
       const current = ++generation.current;
       try {
         await copyText(text);
         if (generation.current === current) setStatus('copied');
+        return true;
       } catch {
         if (generation.current === current) setStatus('error');
+        return false;
       }
     }
   };

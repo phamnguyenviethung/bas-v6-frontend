@@ -1,4 +1,5 @@
 import { ThemeDecoration } from '../theme/theme-decoration';
+import { ThemeMenuDecoration } from '../theme/menu-decoration';
 import { Link } from '@tanstack/react-router';
 import { IconBrandFacebook, IconHelpCircle, IconHome, IconMenu2, IconPencil, IconStack2, IconX } from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
@@ -85,6 +86,7 @@ export function SiteHeader() {
           onCloseAutoFocus={navigation.restoreTriggerFocus}
           onInteractOutside={navigation.markOutsideInteraction}
         >
+          <ThemeMenuDecoration />
           <nav aria-label='Điều hướng trên điện thoại'>
             {!navigation.isHome && (
               <Link to='/' activeOptions={{ exact: true }} onClick={navigation.closeMenu}>

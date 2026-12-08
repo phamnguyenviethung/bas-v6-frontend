@@ -1,22 +1,17 @@
 import {
   IconArrowUpRight,
-  IconCheck,
-  IconChristmasTree,
   IconDeviceDesktop,
   IconDeviceMobile,
-  IconFlower,
   IconLayoutDashboard,
-  IconLeaf,
   IconLoader2,
   IconMessageCircle,
   IconMoon,
-  IconSparkles,
   IconSun
 } from '@tabler/icons-react';
 import { formatDateTime } from '@bas/utils';
 import { AuthBoundary } from '@/features/auth';
 import { DashboardLayout } from '@/shared/layouts/dashboard-layout';
-import { isThemeId, type ThemeId } from '@/shared/theme/types';
+import type { ThemeId } from '@/shared/theme/types';
 import type { DashboardSession } from '@/shared/types';
 import { Button } from '@bas/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
@@ -27,22 +22,11 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@bas/ui/compone
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { DashboardPreview } from '../components/dashboard-preview';
+import { ThemeSelect } from '../components/theme-select';
 import { ThemeSchedules } from '../components/theme-schedules';
 import { useAppearanceSettings } from '../hooks/use-appearance-settings';
 import { useThemeSchedules } from '../hooks/use-theme-schedules';
 import type { AppearanceTarget } from '../types';
-
-const presetMeta: ReadonlyArray<{
-  id: ThemeId;
-  name: string;
-  ariaLabel: string;
-  Icon: typeof IconLeaf;
-}> = [
-  { id: 'default', name: 'Mặc định', ariaLabel: 'Theme Mặc định', Icon: IconLeaf },
-  { id: 'xmas', name: 'Xmas', ariaLabel: 'Theme Xmas', Icon: IconChristmasTree },
-  { id: 'new-year', name: 'Tết Tây', ariaLabel: 'Theme Tết Tây', Icon: IconSparkles },
-  { id: 'tet', name: 'Tết cổ truyền', ariaLabel: 'Theme Tết cổ truyền', Icon: IconFlower }
-];
 
 const targetCopy: Record<
   AppearanceTarget,
@@ -64,20 +48,41 @@ const targetCopy: Record<
       default: 'Nhẹ nhàng, xanh mát.',
       xmas: 'Góc thư mùa đông.',
       'new-year': 'Pháo hoa 1/1 · New Year.',
-      tet: 'Xanh BAS · Đào Mai sum vầy.'
+      tet: 'Xanh BAS · Đào Mai sum vầy.',
+      'womens-day': 'Xanh BAS · Hoa tặng 8/3.',
+      graduation: 'Xanh BAS · Mùa phượng chia tay.',
+      summer: 'Xanh BAS · Hè rực nắng.',
+      exam: 'Xanh BAS · Cố lên sĩ tử.',
+      'back-to-school': 'Xanh BAS · Chào năm học mới.',
+      'teachers-day': 'Xanh BAS · Tri ân thầy cô 20/11.',
+      vietnam: 'Xanh BAS · Tự hào Việt Nam (30/4, 2/9).'
     },
     decorSubtitle: 'Decor nằm quanh nội dung để người đọc dễ tập trung.',
     decorHints: {
       default: 'Sticker sổ tay, hoa và sao nhỏ quanh trang.',
       xmas: 'Mũ Santa, dây đèn, cây thông, hộp thư và kẹo gậy.',
       'new-year': 'Thẻ 1/1 New Year, lịch 01/01, dây sao và cụm pháo hoa trên nền xanh BAS.',
-      tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì trên nền xanh BAS.'
+      tet: 'Nón lá, cành hoa đào – hoa mai, bánh chưng/tét, chậu quất và bao lì xì trên nền xanh BAS.',
+      'womens-day': 'Bó hoa giấy kraft, nơ hồng, thiệp 8/3, hộp quà và bình tulip trên nền xanh BAS.',
+      graduation: 'Cành phượng, con ve, cuốn lưu bút, áo trắng ký tên và mũ tốt nghiệp trên nền xanh BAS.',
+      summer: 'Que kem, mặt trời, dưa hấu, ly trà đá, diều và dù bãi biển trên nền xanh BAS.',
+      exam: 'Chồng sách, máy bay giấy, bài điểm 10, hộp xôi đỗ, bút chì 2B và máy tính trên nền xanh BAS.',
+      'back-to-school': 'Trống trường, chùm bóng bay, cặp sách, vở mới, khăn quàng đỏ và băng rôn chào năm học mới trên nền xanh BAS.',
+      'teachers-day': 'Bó cẩm chướng, bảng đen 20/11, bàn giáo viên, thuyền giấy và chồng sách trên nền xanh BAS.',
+      vietnam: 'Cờ đỏ sao vàng, đầm sen, lũy tre, nón lá, pháo hoa và băng rôn Tự hào Việt Nam trên nền xanh BAS.'
     },
     effectsHints: {
       default: 'Theme Mặc định dùng decor tĩnh.',
       xmas: 'Tuyết nhẹ, đèn ấm. Tự dừng khi nhập bài.',
       'new-year': 'Pháo hoa nở sáng dịu hai bên trang. Tự dừng khi nhập bài.',
-      tet: 'Pháo hoa xuân nở rộ hai bên trang. Tự dừng khi nhập bài.'
+      tet: 'Pháo hoa xuân nở rộ hai bên trang. Tự dừng khi nhập bài.',
+      'womens-day': 'Cánh hoa hồng rơi chậm hai bên trang. Tự dừng khi nhập bài.',
+      graduation: 'Cánh phượng đỏ bay nghiêng hai bên trang. Tự dừng khi nhập bài.',
+      summer: 'Hạt nắng lấp lánh hai bên trang. Tự dừng khi nhập bài.',
+      exam: 'Máy bay giấy lượn hai bên trang. Tự dừng khi nhập bài.',
+      'back-to-school': 'Bóng bay bay lên hai bên trang. Tự dừng khi nhập bài.',
+      'teachers-day': 'Lá vàng rơi nhẹ hai bên trang. Tự dừng khi nhập bài.',
+      vietnam: 'Sao vàng rơi nhẹ hai bên trang. Tự dừng khi nhập bài.'
     },
     previewSubtitle: 'Nội dung mẫu, không gửi bài.',
     previewTitle: 'Xem trước theme Confessions'
@@ -89,20 +94,41 @@ const targetCopy: Record<
       default: 'Gọn gàng, xanh dịu.',
       xmas: 'Ấm áp, nhẹ nhàng mùa lễ hội.',
       'new-year': 'Xanh BAS · Pháo hoa 1/1.',
-      tet: 'Xanh BAS · Sắc xuân Việt.'
+      tet: 'Xanh BAS · Sắc xuân Việt.',
+      'womens-day': 'Xanh BAS · Hoa tặng 8/3.',
+      graduation: 'Xanh BAS · Mùa phượng chia tay.',
+      summer: 'Xanh BAS · Hè rực nắng.',
+      exam: 'Xanh BAS · Cố lên sĩ tử.',
+      'back-to-school': 'Xanh BAS · Chào năm học mới.',
+      'teachers-day': 'Xanh BAS · Tri ân thầy cô 20/11.',
+      vietnam: 'Xanh BAS · Tự hào Việt Nam (30/4, 2/9).'
     },
     decorSubtitle: 'Trang trí nhẹ ở header, sidebar, thẻ chào và nút bấm, giữ bảng dữ liệu sạch sẽ.',
     decorHints: {
       default: 'Giao diện phẳng, giữ bảng dữ liệu sạch sẽ.',
       xmas: 'Mũ Santa, nhánh thông, dây đèn, tuyết phủ thẻ chào và điểm nhấn nút bấm.',
       'new-year': 'Tia pháo hoa, dây sao vàng và điểm nhấn nút bấm trên nền xanh BAS.',
-      tet: 'Nón lá, dây hoa xuân, cành đào – mai và hoa trên nút bấm trên nền xanh BAS.'
+      tet: 'Nón lá, dây hoa xuân, cành đào – mai và hoa trên nút bấm trên nền xanh BAS.',
+      'womens-day': 'Hoa hồng cài, dây ruy băng, nhành tulip và trái tim trên nút bấm trên nền xanh BAS.',
+      graduation: 'Mũ tốt nghiệp, dây hoa phượng, nhành phượng và hoa trên nút bấm trên nền xanh BAS.',
+      summer: 'Kính râm, dây cờ màu, cánh diều và mặt trời trên nút bấm trên nền xanh BAS.',
+      exam: 'Băng đô cổ vũ, dây giấy note, bút chì 2B và ngôi sao trên nút bấm trên nền xanh BAS.',
+      'back-to-school': 'Bóng bay, dây bóng bay, bút chì buộc khăn quàng đỏ và bóng bay trên nút bấm trên nền xanh BAS.',
+      'teachers-day': 'Bút đỏ cài hoa, dây thiệp, nhành cẩm chướng và hoa trên nút bấm trên nền xanh BAS.',
+      vietnam: 'Cờ nhỏ, dây cờ đỏ – vàng, nhành sen và cờ trên nút bấm trên nền xanh BAS.'
     },
     effectsHints: {
       default: 'Theme Mặc định dùng giao diện tĩnh.',
       xmas: 'Tuyết rơi nhẹ, đèn ấm dịu. Tự dừng khi thao tác nhập liệu.',
       'new-year': 'Pháo hoa nở dịu ở header & thẻ chào. Tự dừng khi nhập liệu.',
-      tet: 'Pháo hoa xuân nở nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.'
+      tet: 'Pháo hoa xuân nở nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      'womens-day': 'Cánh hoa rơi nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      graduation: 'Cánh phượng bay nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      summer: 'Hạt nắng lấp lánh ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      exam: 'Máy bay giấy lượn ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      'back-to-school': 'Bóng bay bay lên ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      'teachers-day': 'Lá vàng rơi nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.',
+      vietnam: 'Sao vàng rơi nhẹ ở header & thẻ chào. Tự dừng khi nhập liệu.'
     },
     previewSubtitle: 'Mô phỏng header, sidebar và bảng màu Workspace.',
     previewTitle: 'Xem trước theme Dashboard'
@@ -144,32 +170,14 @@ function TargetWorkspace({ userId, target }: { userId: string; target: Appearanc
                 <CardDescription>{copy.themeSubtitle}</CardDescription>
               </CardHeader>
               <CardContent>
-                <ToggleGroup
-                  type='single'
+                <ThemeSelect
+                  id={`${target}-theme`}
                   value={model.values.themeId}
-                  onValueChange={(id) => {
-                    if (isThemeId(id)) model.chooseTheme(id);
-                  }}
+                  onChange={model.chooseTheme}
                   disabled={unavailable}
-                  className='appearance-presets'
-                  aria-label={copy.themeAriaLabel}
-                >
-                  {presetMeta.map(({ id, name, ariaLabel, Icon }) => (
-                    <ToggleGroupItem key={id} value={id} className='appearance-preset' aria-label={ariaLabel}>
-                      <span className={`appearance-swatch appearance-swatch-${id}`} aria-hidden='true'>
-                        <Icon />
-                        <span />
-                        <span />
-                        <span />
-                      </span>
-                      <span className='appearance-preset-name'>
-                        {name}
-                        {model.values.themeId === id && <IconCheck aria-hidden='true' />}
-                      </span>
-                      <span className='appearance-preset-description'>{copy.descriptions[id]}</span>
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
+                  ariaLabel={copy.themeAriaLabel}
+                  descriptions={copy.descriptions}
+                />
               </CardContent>
             </Card>
             <Card>

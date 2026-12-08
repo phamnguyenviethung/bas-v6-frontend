@@ -124,18 +124,32 @@ export type ModerationDetailModel = {
   reaction: ReactionModel;
 };
 
+export type ApprovalPresetSort = 'oldest' | 'newest';
+export type ApprovalSortMode = ApprovalPresetSort | 'custom';
+export type ApprovalCopyState = 'none' | 'stale' | 'current';
 export type ApprovalDialogModel = {
   open: boolean;
   count: number;
   startNumber: string;
   setStartNumber: (value: string) => void;
+  sortMode: ApprovalSortMode;
+  setSortMode: (mode: ApprovalPresetSort) => void;
+  /** Move an entry to a new 0-based position; switches sortMode to 'custom'. */
+  move: (id: string, toIndex: number) => void;
   entries: { id: string; number: number; timeString: string; content: string }[];
   validationError?: string;
   copied: boolean;
   copyError?: string;
+  /** 'none': never copied; 'stale': copied before the order/number changed; 'current': clipboard matches. */
+  copyState: ApprovalCopyState;
   copy: () => void;
   close: () => void;
+  /** Approves, or first shows the copy reminder when copyState is not 'current'. */
   confirm: () => void;
+  copyReminder: boolean;
+  dismissCopyReminder: () => void;
+  copyAndConfirm: () => void;
+  confirmWithoutCopy: () => void;
   approving: boolean;
   error?: string;
 };

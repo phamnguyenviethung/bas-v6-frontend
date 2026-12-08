@@ -13,6 +13,8 @@
 @import '@fontsource/be-vietnam-pro/latin-700.css';
 @import './shared/theme/tokens.css';
 @import './shared/theme/decorations.css';
+@import './shared/theme/season-decorations.css';
+@import './shared/theme/drawer-decoration.css';
 @import './shared/theme/interactions.css';
 @import './shared/styles/shell.css';
 @import './features/auth/styles.css';

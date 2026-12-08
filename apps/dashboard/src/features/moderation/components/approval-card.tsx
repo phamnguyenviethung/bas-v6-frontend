@@ -9,7 +9,8 @@ import {
   IconSend,
   IconClockCheck,
   IconUser,
-  IconTag
+  IconTag,
+  IconMessageReport
 } from '@tabler/icons-react';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
@@ -139,6 +140,14 @@ export function ApprovalCard({
               </span>
             )}
           </div>
+          {item.statusReason && (item.status === 'rejected' || item.status === 'hidden') && (
+            <p className='approval-card-reason' data-status={item.status}>
+              <IconMessageReport aria-hidden='true' />
+              <span>
+                <strong>{item.status === 'rejected' ? 'Lý do từ chối' : 'Lý do ẩn'}:</strong> {item.statusReason}
+              </span>
+            </p>
+          )}
         </header>
         <div className='approval-card-main'>
           <AiHighlightNotice model={ai} />

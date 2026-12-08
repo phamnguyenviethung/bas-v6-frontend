@@ -1,0 +1,461 @@
+/* Hero backdrops for the four season presets (see season-hero-scenes.tsx).
+   Every fill is a token mixed into the page background, so the scene stays a backdrop
+   in light and dark and the hero copy keeps its contrast. */
+.season-scene {
+  --scene-mix: var(--background);
+  --scene-ink: color-mix(in srgb, var(--primary) 34%, var(--scene-mix));
+  --scene-faint: color-mix(in srgb, var(--primary) 14%, var(--scene-mix));
+  --scene-house: color-mix(in srgb, var(--primary) 6%, var(--scene-mix));
+  --scene-house-2: color-mix(in srgb, var(--primary) 10%, var(--scene-mix));
+  --scene-window: color-mix(in srgb, var(--festive-c) 20%, var(--scene-mix));
+  --scene-paper: color-mix(in srgb, var(--card) 88%, var(--festive-c));
+  --scene-a: color-mix(in srgb, var(--festive-a) 64%, var(--scene-mix));
+  --scene-b: color-mix(in srgb, var(--festive-b) 62%, var(--scene-mix));
+  --scene-c: color-mix(in srgb, var(--festive-c) 62%, var(--scene-mix));
+  --scene-leaf: color-mix(in srgb, var(--primary) 40%, var(--scene-mix));
+}
+.dark .season-scene {
+  --scene-ink: color-mix(in srgb, var(--primary) 42%, var(--scene-mix));
+  --scene-faint: color-mix(in srgb, var(--primary) 20%, var(--scene-mix));
+  --scene-house: color-mix(in srgb, var(--primary) 8%, var(--scene-mix));
+  --scene-house-2: color-mix(in srgb, var(--primary) 13%, var(--scene-mix));
+  --scene-paper: color-mix(in srgb, var(--card) 92%, var(--festive-c));
+  --scene-a: color-mix(in srgb, var(--festive-a) 52%, var(--scene-mix));
+  --scene-b: color-mix(in srgb, var(--festive-b) 48%, var(--scene-mix));
+  --scene-c: color-mix(in srgb, var(--festive-c) 50%, var(--scene-mix));
+}
+
+.season-decoration > svg.season-hero-scene {
+  /* Height follows the viewBox, so the art spans the full box and the edge fades land on it. */
+  top: auto;
+  bottom: 0;
+  left: -48px;
+  width: calc(100% + 96px);
+  height: auto;
+  overflow: visible;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 18%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.season-scene :is(.s-ink, .s-faint, .s-basket, .s-leaf, .s-trunk, .s-gate, .s-sun, .s-wave, .s-foam, .s-palm) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.season-scene :is(.s-grid, .s-grid-minor, .s-margin, .s-doodle, .s-score, .s-check, .s-flight, .s-plane) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.season-scene .s-ink {
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+.season-scene .s-faint {
+  stroke: var(--scene-faint);
+  stroke-width: 1.5;
+}
+.season-scene .s-leaf {
+  stroke: var(--scene-leaf);
+  stroke-width: 2;
+}
+.season-scene .s-basket {
+  stroke: color-mix(in srgb, var(--festive-c) 46%, var(--scene-mix));
+  stroke-width: 1.4;
+}
+.season-scene .s-trunk {
+  stroke: color-mix(in srgb, var(--primary) 22%, var(--scene-mix));
+  stroke-width: 9;
+}
+.season-scene .s-gate {
+  stroke: var(--scene-faint);
+  stroke-width: 2;
+}
+.season-scene .s-sun {
+  stroke: var(--scene-b);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 11;
+}
+.season-scene .s-wave {
+  stroke: color-mix(in srgb, var(--festive-c) 36%, var(--scene-mix));
+  stroke-width: 2;
+}
+.season-scene .s-foam {
+  stroke: var(--card);
+  stroke-width: 4;
+}
+.season-scene .s-palm {
+  stroke: color-mix(in srgb, var(--festive-b) 34%, var(--scene-ink));
+  stroke-width: 11;
+}
+.season-scene .s-grid {
+  stroke: color-mix(in srgb, var(--festive-b) 16%, var(--scene-paper));
+  stroke-width: 1;
+}
+.season-scene .s-grid-minor {
+  stroke: color-mix(in srgb, var(--festive-b) 8%, var(--scene-paper));
+  stroke-width: 0.8;
+}
+.season-scene .s-margin {
+  stroke: color-mix(in srgb, var(--festive-a) 42%, var(--scene-paper));
+  stroke-width: 1.5;
+}
+.season-scene .s-doodle {
+  stroke: var(--scene-c);
+  stroke-width: 2;
+}
+.season-scene .s-score {
+  stroke: var(--scene-a);
+  stroke-width: 2.5;
+}
+.season-scene .s-check {
+  stroke: var(--scene-leaf);
+  stroke-width: 3;
+}
+.season-scene .s-flight {
+  stroke: color-mix(in srgb, var(--festive-b) 52%, var(--scene-mix));
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+}
+.season-scene .s-plane {
+  stroke: color-mix(in srgb, var(--festive-b) 70%, var(--scene-mix));
+  stroke-width: 1.8;
+}
+
+.season-scene .f-house {
+  fill: var(--scene-house);
+}
+.season-scene .f-house-2 {
+  fill: var(--scene-house-2);
+}
+.season-scene .f-window {
+  fill: var(--scene-window);
+}
+.season-scene .f-ground {
+  fill: var(--scene-house);
+}
+.season-scene .f-paper {
+  fill: var(--scene-paper);
+}
+.season-scene .f-ink {
+  fill: var(--scene-ink);
+}
+.season-scene .f-a {
+  fill: var(--scene-a);
+}
+.season-scene .f-b {
+  fill: var(--scene-b);
+}
+.season-scene .f-c {
+  fill: var(--scene-c);
+}
+.season-scene .f-c-deep {
+  fill: color-mix(in srgb, var(--festive-c) 80%, var(--scene-ink));
+}
+.season-scene .f-a-soft {
+  fill: color-mix(in srgb, var(--festive-a) 30%, var(--scene-mix));
+}
+.season-scene .f-b-soft {
+  fill: color-mix(in srgb, var(--festive-b) 28%, var(--scene-mix));
+}
+.season-scene .f-leaf {
+  fill: var(--scene-leaf);
+}
+.season-scene .f-leaf-soft {
+  fill: color-mix(in srgb, var(--primary) 20%, var(--scene-mix));
+}
+.season-scene .f-basket {
+  fill: color-mix(in srgb, var(--festive-c) 26%, var(--scene-mix));
+}
+.season-scene .f-bucket {
+  fill: color-mix(in srgb, var(--primary) 16%, var(--scene-mix));
+}
+.season-scene .f-arch {
+  fill: color-mix(in srgb, var(--festive-a) 12%, var(--scene-paper));
+}
+.season-scene .f-pillar-cap {
+  fill: var(--scene-house-2);
+}
+.season-scene .f-sun-glow {
+  fill: color-mix(in srgb, var(--festive-glow) 16%, transparent);
+}
+.season-scene .f-cloud {
+  fill: var(--card);
+}
+.season-scene .f-sea {
+  fill: color-mix(in srgb, var(--festive-c) 18%, var(--scene-mix));
+}
+.season-scene .f-sand {
+  fill: color-mix(in srgb, var(--festive-b) 16%, var(--scene-mix));
+}
+.season-scene .f-sand-deep {
+  fill: color-mix(in srgb, var(--festive-b) 34%, var(--scene-mix));
+}
+.season-scene .f-coconut {
+  fill: color-mix(in srgb, var(--festive-b) 40%, var(--scene-ink));
+}
+.season-scene .f-shadow {
+  fill: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.season-scene .f-hole {
+  fill: var(--background);
+}
+.season-scene .f-dogear {
+  fill: color-mix(in srgb, var(--primary) 8%, var(--scene-paper));
+}
+.season-scene .f-note {
+  fill: color-mix(in srgb, var(--festive-c) 34%, var(--scene-mix));
+}
+.season-scene .f-tape {
+  fill: color-mix(in srgb, var(--card) 60%, transparent);
+}
+.season-scene .scene-score {
+  fill: var(--scene-a);
+  font: 700 26px/1 var(--font-sans, inherit);
+  letter-spacing: -1px;
+}
+.season-scene :is(.scene-board, .scene-board-small, .scene-sign, .scene-easel, .scene-easel-small) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.season-scene .f-board {
+  fill: color-mix(in srgb, var(--primary) 62%, #1d2b25);
+}
+.season-scene .scene-board-small {
+  fill: #f4efe2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.season-scene .scene-board {
+  fill: color-mix(in srgb, var(--festive-b) 55%, #fff);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+.season-scene .s-post {
+  fill: none;
+  stroke: color-mix(in srgb, var(--festive-b) 40%, var(--scene-ink));
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.season-scene .f-plank {
+  fill: color-mix(in srgb, var(--festive-b) 34%, var(--scene-paper));
+}
+.season-scene .scene-sign {
+  fill: color-mix(in srgb, var(--primary) 78%, var(--scene-mix));
+  font-size: 15px;
+}
+.season-scene .f-easel-board {
+  fill: color-mix(in srgb, var(--festive-a) 14%, var(--scene-paper));
+}
+.season-scene .scene-easel {
+  fill: color-mix(in srgb, var(--festive-a) 80%, var(--foreground));
+  font-size: 15px;
+}
+.season-scene .scene-easel-small {
+  fill: color-mix(in srgb, var(--primary) 70%, var(--scene-mix));
+  font-size: 12px;
+  font-weight: 600;
+}
+.season-scene :is(.s-string, .s-wood, .s-chalk, .s-bamboo, .s-pole, .s-burst-a, .s-burst-b) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.season-scene .s-string {
+  stroke: var(--scene-faint);
+  stroke-width: 1.3;
+}
+.season-scene .s-wood {
+  stroke: color-mix(in srgb, #8a5a3a 55%, var(--scene-mix));
+  stroke-width: 5;
+}
+.season-scene .f-wood {
+  fill: color-mix(in srgb, #b07a4f 50%, var(--scene-mix));
+}
+.season-scene .f-wood-soft {
+  fill: color-mix(in srgb, #b07a4f 26%, var(--scene-mix));
+}
+.season-scene .f-drum {
+  fill: color-mix(in srgb, var(--festive-a) 70%, var(--scene-mix));
+}
+.season-scene .f-drum-dark {
+  fill: color-mix(in srgb, var(--festive-a) 60%, var(--scene-ink));
+}
+.season-scene .f-shine {
+  fill: var(--card);
+  opacity: 0.5;
+}
+.season-scene .f-banner {
+  fill: color-mix(in srgb, var(--festive-a) 82%, var(--scene-mix));
+}
+.season-scene :is(.scene-banner, .scene-banner-gold, .scene-chalk, .scene-chalk-small) {
+  font-family: inherit;
+  font-weight: 700;
+}
+.season-scene .scene-banner {
+  fill: #fff8ec;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+.season-scene .scene-chalk {
+  fill: #f4f1e6;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+.season-scene .scene-chalk-small {
+  fill: color-mix(in srgb, var(--festive-b) 45%, #f4f1e6);
+  font-size: 14px;
+}
+.season-scene .s-chalk {
+  stroke: #f4f1e6;
+  stroke-width: 1.6;
+  opacity: 0.7;
+}
+.season-scene .f-vase {
+  fill: color-mix(in srgb, #9fd0d8 55%, var(--scene-mix));
+}
+.season-scene .f-c-soft-petal {
+  fill: color-mix(in srgb, var(--festive-c) 38%, var(--scene-mix));
+}
+.season-scene .f-core-gold {
+  fill: color-mix(in srgb, var(--festive-b) 75%, var(--scene-mix));
+}
+.season-scene .s-bamboo {
+  stroke: color-mix(in srgb, #8fb56a 70%, var(--scene-mix));
+  stroke-width: 7;
+}
+.season-scene .s-pole {
+  stroke: color-mix(in srgb, #8a6d55 60%, var(--scene-mix));
+  stroke-width: 3.5;
+}
+.season-scene .f-pond {
+  fill: color-mix(in srgb, #6fb3c4 22%, var(--scene-mix));
+}
+.season-scene .s-pond {
+  fill: none;
+  stroke: color-mix(in srgb, #6fb3c4 45%, var(--scene-mix));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* The national flag keeps its true colours in every mode; it is never tinted with theme tokens. */
+.season-scene .f-quoc-ky {
+  fill: #da251d;
+}
+.season-scene .f-quoc-ky-star {
+  fill: #ffde00;
+}
+.season-scene .f-banner-red {
+  fill: color-mix(in srgb, var(--festive-a) 90%, var(--scene-mix));
+}
+.season-scene .scene-banner-gold {
+  fill: #ffe08a;
+  font-size: 14px;
+}
+.season-scene .s-burst-a {
+  stroke: var(--scene-a);
+  stroke-width: 2.4;
+}
+.season-scene .s-burst-b {
+  stroke: color-mix(in srgb, var(--festive-b) 70%, var(--scene-mix));
+  stroke-width: 2.4;
+}
+.season-scene .scene-note {
+  fill: color-mix(in srgb, var(--primary) 70%, var(--scene-mix));
+  font: 700 18px/1 var(--font-sans, inherit);
+}
+
+/* One quiet loop per scene, only while effects run. */
+.season-decoration[data-animate='true'] .scene-waves {
+  animation: scene-waves 6s ease-in-out infinite alternate;
+}
+.season-decoration[data-animate='true'] .scene-sun-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-spin 40s linear infinite;
+}
+.season-decoration[data-animate='true'] .scene-flight {
+  animation: scene-flight 3.2s linear infinite;
+}
+.season-decoration[data-animate='true'] .scene-heart {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: scene-bob 4.8s ease-in-out infinite;
+}
+@keyframes scene-waves {
+  to {
+    transform: translateX(14px);
+  }
+}
+@keyframes scene-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scene-flight {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes scene-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Below 1100px the copy is too wide for the scene to sit beside it, so the scene becomes a band
+   under the copy (hero padding = scene height × 0.97); nothing in it ever lies under the text. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .season-decoration > svg.season-hero-scene {
+    left: 50%;
+    width: min(calc(100% + 96px), 760px);
+    translate: -50% 0;
+  }
+  :root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+    .confessions-hero {
+    padding-bottom: calc(min(100vw + 32px, 760px) * 0.3);
+  }
+}
+@media (max-width: 767px) {
+  .season-decoration > svg.season-hero-scene {
+    left: -24px;
+    width: calc(100% + 48px);
+  }
+  .season-scene .scene-label {
+    display: none;
+  }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  :root:is(
+    [data-site-theme='womens-day'],
+    [data-site-theme='graduation'],
+    [data-site-theme='summer'],
+    [data-site-theme='exam'],
+    [data-site-theme='back-to-school'],
+    [data-site-theme='teachers-day'],
+    [data-site-theme='vietnam']
+  )[data-site-decor='on']
+    .confessions-hero {
+    padding-bottom: calc((100vw - 16px) * 0.3);
+  }
+}
+@media (forced-colors: active) {
+  .season-hero-scene {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-scene * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,369 @@
+/* 8/3 · Tổng kết cấp 3 · Mùa hè · Thi đại học · Tựu trường · 20/11 · Việt Nam: same restrained footprint as Tết. */
+.dash-season-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dash-season-decoration > img,
+.dash-season-decoration > svg {
+  position: absolute;
+  object-fit: contain;
+}
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
+  )
+  .workspace-brand-dot {
+  color: var(--festive-a);
+}
+
+/* Brand */
+.dash-season-brand {
+  overflow: visible;
+  z-index: 2;
+}
+.dash-season-brand-accent {
+  width: 25px;
+  height: 19px;
+  top: -13px;
+  left: -8px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 1px 1px rgb(43 42 32 / 16%));
+}
+
+/* Topbar */
+.dash-season-topbar {
+  overflow: hidden;
+  z-index: 0;
+}
+.dash-season-topbar-garland {
+  width: 264px;
+  height: 44px;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.74;
+}
+.dark .dash-season-topbar-garland,
+[data-dashboard-mode='dark'] .dash-season-topbar-garland {
+  opacity: 0.86;
+}
+.dash-season-topbar-accent {
+  width: 12px;
+  height: 12px;
+  right: 22%;
+  bottom: 9px;
+  color: var(--festive-a);
+  opacity: 0.65;
+}
+.dash-season-decoration[data-animate='true'] .dash-season-topbar-garland {
+  animation: dashboard-lights-glow 7s ease-in-out infinite;
+}
+.dash-season-decoration[data-animate='true'] .dash-season-topbar-accent,
+.dash-season-decoration[data-animate='true'] .dash-season-credit-b {
+  animation: dashboard-star-twinkle 5.5s ease-in-out infinite;
+}
+
+/* Sidebar */
+.dash-season-sidebar-header,
+.dash-season-sidebar-body {
+  overflow: hidden;
+  z-index: 0;
+}
+.dash-season-sidebar-branch {
+  top: -10px;
+  right: -12px;
+  width: 72px;
+  height: 36px;
+  opacity: 0.72;
+  transform: rotate(12deg);
+}
+.dash-season-sidebar-credit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+  z-index: 0;
+}
+.dash-season-credit-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.8;
+}
+.dash-season-credit-a {
+  width: 13px;
+  height: 13px;
+  color: var(--festive-a);
+}
+.dash-season-credit-b {
+  width: 11px;
+  height: 11px;
+  color: var(--festive-b);
+  transform: translateY(-2px);
+}
+
+/* Welcome banner */
+:is(
+    [data-dashboard-theme='womens-day'],
+    [data-dashboard-theme='graduation'],
+    [data-dashboard-theme='summer'],
+    [data-dashboard-theme='exam'],
+    [data-dashboard-theme='back-to-school'],
+    [data-dashboard-theme='teachers-day'],
+    [data-dashboard-theme='vietnam']
+  )[data-dashboard-decor='on']
+  .welcome-banner {
+  padding-top: 36px;
+  background:
+    radial-gradient(ellipse 520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    linear-gradient(110deg, var(--card) 40%, color-mix(in srgb, var(--festive-a) 7%, var(--card)));
+}
+.dash-season-welcome-banner {
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 1;
+}
+.dash-season-welcome-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  display: block;
+}
+.dash-season-canopy-start {
+  stop-color: color-mix(in srgb, var(--primary) 16%, var(--card));
+}
+.dash-season-canopy-mid {
+  stop-color: color-mix(in srgb, var(--festive-c) 14%, var(--card));
+}
+.dash-season-canopy-end {
+  stop-color: color-mix(in srgb, var(--festive-a) 18%, var(--card));
+}
+.dash-season-canopy-rim {
+  stroke: var(--festive-spark);
+  stroke-width: 1.1;
+  stroke-opacity: 0.48;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Drift: hidden while paused, so typing and dialogs stay calm. */
+.dash-season-drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  --drift-travel: 64px;
+}
+.dash-season-drift-sidebar {
+  --drift-travel: 420px;
+}
+.dash-season-drift-welcome {
+  --drift-travel: 150px;
+}
+.dash-season-decoration[data-animate='true'] .dash-season-drift {
+  opacity: 1;
+}
+.dash-season-drift-item {
+  position: absolute;
+  top: -4px;
+  width: var(--drift-size);
+  height: var(--drift-size);
+  color: var(--festive-a);
+  opacity: 0;
+  animation: dashboard-season-fall var(--drift-duration) linear var(--drift-delay) infinite;
+  animation-play-state: paused;
+}
+.dash-season-drift-item[data-tone='b'] {
+  color: var(--festive-b);
+}
+.dash-season-drift-item[data-tone='c'] {
+  color: var(--festive-c);
+}
+.dash-season-drift-item > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dash-season-decoration[data-animate='true'] .dash-season-drift-item {
+  animation-play-state: running;
+}
+.dash-season-drift[data-drift='glint'] .dash-season-drift-item {
+  top: 30%;
+  color: var(--festive-spark);
+  animation-name: dashboard-season-twinkle;
+  animation-timing-function: ease-in-out;
+}
+.dash-season-drift[data-drift='plane'] .dash-season-drift-item {
+  top: auto;
+  bottom: 0;
+  width: calc(var(--drift-size) * 1.5);
+  height: calc(var(--drift-size) * 1.35);
+  color: var(--festive-b);
+  animation-name: dashboard-season-glide;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+.dash-season-drift[data-drift='plane'] .dash-season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
+.dash-season-drift[data-drift='balloon'] .dash-season-drift-item {
+  top: auto;
+  bottom: 0;
+  height: calc(var(--drift-size) * 1.5);
+  animation-name: dashboard-season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.dash-season-drift[data-drift='leaf'] .dash-season-drift-item {
+  color: var(--festive-c);
+}
+.dash-season-drift[data-drift='leaf'] .dash-season-drift-item[data-tone='c'] {
+  color: var(--festive-a);
+}
+.dash-season-drift[data-drift='star'] .dash-season-drift-item {
+  top: auto;
+  bottom: 0;
+  animation-name: dashboard-season-rise;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  color: var(--festive-b);
+}
+.dash-season-drift[data-drift='star'] .dash-season-drift-item[data-tone='b'] {
+  color: var(--festive-a);
+}
+@keyframes dashboard-season-fall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * 0.48), 0) rotate(150deg);
+  }
+  86% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(0, var(--drift-travel), 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+@keyframes dashboard-season-twinkle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  35% {
+    transform: translate3d(0, -4px, 0) scale(1) rotate(30deg);
+    opacity: 0.75;
+  }
+  60% {
+    transform: translate3d(calc(var(--drift-sway) * 0.4), -8px, 0) scale(0.5) rotate(50deg);
+    opacity: 0.35;
+  }
+  80% {
+    transform: translate3d(calc(var(--drift-sway) * 0.6), -10px, 0) scale(0.85) rotate(70deg);
+    opacity: 0.6;
+  }
+}
+@keyframes dashboard-season-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(var(--drift-sway), calc(var(--drift-travel) * -0.5), 0) rotate(5deg);
+  }
+  84% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, calc(var(--drift-travel) * -1), 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+@keyframes dashboard-season-glide {
+  0% {
+    transform: translate3d(-10px, 0, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.6;
+  }
+  84% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(48px, calc(var(--drift-travel) * -0.9), 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-season-topbar-garland {
+    width: 164px;
+    height: 32px;
+    top: -8px;
+    left: 56%;
+    opacity: 0.65;
+  }
+  .dash-season-topbar-accent {
+    display: none;
+  }
+  .dashboard-navigation-drawer .dash-season-sidebar-branch {
+    right: 36px;
+    width: 60px;
+    height: 30px;
+    opacity: 0.58;
+  }
+}
+@media (max-width: 600px) {
+  :is(
+      [data-dashboard-theme='womens-day'],
+      [data-dashboard-theme='graduation'],
+      [data-dashboard-theme='summer'],
+      [data-dashboard-theme='exam'],
+      [data-dashboard-theme='back-to-school'],
+      [data-dashboard-theme='teachers-day'],
+      [data-dashboard-theme='vietnam']
+    )[data-dashboard-decor='on']
+    .welcome-banner {
+    padding-top: 26px;
+  }
+  .dash-season-welcome-canopy {
+    height: 18px;
+  }
+  .dash-season-brand-accent {
+    width: 20px;
+    height: 15px;
+    top: -11px;
+    left: -6px;
+  }
+  .dash-season-topbar-garland {
+    width: 118px;
+    height: 26px;
+    top: -7px;
+    left: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-season-drift {
+    display: none;
+  }
+  .dash-season-topbar-garland,
+  .dash-season-topbar-accent,
+  .dash-season-credit-b {
+    animation: none !important;
+  }
+}
