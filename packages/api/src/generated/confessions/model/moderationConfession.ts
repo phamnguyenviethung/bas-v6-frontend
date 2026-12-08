@@ -20,6 +20,7 @@ export interface ModerationConfession {
   /** @nullable */
   statusAppliedAt: string | null;
   statusAppliedBy: ModerationConfessionStatusAppliedBy;
+  statusReason: string | null;
   mediaCount: number;
   visitorId: string | null;
   ipHash: string | null;
