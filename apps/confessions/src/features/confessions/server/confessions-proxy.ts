@@ -115,7 +115,14 @@ export async function proxyConfessions(request: Request, endpoint: Endpoint, cli
 
   // The visitor identity only ever comes from the encrypted cookie, never from browser-supplied fields.
   const visitorId = readVisitorId(request);
-  const missingVisitor = () => errorResponse(isVisitorCookieConfigured() ? 400 : 503);
+  const missingVisitor = () =>
+    Response.json(
+      { message: 'Có lỗi xảy ra.' },
+      {
+        status: isVisitorCookieConfigured() ? 400 : 503,
+        headers: { 'Cache-Control': 'private, no-store' }
+      }
+    );
 
   if (endpoint === 'mine' || idEndpoints.has(endpoint)) {
     if (!visitorId) return missingVisitor();

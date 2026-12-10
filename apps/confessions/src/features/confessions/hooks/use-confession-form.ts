@@ -1,9 +1,10 @@
-import type { ConfessionFormViewModel } from '../types';
+import type { ConfessionFormViewModel, SuccessEffectId } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MIN_CONTENT_LENGTH } from '../constants';
 import { apiErrorMessage } from '../services/api-error.service';
 import { submitConfession, type SubmitConfessionInput } from '../services/confessions.service';
+import { DEFAULT_SUCCESS_EFFECT, pickSuccessEffect } from '../services/success-effect.service';
 import { cacheSubmittedConfession } from '../queries/mine-query';
 import { useAttachments } from './use-attachments';
 import { useConfessionFeedback } from './use-confession-feedback';
@@ -15,6 +16,9 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const [saveToMine, setSaveToMine] = useState(true);
   const [savedToMine, setSavedToMine] = useState(true);
   const [sent, setSent] = useState(false);
+  const [successEffect, setSuccessEffect] = useState<SuccessEffectId>(DEFAULT_SUCCESS_EFFECT);
+  const lastSuccessEffect = useRef<SuccessEffectId | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const contentInput = useRef<HTMLTextAreaElement>(null);
   const controller = useRef<AbortController | null>(null);
@@ -26,7 +30,16 @@ export function useConfessionForm(): ConfessionFormViewModel {
 
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    if (sent) successHeading.current?.focus();
+    if (!sent) return;
+    const card = cardRef.current;
+    if (card) {
+      const { top } = card.getBoundingClientRect();
+      if (top < 84 || top > window.innerHeight * 0.65) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }
+    successHeading.current?.focus({ preventScroll: true });
   }, [sent]);
 
   const submission = useMutation({
@@ -35,6 +48,9 @@ export function useConfessionForm(): ConfessionFormViewModel {
     onSuccess: (confession, input) => {
       const wasSavedToMine = Boolean(input.saveToMine);
       if (wasSavedToMine) cacheSubmittedConfession(queryClient, confession);
+      const nextEffect = pickSuccessEffect(lastSuccessEffect.current);
+      lastSuccessEffect.current = nextEffect;
+      setSuccessEffect(nextEffect);
       setSavedToMine(wasSavedToMine);
       setContent('');
       setTouched(false);
@@ -97,9 +113,11 @@ export function useConfessionForm(): ConfessionFormViewModel {
     saveToMine,
     savedToMine,
     sent,
+    successEffect,
     isPending: submission.isPending,
     errorMessage: submission.isError ? apiErrorMessage(submission.error) : undefined,
     canSubmit,
+    cardRef,
     contentInput,
     successHeading,
     identity,

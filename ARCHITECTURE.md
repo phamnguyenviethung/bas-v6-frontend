@@ -116,7 +116,7 @@ Confessions uses **TanStack Start SSR**. The dashboard retains its current SPA c
 
 Confessions calls `@bas/api/confessions` through same-origin Start endpoints for submission, upload signatures and mine. Only the BFF reads `BACKEND_API_URL`; never expose it through a `VITE_` variable or a dashboard API import. Dashboard uses `@bas/api/dashboard` and an independent public `VITE_API_BASE_URL`.
 
-FingerprintJS starts after hydration and only when the HttpOnly, AES-GCM encrypted `bas_vid` cookie is missing; the fingerprint is sent once to `/api/confessions/identity`, with retry on failure and no fallback identity. Submission and mine never carry `visitorId` from the browser: the BFF decrypts the cookie and injects it into the upstream request (create uses the `SESSION_VISITOR` body marker; mine always uses the cookie). Mine renders its shell on the server and loads data once the session is ready. Create QueryClient inside `getRouter` per SSR request.
+FingerprintJS starts after hydration and only when the HttpOnly, AES-GCM encrypted `bas_vid` cookie is missing; the fingerprint is sent once to `/api/confessions/bas`, with retry on failure and no fallback identity. Submission and mine never carry `visitorId` from the browser: the BFF decrypts the cookie and injects it into the upstream request (create uses the `SESSION_VISITOR` body marker; mine always uses the cookie). Mine renders its shell on the server and loads data once the session is ready. Create QueryClient inside `getRouter` per SSR request.
 
 Signed uploads go directly to Cloudinary, whose URLs may remain public. The BFF must not expose upstream URLs, headers, stack traces or server configuration. Enable `TRUST_PROXY` only behind a trusted proxy that overwrites forwarding headers.
 

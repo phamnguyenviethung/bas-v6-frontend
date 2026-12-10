@@ -1,20 +1,12 @@
-import { useRef, type KeyboardEvent } from 'react';
+import { useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from '@tanstack/react-router';
-import {
-  IconCheck,
-  IconLoader2,
-  IconPencil,
-  IconSend,
-  IconStack2,
-  IconStar,
-  IconStarFilled
-} from '@tabler/icons-react';
+import { IconLoader2, IconPencil, IconSend, IconStack2, IconStar, IconStarFilled } from '@tabler/icons-react';
 import { Field, FieldGroup, FieldLabel } from '@bas/ui/components/field';
 import { Alert, AlertDescription } from '@bas/ui/components/ui/alert';
-import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Textarea } from '@bas/ui/components/ui/textarea';
 import type { ConfessionFormViewModel } from '../types';
+import { SuccessEffect } from './success-effect';
 
 const STARS = [1, 2, 3, 4, 5] as const;
 
@@ -49,18 +41,14 @@ export function ConfessionSentState({ form, preview = false }: { form: Confessio
   return (
     <div className='success-state'>
       <div className='success-header'>
-        <span className='success-badge' aria-hidden='true'>
-          <span className='success-icon'>
-            <IconCheck size={28} stroke={2.1} />
-          </span>
-        </span>
-        <h2 ref={form.successHeading} tabIndex={-1}>
-          Đã gửi confession
+        <SuccessEffect effect={form.successEffect} />
+        <h2 ref={form.successHeading} tabIndex={-1} className='success-title'>
+          Confession đã được gửi đi
         </h2>
         <p className='success-subtitle'>
           {form.savedToMine
-            ? 'Bài viết đã vào hàng chờ duyệt. Bạn có thể theo dõi trạng thái xử lý trong mục “Của tôi”.'
-            : 'Bài viết đã vào hàng chờ duyệt và sẽ được đăng sau khi kiểm duyệt (không lưu trong “Của tôi”).'}
+            ? 'Cảm ơn bạn đã chia sẻ. Bài viết đang chờ duyệt và bạn có thể theo dõi trạng thái trong mục “Của tôi” bất cứ lúc nào.'
+            : 'Cảm ơn bạn đã chia sẻ. Bài viết đang chờ duyệt và sẽ được đăng sau khi xem qua (không lưu trong “Của tôi”).'}
         </p>
         <div className='success-actions'>
           {form.savedToMine && (
@@ -86,30 +74,48 @@ export function ConfessionSentState({ form, preview = false }: { form: Confessio
       <section className='feedback-panel' aria-label='Góp ý trải nghiệm'>
         {feedback.submitted ? (
           <div className='feedback-thanks' role='status' aria-live='polite'>
-            <span className='feedback-thanks-badge' aria-hidden='true'>
-              <IconCheck size={16} stroke={2.2} />
-            </span>
-            <div className='feedback-thanks-copy'>
-              <strong>Cảm ơn bạn đã góp ý!</strong>
-              <span
-                className='feedback-thanks-stars'
-                aria-label={`Đã đánh giá ${feedback.submittedRating ?? 0} trên 5 sao`}
-              >
-                {STARS.map((star) =>
-                  star <= (feedback.submittedRating ?? 0) ? (
-                    <IconStarFilled key={star} size={15} className='feedback-star-filled' aria-hidden='true' />
-                  ) : (
-                    <IconStar key={star} size={15} className='feedback-star-empty' aria-hidden='true' />
-                  )
-                )}
+            <div className='feedback-thanks-head'>
+              <span className='feedback-thanks-badge' aria-hidden='true'>
+                <svg width='16' height='16' viewBox='0 0 16 16' fill='none' aria-hidden='true'>
+                  <path
+                    className='feedback-thanks-check'
+                    d='M3.5 8.5 6.5 11.5 12.5 5'
+                    pathLength={1}
+                    stroke='currentColor'
+                    strokeWidth='2.1'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                  />
+                </svg>
               </span>
+              <div className='feedback-thanks-copy'>
+                <strong>Cảm ơn bạn đã góp ý!</strong>
+                <span
+                  className='feedback-thanks-stars'
+                  aria-label={`Đã đánh giá ${feedback.submittedRating ?? 0} trên 5 sao`}
+                >
+                  {STARS.map((star) =>
+                    star <= (feedback.submittedRating ?? 0) ? (
+                      <IconStarFilled
+                        key={star}
+                        size={15}
+                        className='feedback-star-filled'
+                        style={{ '--star-index': star - 1 } as CSSProperties}
+                        aria-hidden='true'
+                      />
+                    ) : (
+                      <IconStar key={star} size={15} className='feedback-star-empty' aria-hidden='true' />
+                    )
+                  )}
+                </span>
+              </div>
             </div>
+            <p className='feedback-thanks-note'>Chia sẻ của bạn giúp BAS Confession ngày càng tốt hơn.</p>
           </div>
         ) : (
           <>
             <div className='feedback-header'>
               <h3>Trải nghiệm gửi bài hôm nay thế nào?</h3>
-              <Badge variant='secondary'>Không bắt buộc</Badge>
             </div>
 
             <div className='feedback-rating-group'>
@@ -155,12 +161,14 @@ export function ConfessionSentState({ form, preview = false }: { form: Confessio
                 })}
               </div>
               <p className='feedback-rating-caption' data-active={activeStar > 0} aria-live='polite'>
-                {activeStar > 0 ? STAR_LABELS[activeStar] : 'Chạm chọn số sao để đánh giá nhanh'}
+                <span key={activeStar} className='feedback-caption-text'>
+                  {activeStar > 0 ? STAR_LABELS[activeStar] : 'Chạm chọn số sao để đánh giá nhanh'}
+                </span>
               </p>
             </div>
 
             <div className='feedback-drawer' data-open={drawerOpen} aria-hidden={!drawerOpen}>
-              <div className='feedback-drawer-inner'>
+              <div className='feedback-drawer-inner' inert={!drawerOpen || undefined}>
                 <form
                   className='feedback-form'
                   onSubmit={(event) => {
@@ -172,14 +180,14 @@ export function ConfessionSentState({ form, preview = false }: { form: Confessio
                   <FieldGroup>
                     <Field>
                       <FieldLabel htmlFor='confession-feedback-message' className='sr-only'>
-                        Lời nhắn góp ý (không bắt buộc)
+                        Lời nhắn góp ý
                       </FieldLabel>
                       <Textarea
                         id='confession-feedback-message'
                         name='feedbackMessage'
                         rows={3}
                         maxLength={feedback.maxLength}
-                        placeholder='Chia sẻ điều bạn thích hoặc điểm cần cải thiện… (không bắt buộc)'
+                        placeholder='Chia sẻ điều bạn thích hoặc điểm cần cải thiện…'
                         value={feedback.message}
                         onChange={(event) => feedback.changeMessage(event.target.value)}
                         disabled={preview || feedback.isPending || !drawerOpen}

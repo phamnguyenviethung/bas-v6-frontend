@@ -81,6 +81,14 @@ export interface ConfessionFeedbackViewModel {
   submit: () => void;
 }
 
+export type SuccessEffectId =
+  | 'ripple-bloom'
+  | 'paper-plane'
+  | 'soft-confetti'
+  | 'envelope-seal'
+  | 'starlight-arc'
+  | 'petal-drift';
+
 export interface ConfessionFormViewModel {
   content: string;
   length: number;
@@ -90,9 +98,11 @@ export interface ConfessionFormViewModel {
   saveToMine: boolean;
   savedToMine: boolean;
   sent: boolean;
+  successEffect: SuccessEffectId;
   isPending: boolean;
   errorMessage?: string;
   canSubmit: boolean;
+  cardRef: RefObject<HTMLDivElement | null>;
   contentInput: RefObject<HTMLTextAreaElement | null>;
   successHeading: RefObject<HTMLHeadingElement | null>;
   identity: VisitorIdentity;
