@@ -81,6 +81,14 @@ export interface ConfessionFeedbackViewModel {
   submit: () => void;
 }
 
+export interface SentConfessionReceipt {
+  id: string;
+  shortId: string;
+  copied: boolean;
+  copyError?: string;
+  copy: () => void;
+}
+
 export interface ConfessionFormViewModel {
   content: string;
   length: number;
@@ -90,9 +98,11 @@ export interface ConfessionFormViewModel {
   saveToMine: boolean;
   savedToMine: boolean;
   sent: boolean;
+  sentReceipt: SentConfessionReceipt | null;
   isPending: boolean;
   errorMessage?: string;
   canSubmit: boolean;
+  cardRef: RefObject<HTMLDivElement | null>;
   contentInput: RefObject<HTMLTextAreaElement | null>;
   successHeading: RefObject<HTMLHeadingElement | null>;
   identity: VisitorIdentity;

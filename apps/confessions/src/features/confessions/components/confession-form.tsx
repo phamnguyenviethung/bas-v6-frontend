@@ -19,7 +19,7 @@ export function ConfessionForm() {
 
 export function ConfessionFormView({ form, preview = false }: { form: ConfessionFormViewModel; preview?: boolean }) {
   return (
-    <div className='confession-card'>
+    <div ref={form.cardRef} className='confession-card' data-state={form.sent ? 'sent' : undefined}>
       {form.sent ? (
         <ConfessionSentState form={form} preview={preview} />
       ) : (
