@@ -1,3 +1,4 @@
+import type { CategoryStyle } from '@/features/categories';
 import type { MediaViewerModel } from '@bas/ui/hooks/use-media-viewer';
 import type { MediaPreviewItem } from '@bas/utils';
 import type { ReactionCode, ReactionSummary } from './reactions';
@@ -43,7 +44,17 @@ export type PendingInsightsStat = {
 };
 export type PendingInsightsView = {
   stats: PendingInsightsStat[];
-  chips: { id: string; name: string; count: number; share: number; muted: boolean }[];
+  chips: {
+    id: string;
+    name: string;
+    isActive: boolean;
+    icon: string | null;
+    color: string | null;
+    style: CategoryStyle | null;
+    count: number;
+    share: number;
+    muted: boolean;
+  }[];
   hiddenCount: number;
 };
 export type PendingInsightsModel = { loading: boolean; error?: string; view?: PendingInsightsView };
@@ -74,7 +85,14 @@ export type ModerationEditorModel = {
 };
 
 export type ClassificationEditorModel = {
-  options: { id: string; name: string; isActive: boolean }[];
+  options: {
+    id: string;
+    name: string;
+    isActive: boolean;
+    icon?: string | null;
+    color?: string | null;
+    style?: CategoryStyle | null;
+  }[];
   selected: string[];
   toggle: (id: string, checked: boolean) => void;
   loading: boolean;

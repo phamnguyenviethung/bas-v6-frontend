@@ -1,5 +1,6 @@
-import { IconSparkles, IconTag } from '@tabler/icons-react';
+import { IconSparkles } from '@tabler/icons-react';
 import { Badge } from '@bas/ui/components/ui/badge';
+import { CategoryBadge } from '@/features/categories';
 import { classificationLabels } from '../classification.constants';
 import type { ModerationConfession } from '../types';
 const variants = {
@@ -22,11 +23,7 @@ export function ClassificationBadges({
   return (
     <div className='classification-badges' aria-label='Phân loại confession'>
       {(item.categories ?? []).map((category) => (
-        <Badge variant={category.isActive ? 'violet' : 'secondary'} key={category.id}>
-          <IconTag aria-hidden='true' />
-          {category.name}
-          {category.isActive ? '' : ' · Ngừng hoạt động'}
-        </Badge>
+        <CategoryBadge key={category.id} category={category} inactiveSuffix=' · Ngừng hoạt động' />
       ))}
       {showClassification && (
         <Badge variant={variants[status]}>

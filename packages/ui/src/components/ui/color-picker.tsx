@@ -144,6 +144,12 @@ ColorField.Input = function ColorFieldInput({
   );
 };
 
+function ColorPickerRoot({
+  ...props
+}: React.ComponentProps<typeof AriaColorPicker>) {
+  return <AriaColorPicker {...props} />;
+}
+
 function ColorPicker({
   children,
   ...props
@@ -198,4 +204,4 @@ ColorPicker.Popover = function ColorPickerPopover({
   );
 };
 
-export { ColorSwatch, ColorArea, ColorSlider, ColorField, ColorPicker };
+export { ColorSwatch, ColorArea, ColorSlider, ColorField, ColorPicker, ColorPickerRoot };

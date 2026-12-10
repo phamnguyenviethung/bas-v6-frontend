@@ -13,5 +13,8 @@ export type PatchApiAdminConfessionCategoriesByIdBody = {
    */
   name?: string;
   description?: string | null;
+  icon?: string | null;
+  color?: string | null;
+  style?: 'soft' | 'solid' | 'outline' | 'tinted' | 'gradient' | 'dot' | null;
   isActive?: boolean;
 };

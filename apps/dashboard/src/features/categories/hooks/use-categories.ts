@@ -4,7 +4,14 @@ import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/e
 import { categoriesKey, categoriesOptions } from '../queries/categories';
 import { CategoryValidationError, removeCategory, saveCategory, toggleCategory } from '../services/categories.service';
 import type { Category, CategoriesModel, CategoryValues } from '../types';
-const empty: CategoryValues = { name: '', description: '', isActive: true };
+const empty: CategoryValues = {
+  name: '',
+  description: '',
+  isActive: true,
+  icon: null,
+  color: null,
+  style: null
+};
 export function useCategories(userId: string): CategoriesModel {
   const client = useQueryClient();
   const list = useQuery(categoriesOptions(userId));
@@ -64,7 +71,16 @@ export function useCategories(userId: string): CategoriesModel {
     edit: (category) => {
       setEditing(category);
       setValues(
-        category ? { name: category.name, description: category.description ?? '', isActive: category.isActive } : empty
+        category
+          ? {
+              name: category.name,
+              description: category.description ?? '',
+              isActive: category.isActive,
+              icon: category.icon ?? null,
+              color: category.color ?? null,
+              style: category.style ?? null
+            }
+          : empty
       );
       save.reset();
       setOpen(true);

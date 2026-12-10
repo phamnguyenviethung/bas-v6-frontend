@@ -81,6 +81,9 @@ export function analyticsCategoryBreakdown(data: ModerationAnalytics, scope: Cat
       id: item.id,
       name: item.name,
       isActive: item.isActive,
+      icon: item.icon,
+      color: item.color,
+      style: item.style,
       count: scope === 'period' ? item.periodCount : item.totalCount
     }))
     .filter((item) => item.isActive || item.count > 0)

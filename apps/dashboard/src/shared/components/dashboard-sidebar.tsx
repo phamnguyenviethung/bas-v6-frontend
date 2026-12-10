@@ -17,6 +17,8 @@ import {
   IconShieldLock
 } from '@tabler/icons-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bas/ui/components/ui/collapsible';
+import { Popover, PopoverContent, PopoverTrigger } from '@bas/ui/components/ui/popover';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@bas/ui/components/ui/tooltip';
 import type { DashboardSession } from '../types';
 
 const sidebarPages = {
@@ -45,6 +47,7 @@ type NavigationProps = {
   user: DashboardSession['user'];
   section: DashboardSection;
   onNavigate?: () => void;
+  collapsed?: boolean;
 };
 
 type Props = Omit<NavigationProps, 'user'> & {
@@ -53,20 +56,32 @@ type Props = Omit<NavigationProps, 'user'> & {
   footer?: ReactNode;
 };
 
-function SidebarLink({ page, section, onNavigate }: NavigationProps & { page: DashboardSection }) {
+function SidebarLink({ page, section, onNavigate, collapsed }: NavigationProps & { page: DashboardSection }) {
   const { to, label, icon: Icon } = sidebarPages[page];
+  const link = (
+    <Link
+      to={to}
+      activeOptions={{ exact: true }}
+      className='sidebar-item'
+      onClick={onNavigate}
+      aria-label={collapsed ? label : undefined}
+      aria-current={page === section ? 'page' : undefined}
+    >
+      <Icon aria-hidden='true' />
+      {!collapsed && <span>{label}</span>}
+    </Link>
+  );
+
+  if (!collapsed) return <li>{link}</li>;
+
   return (
     <li>
-      <Link
-        to={to}
-        activeOptions={{ exact: true }}
-        className='sidebar-item'
-        onClick={onNavigate}
-        aria-current={page === section ? 'page' : undefined}
-      >
-        <Icon aria-hidden='true' />
-        <span>{label}</span>
-      </Link>
+      <Tooltip>
+        <TooltipTrigger asChild>{link}</TooltipTrigger>
+        <TooltipContent side='right' sideOffset={10}>
+          {label}
+        </TooltipContent>
+      </Tooltip>
     </li>
   );
 }
@@ -78,6 +93,40 @@ function SidebarItems({ items, ...navigation }: NavigationProps & { items: reado
         if (typeof item === 'string') return <SidebarLink key={item} page={item} {...navigation} />;
         const current = item.children.includes(navigation.section);
         const Icon = item.icon;
+
+        if (navigation.collapsed) {
+          return (
+            <li className='sidebar-branch' data-current={current} key={item.label}>
+              <Popover>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <PopoverTrigger asChild>
+                      <button
+                        type='button'
+                        className='sidebar-item sidebar-branch-trigger'
+                        aria-label={item.label}
+                        data-current={current || undefined}
+                      >
+                        <Icon aria-hidden='true' />
+                      </button>
+                    </PopoverTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent side='right' sideOffset={10}>
+                    {item.label}
+                  </TooltipContent>
+                </Tooltip>
+                <PopoverContent side='right' align='start' sideOffset={10} className='sidebar-collapsed-popover'>
+                  <p className='sidebar-collapsed-popover-title'>{item.label}</p>
+                  <ul className='sidebar-items'>
+                    {item.children.map((page) => (
+                      <SidebarLink key={page} page={page} {...navigation} collapsed={false} />
+                    ))}
+                  </ul>
+                </PopoverContent>
+              </Popover>
+            </li>
+          );
+        }
 
         return (
           <Collapsible asChild defaultOpen={current} key={item.label}>
@@ -102,7 +151,7 @@ function SidebarItems({ items, ...navigation }: NavigationProps & { items: reado
   );
 }
 
-export function DashboardSidebar({ session, section, onNavigate, footer }: Props) {
+export function DashboardSidebar({ session, section, onNavigate, footer, collapsed = false }: Props) {
   const groups = navigationGroups(session.user);
 
   return (
@@ -110,34 +159,77 @@ export function DashboardSidebar({ session, section, onNavigate, footer }: Props
       <DashboardDecoration slot='sidebar-body' />
       <div className='sidebar-header'>
         <DashboardDecoration slot='sidebar-header' />
-        <Link to='/' activeOptions={{ exact: true }} className='dashboard-brand' onClick={onNavigate}>
-          <DashboardBrand />
+        <Link
+          to='/'
+          activeOptions={{ exact: true }}
+          className='dashboard-brand'
+          onClick={onNavigate}
+          aria-label={collapsed ? 'BAS Workspace — Trang chủ' : undefined}
+        >
+          <DashboardBrand compact={collapsed} />
         </Link>
       </div>
       <nav className='sidebar-nav' aria-label='Điều hướng quản trị'>
-        <SidebarItems user={session.user} items={groups.main} section={section} onNavigate={onNavigate} />
+        <SidebarItems
+          user={session.user}
+          items={groups.main}
+          section={section}
+          onNavigate={onNavigate}
+          collapsed={collapsed}
+        />
         {groups.content.length > 0 && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Nội dung</p>
-            <SidebarItems user={session.user} items={groups.content} section={section} onNavigate={onNavigate} />
+            <SidebarItems
+              user={session.user}
+              items={groups.content}
+              section={section}
+              onNavigate={onNavigate}
+              collapsed={collapsed}
+            />
           </div>
         )}
         {groups.account.length > 0 && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Tài khoản</p>
-            <SidebarItems user={session.user} items={groups.account} section={section} onNavigate={onNavigate} />
+            <SidebarItems
+              user={session.user}
+              items={groups.account}
+              section={section}
+              onNavigate={onNavigate}
+              collapsed={collapsed}
+            />
           </div>
         )}
         {groups.system.length > 0 && (
           <div className='sidebar-group'>
             <p className='sidebar-label'>Hệ thống</p>
-            <SidebarItems user={session.user} items={groups.system} section={section} onNavigate={onNavigate} />
+            <SidebarItems
+              user={session.user}
+              items={groups.system}
+              section={section}
+              onNavigate={onNavigate}
+              collapsed={collapsed}
+            />
           </div>
         )}
       </nav>
       {footer}
       <div className='sidebar-credit'>
-        <span title='Phiên bản'>{__APP_VERSION__}</span>
+        {collapsed ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span tabIndex={0} aria-label={`Phiên bản ${__APP_VERSION__}`}>
+                {__APP_VERSION__}
+              </span>
+            </TooltipTrigger>
+            <TooltipContent side='right' sideOffset={10}>
+              Phiên bản {__APP_VERSION__}
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          <span title='Phiên bản'>{__APP_VERSION__}</span>
+        )}
         <DashboardDecoration slot='sidebar-credit' />
       </div>
     </div>

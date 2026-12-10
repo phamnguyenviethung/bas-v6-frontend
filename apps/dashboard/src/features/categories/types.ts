@@ -1,6 +1,26 @@
 import type { GetApiAdminConfessionCategories200 } from '@bas/api/dashboard';
 export type Category = GetApiAdminConfessionCategories200['categories'][number];
-export type CategoryValues = { name: string; description: string; isActive: boolean };
+export type CategoryStyle = NonNullable<Category['style']>;
+export type CategoryVisual = {
+  id?: string;
+  name: string;
+  isActive?: boolean;
+  icon?: string | null;
+  color?: string | null;
+  style?: CategoryStyle | null;
+};
+export type CategoryValues = {
+  name: string;
+  description: string;
+  isActive: boolean;
+  icon: string | null;
+  color: string | null;
+  style: CategoryStyle | null;
+};
+export type CategoryFieldError = {
+  field: 'name' | 'description' | 'icon' | 'color' | 'style';
+  message: string;
+};
 export type CategoryEditorModel = {
   open: boolean;
   editing: boolean;
@@ -10,7 +30,7 @@ export type CategoryEditorModel = {
   save: () => void;
   saving: boolean;
   error?: string;
-  fieldError?: { field: 'name' | 'description'; message: string };
+  fieldError?: CategoryFieldError;
 };
 export type CategoriesModel = {
   items: Category[];

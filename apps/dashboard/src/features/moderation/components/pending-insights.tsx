@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { CategoryIcon, categoryAccentCssVars } from '@/features/categories';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import type { PendingInsightsModel } from '../types';
 
@@ -26,16 +27,21 @@ export function PendingInsights({ loading, error, view }: PendingInsightsModel) 
         <div className='approval-insights-categories'>
           <h2>Danh mục đang chờ</h2>
           <ul>
-            {view.chips.map((chip) => (
-              <li
-                key={chip.id}
-                data-muted={chip.muted || undefined}
-                style={{ '--share': `${Math.max(6, Math.round(chip.share * 100))}%` } as CSSProperties}
-              >
-                <span>{chip.name}</span>
-                <b>{chip.count}</b>
-              </li>
-            ))}
+            {view.chips.map((chip) => {
+              const accentVars = !chip.muted && chip.isActive ? categoryAccentCssVars(chip.color) : undefined;
+              return (
+                <li
+                  key={chip.id}
+                  data-muted={chip.muted || undefined}
+                  data-cat-accent={accentVars ? 'true' : undefined}
+                  style={{ ...accentVars, '--share': `${Math.max(6, Math.round(chip.share * 100))}%` } as CSSProperties}
+                >
+                  {!chip.muted && <CategoryIcon icon={chip.icon} />}
+                  <span>{chip.name}</span>
+                  <b>{chip.count}</b>
+                </li>
+              );
+            })}
             {view.hiddenCount > 0 && <li className='approval-insights-more'>+{view.hiddenCount} danh mục khác</li>}
           </ul>
         </div>

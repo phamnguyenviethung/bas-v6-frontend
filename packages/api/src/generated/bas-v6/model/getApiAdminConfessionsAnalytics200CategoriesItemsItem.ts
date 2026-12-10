@@ -10,6 +10,9 @@ export type GetApiAdminConfessionsAnalytics200CategoriesItemsItem = {
   id: string;
   name: string;
   isActive: boolean;
+  icon: string | null;
+  color: string | null;
+  style: 'soft' | 'solid' | 'outline' | 'tinted' | 'gradient' | 'dot' | null;
   periodCount: number;
   totalCount: number;
 };

@@ -10,5 +10,8 @@ export type GetApiAdminConfessionsPendingInsights200CategoriesItem = {
   id: string;
   name: string;
   isActive: boolean;
+  icon: string | null;
+  color: string | null;
+  style: 'soft' | 'solid' | 'outline' | 'tinted' | 'gradient' | 'dot' | null;
   count: number;
 };

@@ -10,4 +10,7 @@ export type ModerationConfessionCategoriesItem = {
   id: string;
   name: string;
   isActive: boolean;
+  icon: string | null;
+  color: string | null;
+  style: 'soft' | 'solid' | 'outline' | 'tinted' | 'gradient' | 'dot' | null;
 };

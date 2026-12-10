@@ -58,7 +58,15 @@ export function useClassificationEditor(
   const options = [...(categories.data ?? [])];
   for (const category of item?.categories ?? [])
     if (!options.some((option) => option.id === category.id))
-      options.push({ ...category, description: null, createdAt: '', updatedAt: '' });
+      options.push({
+        ...category,
+        description: null,
+        icon: category.icon ?? null,
+        color: category.color ?? null,
+        style: category.style ?? null,
+        createdAt: '',
+        updatedAt: ''
+      });
   return {
     options: options.filter(
       (category) =>
