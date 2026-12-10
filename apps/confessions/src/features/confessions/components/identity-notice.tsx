@@ -7,7 +7,7 @@ export function IdentityNotice({ identity }: { identity: VisitorIdentity }) {
     return (
       <Alert variant='destructive' className='identity-notice'>
         <AlertDescription>
-          Chưa tải được thông tin của bạn. Vui lòng thử lại nhé.
+          Có lỗi xảy ra.
           <Button variant='outline' className='mt-2 h-11 rounded-full px-4' type='button' onClick={identity.retry}>
             Thử lại
           </Button>

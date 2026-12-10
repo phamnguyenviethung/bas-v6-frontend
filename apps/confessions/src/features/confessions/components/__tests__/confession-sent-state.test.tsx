@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RouterContextProvider, createMemoryHistory, createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
+import { SUCCESS_EFFECTS } from '../../services/success-effect.service';
 import type { ConfessionFormViewModel } from '../../types';
 import { ConfessionSentState } from '../confession-sent-state';
 
@@ -16,12 +17,7 @@ function createFormModel(overrides: Partial<ConfessionFormViewModel> = {}): Conf
     saveToMine: true,
     savedToMine: true,
     sent: true,
-    sentReceipt: {
-      id: '12345678-90ab-cdef-1234-567890abcdef',
-      shortId: '12345678',
-      copied: false,
-      copy: noop
-    },
+    successEffect: 'ripple-bloom',
     isPending: false,
     canSubmit: false,
     cardRef: { current: null },
@@ -77,12 +73,12 @@ function renderSentState(form: ConfessionFormViewModel) {
 }
 
 describe('ConfessionSentState', () => {
-  test('renders friendly confirmation, status badge, copyable short ID, and removes optional copy from feedback', () => {
+  test('renders friendly confirmation without status badge or ID receipt, and omits optional copy from feedback', () => {
     const html = renderSentState(createFormModel());
 
     expect(html).toContain('Confession đã được gửi đi');
-    expect(html).toContain('Đang chờ duyệt');
-    expect(html).toContain('12345678');
+    expect(html).not.toContain('Đang chờ duyệt');
+    expect(html).not.toContain('success-id-chip');
     expect(html).toContain('Xem confession của tôi');
     expect(html).toContain('Viết bài khác');
     expect(html).toContain('Trải nghiệm gửi bài hôm nay thế nào?');
@@ -90,16 +86,20 @@ describe('ConfessionSentState', () => {
     expect(html.toLowerCase()).not.toContain('không bắt buộc');
   });
 
-  test('reflects copied state, non-saved-to-mine copy, open feedback drawer, and submitted thank-you state', () => {
+  test('renders every randomized success effect variant cleanly', () => {
+    for (const effect of SUCCESS_EFFECTS) {
+      const html = renderSentState(createFormModel({ successEffect: effect }));
+      expect(html).toContain(`data-effect="${effect}"`);
+      expect(html).toContain('success-check-path');
+      expect(html.toLowerCase()).not.toContain('không bắt buộc');
+    }
+  });
+
+  test('reflects non-saved-to-mine copy, open feedback drawer, and submitted thank-you state', () => {
     const openFeedbackHtml = renderSentState(
       createFormModel({
         savedToMine: false,
-        sentReceipt: {
-          id: '12345678-90ab-cdef-1234-567890abcdef',
-          shortId: '12345678',
-          copied: true,
-          copy: noop
-        },
+        successEffect: 'paper-plane',
         feedback: {
           rating: 5,
           hoveredRating: null,
@@ -119,7 +119,7 @@ describe('ConfessionSentState', () => {
 
     expect(openFeedbackHtml).toContain('không lưu trong “Của tôi”');
     expect(openFeedbackHtml).not.toContain('Xem confession của tôi');
-    expect(openFeedbackHtml).toContain('Đã sao chép');
+    expect(openFeedbackHtml).toContain('data-effect="paper-plane"');
     expect(openFeedbackHtml).toContain('data-open="true"');
     expect(openFeedbackHtml).not.toContain('inert=""');
     expect(openFeedbackHtml).toContain('Rất thích!');
@@ -127,6 +127,7 @@ describe('ConfessionSentState', () => {
 
     const submittedHtml = renderSentState(
       createFormModel({
+        successEffect: 'starlight-arc',
         feedback: {
           rating: 4,
           hoveredRating: null,

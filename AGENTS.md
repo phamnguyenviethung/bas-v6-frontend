@@ -32,7 +32,7 @@ Start with [ARCHITECTURE.md](./ARCHITECTURE.md). This workspace uses pnpm + Nx, 
 
 - Confessions uses TanStack Start SSR; dashboard retains its SPA configuration.
 - Confessions imports `@bas/api/confessions` and calls same-origin endpoints. `BACKEND_API_URL` is server-only and must never become a `VITE_` variable. Keep dashboard API configuration separate.
-- FingerprintJS runs after hydration only when the HttpOnly `bas_vid` cookie is missing; it is sent once to `/api/confessions/identity`, with explicit retry and no fallback ID. The browser never sends `visitorId` afterwards: the BFF reads the encrypted cookie and injects it upstream (`VISITOR_COOKIE_SECRET`, server-only).
+- FingerprintJS runs after hydration only when the HttpOnly `bas_vid` cookie is missing; it is sent once to `/api/confessions/bas`, with explicit retry and no fallback ID. The browser never sends `visitorId` afterwards: the BFF reads the encrypted cookie and injects it upstream (`VISITOR_COOKIE_SECRET`, server-only).
 - Create QueryClient per router/SSR request. Mine query is enabled only once the visitor session is ready.
 - Content needs at least 100 characters, with **no 5,000-character cap**. Allow up to 10 files: images 10 MB, videos 100 MB/60 seconds.
 - Retain input on failure, prevent duplicate sends, retry failed uploads and preserve media order. Keep assets reusable after 429; other submission errors may require re-upload because the backend cleans assets.

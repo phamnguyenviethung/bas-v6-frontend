@@ -133,7 +133,9 @@ describe('same-origin Confessions server', () => {
     });
     expect((await proxyConfessions(tampered, 'mine')).status).toBe(400);
     delete process.env.VISITOR_COOKIE_SECRET;
-    expect((await proxyConfessions(new Request(`${origin}/api/confessions/mine`), 'mine')).status).toBe(503);
+    const unconfigured = await proxyConfessions(new Request(`${origin}/api/confessions/mine`), 'mine');
+    expect(unconfigured.status).toBe(503);
+    expect(await unconfigured.json()).toEqual({ message: 'Có lỗi xảy ra.' });
     expect(sentUrl).toBe('');
   });
   test('create replaces the session marker with the cookie visitor and drops spoofed ids', async () => {
@@ -145,8 +147,9 @@ describe('same-origin Confessions server', () => {
     await proxyConfessions(createRequest(JSON.stringify({ content: 'x'.repeat(100) })), 'create');
     expect(JSON.parse(String(sentOptions?.body))).toEqual({ content: 'x'.repeat(100) });
     sentUrl = '';
-    const missingCookie = createRequest(undefined, { cookie: '' });
-    expect((await proxyConfessions(missingCookie, 'create')).status).toBe(400);
+    const missingCookie = await proxyConfessions(createRequest(undefined, { cookie: '' }), 'create');
+    expect(missingCookie.status).toBe(400);
+    expect(await missingCookie.json()).toEqual({ message: 'Có lỗi xảy ra.' });
     expect(sentUrl).toBe('');
   });
   test('strips visitorId, ipHash, userAgent and internal fields from public responses while preserving staff nickname', async () => {

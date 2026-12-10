@@ -81,13 +81,13 @@ export interface ConfessionFeedbackViewModel {
   submit: () => void;
 }
 
-export interface SentConfessionReceipt {
-  id: string;
-  shortId: string;
-  copied: boolean;
-  copyError?: string;
-  copy: () => void;
-}
+export type SuccessEffectId =
+  | 'ripple-bloom'
+  | 'paper-plane'
+  | 'soft-confetti'
+  | 'envelope-seal'
+  | 'starlight-arc'
+  | 'petal-drift';
 
 export interface ConfessionFormViewModel {
   content: string;
@@ -98,7 +98,7 @@ export interface ConfessionFormViewModel {
   saveToMine: boolean;
   savedToMine: boolean;
   sent: boolean;
-  sentReceipt: SentConfessionReceipt | null;
+  successEffect: SuccessEffectId;
   isPending: boolean;
   errorMessage?: string;
   canSubmit: boolean;

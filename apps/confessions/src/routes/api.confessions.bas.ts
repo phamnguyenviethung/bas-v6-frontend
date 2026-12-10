@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { visitorIdentityResponse } from '@/features/confessions/server';
-export const Route = createFileRoute('/api/confessions/identity')({
+export const Route = createFileRoute('/api/confessions/bas')({
   server: {
     handlers: {
       GET: ({ request }) => visitorIdentityResponse(request),

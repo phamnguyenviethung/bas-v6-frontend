@@ -16,7 +16,7 @@ const form: ConfessionFormViewModel = {
   saveToMine: true,
   savedToMine: true,
   sent: false,
-  sentReceipt: null,
+  successEffect: 'ripple-bloom',
   isPending: false,
   canSubmit: false,
   cardRef: { current: null },

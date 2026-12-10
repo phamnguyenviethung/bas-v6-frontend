@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 const claim = (body: unknown, headers: Record<string, string> = {}) =>
-  new Request(`${origin}/api/confessions/identity`, {
+  new Request(`${origin}/api/confessions/bas`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', origin, ...headers },
     body: JSON.stringify(body)
@@ -50,12 +50,12 @@ describe('visitor identity route', () => {
     expect(cookie).toContain('Secure');
     expect(cookie).not.toContain('a1b2c3d4e5f6');
     const ready = await visitorIdentityResponse(
-      new Request(`${origin}/api/confessions/identity`, { headers: { cookie: cookie.split(';')[0] } })
+      new Request(`${origin}/api/confessions/bas`, { headers: { cookie: cookie.split(';')[0] } })
     );
     expect(await ready.json()).toEqual({ ready: true });
   });
   test('GET reports not ready without a cookie', async () => {
-    const response = await visitorIdentityResponse(new Request(`${origin}/api/confessions/identity`));
+    const response = await visitorIdentityResponse(new Request(`${origin}/api/confessions/bas`));
     expect(await response.json()).toEqual({ ready: false });
   });
   test('rejects invalid ids, foreign origins and missing configuration', async () => {

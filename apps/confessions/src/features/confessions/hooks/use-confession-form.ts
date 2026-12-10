@@ -1,10 +1,10 @@
-import type { ConfessionFormViewModel } from '../types';
+import type { ConfessionFormViewModel, SuccessEffectId } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useCopyText } from '@bas/ui/hooks/use-copy-text';
 import { MIN_CONTENT_LENGTH } from '../constants';
 import { apiErrorMessage } from '../services/api-error.service';
 import { submitConfession, type SubmitConfessionInput } from '../services/confessions.service';
+import { DEFAULT_SUCCESS_EFFECT, pickSuccessEffect } from '../services/success-effect.service';
 import { cacheSubmittedConfession } from '../queries/mine-query';
 import { useAttachments } from './use-attachments';
 import { useConfessionFeedback } from './use-confession-feedback';
@@ -16,7 +16,8 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const [saveToMine, setSaveToMine] = useState(true);
   const [savedToMine, setSavedToMine] = useState(true);
   const [sent, setSent] = useState(false);
-  const [sentConfessionId, setSentConfessionId] = useState<string | null>(null);
+  const [successEffect, setSuccessEffect] = useState<SuccessEffectId>(DEFAULT_SUCCESS_EFFECT);
+  const lastSuccessEffect = useRef<SuccessEffectId | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const contentInput = useRef<HTMLTextAreaElement>(null);
@@ -25,7 +26,6 @@ export function useConfessionForm(): ConfessionFormViewModel {
   const identity = useVisitorIdentity(saveToMine);
   const attachments = useAttachments();
   const feedbackController = useConfessionFeedback();
-  const clipboard = useCopyText(sentConfessionId ?? '');
   const queryClient = useQueryClient();
 
   useEffect(() => () => controller.current?.abort(), []);
@@ -48,8 +48,10 @@ export function useConfessionForm(): ConfessionFormViewModel {
     onSuccess: (confession, input) => {
       const wasSavedToMine = Boolean(input.saveToMine);
       if (wasSavedToMine) cacheSubmittedConfession(queryClient, confession);
+      const nextEffect = pickSuccessEffect(lastSuccessEffect.current);
+      lastSuccessEffect.current = nextEffect;
+      setSuccessEffect(nextEffect);
       setSavedToMine(wasSavedToMine);
-      setSentConfessionId(confession.id ?? null);
       setContent('');
       setTouched(false);
       attachments.clear();
@@ -94,7 +96,6 @@ export function useConfessionForm(): ConfessionFormViewModel {
   }
 
   function writeAnother() {
-    setSentConfessionId(null);
     feedbackController.reset();
     setSent(false);
     submission.reset();
@@ -102,17 +103,6 @@ export function useConfessionForm(): ConfessionFormViewModel {
   }
 
   const { reset: _resetFeedback, ...feedback } = feedbackController;
-  const sentReceipt = sentConfessionId
-    ? {
-        id: sentConfessionId,
-        shortId: sentConfessionId.slice(0, 8),
-        copied: clipboard.copied,
-        copyError: clipboard.copyError,
-        copy: () => {
-          void clipboard.copy();
-        }
-      }
-    : null;
 
   return {
     content,
@@ -123,7 +113,7 @@ export function useConfessionForm(): ConfessionFormViewModel {
     saveToMine,
     savedToMine,
     sent,
-    sentReceipt,
+    successEffect,
     isPending: submission.isPending,
     errorMessage: submission.isError ? apiErrorMessage(submission.error) : undefined,
     canSubmit,
