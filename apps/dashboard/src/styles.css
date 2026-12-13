@@ -27,6 +27,7 @@
 @import './features/onboarding/styles.css';
 @import './features/appearance/styles.css';
 @import './features/profile/styles.css';
+@import './features/mcp-oauth/styles.css';
 @import './features/faqs/styles.css';
 @import './features/feedback/styles.css';
 @theme inline {

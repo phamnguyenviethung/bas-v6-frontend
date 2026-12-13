@@ -21,7 +21,6 @@ export interface StaffProfile {
   sex: 'male' | 'female' | 'other' | null;
   isActive: boolean;
   workingStatus: StaffProfileWorkingStatus;
-  mcpApiKey?: string | null;
   createdAt: string;
   updatedAt: string;
 }

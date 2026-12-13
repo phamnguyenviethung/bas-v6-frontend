@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dashboardErrorMessage, dashboardErrorStatus } from '@/shared/services/error-message';
 import { signInDashboard, signInGoogleDashboard } from '../services/auth.service';
 import { replaceWorkspaceSession } from '../queries/session';
-export function useLoginForm() {
+export function useLoginForm(returnTo?: string) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -12,7 +12,7 @@ export function useLoginForm() {
     mutationFn: signInDashboard,
     onSuccess: (user) => replaceWorkspaceSession(client, user)
   });
-  const google = useMutation({ mutationFn: signInGoogleDashboard });
+  const google = useMutation({ mutationFn: () => signInGoogleDashboard(returnTo) });
   return {
     email,
     setEmail,

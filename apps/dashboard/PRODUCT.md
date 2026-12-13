@@ -20,7 +20,7 @@ Success means moderators can process queues rapidly and accurately with full aud
 
 ## Positioning
 
-A specialized internal workspace tailored to a student-run high school confession operation: pairs high-throughput batch approval using numbered publishing templates with automated AI categorization and highlight suggestions, a personal MCP API key (`cfs_pat_…`) for AI assistants, live public-site theme management, and privacy-respecting cohort onboarding.
+A specialized internal workspace tailored to a student-run high school confession operation: pairs high-throughput batch approval using numbered publishing templates with automated AI categorization and highlight suggestions, automatic MCP OAuth 2.1 authorization for AI assistants, live public-site theme management, and privacy-respecting cohort onboarding.
 
 ## Operating Context
 
@@ -33,7 +33,7 @@ A specialized internal workspace tailored to a student-run high school confessio
   - `/faqs`: Ordered FAQ management with a restricted Tiptap rich-text editor, live preview, `Ctrl/Cmd+S` save, unsaved-change warnings, and 409 revision-conflict comparison.
   - `/staff` & `/roles`: Super Admin people directory (filters by role, `generation`, access activation, work status; bulk email import up to 100 Google-only accounts) and non-hierarchical RBAC role editor with immutable role codes.
   - `/appearance`: Super Admin controls for public Confessions theme presets, decorations, and seasonal effects backed by inert `/theme-preview`.
-  - `/profile`: Self-service identity/avatar updates, personal moderation statistics, and personal MCP API key regeneration.
+  - `/profile`: Self-service identity/avatar updates, personal moderation statistics, and connected MCP AI applications management (plus `/oauth/authorize` consent flow).
 
 ## Capabilities and Constraints
 

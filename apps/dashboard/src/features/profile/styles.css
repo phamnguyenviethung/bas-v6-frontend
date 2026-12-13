@@ -608,26 +608,6 @@
   color: var(--muted-foreground);
   pointer-events: none;
 }
-.mcp-key-input {
-  height: 40px;
-  padding-left: 36px;
-  padding-right: 40px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  background: color-mix(in srgb, var(--background) 70%, transparent);
-}
-.mcp-eye-btn {
-  position: absolute;
-  right: 4px;
-  width: 32px;
-  height: 32px;
-  color: var(--muted-foreground);
-  transition: color 0.15s ease;
-}
-.mcp-eye-btn:hover {
-  color: var(--foreground);
-}
 .mcp-actions-group {
   display: flex;
   align-items: center;
@@ -651,4 +631,3 @@
     width: 100%;
   }
 }
-

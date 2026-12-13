@@ -30,8 +30,16 @@ function GoogleMark() {
     </svg>
   );
 }
-export function LoginForm({ connectionError, onRetry }: { connectionError?: string; onRetry: () => void }) {
-  const form = useLoginForm();
+export function LoginForm({
+  connectionError,
+  onRetry,
+  returnTo
+}: {
+  connectionError?: string;
+  onRetry: () => void;
+  returnTo?: string;
+}) {
+  const form = useLoginForm(returnTo);
   return (
     <main className='login-page'>
       <header className='login-header'>
