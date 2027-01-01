@@ -993,3 +993,12 @@
     display: none;
   }
 }
+
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-xmas-sidebar-sprig,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-new-year-sidebar-burst,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-tet-sidebar-branch,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-xmas-sidebar-credit,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-new-year-sidebar-credit,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-tet-sidebar-credit {
+  display: none;
+}

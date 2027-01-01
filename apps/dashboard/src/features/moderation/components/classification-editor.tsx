@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { IconLoader2, IconPlus, IconSearch, IconSparkles, IconTag } from '@tabler/icons-react';
+import { IconLoader2, IconPlus, IconSearch, IconSparkles } from '@tabler/icons-react';
+import { CategoryBadge, CategoryIcon, categoryAccentCssVars } from '@/features/categories';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
@@ -70,13 +71,7 @@ export function ClassificationEditor({
       <div className='detail-category-chips' aria-label='Danh mục confession'>
         {categories.length > 0 ? (
           categories.map((category) => (
-            <Badge variant={category.isActive ? 'violet' : 'secondary'} key={category.id}>
-              <IconTag aria-hidden='true' />
-              <span>
-                {category.name}
-                {category.isActive ? '' : ' (ngừng)'}
-              </span>
-            </Badge>
+            <CategoryBadge key={category.id} category={category} inactiveSuffix=' (ngừng)' />
           ))
         ) : (
           <span className='detail-category-empty-text'>Chưa gán danh mục</span>
@@ -150,6 +145,7 @@ export function ClassificationEditor({
                 >
                   {filteredOptions.map((category) => {
                     const checked = model.selected.includes(category.id);
+                    const accentVars = category.isActive ? categoryAccentCssVars(category.color) : undefined;
                     return (
                       <label
                         key={category.id}
@@ -163,6 +159,13 @@ export function ClassificationEditor({
                           disabled={model.saving}
                           onCheckedChange={(nextChecked) => model.toggle(category.id, nextChecked === true)}
                         />
+                        <span
+                          className='detail-category-option-icon'
+                          data-cat-accent={accentVars ? 'true' : undefined}
+                          style={accentVars}
+                        >
+                          <CategoryIcon icon={category.icon} />
+                        </span>
                         <span className='detail-category-option-name'>
                           {category.name}
                           {category.isActive ? '' : ' (ngừng hoạt động)'}

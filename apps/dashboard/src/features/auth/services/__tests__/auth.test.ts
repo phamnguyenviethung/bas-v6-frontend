@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { parseDashboardUser } from '../auth.service';
+import { parseDashboardUser, resolveAuthCallbackUrl, resolveAuthErrorCallbackUrl } from '../auth.service';
 const user = {
   isSuperAdmin: false,
   permissions: ['confessions:read'],
@@ -33,4 +33,17 @@ test('onboarding state is loaded live and required for a trusted session', () =>
       .onboardingCompleted
   ).toBe(false);
   expect(() => parseDashboardUser({ ...user, profile: { isActive: true } })).toThrow();
+});
+
+test('Google OAuth callback URL preserves safe relative return paths and rejects external URLs', () => {
+  const origin = 'https://dashboard.bas.test';
+  expect(resolveAuthCallbackUrl(origin, '/oauth/authorize?request=req_123')).toBe(
+    'https://dashboard.bas.test/oauth/authorize?request=req_123'
+  );
+  expect(resolveAuthErrorCallbackUrl(origin, '/oauth/authorize?request=req_123')).toBe(
+    'https://dashboard.bas.test/oauth/authorize?request=req_123&loginError=google'
+  );
+  for (const unsafe of ['', '//evil.example/cb', 'https://evil.example/cb', 'javascript:alert(1)']) {
+    expect(resolveAuthCallbackUrl(origin, unsafe)).toBe('https://dashboard.bas.test/');
+  }
 });

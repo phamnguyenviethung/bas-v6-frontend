@@ -19,6 +19,7 @@ import {
   DialogFooter
 } from '@bas/ui/components/ui/dialog';
 import { useCategories } from '../hooks/use-categories';
+import { CategoryBadge } from '../components/category-badge';
 import { CategoryEditor } from '../components/category-editor';
 function Workspace({ session }: { session: DashboardSession }) {
   const model = useCategories(session.user.id);
@@ -106,7 +107,7 @@ function Workspace({ session }: { session: DashboardSession }) {
                 model.items.map((category) => (
                   <TableRow key={category.id}>
                     <TableCell>
-                      <strong>{category.name}</strong>
+                      <CategoryBadge category={category} size='md' inactiveSuffix={false} />
                       <p className='category-description'>{category.description || 'Chưa có mô tả cho AI.'}</p>
                     </TableCell>
                     <TableCell>

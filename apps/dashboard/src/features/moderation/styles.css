@@ -443,6 +443,17 @@ button[data-slot='button'].detail-category-trigger:hover:not(:disabled) {
   background: color-mix(in srgb, var(--primary) 8%, transparent);
   font-weight: 500;
 }
+.detail-category-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--cat-bar, var(--muted-foreground));
+}
+.detail-category-option-icon svg {
+  width: 15px;
+  height: 15px;
+}
 .detail-category-option-name {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1773,19 +1784,26 @@ button[data-slot='button'].detail-category-ai-btn:hover:not(:disabled) {
   list-style: none;
 }
 .approval-insights-categories li {
+  --chip-accent: var(--cat-bar, var(--primary));
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   max-width: 100%;
   padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--chip-accent) 26%, var(--border));
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--primary) 16%, transparent) var(--share, 0%),
+    color-mix(in srgb, var(--chip-accent) 16%, transparent) var(--share, 0%),
     transparent var(--share, 0%)
   );
   font-size: 12px;
+}
+.approval-insights-categories li > svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--chip-accent);
 }
 .approval-insights-categories li span {
   min-width: 0;
@@ -1795,7 +1813,8 @@ button[data-slot='button'].detail-category-ai-btn:hover:not(:disabled) {
 }
 .approval-insights-categories li b {
   font-weight: 600;
-  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  color: var(--chip-accent);
 }
 .approval-insights-categories li[data-muted] {
   border-style: dashed;

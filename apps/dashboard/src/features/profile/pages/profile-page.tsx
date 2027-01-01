@@ -3,8 +3,8 @@ import {
   IconArrowUpRight,
   IconCalendar,
   IconEdit,
-  IconKey,
   IconMail,
+  IconPlugConnected,
   IconRefresh,
   IconShieldCheck,
   IconSparkles
@@ -20,7 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@bas/ui/components/ui/
 import { ToggleGroup, ToggleGroupItem } from '@bas/ui/components/ui/toggle-group';
 import { Skeleton } from '@bas/ui/components/ui/skeleton';
 import { ProfileEditor } from '../components/profile-editor';
-import { McpTokenCard } from '../components/mcp-token-card';
+import { McpConnectionsCard } from '@/features/mcp-oauth';
 import { ProfileStatistics } from '../components/profile-statistics';
 import { useProfile } from '../hooks/use-profile';
 import { formatDateTime } from '@bas/utils';
@@ -101,8 +101,8 @@ function Workspace({ session }: { session: DashboardSession }) {
               Chỉnh sửa hồ sơ
             </TabsTrigger>
             <TabsTrigger value='mcp'>
-              <IconKey aria-hidden='true' />
-              Khóa MCP
+              <IconPlugConnected aria-hidden='true' />
+              Kết nối MCP
             </TabsTrigger>
           </TabsList>
           {model.canReadCfs && (
@@ -202,11 +202,11 @@ function Workspace({ session }: { session: DashboardSession }) {
           <TabsContent value='mcp'>
             <div className='profile-section-heading'>
               <div>
-                <h2>Khóa MCP</h2>
-                <p>Khóa xác thực cá nhân để kết nối trợ lý AI.</p>
+                <h2>Kết nối MCP</h2>
+                <p>Kết nối trợ lý AI tự động qua URL MCP và quản lý các ứng dụng đã cấp quyền.</p>
               </div>
             </div>
-            <McpTokenCard user={user} />
+            <McpConnectionsCard />
           </TabsContent>
         </Tabs>
       </div>

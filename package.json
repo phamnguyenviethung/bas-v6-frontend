@@ -1,6 +1,6 @@
 {
   "name": "@bas/source",
-  "version": "26.1.2",
+  "version": "27.0.0",
   "license": "MIT",
   "private": true,
   "packageManager": "pnpm@12.15.0",

@@ -21,7 +21,6 @@ export type GetApiStaffById200UserProfile = {
   sex: 'male' | 'female' | 'other' | null;
   isActive: boolean;
   workingStatus: GetApiStaffById200UserProfileWorkingStatus;
-  mcpApiKey?: string | null;
   createdAt: string;
   updatedAt: string;
 };

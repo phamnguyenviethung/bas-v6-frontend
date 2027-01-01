@@ -16,6 +16,7 @@ import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as OauthAuthorizeRouteImport } from './routes/oauth.authorize'
 import { Route as RolesIndexRouteImport } from './routes/roles.index'
 import { Route as RolesRoleIdRouteImport } from './routes/roles.$roleId'
 import { Route as RolesNewRouteImport } from './routes/roles.new'
@@ -58,6 +59,11 @@ const ModerationRoute = ModerationRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeRoute = OauthAuthorizeRouteImport.update({
+  id: '/oauth/authorize',
+  path: '/oauth/authorize',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RolesIndexRoute = RolesIndexRouteImport.update({
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
   '/roles/new': typeof RolesNewRoute
   '/staff/import': typeof StaffImportRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
   '/roles/new': typeof RolesNewRoute
   '/staff/import': typeof StaffImportRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/moderation': typeof ModerationRoute
   '/profile': typeof ProfileRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/roles/$roleId': typeof RolesRoleIdRoute
   '/roles/new': typeof RolesNewRoute
   '/staff/import': typeof StaffImportRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/moderation'
     | '/profile'
+    | '/oauth/authorize'
     | '/roles/$roleId'
     | '/roles/new'
     | '/staff/import'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/moderation'
     | '/profile'
+    | '/oauth/authorize'
     | '/roles/$roleId'
     | '/roles/new'
     | '/staff/import'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/moderation'
     | '/profile'
+    | '/oauth/authorize'
     | '/roles/$roleId'
     | '/roles/new'
     | '/staff/import'
@@ -215,6 +227,7 @@ export interface RootRouteChildren {
   FeedbackRoute: typeof FeedbackRoute
   ModerationRoute: typeof ModerationRoute
   ProfileRoute: typeof ProfileRoute
+  OauthAuthorizeRoute: typeof OauthAuthorizeRoute
   RolesRoleIdRoute: typeof RolesRoleIdRoute
   RolesNewRoute: typeof RolesNewRoute
   StaffImportRoute: typeof StaffImportRoute
@@ -274,6 +287,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize': {
+      id: '/oauth/authorize'
+      path: '/oauth/authorize'
+      fullPath: '/oauth/authorize'
+      preLoaderRoute: typeof OauthAuthorizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roles/': {
@@ -343,6 +363,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedbackRoute: FeedbackRoute,
   ModerationRoute: ModerationRoute,
   ProfileRoute: ProfileRoute,
+  OauthAuthorizeRoute: OauthAuthorizeRoute,
   RolesRoleIdRoute: RolesRoleIdRoute,
   RolesNewRoute: RolesNewRoute,
   StaffImportRoute: StaffImportRoute,

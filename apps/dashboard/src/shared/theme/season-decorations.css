@@ -367,3 +367,8 @@
     animation: none !important;
   }
 }
+
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-season-sidebar-branch,
+.dashboard-shell[data-sidebar-collapsed='true'] .dashboard-sidebar .dash-season-sidebar-credit {
+  display: none;
+}

@@ -44,9 +44,9 @@ test('categories are sorted by count, uncategorized is included, and shares neve
     ...base,
     uncategorized: 3,
     categories: [
-      { id: 'a', name: 'Học tập', isActive: true, count: 2 },
-      { id: 'b', name: 'Tình cảm', isActive: false, count: 9 },
-      { id: 'c', name: 'Khác', isActive: true, count: 14 }
+      { id: 'a', name: 'Học tập', isActive: true, icon: 'school', color: '#4f46e5', style: 'soft', count: 2 },
+      { id: 'b', name: 'Tình cảm', isActive: false, icon: 'heart', color: '#e11d48', style: 'gradient', count: 9 },
+      { id: 'c', name: 'Khác', isActive: true, icon: null, color: null, style: null, count: 14 }
     ]
   });
   expect(view.chips.map((chip) => chip.name)).toEqual([
@@ -55,6 +55,12 @@ test('categories are sorted by count, uncategorized is included, and shares neve
     'Chưa phân loại',
     'Học tập'
   ]);
+  expect(view.chips.find((chip) => chip.id === 'a')).toMatchObject({
+    icon: 'school',
+    color: '#4f46e5',
+    style: 'soft',
+    isActive: true
+  });
   expect(view.chips.every((chip) => chip.share <= 1)).toBe(true);
   expect(view.chips.find((chip) => chip.id === 'uncategorized')!.muted).toBe(true);
 });
@@ -64,6 +70,9 @@ test('long category lists collapse into a counter', () => {
     id: String(index),
     name: `Mục ${index}`,
     isActive: true,
+    icon: null,
+    color: null,
+    style: null,
     count: 1
   }));
   const view = summarizePendingInsights({ ...base, categories });

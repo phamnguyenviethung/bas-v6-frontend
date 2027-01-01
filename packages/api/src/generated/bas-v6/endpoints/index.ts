@@ -7,6 +7,7 @@ export * from './confession-categories/confession-categories.ts';
 export * from './default/default.ts';
 export * from './faqs/faqs.ts';
 export * from './feedback/feedback.ts';
+export * from './mcp-oauth/mcp-oauth.ts';
 export * from './moderation/moderation.ts';
 export * from './permissions/permissions.ts';
 export * from './roles/roles.ts';

@@ -13,3 +13,4 @@ export * from './endpoints/faqs/faqs.ts';
 export * from './endpoints/permissions/permissions.ts';
 export * from './endpoints/admin-feedback/admin-feedback.ts';
 export * from './endpoints/feedback/feedback.ts';
+export * from './endpoints/mcp-oauth/mcp-oauth.ts';

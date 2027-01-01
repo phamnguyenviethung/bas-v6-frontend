@@ -9,9 +9,9 @@ import {
   IconSend,
   IconClockCheck,
   IconUser,
-  IconTag,
   IconMessageReport
 } from '@tabler/icons-react';
+import { CategoryBadge } from '@/features/categories';
 import { Badge } from '@bas/ui/components/ui/badge';
 import { Button } from '@bas/ui/components/ui/button';
 import { Checkbox } from '@bas/ui/components/ui/checkbox';
@@ -118,13 +118,7 @@ export function ApprovalCard({
             )}
             {item.categories.map((category) => (
               <li key={category.id}>
-                <Badge variant='secondary'>
-                  <IconTag aria-hidden='true' />
-                  <span>
-                    {category.name}
-                    {category.isActive ? '' : ' (ngừng hoạt động)'}
-                  </span>
-                </Badge>
+                <CategoryBadge category={category} inactiveSuffix=' (ngừng hoạt động)' />
               </li>
             ))}
           </ul>

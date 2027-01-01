@@ -48,11 +48,26 @@ export async function signInDashboard(input: { email: string; password: string }
   if (result.error) throw new DashboardApiError(result.error.status);
   return parseDashboardUser((await getApiStaffMe()).user);
 }
-export async function signInGoogleDashboard() {
+export function resolveAuthCallbackUrl(origin: string, returnTo?: string): string {
+  if (!returnTo || !returnTo.startsWith('/') || returnTo.startsWith('//')) return `${origin}/`;
+  try {
+    const resolved = new URL(returnTo, origin);
+    return resolved.origin === origin ? resolved.toString() : `${origin}/`;
+  } catch {
+    return `${origin}/`;
+  }
+}
+export function resolveAuthErrorCallbackUrl(origin: string, returnTo?: string): string {
+  const url = new URL(resolveAuthCallbackUrl(origin, returnTo));
+  url.searchParams.set('loginError', 'google');
+  return url.toString();
+}
+export async function signInGoogleDashboard(returnTo?: string) {
+  const origin = window.location.origin;
   const result = await client.signIn.social({
     provider: 'google',
-    callbackURL: `${window.location.origin}/`,
-    errorCallbackURL: `${window.location.origin}/?loginError=google`
+    callbackURL: resolveAuthCallbackUrl(origin, returnTo),
+    errorCallbackURL: resolveAuthErrorCallbackUrl(origin, returnTo)
   });
   if (result.error) throw new DashboardApiError(result.error.status);
 }

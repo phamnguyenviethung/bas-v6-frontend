@@ -14,6 +14,10 @@ export function summarizePendingInsights(data: PendingInsights, summary?: Modera
       ? data.categories.map((category) => ({
           id: category.id,
           name: category.isActive ? category.name : `${category.name} (ngừng hoạt động)`,
+          isActive: category.isActive,
+          icon: category.icon,
+          color: category.color,
+          style: category.style,
           count: category.count,
           share: share(category.count),
           muted: false
@@ -23,6 +27,10 @@ export function summarizePendingInsights(data: PendingInsights, summary?: Modera
     chips.push({
       id: 'uncategorized',
       name: 'Chưa phân loại',
+      isActive: false,
+      icon: null,
+      color: null,
+      style: null,
       count: data.uncategorized,
       share: share(data.uncategorized),
       muted: true

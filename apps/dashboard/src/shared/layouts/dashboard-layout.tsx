@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react';
-import { IconChevronRight, IconMenu2, IconX } from '@tabler/icons-react';
+import {
+  IconChevronRight,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
+  IconMenu2,
+  IconX
+} from '@tabler/icons-react';
 import { Button } from '@bas/ui/components/ui/button';
 import {
   Drawer,
@@ -9,6 +15,7 @@ import {
   DrawerTrigger,
   DrawerClose
 } from '@bas/ui/components/ui/drawer';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@bas/ui/components/ui/tooltip';
 import { ThemeToggle } from '../components/theme-toggle';
 import { DashboardBrand } from '../components/dashboard-brand';
 import { HeaderAccount } from '../components/header-account';
@@ -17,6 +24,7 @@ import { DashboardDecoration } from '../theme/theme-decoration';
 import { DrawerDecoration } from '../theme/drawer-decoration';
 import type { DashboardSession } from '../types';
 import { useDashboardNavigation } from '../hooks/use-dashboard-navigation';
+import { useDashboardSidebar } from '../hooks/use-dashboard-sidebar';
 type Props = { session: DashboardSession; section: DashboardSection; children: ReactNode };
 const titles = {
   confessions: 'Trang chủ',
@@ -31,13 +39,29 @@ const titles = {
 };
 export function DashboardLayout({ session, section, children }: Props) {
   const navigation = useDashboardNavigation();
+  const sidebar = useDashboardSidebar();
+  const sidebarActionLabel = sidebar.collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên';
   return (
-    <div className='dashboard-shell' data-section={section}>
+    <div
+      className='dashboard-shell'
+      data-section={section}
+      data-sidebar-collapsed={sidebar.collapsed}
+      data-sidebar-ready={sidebar.ready || undefined}
+    >
       <a href='#dashboard-content' className='dashboard-skip-link'>
         Đến nội dung
       </a>
-      <aside className='dashboard-sidebar'>
-        <DashboardSidebar session={session} section={section} />
+      <aside id='dashboard-desktop-sidebar' className='dashboard-sidebar'>
+        <DashboardSidebar session={session} section={section} collapsed={sidebar.collapsed} />
+        <button
+          type='button'
+          className='sidebar-rail'
+          onClick={sidebar.toggle}
+          aria-expanded={!sidebar.collapsed}
+          aria-controls='dashboard-desktop-sidebar'
+          aria-label={sidebarActionLabel}
+          title={`${sidebarActionLabel} (${sidebar.shortcutLabel})`}
+        />
       </aside>
       <div className='dashboard-body'>
         <header className='dashboard-topbar'>
@@ -71,6 +95,31 @@ export function DashboardLayout({ session, section, children }: Props) {
                 />
               </DrawerContent>
             </Drawer>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type='button'
+                  variant='ghost'
+                  size='icon'
+                  className='dashboard-sidebar-toggle'
+                  aria-expanded={!sidebar.collapsed}
+                  aria-controls='dashboard-desktop-sidebar'
+                  aria-label={sidebarActionLabel}
+                  onClick={sidebar.toggle}
+                >
+                  {sidebar.collapsed ? (
+                    <IconLayoutSidebarLeftExpand aria-hidden='true' />
+                  ) : (
+                    <IconLayoutSidebarLeftCollapse aria-hidden='true' />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side='bottom' sideOffset={6}>
+                <span>{sidebarActionLabel}</span>
+                <kbd data-slot='kbd'>{sidebar.shortcutLabel}</kbd>
+              </TooltipContent>
+            </Tooltip>
+            <span className='dashboard-topbar-divider' aria-hidden='true' />
             <div className='dashboard-breadcrumb' aria-label='Vị trí hiện tại'>
               <span>Workspace</span>
               <IconChevronRight aria-hidden='true' />

@@ -70,10 +70,28 @@ test('category breakdown switches between period and all-time scopes and compute
       periodUncategorized: 2,
       totalUncategorized: 5,
       items: [
-        { id: 'love', name: 'Tình cảm', isActive: true, periodCount: 5, totalCount: 15 },
-        { id: 'study', name: 'Học tập', isActive: true, periodCount: 3, totalCount: 12 },
-        { id: 'old', name: 'Lưu trữ cũ', isActive: false, periodCount: 0, totalCount: 8 },
-        { id: 'fresh', name: 'Chủ đề mới', isActive: true, periodCount: 0, totalCount: 0 }
+        {
+          id: 'love',
+          name: 'Tình cảm',
+          isActive: true,
+          icon: 'heart',
+          color: '#e11d48',
+          style: 'gradient',
+          periodCount: 5,
+          totalCount: 15
+        },
+        {
+          id: 'study',
+          name: 'Học tập',
+          isActive: true,
+          icon: 'school',
+          color: '#4f46e5',
+          style: 'soft',
+          periodCount: 3,
+          totalCount: 12
+        },
+        { id: 'old', name: 'Lưu trữ cũ', isActive: false, icon: null, color: null, style: null, periodCount: 0, totalCount: 8 },
+        { id: 'fresh', name: 'Chủ đề mới', isActive: true, icon: null, color: null, style: null, periodCount: 0, totalCount: 0 }
       ]
     }
   };

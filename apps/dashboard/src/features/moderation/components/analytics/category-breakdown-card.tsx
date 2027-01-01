@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CategoryIcon, categoryAccentCssVars } from '@/features/categories';
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@bas/ui/components/ui/card';
 import { EmptyState } from '@bas/ui/components/empty-state';
 import {
@@ -40,33 +41,46 @@ export function CategoryBreakdownCard({ data }: { data: ModerationAnalytics }) {
         {hasAny ? (
           <>
             <div className='analytics-category-list'>
-              {visibleItems.map((item, index) => (
-                <div className='analytics-category-row' data-muted={!item.isActive || undefined} key={item.id}>
-                  <div className='analytics-category-head'>
-                    <span className='analytics-category-name'>
-                      {item.name}
-                      {!item.isActive && <small> (ngừng)</small>}
-                    </span>
-                    <span className='analytics-category-metric'>
-                      <strong>{analyticsNumber(item.count)}</strong>
-                      <small>{item.share}%</small>
-                    </span>
+              {visibleItems.map((item, index) => {
+                const accentVars = item.isActive ? categoryAccentCssVars(item.color) : undefined;
+                return (
+                  <div
+                    className='analytics-category-row'
+                    data-muted={!item.isActive || undefined}
+                    data-cat-accent={accentVars ? 'true' : undefined}
+                    style={accentVars}
+                    key={item.id}
+                  >
+                    <div className='analytics-category-head'>
+                      <span className='analytics-category-name'>
+                        <CategoryIcon icon={item.icon} />
+                        <span>
+                          {item.name}
+                          {!item.isActive && <small> (ngừng)</small>}
+                        </span>
+                      </span>
+                      <span className='analytics-category-metric'>
+                        <strong>{analyticsNumber(item.count)}</strong>
+                        <small>{item.share}%</small>
+                      </span>
+                    </div>
+                    <div className='analytics-category-track'>
+                      <span
+                        style={{
+                          width: `${item.widthPercent}%`,
+                          background: accentVars
+                            ? 'var(--cat-bar)'
+                            : item.count > 0 && index === 0
+                              ? 'var(--primary)'
+                              : item.isActive
+                                ? 'var(--status-submitted)'
+                                : 'var(--status-hidden)'
+                        }}
+                      />
+                    </div>
                   </div>
-                  <div className='analytics-category-track'>
-                    <span
-                      style={{
-                        width: `${item.widthPercent}%`,
-                        background:
-                          item.count > 0 && index === 0
-                            ? 'var(--primary)'
-                            : item.isActive
-                              ? 'var(--status-submitted)'
-                              : 'var(--status-hidden)'
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
+                );
+              })}
               {breakdown.uncategorized > 0 && (
                 <div className='analytics-category-row' data-uncategorized='true'>
                   <div className='analytics-category-head'>
